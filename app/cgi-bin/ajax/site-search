@@ -1,0 +1,140 @@
+#!/usr/bin/env perl
+{
+  package Search;
+
+  use Modern::Perl '2010';
+  use Moose;
+  use Apache2::RequestUtil;
+  use Apache2::Request;
+  use LWP::Simple qw(get head);
+  use JSON qw( decode_json encode_json );
+  use bytes;
+
+  use HGNC::Solr::Doc::QuickSiteSearch;
+  
+  has num_found => (
+    isa => 'Maybe[Int]',
+    is  => 'rw'
+  );
+
+  has page => (
+    isa => 'Int',
+    is  => 'rw',
+    default => 0
+  );
+
+  has previous_page => (
+    isa => 'Int',
+    is  => 'rw',
+    default => 0
+  );
+
+  has max_score => (
+    isa => 'Maybe[Num]',
+    is  => 'rw',
+  );
+
+  has total_pages => (
+    isa => 'Maybe[Int]',
+    is  => 'rw',
+    default => 0,
+  );
+
+  has documents => (
+    isa => 'Maybe[ArrayRef]',
+    is  => 'rw',
+  );
+
+  has query => (
+    isa => 'Str',
+    is  => 'rw',
+    default => '',
+  );
+
+  has start => (
+    isa => 'Int',
+    is  => 'rw',
+    default => 0,
+  );
+
+  has rows => (
+    isa => 'Int',
+    is  => 'rw',
+    default => 10,
+  );
+
+  has start_row => (
+    isa => 'Int',
+    is  => 'rw',
+    default => 1
+  );
+
+  has rows_in_page => (
+    isa => 'Int',
+    is  => 'rw',
+    default => 1
+  );
+
+  has url => (
+    isa     => 'Str',
+    is      => 'rw',
+    default => '/tools/search/#/site'
+  );
+
+  with 'HGNC::Servable';
+
+  sub roundup {
+    my ($n) = @_;
+    return(($n == int($n)) ? $n : int($n + 1))
+  }
+
+  sub TO_JSON { return { %{ shift() } }; }
+
+  sub BUILD {
+    my ( $self ) = @_;
+    my $r = Apache2::RequestUtil->request;
+    my $req = Apache2::Request->new($r);
+    
+    my $query = $req->param('query') || '';
+    my $start = $req->param('start') || 0;
+    my $rows = $req->param('rows') || 10;
+
+
+    my $show_scores = $req->param('show_scores') || 0;
+    $query =~ s/"/%22/g;
+    my $search_url = $self->server_config->{solrServerHost} . '/solr/nutch/quick_search?q=%s&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&start=%d&rows=%d&hl.fragsize=80&sort=score+desc,page_title_sort+asc';
+    $search_url = sprintf $search_url, $query, $start, $rows;
+    my $result = get $search_url;
+    die "Could not get $search_url!" unless defined $result;
+    $result =~ tr/[\x01-\x7f]//cd;  # delete any byte with hi-bit set
+    
+    my $json = JSON->new;
+    my $solr = $json->decode( $result );
+    
+    $self->query($query);
+    $self->rows($rows);
+    $self->num_found($solr->{response}->{numFound});
+    $self->page(1 + int($start / $rows));
+    $self->previous_page($self->page - 1);
+    $self->max_score($solr->{response}->{maxScore});
+    $self->total_pages(roundup($solr->{response}->{numFound} / $rows));
+    $self->start_row(($self->page * $self->rows) - $self->rows + 1);
+
+
+    my @docs;
+    foreach my $doc (@{$solr->{response}->{docs}}){
+      push @docs, HGNC::Solr::Doc::QuickSiteSearch->new($doc, $solr->{highlighting} );
+    }
+    
+    $self->rows_in_page(($self->rows * $self->previous_page) + scalar(@docs));
+    $self->documents(\@docs);
+    $json = $json->convert_blessed(1);
+    my $json_text = $json->encode($self);
+    
+
+    $r->content_type('application/json; charset=UTF-8');
+    $r->print($json_text);
+  }
+}
+
+Search->new;

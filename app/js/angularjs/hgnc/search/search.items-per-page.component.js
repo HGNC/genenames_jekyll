@@ -1,0 +1,15 @@
+/* globals SearchItemsPerPageCtrl */
+angular.module('hgnc.search').component('itemsPerPage',{
+  template: [
+    '<select name="items"',
+      'class="num-items"',
+      'ng-options="option.name for option in $ctrl.rowOptions track by option.id"',
+      'ng-model="$ctrl.selectedRowOption"',
+      'ng-change="$ctrl.update($ctrl.selectedRowOption)">',
+    '</select>'
+  ].join(' '),
+  bindings: {
+    onUpdate: '&'
+  },
+  controller: SearchItemsPerPageCtrl
+});

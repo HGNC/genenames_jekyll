@@ -1,0 +1,12 @@
+<div class="panel panel-default" ng-if="$ctrl.referenceData">
+  <div class="panel-heading">
+    <a role="button" href="" ng-click="$ctrl.togglePanel();" class="title">
+      <i class="fa ng-scope fa-caret-square-o-up" ng-class="{'fa-caret-square-o-up': $ctrl.panelOpen, 'fa-caret-square-o-down': !$ctrl.panelOpen}"></i>
+      References
+    </a>
+    <a href="/help/symbol-report/index.html#references" class="pull-right clickable" ng-click="$event.preventDefault();$ctrl.openHelp({event: $event, title: 'Symbol report help'})"><i class="fa fa-question-circle"></i></a>
+  </div>
+  <div class="panel-body" ng-show="$ctrl.panelOpen">
+    <pubmedalizer class="pubmed" data-pubmed-ids="$ctrl.referenceData.pubmed_ids"></pubmedalizer>
+  </div>
+</div>

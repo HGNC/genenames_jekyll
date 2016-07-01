@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js"  ng-app="hgnc.requestSymbol" ng-controller="RequestSymbolCtrl as vm">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gene symbol request | HUGO Gene Nomenclature Committee</title>
+
+    <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
+    <!-- build:css(app) /css/feedback-genenames.css -->
+    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/bootstrap/dist/css/bootstrap.css">
+    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/font-awesome/css/font-awesome.css">
+    <link type="text/css" rel="stylesheet" media="all" href="/css/jquery.cookiebar.css">
+    <link type="text/css" rel="stylesheet" media="all" href="/css/genenames.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/css/firefox.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/css/email-form.css" />
+    <!-- endbuild -->
+    
+    
+    <!-- build:js(app) /js/modernizr.js -->
+    <script type="text/javascript" src="/_bower_components/modernizr/modernizr.js"></script>
+    <!-- endbuild -->
+    
+    <script type="text/ng-template" id="success-modal.html">
+        <div class="modal-header">
+            <h3 class="modal-title">Thank you for your gene symbol request</h3>
+        </div>
+        <div class="modal-body">
+            <p>Your request has been forwarded to the HGNC and we will respond to you in due course using the email address <span ng-bind="email" class="text-primary"></span>.</p>
+            <p>If you have anything extra to add please email hgnc@genenames.org.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" type="button" ng-click="ok()">OK</button>
+        </div>
+    </script>
+
+    <script type="text/ng-template" id="fail-modal.html">
+        <div class="modal-header">
+            <h3 class="modal-title">Request not submitted</h3>
+        </div>
+        <div class="modal-body">
+          <span class="text-danger" ng-bind="error"></span>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" type="button" ng-click="ok()">OK</button>
+        </div>
+    </script>
+
+  </head>
+  <body>
+    <div class="symbol-report">
+      {% include bootstrap-masthead.html %}
+      <div id="main" class="container">
+        <h1 class="title">Gene symbol request</h1>
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h2 class="panel-title">Important notice</h2>
+          </div>
+          <div class="panel-body">
+            <p>
+              Please read the <a href="/help/request-symbol">gene symbol request help</a> before filling out the form below. If you are looking to send us feedback, please use our <a href="/contact/feedback">feedback form</a> instead.
+            </p>
+            <p>
+              The HGNC no longer assign symbols in phenotypic series, this activity has been passed to OMIM, so please contact them with your request using the "contact us" button at <a href="http://www.omim.org/" target="_blank">OMIM.org</a>.
+            </p>
+          </div>
+        </div>
+        <p>Please provide as much information as possible in the form below and click '<strong>Submit</strong>'. All non-public information will be treated in confidence.</p>
+        <hr/>
+        <form name="requestForm" novalidate>
+          <div class="form-group">
+            <label for="family-name-field" class="control-label">Family name</label>
+            <input name="family-name" type="text" class="form-control" id="family-name-field" placeholder="" ng-model="vm.familyName">
+          </div>
+          <div class="form-group">
+            <label for="first-name-field" class="control-label">First name</label>
+            <input name="first-name" type="text" class="form-control" id="first-name-field" placeholder="" ng-model="vm.firstName">
+          </div>
+          <div class="form-group" show-errors='{showSuccess: true}'>
+            <label for="email-field" class="control-label">Email <sup style="color: red;">*</sup></label>
+            <input name="email" type="email" class="form-control" id="email-field" placeholder="e.g. name@my-domain.com" required  ng-model="vm.email">
+            <p class="help-block error" ng-if="requestForm.email.$error.required">Email is required</p>
+            <p class="help-block error" ng-if="requestForm.email.$error.email">Email address is invalid</p>            
+          </div>
+          <div class="form-group">
+            <label for="affiliation-field" class="control-label">Affiliation</label>
+            <input name="affiliation" type="text" class="form-control" id="affiliation-field" placeholder="" ng-model="vm.affiliation">
+          </div>
+          <div class="form-group">
+            <label for="pub-status-field" class="control-label">Publication status</label>
+            <select id="pub-status-field" class="form-control" ng-model="vm.pubStatus">
+              <option selected="" value="unpublished">
+                Unpublished
+              </option>
+              <option value="published">
+                Published
+              </option>
+              <option value="in_press">
+                In Press
+              </option>
+              <option value="submitted">
+                Submitted
+              </option>
+              <option value="in_prep">
+                In Preparation
+              </option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pub-info-field" class="control-label">Publication information</label>            
+            <textarea name="message" class="form-control" id="pub-info-field" placeholder="" rows="14" ng-model="vm.pubInfo"></textarea>
+            <p class="help-block">
+              Please add any relevant <a href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=PubMed" target="_blank">PMID</a>(s), or if not yet published the relevant journal name and manuscript number.
+            </p>
+          </div>
+
+          <div class="form-group" show-errors='{showSuccess: true}'>
+            <label for="gene-symbol-field" class="control-label">Proposed gene symbol <sup style="color: red;">*</sup></label>
+              <input name="gene-symbol" type="text" class="form-control" id="gene-symbol-field" required  ng-model="vm.symbol" ng-pattern="/^[A-Z]{1}[A-Z 0-9 -]*$/">
+              <p class="help-block error" ng-if="requestForm['gene-symbol'].$error.pattern">The symbol must start with at least 1 letter. Symbols can be a  mixture of letters and numbers but all letters must be UPPERCASE</p>
+              <p class="help-block error" ng-if="requestForm['gene-symbol'].$error.required">Gene symbol is required</p>
+          </div>
+
+          <div class="form-group">
+            <label for="gene-name-field" class="control-label">Proposed gene name/description</label>
+            <input name="gene-name" type="text" class="form-control" id="gene-name-field" ng-model="vm.geneName">
+          </div>
+
+          <div class="form-group">
+            <label for="species-field" class="control-label">Species</label>
+            <input name="species" type="text" class="form-control" id="species-field" ng-model="vm.species">
+          </div>
+
+          <div class="form-group">
+            <label for="chrm-field" class="control-label">Chromosomal location</label>
+            <input name="chrm" type="text" class="form-control" id="chrm-field" ng-model="vm.chrm" placeholder="e.g. X, 7q34 or MT">
+          </div>
+
+          <div class="form-group">
+            <label for="alias-field" class="control-label">Other symbols and names used</label>
+            <input name="alias" type="text" class="form-control" id="alias-field" ng-model="vm.alias">
+          </div>
+
+          <div class="form-group">
+            <label for="ext-gene-id-field" class="control-label">Entrez Gene ID/Ensembl Gene ID</label>
+            <input name="ext-gene-id" type="text" class="form-control" id="ext-gene-id-field" ng-model="vm.extGeneID" placeholder="e.g. 673 or ENSG00000157764">
+          </div>
+          
+          <div class="form-group">
+            <label for="seq-acc-id-field" class="control-label">Public sequence accession IDs</label>
+            <input name="seq-acc-id" type="text" class="form-control" id="seq-acc-id-field" ng-model="vm.seqAccID">
+            <p class="help-block">
+              From sources such as <a href="http://www.ebi.ac.uk/ena/" target="_blank">ENA</a>/<a href="http://www.ncbi.nlm.nih.gov/genbank/" target="_blank">GenBank</a>, <a href="http://www.ncbi.nlm.nih.gov/refseq/" target="_blank">RefSeq</a> and <a href="http://www.uniprot.org/" target="_blank">UniProt</a>.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="dna-seq-field" class="control-label">DNA sequence</label>
+            <textarea name="dna-seq" class="form-control" id="dna-seq-field" rows="14" ng-model="vm.dnaSeq"></textarea>
+            <p class="help-block">
+              If your sequence(s) do not fit in the box provided, please send as an attachment to hgnc@genenames.org.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="prot-seq-field" class="control-label">Protein sequence</label>
+            <textarea name="prot-seq" class="form-control" id="prot-seq-field" rows="14" ng-model="vm.protSeq"></textarea>
+            <p class="help-block">
+              If your sequence(s) do not fit in the box provided, please send as an attachment to hgnc@genenames.org.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="comments-field" class="control-label">Additional comments and information</label>
+            <textarea name="comments" class="form-control" id="comments-field" rows="14" ng-model="vm.comments"></textarea>
+            <p class="help-block">
+              e.g. <a href="http://enzyme.expasy.org/" target="_blank">Enzyme ID</a>, <a href="http://omim.org/help/about" target="_blank">OMIM ID</a>, <a href="http://www.informatics.jax.org/" target="_blank">MGI ID</a>.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <no-captcha
+              g-recaptcha-response="gRecaptchaResponse"
+              control="noCaptchaCtrl"
+              ng-class="{'recaptcha-error': vm.captchaError}">
+            </no-captcha>
+            <p class="text-danger" ng-show="vm.captchaError" ng-cloak>Please click the recaptcha box</p>
+          </div>
+          
+          <div class="form-group">
+            <button ng-click="vm.send()" class="btn btn-primary">Submit</button>
+            <button ng-click="vm.resetForm()" class="btn btn-default">Reset</button>
+            <div class="pull-right"><em><span style="color: red;">*</span> denotes a required field</em></div>
+          </div>
+        </form>  
+      </div>
+      
+      <hgnc-footer></hgnc-footer>
+      
+    </div>
+    
+    
+    <!-- build:js(app) /js/feedback-genenames.js -->
+    <script type="text/javascript" src="/_bower_components/jquery/dist/jquery.js"></script>
+    <script type="text/javascript" src="/_bower_components/bootstrap/dist/js/bootstrap.js"></script>
+    <script type="text/javascript" src="/_bower_components/angular/angular.js"></script>
+    <script type="text/javascript" src="/_bower_components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
+    <script type="text/javascript" src="/_bower_components/angular-no-captcha/src/angular-no-captcha.js"></script>
+    <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.component.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/form-validate/form-validate.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/form-validate/form-validate.show-errors-config.provider.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/form-validate/form-validate.show-errors.directive.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.component.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/request-symbol/request-symbol.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/request-symbol/request-symbol.config.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/request-symbol/request-symbol.restful.factory.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/request-symbol/request-symbol.modal.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/request-symbol/request-symbol.controller.js"></script>
+    <script type="text/javascript" src="/js/main.js"></script>
+    <!-- endbuild -->
+  </body>
+</html>

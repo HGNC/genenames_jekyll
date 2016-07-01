@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+  {% include head.html %}
+  <body ng-app="hgnc.home">
+    <div class="page">
+      {% include bootstrap-masthead.html %}
+
+      <div id="main" class="container">
+        <h1 class="title">{{page.title}}</h1>
+        <noscript>
+          <p class="warning grid_24">
+            <strong>Warning:</strong>
+            Search requires JavaScript to function.
+            <a target="_blank" title="Learn how to enable JavaScript" href="/help/browser">more...</a>
+          </p>
+        </noscript>
+        {{ content | toc_generate }}
+      </div>
+    
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <!-- /#page-inner, /#page -->
+    <script src="http://www.google-analytics.com/ga.js" async="" type="text/javascript"></script>
+    <!-- build:js(app) /js/genenames.js -->
+    <script type="text/javascript" src="/_bower_components/jquery/dist/jquery.js"></script>
+    <script type="text/javascript" src="/_bower_components/superfish/dist/js/superfish.js"></script>
+    <script type="text/javascript" src="/_bower_components/jquery-placeholder/jquery.placeholder.js"></script>
+    <script type="text/javascript" src="/_bower_components/jquery.customSelect/jquery.customSelect.js"></script>
+    <script type="text/javascript" src="/_bower_components/bootstrap/dist/js/bootstrap.js"></script>
+    <script type="text/javascript" src="/_bower_components/angular/angular.js"></script>
+    <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.component.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.component.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/home/home.module.js"></script>
+    <script type="text/javascript" src="/js/main.js"></script>
+    <!-- endbuild -->
+  </body>
+</html>

@@ -1,0 +1,1 @@
+angular.module('hgnc.pubmedalizer', ['angularSpinner']);

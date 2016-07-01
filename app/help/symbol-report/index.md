@@ -1,0 +1,240 @@
+---
+layout:     default
+title:      Symbol report help
+date:       2016-03-02
+mod_date:   Friday, March 4, 2016
+author:     Kristian Gray
+editor:     Kristian Gray
+published:  true
+---
+
+<p>
+Each gene with an approved HGNC symbol has its own Symbol Report that contains our manually curated data and links to many other external biomedical resources.  The HGNC "core data" is displayed at the top of the page in a separate box and presents the approved nomenclature, the unique HGNC ID number, synonyms, previous nomenclature, locus type, chromosomal location, gene families and a HCOP orthology prediction link. The table below the HGNC "core data" provides links to external resources such as homologs in other species (i.e mouse and rat), nucleotide sequences, gene resources, protein resources, clinical resources, publications and other database links.
+</p>
+
+<h2>Symbols</h2>
+<div id="symbols">
+  <p>
+    <a name="placeholder"></a>&#8224; - Placeholder symbol. If you have functional data about this gene or its product(s) please <a href="/about/feedback">contact us</a>.
+  </p>
+  <p>
+    <a name="ambiguous"></a>&#8225; - Ambiguous locus type. This symbol is shown when the protein coding status is uncertain.
+  </p>
+  <p>
+    <a name="C"></a> <strong>C</strong> - Where links to external resources have been manually curated by a member of the HGNC, the letter <strong>C</strong> for <strong>curated</strong> is displayed after the assertion.
+  </p>
+  <p>
+    <a name="D"></a> <strong>D</strong> - Where links have been downloaded from external resources, the letter <strong>D</strong> for <strong>downloaded</strong> is displayed after the assertion; please note that these assertions are not subject to our strict manual checking and curation procedures and hence we cannot guarantee the reliability of the data.
+  </p>
+</div>
+<p>
+  The text that follows is a field-by-field guide to the information provided in the Symbol Report.
+</p>
+<h2>Core Data fields</h2>
+<div id="app_sym">
+  <h3>
+    <a name="app_sym"></a>Approved Symbol
+  </h3>
+  <p>
+    The official gene symbol approved by the HGNC, which is a short abbreviated form of the gene name. Symbols are approved in accordance with the Guidelines for Human Gene Nomenclature (please refer to our <a href="/about/guidelines">guidelines</a> page).
+  </p>
+</div>
+<div id="app_name">
+  <h3><a name="app_name"></a>Approved Name</h3>
+  <p>
+    The full gene name approved by the HGNC; corresponds to the approved symbol above.
+  </p>
+</div>
+<div id="hgnc_id">
+  <h3>
+    <a name="hgnc_id"></a>HGNC ID
+  </h3>
+  <p>
+    A unique ID provided by the HGNC for each gene with an approved symbol. IDs are of the format HGNC:n, where n is a unique number.
+  </p>
+</div>
+<div id="prev_syms">
+  <h3>
+    <a name="prev_syms"></a>Previous Gene Symbol &amp; Names
+  </h3>
+  <p>
+    This field displays any symbols that were previously HGNC-approved nomenclature. Many genes will have no data in this field as the approved name has never changed. In some instances, only previous gene names will appear as gene names are sometimes updated without a change to the approved gene symbol.
+  </p>
+</div>
+<div id="prev_names">
+  <h3>
+    <a name="prev_names"></a>Previous Names
+  </h3>
+  <p>
+    This field displays any names that were previously HGNC-approved nomenclature. Many genes will have no data in this field as the approved symbol has never been changed.
+  </p>
+</div>
+<div id="alias_syms">
+  <h3><a name="alias_syms"></a>Alias symbols</h3>
+  <p>
+    Alternative symbols that have been used to refer to the gene. Aliases may be from literature, from other databases or may be added to represent membership of a gene family.
+  </p>
+</div>
+<div id="alias_names">
+  <h3><a name="alias_names"></a>Alias names</h3>
+  <p>
+    Alternative names for the gene. Aliases may be from literature, from other databases or may be added to represent membership of a gene family.
+  </p>
+</div>
+<div id="locus_type">
+  <h3><a name="locus_type"></a>Locus type</h3>
+  <p>
+    Specifies the genetic class of each gene entry. All HGNC locus types are listed below:
+  </p>
+  <ul>
+    <li><strong>gene with protein product</strong> - protein-coding genes (the protein may be predicted and of unknown function) (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001217">SO:0001217</a>)</li>
+    <li><strong>RNA, cluster</strong> - region containing a cluster of small non-coding RNA genes</li>
+    <li><strong>RNA, long non-coding</strong> - non-protein coding genes that encode long non-coding RNAs (lncRNAs) (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001877">SO:0001877</a>); these are at least 200 nt in length. Subtypes include intergenic (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001463">SO:0001463</a>), intronic (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001903">SO:0001903</a>) and antisense (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001904">SO:0001904</a>).</li>
+    <li><strong>RNA, micro</strong> - non-protein coding genes that encode microRNAs (miRNAs) (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001265">SO:0001265</a>)</li>
+    <li><strong>RNA, ribosomal</strong> - non-protein coding genes that encode ribosomal RNAs (rRNAs) (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001637">SO:0001637</a>)</li>
+    <li><strong>RNA, small nuclear</strong> - non-protein coding genes that encode small nuclear RNAs (snRNAs) (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001268">SO:0001268</a>)</li>
+    <li><strong>RNA, small nucleolar</strong> - non-protein coding genes that encode small nucleolar RNAs (snoRNAs) containing C/D or H/ACA box domains (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001267">SO:0001267</a>)</li>
+    <li><strong>RNA, small cytoplasmic</strong> - non-protein coding genes that encode small cytoplasmic RNAs (scRNAs) (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001266">SO:0001266</a>)</li>
+    <li><strong>RNA, transfer</strong> - non-protein coding genes that encode transfer RNAs (tRNAs) (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001272">SO:0001272</a>)</li>
+    <li><strong>RNA, small misc</strong> - non-protein coding genes that encode miscellaneous types of small ncRNAs, such as vault (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0000404">SO:0000404</a>) and Y (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0000405">SO:0000405</a>) RNA genes</li>
+    <li><strong>phenotype only</strong> - mapped phenotypes where the causative gene has not been identified (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001500">SO:0001500</a>)</li>
+    <li><strong>pseudogene</strong> - genomic DNA sequences that are similar to protein-coding genes but do not encode a functional protein (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0000336">SO:0000336</a>)</li>
+    <li><strong>complex locus constituent</strong> - transcriptional unit that is part of a named complex locus</li>
+    <li><strong>endogenous retrovirus</strong> - integrated retroviral elements that are transmitted through the germline (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0000100">SO:0000100</a>)</li>
+    <li><strong>fragile site</strong> - a heritable locus on a chromosome that is prone to DNA breakage</li>
+    <li><strong>immunoglobulin gene</strong> - gene segments that undergo somatic recombination to form heavy or light chain immunoglobulin genes (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0000460">SO:0000460</a>). Also includes immunoglobulin gene segments with open reading frames that either cannot undergo somatic recombination, or encode a peptide that is not predicted to fold correctly; these are identified by inclusion of the term "non-functional" in the gene name.</li>
+    <li><strong>immunoglobulin pseudogene</strong> - immunoglobulin gene segments that are inactivated due to frameshift mutations and/or stop codons in the open reading frame</li>
+    <li><strong>protocadherin</strong> - gene segments that constitute the three clustered protocadherins (alpha, beta and gamma)</li>
+    <li><strong>readthrough</strong> - a naturally occurring transcript containing coding sequence from two or more genes that can also be transcribed individually</li>
+    <li><strong>region</strong> - extents of genomic sequence that contain one or more genes, also applied to non-gene areas that do not fall into other types</li>
+    <li><strong>T cell receptor gene</strong> - gene segments that undergo somatic recombination to form either alpha, beta, gamma or delta chain T cell receptor genes (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0000460">SO:0000460</a>). Also includes T cell receptor gene segments with open reading frames that either cannot undergo somatic recombination, or encode a peptide that is not predicted to fold correctly; these are identified by inclusion of the term "non-functional" in the gene name.</li>
+    <li><strong>T cell receptor pseudogene</strong> - T cell receptor gene segments that are inactivated due to frameshift mutations and/or stop codons in the open reading frame</li>
+    <li><strong>transposable element</strong> - a segment of repetitive DNA that can move, or retrotranspose, to new sites within the genome (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0000101">SO:0000101</a>)</li>
+    <li><strong>unknown</strong> - entries where the locus type is currently unknown</li>
+    <li><strong>virus integration site</strong> - target sequence for the integration of viral DNA into the genome</li>
+  </ul>
+</div>
+<div id="chr">
+  <h3><a name="chr"></a>Chromosomal Location</h3>
+  <p>
+    Indicates the cytogenetic location of the gene or region on the chromosome.
+  </p>
+</div>
+<div id="gene_fam">
+  <h3><a name="gene_fam"></a>Gene family</h3>
+  <p>
+    Links to HGNC-curated gene family pages. Each link is to the relevant gene family or group the gene has been assigned to, according to either sequence similarity or information from publications, specialist advisors for that family or other databases. Families/groups may be either structural or functional; note that a gene may belong to more than one family/group.
+  </p>
+</div>
+<div id="hcop">
+  <h3><a name="hcop"></a>HCOP</h3>
+  <p>
+    A link to orthology search results for the gene in question from the HGNC Comparison of Orthology Predictions tool (<a href="/cgi-bin/hcop">HCOP</a>).
+  </p>
+</div>
+<h2>All other Symbol Report Data fields</h2>
+<div id="spec_db">
+  <h3><a name="spec_db"></a>Specialist Database</h3>
+  <p>
+    This section only appears on Symbol Reports if the gene in question is listed in an external database which is specific to certain classes of genes. A full list is provided here:
+  </p>
+  <ol>
+    <li><a href="http://www.hcdm.org/">CD</a> - Human Cell Differentiation Antigens</li>
+    <li><a href="http://expasy.org/enzyme/">Enzyme Commission (EC)</a> - a repository of information relative to the nomenclature of enzymes</li>
+    <li><a href="http://homeodb.zoo.ox.ac.uk/">HomeoDB</a> - a database of homeobox gene diversity</li>
+    <li><a href="http://genome.weizmann.ac.il/horde/">HORDE</a> - Human Olfactory Receptor Data Exploratorium</li>
+    <li><a href="http://www.interfil.org/index.php">Human Intermediate Filament Database</a> - information on intermediate filament genes</li>
+    <li><a href="http://www.imgt.org/IMGT_GENE-DB/GENElect?livret=0">IMGT/GENE-DB</a> - immunoglobulin and T cell receptor gene nomenclature database hosted at the <a href="http://www.imgt.org/">ImMunoGeneTics information system</a></li>
+    <li><a href="http://www.guidetopharmacology.org/">IUPHAR/BPS Guide to PHARMACOLOGY</a> - An expert-driven guide to pharmacological targets and the substances that act on them.</li>
+    <li><a href="http://www.kazusa.or.jp/huge/">KIAA/HUGE</a> - a database of Human Unidentified Gene-Encoded Large Proteins analysed by the Kazusa Human cDNA project</li>
+    <li><a href="http://znf.igb.uiuc.edu/human/">KZNF Gene Catalog</a> - a database of hand-annotated models of all kruppel-type (C<sub>2</sub>H<sub>2</sub>) zinc finger genes and pseudogenes in the human genome</li>
+    <li><a href="http://mamit-trna.u-strasbg.fr/">Mamit-tRNAdb</a> - a compilation of mammalian mitochondrial tRNAs genes</li>
+    <li><a href="http://merops.sanger.ac.uk/">MEROPS</a> - an information resource for peptidases</li>
+    <li><a href="http://www.mirbase.org/">miRBase</a> - a searchable database of published miRNA sequences and annotation</li>
+    <li><a href="http://www.pseudogene.org/">Pseudogene.org</a> - a database of identified pseudogenes</li>
+    <li><a href="https://www-snorna.biotoul.fr/">snoRNABase</a> - a comprehensive database of human snoRNAs</li>
+    <li><a href="http://www.bioparadigms.org/slc/intro.htm" title="BioParadigms SLC tables">BioParadigms SLC tables</a> provides the latest up-to-date information on the SLC families and their members.</li>
+  </ol>
+</div>
+<div id="homologs">
+  <h3><a name="homologs"></a>Homologs</h3>
+  <p>
+    This section contains information on homologs of the gene in other species within a table with species symbol and database ID as the columns. The table contains the following:
+  </p>
+  <ol>
+    <li>mouse orthologs that link to the <a href="http://www.informatics.jax.org/">Mouse Genome Informatics</a> resource. Mouse gene symbols are approved by the <a name="mgnc"></a>Mouse Genomic Nomenclature Committee (<a href="http://www.informatics.jax.org/mgihome/nomen/">MGNC</a>).</li>
+    <li>rat ortholog that link to the <a href="http://rgd.mcw.edu/">Rat Genome Database</a>. Rat gene symbols are approved by the Rat Genome and Nomenclature Committee (<a href="http://rgd.mcw.edu/nomen/nomen.shtml">RGNC</a>).</li>
+  </ol>
+</div>
+<div id="sequences">
+  <h3><a name="sequences"></a>Nucleotide Sequences</h3>
+  <p>
+    A list of links to nucleotide sequences associated with the gene. Links are to the following nucleotide resources:
+  </p>
+  <ol>
+    <li><a href="http://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>/<a href="http://www.ebi.ac.uk/ena/">ENA</a>/<a href="http://www.ddbj.nig.ac.jp/">DDBJ</a> sequence accession records. Links are to sequence accessions curated by members of the HGNC. Note that representative accessions are curated; a full list is not provided for each gene. The user is given a choice of all three sequence databases links at which they may view the sequence accession.</li>
+    <li><a href="http://www.ncbi.nlm.nih.gov/RefSeq/">RefSeq</a> the Reference Sequence (RefSeq) identifier for that entry, provided by the NCBI. As we do not aim to curate all variants of a gene only one selected RefSeq is displayed per gene report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses.</li>
+    <li><a href="http://www.ncbi.nlm.nih.gov/CCDS/CcdsBrowse.cgi">CCDS</a> the consensus CDS (CCDS) sequence for the gene. The CCDS project is a collaborative effort to identify a core set of human and mouse protein coding regions that are consistently annotated and of high quality. The long term goal is to support convergence towards a standard set of gene annotations.</li>
+    <li><a href="http://vega.sanger.ac.uk/">Vega</a> gene level sequence annotation at the Vertebrate Genome Annotation (VEGA) database.</li>
+  </ol>
+</div>
+<div id="gene">
+  <h3><a name="gene"></a>Gene Resources</h3>
+  <p>
+    Provides links to external pages dedicated to information on the gene and to genome browsers. Links are to the following pages:
+  </p>
+  <ol>
+    <li>The <a href="http://www.ncbi.nlm.nih.gov/gene/">NCBI gene</a> page at the NCBI provides curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. There is also a link to the gene annotation at the <a href="http://www.ncbi.nlm.nih.gov/projects/sviewer/">NCBI Sequence Viewer</a>, the graphical display for the NCBI Nucleotide and Protein databases.</li>
+    <li>The <a href="http://www.ensembl.org/">Ensembl</a> Gene View displays data associated at the gene level such as orthologs, paralogs, regulatory regions and splice variants. There is a link to the gene annotation at the <a href="http://www.ensembl.org/index.html">Ensembl Genome Browser</a>.</li>
+    <li>The <a href="http://genome.ucsc.edu/">UCSC</a> gene page provides information on the gene model and links to related tools and databases. There is also a link to the annotation at the <a href="http://genome.ucsc.edu/cgi-bin/hgGateway">UCSC Genome Browser</a>.</li>
+    <li>The <a href="http://vega.sanger.ac.uk/">Vega</a> Gene View presents the manually annotated gene model, curated by the Havana project or their collaborators. There is a corresponding link to the <a href="http://vega.sanger.ac.uk/Homo_sapiens/Info/Index">Vega Genome Browser</a>.</li>
+  </ol>
+</div>
+<div id="protein">
+  <h3><a name="protein"></a>Protein Resources</h3>
+  <p>
+    Information on proteins encoded by the gene in question. There are two possible links per Symbol Report:
+  </p>
+  <ol>
+    <li>The <a href="http://www.uniprot.org/">UniProt</a> page for the encoded gene protein product. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases.</li>
+    <li>The <a href="http://www.ebi.ac.uk/interpro/">InterPro</a> UniProtKB match page for the encoded protein. InterPro is described as an integrated database of predictive protein "signatures" used for the classification and automatic annotation of proteins and genomes. The match page shows all predicted protein signatures for the encoded protein.</li>
+  </ol>
+</div>
+<div id="clinical">
+  <h3><a name="clinical"></a>Clinical Resources</h3>
+  <p>
+    Provides links to associated phenotypes, diseases and mutations associated with the gene. If the gene has no links to related clinical resources this section is not shown. Possible links are as follows:
+  </p>
+  <ol>
+    <li><a href="http://www.omim.org/">OMIM</a> - links to the Online Mendelian Inheritance in Man page for the gene. OMIM is described as a catalog of human genes and genetic phenotypes containing textual information, and links to MEDLINE, sequence records in the Entrez system, and additional related resources.</li>
+    <li><a href="http://www.hgvs.org/dblist/glsdb.html">LSDB</a> - links to Locus Specific Mutation Databases. These databases list both published and unpublished mutations reported on a gene-by-gene basis. The full name of the database is provided for each link.</li>
+    <li><a href="https://www.genetests.org">GeneTests</a> - links to the GeneTests database which provides information on genetic testing and related information on diagnosis, disease management and genetic counselling.</li>
+    <li><a href="http://www.orpha.net/">Orphanet</a> - the portal for rare diseases and orphan drugs. Links go to a gene-based page with all associated rare diseases listed.</li>
+    <li><a href="https://decipher.sanger.ac.uk/">Decipher</a> - a database of submicroscopic chromosomal imbalance. Links are to gene-level pages with associated mutations and syndromes listed.</li>
+    <li><a href="http://www.sanger.ac.uk/genetics/CGP/cosmic/">COSMIC</a> - the catalogue of somatic mutations in cancer. Gene-level COSMIC reports list all curated references, clinical studies and samples with mutations in cancer.</li>
+    <li><a href="http://www.lrg-sequence.org/">LRG</a> - a link to the Locus Reference Genomic sequence for the gene. LRG sequences "provide a stable genomic DNA framewrok for reporting mutations with a permanent ID and a core content that never changes.</li>
+    <li><a href="http://www.ncbi.nlm.nih.gov/gtr">Genetic Testing Registry</a> - the Genetic Testing Registry (GTR) provides a central location for voluntary submission of genetic test information by providers. The scope includes the test's purpose, methodology, validity, evidence of the test's usefulness, and laboratory contacts and credentials.</li>
+  </ol>
+</div>
+<div id="references">
+  <h3><a name="references"></a>References</h3>
+  <p>
+    Displays the title, (first) author, journal information and links to <a href="http://www.ncbi.nlm.nih.gov/pubmed/">PubMed</a> and <a href="http://europepmc.org">Europe PubMed Central</a>. The abstract and full list of authors can also be viewed by clicking on the '+' icon next to the links. This section aims to reference a limited number of key papers that describe the gene and/or its products, or are particularly relevant to its nomenclature and/or function; it does not aim to be an exhaustive bibliography.
+  </p>
+</div>
+<div id="other_db">
+  <h3><a name="other_db"></a>Other Database Links</h3>
+  <p>
+    Links to other external resources that provide useful information on the gene. The links are only present for databases that have entries specific to the gene in question. Here is a list of these resources:
+  </p>
+  <ol>
+    <li><a href="http://www.biogps.org/">BioGPS</a> - A customizable and extensible portal for aggregating gene and protein information.</li>
+    <li><a href="http://www.genatlas.org/">GENATLAS</a> - links to the GENATLAS: GENE database pages. These pages contain information relevant to gene mapping, gene products and genetic diseases.</li>
+    <li><a href="http://www.genecards.org/">GeneCards</a> - provides concise genomic related information on human genes.</li>
+    <li><a href="http://www.gopubmed.org/">GOPubMed</a> - links to a search of the GOPubMed literature search engine with the approved symbol for the gene. GOPubMed provides several different results display options, including listing references by year, MeSH term, GO term or researcher.</li>
+    <li><a href="http://www.h-invitational.jp/hinv/ahg-db/index.jsp">H-InvDB</a> - links to the Locus view page of the H-Invitational Database. The H-InvDB contains gene annotation models and information on gene expression, gene products and related diseases.</li>
+    <li><a href="http://www.ebi.ac.uk/QuickGO/">QuickGO</a> - links to a list of all Gene Ontology (GO) terms annotated for the gene product. GO terms are controlled vocabulary terms that describe the gene product charateristics. GO terms are mapped via QuickGO to the UniProt protein accession.</li>
+    <li><a href="http://www.reactome.org/ReactomeGWT/entrypoint.html">Reactome</a> - links to a protein-level page that lists all signalling pathways associated with the gene curated by the Reactome project members. Pathways are mapped to the UniProt protein accession.</li>
+    <li><a href="http://www.wikigenes.org/">WikiGenes</a> - gene-based pages that combine information curated by scientists in a "wiki" format with sentences mined automatically from the literature.</li>
+  </ol>
+</div>

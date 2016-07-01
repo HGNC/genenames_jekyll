@@ -1,0 +1,32 @@
+<script type="text/ng-template" id="myModalContent.html">
+  <div class="modal-header">
+      <h3 class="modal-title" ng-bind="title"></h3>
+  </div>
+  <div class="modal-body">
+      <div ng-bind-html="content"></div>
+  </div>
+  <div class="modal-footer">
+      <button class="btn btn-primary" type="button" ng-click="ok()">Close</button>
+  </div>
+</script>
+
+<hgnc-data-panel hgnc-data="vm.data"></hgnc-data-panel>
+
+<div ng-if="vm.data.status !== 'Entry Withdrawn'">
+  <gene-panel gene-data="vm.data.external_resources.genes"></gene-panel>
+
+  <nucleotide-panel nucleotide-data="vm.data.external_resources.nucleotides"></nucleotide-panel>
+
+  <protein-panel protein-data="vm.data.external_resources.proteins"></protein-panel>
+
+  <homolog-panel homolog-data="vm.data.external_resources.homologs"></homolog-panel>
+
+  <specialist-panel specialist-data="vm.data.external_resources.specialists"></specialist-panel>
+
+  <clinical-panel clinical-data="vm.data.external_resources.clinical"></clinical-panel>
+
+  <other-res-panel other-res-data="vm.data.external_resources.others"></other-res-panel>
+
+  <reference-panel reference-data="vm.data.external_resources.references"></reference-panel>
+
+ </div>

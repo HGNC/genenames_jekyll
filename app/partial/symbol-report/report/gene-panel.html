@@ -1,0 +1,14 @@
+<div class="panel panel-default" ng-if="$ctrl.geneData">
+  <div class="panel-heading">
+    <a role="button" href="" ng-click="$ctrl.togglePanel();" class="title">
+      <i class="fa ng-scope fa-caret-square-up" ng-class="{'fa-caret-square-o-up': $ctrl.panelOpen, 'fa-caret-square-o-down': !$ctrl.panelOpen}"></i>
+      Gene resources
+    </a>
+    <a href="/help/symbol-report/index.html#gene" class="pull-right clickable" ng-click="$event.preventDefault();$ctrl.openHelp({event: $event, title: 'Symbol report help'})"><i class="fa fa-question-circle"></i></a>
+  </div>
+  <div class="panel-body" ng-show="$ctrl.panelOpen">
+    
+    <ext-res-panel-body sections="$ctrl.geneData"></ext-res-panel-body>
+    
+  </div>
+</div>

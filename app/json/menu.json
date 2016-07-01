@@ -1,0 +1,202 @@
+[
+  {
+    "title": "Downloads",
+    "url": "/cgi-bin/statistics",
+    "pages": [
+      {
+        "title": "Statistics and Downloads",
+        "url": "/cgi-bin/statistics"
+      },
+      {
+        "title": "Custom Downloads",
+        "url": "/cgi-bin/download"
+      },
+      {
+        "title": "REST service",
+        "url": "/help/rest-web-service-help"
+      },
+      {
+        "title": "BioMart",
+        "url": "/biomart/"
+      }
+    ]
+  },
+  {
+    "title": "Gene Families",
+    "url": "/cgi-bin/genefamilies",
+    "pages": [
+      {
+        "title": "Gene families index",
+        "url": "/cgi-bin/genefamilies"
+      },
+      {
+        "title": "Specialist Advisors",
+        "url": "/genefamilies/hgnc-specialist-advisors"
+      }
+    ]
+  },
+  {
+    "title": "Tools",
+    "url": "/tools/all",
+    "pages": [
+      {
+        "title": "HCOP",
+        "url": "/cgi-bin/hcop"
+      },
+      {
+        "title": "Multi-symbol checker",
+        "url": "/cgi-bin/symbol_checker"
+      },
+      {
+        "title": "Search",
+        "url": "/cgi-bin/search"
+      }
+    ]
+  },
+  {
+    "title": "Useful Links",
+    "url": "/useful/all-links",
+    "pages": [
+      {
+        "title": "All Links",
+        "url": "/useful/all-links"
+      },
+      {
+        "title": "Genome Databases",
+        "url": "/useful/all-links#gdb"
+      },
+      {
+        "title": "Comparative Resource",
+        "url": "/useful/all-links#ocgr"
+      },
+      {
+        "title": "Gene Resources",
+        "url": "/useful/all-links#ognar"
+      },
+      {
+        "title": "Protein Resources",
+        "url": "/useful/all-links#pr"
+      },
+      {
+        "title": "Bioinformatics Tools",
+        "url": "/useful/all-links#bat"
+      },
+      {
+        "title": "Journals",
+        "url": "/useful/journals"
+      },
+      {
+        "title": "Education Resources",
+        "url": "/useful/PES"
+      },
+      {
+        "title": "Other Resources",
+        "url": "/useful/all-links#or"
+      }
+    ]
+  },
+  {
+    "title": "About",
+    "url": "/about/overview",
+    "pages": [
+      {
+        "title": "About the HGNC",
+        "url": "/about/overview"
+      },
+      {
+        "title": "HGNC Team",
+        "url": "/about/team"
+      },
+      {
+        "title": "Scientific Advisory Board",
+        "url": "/about/sab"
+      },
+      {
+        "title": "Guidelines",
+        "url": "/about/guidelines"
+      },
+      {
+        "title": "Publications",
+        "url": "/about/publications"
+      },
+      {
+        "title": "Meeting Attendance",
+        "url": "/about/meetings"
+      },
+      {
+        "title": "Workshops",
+        "url": "/about/workshops"
+      }
+    ]
+  },
+  {
+    "title": "Newsletters",
+    "url": "/hgncnews/hgnc-newsletter-all-issues",
+    "pages": [
+      {
+        "title": "Current",
+        "url": "/hgncnews/hgnc-newsletter-winter-2014-2015"
+      },
+      {
+        "title": "Previous",
+        "url": "/hgncnews/hgnc-newsletter-summer-2014"
+      },
+      {
+        "title": "All issues",
+        "url": "/hgncnews/hgnc-newsletter-all-issues"
+      }
+    ]
+  },
+  {
+    "title": "Contact Us",
+    "url": "/about/contact-details",
+    "pages": [
+      {
+        "title": "Contact Details",
+        "url": "/about/contact-details"
+      },
+      {
+        "title": "Feedback Form",
+        "url": "/cgi-bin/feedback"
+      }
+    ]
+  },
+  {
+    "title": "Help",
+    "url": "/help",
+    "pages": [
+      {
+        "title": "Browser help",
+        "url": "/help/browser"
+      },
+      {
+        "title": "Custom downloads help",
+        "url": "/help/download"
+      },
+      {
+        "title": "Gene families (beta) help",
+        "url": "/help/genefamilies"
+      },
+      {
+        "title": "HCOP help",
+        "url": "/help/hcop"
+      },
+      {
+        "title": "REST web-service help",
+        "url": "/help/rest-web-service-help"
+      },
+      {
+        "title": "Search help",
+        "url": "/help/search"
+      },
+      {
+        "title": "Multi-symbol checker help",
+        "url": "/help/symbol-checker"
+      },
+      {
+        "title": "Symbol report help",
+        "url": "/help/symbol-report"
+      }
+    ]
+  }
+]

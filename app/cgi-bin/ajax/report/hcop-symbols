@@ -1,0 +1,92 @@
+#!/usr/bin/env perl
+{
+  package HCOPSymbols;
+
+  use Modern::Perl '2010';
+  use Moose;
+  use Apache2::RequestUtil;
+  use Apache2::Request;
+  use JSON qw( decode_json encode_json );
+  use bytes;
+  use Data::Dumper;
+  use HGNC::DB::Connection;
+  use Sort::Naturally;
+  use Carp qw(croak);
+
+  has report => (
+    is => 'ro',
+    isa => 'Maybe[ArrayRef]'
+  );
+
+  has error => (
+    is => 'ro',
+    isa => 'Maybe[ArrayRef]'
+  );
+
+  has request_util => (
+    is => 'ro',
+    isa => 'Object',
+    required => 1
+  );
+
+  around BUILDARGS =>  sub {
+    my ($orig, $class) = @_;
+    my $r = Apache2::RequestUtil->request;
+    my $req = Apache2::Request->new($r);
+    my $suffix = $req->param( 'suffix' );
+    my $query = $req->param( 'q' );
+    my $tax_id = $req->param( 'taxID' );
+    my $symbol_col = "symbol_$suffix";
+    my $tax_col = "taxon_$suffix";
+    my $sql = qq{
+      SELECT distinct $symbol_col as symbol
+      FROM hcop_orthologs
+      WHERE $symbol_col LIKE ?
+      AND $tax_col = ?
+    };
+
+    my $db_con = HGNC::DB::Connection->new(db => 'g4public');
+    my $sth = $db_con->dbh->prepare($sql);
+    $sth->execute($query, $tax_id);
+    
+
+    my @data = @{$sth->fetchall_arrayref({})};
+    if(scalar @data){
+      my @report;
+      foreach my $row (@data){
+        push @report, $row->{symbol};
+      }
+      @report = nsort @report;
+      $class->$orig(
+        request_util => $r,
+        report => \@report
+      );
+    }
+    else {
+      my $message = sprintf 'Cannot find %s', $query;
+      $class->$orig(
+        request_util => $r,
+        error => [$message]
+      );
+    }
+  };
+
+  sub BUILD {
+    my ( $self ) = @_;
+    
+    my $json = JSON->new;
+    $json = $json->convert_blessed(1);
+    my $json_text = '';
+    if($self->error){
+      $json_text = $json->encode($self->error);
+    }
+    else {
+      $json_text = $json->encode($self->report);
+    }
+    
+    $self->request_util->content_type('application/json; charset=UTF-8');
+    $self->request_util->print($json_text);
+  }
+}
+
+HCOPSymbols->new;
