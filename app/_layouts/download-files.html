@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js"  ng-app="hgnc.downloadFiles" ng-controller="DownloadFileCtrl as vm">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Statistics &amp; download files | HUGO Gene Nomenclature Committee</title>
+
+    <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
+    <!-- build:css(app) /css/download-files-genenames.css -->
+    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/bootstrap/dist/css/bootstrap.css">
+    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/font-awesome/css/font-awesome.css">
+    <link type="text/css" rel="stylesheet" media="all" href="/css/jquery.cookiebar.css">
+    <link type="text/css" rel="stylesheet" media="all" href="/css/genenames.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/css/firefox.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/css/download-files.css" />
+    <!-- endbuild -->
+    
+    <!-- build:js(app) /js/modernizr.js -->
+    <script type="text/javascript" src="/_bower_components/modernizr/modernizr.js"></script>
+    <!-- endbuild -->
+  </head>
+  <body>
+    <div class="page">
+      {% include bootstrap-masthead.html %}
+
+      <div id="main" class="container">
+        <h1 class="title">Statistics &amp; download files</h1>
+        <form name="choose-chr" novalidate >
+          <div class="form-group">
+            <label for="chr-field" class="control-label">Filter statistics and download files by chromosome</label>
+            <select id="chr-field" class="form-control" ng-model="vm.chr" ng-change="vm.updateStats()">
+              <option selected="" value="all">
+                All chromosomes
+              </option>
+              <option value="1">
+                Chromosome 1
+              </option>
+              <option value="2">
+                Chromosome 2
+              </option>
+              <option value="3">
+                Chromosome 3
+              </option>
+              <option value="4">
+                Chromosome 4
+              </option>
+              <option value="5">
+                Chromosome 5
+              </option>
+              <option value="6">
+                Chromosome 6
+              </option>
+              <option value="7">
+                Chromosome 7
+              </option>
+              <option value="8">
+                Chromosome 8
+              </option>
+              <option value="9">
+                Chromosome 9
+              </option>
+              <option value="10">
+                Chromosome 10
+              </option>
+              <option value="11">
+                Chromosome 11
+              </option>
+              <option value="12">
+                Chromosome 12
+              </option>
+              <option value="13">
+                Chromosome 13
+              </option>
+              <option value="14">
+                Chromosome 14
+              </option>
+              <option value="15">
+                Chromosome 15
+              </option>
+              <option value="16">
+                Chromosome 16
+              </option>
+              <option value="17">
+                Chromosome 17
+              </option>
+              <option value="18">
+                Chromosome 18
+              </option>
+              <option value="19">
+                Chromosome 19
+              </option>
+              <option value="20">
+                Chromosome 20
+              </option>
+              <option value="21">
+                Chromosome 21
+              </option>
+              <option value="22">
+                Chromosome 22
+              </option>
+              <option value="X">
+                Chromosome X
+              </option>
+              <option value="Y">
+                Chromosome Y
+              </option>
+              <option value="MT">
+                Mitochondrial
+              </option>
+            </select>
+          </div>
+        </form>
+
+        
+        <div class="panel panel-primary" ng-if="vm.referenceStats.groups.length" ng-cloak>
+          <div class="panel-heading">Statistics <span ng-bind="vm.statTitle"></span></div>
+          <div class="table-responsive panel-body">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Locus Group</th>
+                  <th colspan="2">Total by Locus Group</th>
+                  <th>Locus Type</th>
+                  <th colspan="2">Total by Locus Type</th>
+                </tr>
+              </thead>
+              <tbody ng-repeat="g in vm.referenceStats.groups" ng-if="g.count" ng-class="{'stripe': $odd}">
+                <tr>
+                  <th rowspan="{[{ g.types.length }]}" ng-bind="g.group"></th>
+                  <td rowspan="{[{ g.types.length }]}" ng-bind="g.count"></td>
+                  <td rowspan="{[{ g.types.length }]}">
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_groups/{[{ g.file }]}.txt" title="Text file in tsv format" class="img-link">
+                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    </a>
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_groups/{[{ g.file }]}.json" title="JSON file" class="img-link">
+                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    </a>
+                    <a href="" title="Go to custom downloads application" class="img-link">
+                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    </a>
+                  </td>
+                  <td rowspan="1" ng-bind="g.types[0].type"></td>
+                  <td rowspan="1" ng-bind="g.types[0].count"></td>
+                  <td rowspan="1">
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_types/{[{ g.types[0].file }]}.txt" title="Text file in tsv format" class="img-link">
+                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    </a>
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_types/{[{ g.types[0].file }]}.json" title="JSON file" class="img-link">
+                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    </a>
+                    <a href="" title="Go to custom downloads application" class="img-link">
+                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    </a>
+                  </td>
+                </tr>
+                <tr ng-repeat='t in g.types' ng-hide="$first">
+                   <td rowspan="1" ng-bind="t.type"></td>
+                   <td rowspan="1" ng-bind="t.count"></td>
+                   <td rowspan="1">
+                     <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_types/{[{ t.file }]}.txt" title="Text file in tsv format" class="img-link">
+                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    </a>
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_types/{[{ t.file }]}.json" title="JSON file" class="img-link">
+                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    </a>
+                    <a href="" title="Go to custom downloads application" class="img-link">
+                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    </a>
+                   </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th colspan="4">Total Approved Symbols</th>
+                  <td rowspan="1">{[{vm.referenceStats.total}]}</td>
+                  <td rowspan="1">
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/{[{ vm.nonAltLociFile }]}.txt" title="Text file in tsv format" class="img-link">
+                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    </a>
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/{[{ vm.nonAltLociFile }]}.json" title="JSON file" class="img-link">
+                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    </a>
+                    <a href="" title="Go to custom downloads application" class="img-link">
+                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    </a>
+                  </td>
+                </tr>
+              </tfoot>
+            </table> 
+          </div>
+        </div>
+
+        <div class="panel panel-primary" ng-if="vm.altLociStats.groups.length" ng-cloak>
+          <div class="panel-heading">Alternative Loci Statistics <span ng-bind="vm.statTitle"></span></div>
+          <div class="table-responsive panel-body">
+            <table class="table table-bordered">
+              <thead ng-if="vm.altLociStats.groups.length">
+                <tr>
+                  <th>Locus Group</th>
+                  <th colspan="2">Total by Locus Group</th>
+                  <th>Locus Type</th>
+                  <th colspan="2">Total by Locus Type</th>
+                </tr>
+              </thead>
+              <tbody ng-repeat="g in vm.altLociStats.groups" ng-if="g.count" ng-class="{'stripe': $odd}">
+                <tr>
+                  <th rowspan="{[{ g.types.length }]}" ng-bind="g.group"></th>
+                  <td rowspan="{[{ g.types.length }]}" ng-bind="g.count"></td>
+                  <td rowspan="{[{ g.types.length }]}">
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_groups/{[{ g.file }]}.txt" title="Text file in tsv format" class="img-link">
+                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    </a>
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_groups/{[{ g.file }]}.json" title="JSON file" class="img-link">
+                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    </a>
+                    <a href="" title="Go to custom downloads application" class="img-link">
+                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    </a>
+                  </td>
+                  <td rowspan="1" ng-bind="g.types[0].type"></td>
+                  <td rowspan="1" ng-bind="g.types[0].count"></td>
+                  <td rowspan="1">
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_types/{[{ g.types[0].file }]}.txt" title="Text file in tsv format" class="img-link">
+                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    </a>
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_types/{[{ g.types[0].file }]}.json" title="JSON file" class="img-link">
+                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    </a>
+                    <a href="" title="Go to custom downloads application" class="img-link">
+                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    </a>
+                  </td>
+                </tr>
+                <tr ng-repeat='t in g.types' ng-hide="$first">
+                   <td rowspan="1" ng-bind="t.type"></td>
+                   <td rowspan="1" ng-bind="t.count"></td>
+                   <td rowspan="1">
+                     <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_types/{[{ t.file }]}.txt" title="Text file in tsv format" class="img-link">
+                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    </a>
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_types/{[{ t.file }]}.json" title="JSON file" class="img-link">
+                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    </a>
+                    <a href="" title="Go to custom downloads application" class="img-link">
+                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    </a>
+                   </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th colspan="4">Total Approved Symbols</th>
+                  <td rowspan="1" ng-if="vm.altLociStats.groups.length">{[{vm.altLociStats.total}]}</td>
+                  <td rowspan="1" ng-if="vm.altLociStats.groups.length">
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/{[{ vm.altLociFile }]}.txt" title="Text file in tsv format" class="img-link">
+                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    </a>
+                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/{[{ vm.altLociFile }]}.json" title="JSON file" class="img-link">
+                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    </a>
+                    <a href="" title="Go to custom downloads application" class="img-link">
+                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    </a>
+                  </td>
+                  <td rowspan="2" ng-if="vm.altLociStats.groups.length < 1">{[{vm.altLociStats.total}]}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>       
+        </div>
+        <p><strong>Last updated:</strong> {[{ vm.referenceStats.date }]}</p>
+        <h2>Complete dataset download links</h2>
+        <ul class="dataset-list">
+          <li>Complete HGNC dataset <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/hgnc_complete_set.txt"><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"></a> <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/hgnc_complete_set.json"><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"></a></li>
+          <li><span style="color:#b40000">New</span> HGNC Gene Family dataset <a href="/cgi-bin/genefamilies/download-all/tsv"><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"></a> <a href="/cgi-bin/genefamilies/download-all/json"><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"></a></li>
+          <li>Withdrawn symbol reports
+            <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/withdrawn.txt"><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"></a>
+            <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/withdrawn.json"><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"></a>
+          </li>
+          <li class="no-img-link"><a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/lsdb_links.txt.gz">Locus specific database links</a></li>
+        </ul>
+        <h2>Help &amp; information</h2>
+        <p>
+          All the text files within the page are in a <span style="color:#b40000">new format</span>; further information, including a comprehensive list of all the columns contained within the download files, can be found in the <a href="/help/statistics-downloads">Statistics &amp; downloads help --broken link--</a> page. <span style="color:#b40000">The old file format can still be found on our <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames">FTP site</a> and will continue to be updated in the short term</span>. If you use the old file format please be aware that these files will report on the previous version of our gene families data and are not comparable to the new families.
+        </p>
+        <ul>
+          <li>
+            Click on the <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"> icon to download the fields as a tab delimited text file. Columns the contain multiple values will be double quoted and the values within delimited by a pipe (i.e |).
+          </li>
+          <li>
+            Click on the <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"> icon to download as a json file.
+          </li>
+          <li>
+            Click on the <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom"> icon to use the <a href="/cgi-bin/download">Custom Downloads --broken link--</a> page to select which <a href="/help/download">fields --broken link--</a> are in the download</li>
+          <li>
+            Fields found within the <a class="button_text"><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"></a> and <a class="button_json"><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"></a> files can be found within the <a href="/help/statistics-downloads">Statistics &amp; downloads help --broken link--</a> page.
+          </li>
+        </ul>
+      </div>
+    
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <!-- /#page-inner, /#page -->
+    <script src="http://www.google-analytics.com/ga.js" async="" type="text/javascript"></script>
+    <!-- build:js(app) /js/download-files-genenames.js -->
+    <script type="text/javascript" src="/_bower_components/jquery/dist/jquery.js"></script>
+    <script type="text/javascript" src="/_bower_components/superfish/dist/js/superfish.js"></script>
+    <script type="text/javascript" src="/_bower_components/jquery-placeholder/jquery.placeholder.js"></script>
+    <script type="text/javascript" src="/_bower_components/jquery.customSelect/jquery.customSelect.js"></script>
+    <script type="text/javascript" src="/_bower_components/bootstrap/dist/js/bootstrap.js"></script>
+    <script type="text/javascript" src="/_bower_components/angular/angular.js"></script>
+    <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.component.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.component.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/download-files/download-files.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/download-files/download-files.config.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/download-files/download-files.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/download-files/download-files.factory.js"></script>
+    <script type="text/javascript" src="/js/main.js"></script>
+    <!-- endbuild -->
+  </body>
+</html>

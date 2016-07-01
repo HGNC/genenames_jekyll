@@ -1,0 +1,140 @@
+package HGNC::Report::Gene::ExternalResources::ClinicalResources;
+
+use Modern::Perl '2010';
+use Moose;
+use HGNC::Report::Gene::ExternalResource;
+use HGNC::Report::Gene::ExternalResource::LsdbResource;
+use namespace::autoclean;
+
+has db_result => (
+  is  => 'ro',
+  isa => 'HashRef',
+  required => 1
+);
+
+has resources => (
+  is => 'ro',
+  isa => 'Maybe[ArrayRef]',
+);
+
+sub _split_by_quotes {
+  my $to_split = shift;
+  if ($to_split){
+    my @names = $to_split =~ m/"(.+?)"/g;
+    return \@names;
+  }
+  return undef;
+}
+
+sub _split_by_comma {
+  my $to_split = shift;
+  if ($to_split){
+    return [split(m/,\s+/, $to_split)];
+  }
+  return undef;
+}
+
+sub _split_by_pipe {
+  my $to_split = shift;
+  if ($to_split){
+    return [split(m/\|/, $to_split)];
+  }
+  return undef;
+}
+
+sub TO_JSON {
+  my %this = %{ shift() };
+  delete $this{db_result};
+  if(scalar keys %this){
+    return { %this };  
+  }
+  return undef;
+}
+
+sub BUILD {
+  my $self = shift;
+  my @resources;
+  if($self->db_result->{derived_omim}){
+    my $values = _split_by_comma($self->db_result->{derived_omim});
+    if($values){
+      my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, url => "http://www.omim.org/entry/$_", source => 'OMIM', type => 'OMIM')} @$values;
+      push @resources, \@arr;
+    }
+  }
+
+  if($self->db_result->{lrg_lsdbs}){
+    my $values = _split_by_quotes($self->db_result->{lrg_lsdbs});
+    my (@lsdbs, @lrgs);
+    foreach my $lsdb (@$values){
+      my ($title, $url) = @{_split_by_pipe($lsdb)};
+      my $db_type = $title =~ m/^LRG/ ? 'LRG' : 'LSDB';
+      if($db_type eq 'LRG'){
+        push @lrgs, HGNC::Report::Gene::ExternalResource->new(
+          id     => $title,
+          url    => "http://www.lrg-sequence.org/LRG/$title",
+          source => 'HGNC',
+          type   => $db_type
+        );
+      }
+      else {
+        push @lsdbs, HGNC::Report::Gene::ExternalResource->new(
+          id      => $title,
+          source  => 'HGNC',
+          type    => $db_type,
+          url     => $url
+        );
+      }
+    }
+    push(@resources, \@lrgs) if @lrgs;
+    push(@resources, \@lsdbs) if @lsdbs;
+  }
+  
+  unless ( $self->db_result->{locus_type} =~ m/RNA/){
+    push @resources, [HGNC::Report::Gene::ExternalResource->new(
+      id => sprintf('Search via %s', $self->db_result->{symbol}),
+      url => sprintf('http://www.genetests.org/by-gene/?gene=%s', $self->db_result->{symbol}),
+      source => 'Link only',
+      type => 'Gene Tests'
+    )];
+  }
+
+  push @resources, [HGNC::Report::Gene::ExternalResource->new(
+    id => sprintf('Search via %s', $self->db_result->{symbol}),
+    url => sprintf('https://decipher.sanger.ac.uk/search?q=%s', $self->db_result->{symbol}),
+    source => 'Link only',
+    type => 'DECIPHER'
+  )];
+
+  if(my $eg_id = $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}){
+    push @resources, [HGNC::Report::Gene::ExternalResource->new(
+      id => $eg_id,
+      url => sprintf('http://www.ncbi.nlm.nih.gov/gtr/genes/%s/', $eg_id),
+      source => $self->db_result->{curated_ncbi_gene} ? 'HGNC' : 'NCBI',
+      type => 'Genetic Testing Registry'
+    )];
+  }
+  
+  my @other_ids = split m/,\s?/, $self->db_result->{other_ids}, -1;
+
+  if($other_ids[11]){
+    push @resources, [HGNC::Report::Gene::ExternalResource->new(
+      id     => $other_ids[11],
+      url    => sprintf('http://www.orpha.net/consor/cgi-bin/OC_Exp.php?Lng=GB&Expert=%s', $other_ids[11]),
+      source => 'Orphanet',
+      type   => 'Orphanet'
+    )];
+  }
+
+  if($other_ids[10]){
+    push @resources, [HGNC::Report::Gene::ExternalResource->new(
+      id     => $other_ids[10],
+      url    => sprintf('http://cancer.sanger.ac.uk/cosmic/gene/analysis?ln=%s', $other_ids[10]),
+      source => 'COSMIC',
+      type   => 'COSMIC'
+    )];
+  }
+  $self->{resources} = \@resources;
+}
+
+__PACKAGE__->meta->make_immutable;
+1;

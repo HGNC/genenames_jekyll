@@ -1,0 +1,34 @@
+<div class="search-result" ng-repeat="doc in $ctrl.documents" ng-switch on="doc.type">          
+  <a href="{[{ doc.url }]}" ng-switch-when="gene">
+    <span class="title"><strong>{[{ doc.gene_symbol }]}</strong>: {[{ doc.gene_name }]}</span>
+    <dl>
+      <dt ng-repeat-start="i in doc.display" ng-class="{'matches-label':$last}">{[{ i.label }]}</dt>
+      <dd ng-repeat-end ng-class="{'matches-container':$last, 'penultimate-value': $index == 2}">
+        <span ng-if="i.label != 'Matches'">{[{ i.value }]}</span>
+        <table class="match_table" ng-if="i.label == 'Matches'">
+          <tr ng-repeat="(field, highlights) in i.value">
+            <th class="match_thead" rowspan="{[{ highlights.length }]}" class="match_key">{[{ field }]}</th>
+            <td class="match_td" ng-repeat="highlight in highlights" ng-bind-html="highlight | toTrustedHTML"></td>
+          </tr>
+        </table>
+      </dd>
+    </dl>
+  </a>
+
+  <a href="{[{ doc.url }]}" ng-switch-default>
+    <span class="title"><strong>{[{ doc.title }]}</strong></span>
+    <dl>
+      <dt ng-repeat-start="i in doc.display" ng-class="{'matches-label':$last}">{[{ i.label }]}</dt>
+      <dd ng-repeat-end ng-class="{'matches-container':$last, 'penultimate-value': $index == 1}">
+        <span ng-if="i.label != 'Matches'">{[{ i.value }]}</span>
+        <table class="match_table" ng-if="i.label == 'Matches'">
+          <tr ng-repeat="(field, highlights) in i.value">
+            <th class="match_thead" rowspan="{[{ highlights.length }]}" class="match_key">{[{ field }]}</th>
+            <td class="match_td" ng-repeat="highlight in highlights" ng-bind-html="highlight | toTrustedHTML"></td>
+          </tr>
+        </table>
+      </dd>
+    </dl>
+  </a>
+
+</div>

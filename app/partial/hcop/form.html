@@ -1,0 +1,222 @@
+<script type="text/ng-template" id="q-species-help.html">
+  <p>Select the species that you want to find orthologs for.</p>
+</script>
+
+<script type="text/ng-template" id="t-species-help.html">
+  <p>Select one or more species that you wish to see orthology data for.</p>
+</script>
+
+<script type="text/ng-template" id="ortholog-resources-help.html">
+  <p>Select one or more orthology sources. Not all orthology sources are available for every species, you can find information on what data are available on the <a href="http://www.genenames.org/help/hcop/">HCOP help</a> page.</p>
+  <p>If you turn off a source, any ortholog predicted <strong>only</strong> by that source will be excluded from the results. Note that the prediction will appear in the results if the same orthology prediction is made by at least one other source.</p>
+</script>
+
+<script type="text/ng-template" id="where-help.html">
+  <p>Select the type of identifier you are providing to the search. HCOP will only search using identifiers of one particular type; if you have a mix of identiifer types, for example approved gene symbols and Ensembl identifiers you will need to separate your identifiers by type and run a HCOP search for each type of identifier.</p>
+  <p>HCOP supports <strong>searching with approved gene names</strong>. Select the "Approved Gene name that contains" option and enter the search string (this option takes longer than symbol or ID based searches). This option supports wild cards, thus a search for "ATP* cardiac" would bring up all names containing ATP followed at some point by cardiac (i.e. ATPAse, Ca++ transporting, cardiac muscle, fast twitch 2 and ATP synthase, H+ transporting, mitochondrial F1 complex, alpha subunit, isoform 1, cardiac muscle, etc). Note: Since approved names can contain commas and spaces this option only accepts newline delimited lists, i.e. a list of names one name per line. This list can be copy/pasted to the search form or uploaded as a file.</p>
+</script>
+
+<script type="text/ng-template" id="either-help.html">
+  <p>Provide one or more terms to search with. If provided with a list of terms (either comma, space or newline delimited), HCOP searches with each term in turn e.g. ABCA1 ABCA2 ABCA3. Alternativley a file containing a list of terms can be uploaded using the "upload file" option.</p>
+
+  <p><strong>HCOP supports wild cards for Approved symbols</strong>. Use _ to substitute for a single character and * or % to substitute for 1 or more characters. For example ABCA* fetches all genes beginning ABCA, while ABCA_ fetches only ABCA1 to ABCA9. It is not advisable to start a query with a wildcard as the database will not be able to use its indexes and the search will be slow.</p>
+</script>
+
+<script type="text/ng-template" id="upload-help.html">
+  <p>Provide a file containing one or more terms to search with. If provided with a list of terms (either comma, space or newline delimited), HCOP searches with each term in turn e.g. ABCA1 ABCA2 ABCA3.</p>
+
+  <p><strong>HCOP supports wild cards for Approved symbols</strong>. Use _ to substitute for a single character and * or % to substitute for 1 or more characters. For example ABCA* fetches all genes beginning ABCA, while ABCA_ fetches only ABCA1 to ABCA9. It is not advisable to start a query with a wildcard as the database will not be able to use its indexes and the search will be slow.</p>
+</script>
+
+<script type="text/ng-template" id="save-help.html">
+  <p>Saves the results as a tab delimited text file. The layout of this table is subject to change as a result of user feedback and new fields being added to HCOP.</p>
+</script>
+
+<form novalidate class="hcop-form">
+  <div class="row">
+    <field-set class="col-xs-12">
+      <legend>
+        Search for ortholog(s) between <i class="fa fa-question-circle clickable" popover-trigger="outsideClick" uib-popover-template="'q-species-help.html'" popover-placement="right"></i>
+      </legend>
+      <select name="querySpecies" ng-model="ctrl.queryTaxID" ng-options="spec.name for spec in ctrl.querySpecies" class="form-control"></select>
+    </field-set>
+  </div>
+  <div class="row">
+    <field-set class="col-xs-12">
+      <legend>
+        and <i class="fa fa-question-circle clickable" popover-trigger="outsideClick" uib-popover-template="'t-species-help.html'" popover-placement="right"></i>
+      </legend>
+      <div class="row">
+        <div class="col-xs-6 col-sm-3 col-md-2 hcop-checkbox" ng-repeat="spec in ctrl.comparitors">
+          <div class="checkbox-inline">
+            <label>
+              <input type="checkbox" ng-model="spec['filter']" name="comparitorSpecies" ng-disabled="spec.disabled">
+              {{ spec.name }}
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12">
+          <button type="button" class="btn btn-default pull-right" ng-click="ctrl.deselectComparitorTaxIDs()" ng-if="ctrl.selectedAllComparitors">Deselect all</button>
+          <button type="button" class="btn btn-default pull-right" ng-click="ctrl.selectComparitorTaxIDs()" ng-if="!ctrl.selectedAllComparitors">Select all</button>
+        </div>
+      </div>
+    </field-set>
+  </div>
+  <div class="row">
+    <field-set class="col-xs-12">
+      <legend>
+        include orthologs from <i class="fa fa-question-circle clickable" popover-trigger="outsideClick" uib-popover-template="'ortholog-resources-help.html'" popover-placement="right"></i>
+      </legend>
+      <div class="row">
+        <div class="col-xs-6 col-sm-3 col-md-2 hcop-checkbox" ng-repeat="res in ctrl.resources">
+          <div class="checkbox-inline">
+            <label>
+              <input type="checkbox" ng-model="res['filter']" name="resources" ng-disabled="res.disabled">
+              <img ng-src="{{ res.icon }}">
+              {{ res.name }}
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12">
+          <button type="button" class="btn btn-default pull-right" ng-click="ctrl.deselectResources()" ng-if="ctrl.selectedAllResources">Deselect all</button>
+          <button type="button" class="btn btn-default pull-right" ng-click="ctrl.selectResources()" ng-if="!ctrl.selectedAllResources">Select all</button>
+        </div>
+      </div>
+    </field-set>
+  </div>
+  <div class="row">
+    <field-set class="col-xs-12 col-md-4">
+      <legend>
+        where <i class="fa fa-question-circle clickable" popover-trigger="outsideClick" uib-popover-template="'where-help.html'" popover-placement="bottom"></i>
+      </legend>
+      <div class="row">
+        <div class="col-xs-12">
+          <select class="form-control" name="queryType" ng-model="ctrl.queryType" ng-options="type.name for type in ctrl.queryTypes"></select>
+        </div>
+      </div>
+    </field-set>
+    <field-set class="col-xs-12 col-sm-6 col-md-4">
+      <legend>
+        <span class="highlight">either</span> enter identifier(s) <i class="fa fa-question-circle clickable" popover-trigger="outsideClick" uib-popover-template="'either-help.html'" popover-placement="bottom"></i>
+      </legend>
+      <div class="row">
+        <div class="col-xs-12">
+          <input id="query-input" class="form-control" type="text" name="query" ng-model="ctrl.query" ng-change="ctrl.splitQuery()">
+        </div>
+      </div>
+    </field-set>
+    <field-set class="col-xs-12 col-sm-6 col-md-4">
+      <legend>
+        <span class="highlight">or</span> upload file <i class="fa fa-question-circle clickable" popover-trigger="outsideClick" uib-popover-template="'upload-help.html'" popover-placement="bottom"></i>
+      </legend>
+      <div class="row">
+        <div class="col-xs-12" ng-if="ctrl.browser.supportsFileReading">
+          <input id="file-selector" class="form-control" type="file" read-file container="ctrl.queries" wipe="ctrl.query" name="upload">
+        </div>
+        <div class="col-xs-12" ng-if="! ctrl.browser.supportsFileReading">
+          <p>Please update your browser to use this feature.</p>
+        </div>
+      </div>
+    </field-set>
+  </div>
+  <div class="row">
+    <!--field-set class="col-xs-12">
+      <legend>
+        return data <i class="fa fa-question-circle clickable" popover-trigger="outsideClick" uib-popover="A little help here please!" popover-placement="right"></i>
+      </legend>
+      <div class="row">
+        <div class="col-xs-12">
+          <label class="radio-inline">
+            <input type="radio" value="html" ng-model="ctrl.outputType"> as HTML
+          </label>
+          <label class="radio-inline">
+            <input type="radio" value="text" ng-model="ctrl.outputType"> as text
+          </label>
+          <button type="submit" class="btn btn-primary pull-right" ng-click="ctrl.send()" ng-disabled="ctrl.queries.length < 1 || ctrl.tTaxIDs.length < 1">Submit</button>
+        </div>
+      </div>
+    </field-set-->
+
+    <div class="col-xs-12 margin-above">
+      <button type="submit" class="btn btn-primary pull-right" ng-click="ctrl.send()" ng-disabled="ctrl.queries.length < 1 || ctrl.tTaxIDs.length < 1">Submit</button>
+    </div>
+  </div>
+</form>
+
+<div class="results-container" ng-if="ctrl.dataset">
+  <div class="row">
+    <div class="col-xs-12 margin-below">
+      <span>Save results to <i class="fa fa-question-circle clickable" popover-trigger="outsideClick" uib-popover-template="'save-help.html'" popover-placement="right"></i>:</span>
+      <!--button type="button" class="btn btn-default btn-xs" ng-click="ctrl.toJSON()">JSON</button-->
+      <button type="button" class="btn btn-default btn-xs" ng-click="ctrl.toText()">Text (tsv) file</button>
+    </div>
+  </div>
+  <div ng-repeat="(key, value) in ctrl.dataset">
+    <div class="alert alert-danger" role="alert" ng-if="value.data.error">
+      <strong ng-bind="value.data.error"></strong> <span ng-bind="value.data.message"></span>
+    </div>
+    <hcop-result data-hcop="value.data" data-resources="ctrl.resources" reciprocal-search="ctrl.onReciprocalSearch(qtype, query, species)" ng-if="value.data.species_name" data-page="'hcop'"></hcop-result>
+  </div>
+</div>
+
+<!--div class="bulk-downloads-container">
+  <div class="row">
+    <field-set class="col-xs-12">
+      <legend>
+        Bulk Downloads <i class="fa fa-question-circle clickable" popover-trigger="outsideClick" uib-popover="A little help here please!" popover-placement="right"></i>
+      </legend>
+      <div class="row">
+        <div class="col-xs-12">
+          <form novalidate>
+            Download all human -
+            <select ng-model="ctrl.bulkOrth">
+              <option value="chimpanzee">Chimp</option>
+              <option value="macaque">Macaque</option>
+              <option value="mouse">Mouse</option>
+              <option value="rat">Rat</option>
+              <option value="dog">Dog</option>
+              <option value="horse">Horse</option>
+              <option value="cow">Cow</option>
+              <option value="pig">Pig</option>
+              <option value="opossum">Opossum</option>
+              <option value="platypus">Platypus</option>
+              <option value="chicken">Chicken</option>
+              <option value="anole_lizard">Anole lizard</option>
+              <option value="xenopus">Xenopus</option>
+              <option value="zebrafish">Zebrafish</option>
+              <option value="c.elegans">C.elegans</option>
+              <option value="fruitfly">Fruitfly</option>
+              <option value="s.cerevisae">S.cerevisae</option>
+            </select>
+            ortholog data as a
+            <select ng-model="ctrl.bulkOrthCols">
+              <option value="six">6 column</option>
+              <option value="fifteen">15 column</option>
+            </select>
+            tab delimited text file
+            <button class="btn btn-default btn-xs" type="submit" ng-click="alert(ctrl.bulkOrth + ' ' + ctrl.bulkOrthCols)">Download</button>
+          </form>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <form novalidate>
+            <strong>Or</strong>
+            download all human ortholog data as a
+            <select ng-model="ctrl.bulkAllCols">
+              <option value="seven">7 column</option>
+              <option value="sixteen">16 column</option>
+            </select>
+            tab delimited text file
+            <button class="btn btn-default btn-xs" type="submit" ng-click="alert(ctrl.bulkAllCols)">Download</button>
+          </form>
+        </div>
+      </div>
+    </field-set>
+  </div>
+</div-->
+<hcop-bulk-download></hcop-bulk-download>

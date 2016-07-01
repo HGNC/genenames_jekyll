@@ -1,0 +1,90 @@
+package HGNC::Report::Gene::ExternalResources::OtherResources;
+
+use Modern::Perl '2010';
+use Moose;
+use HGNC::Report::Gene::ExternalResource;
+use namespace::autoclean;
+
+has db_result => (
+  is  => 'ro',
+  isa => 'HashRef',
+  required => 1
+);
+
+has resources => (
+  is => 'ro',
+  isa => 'Maybe[ArrayRef]',
+);
+
+sub TO_JSON {
+  my %this = %{ shift() };
+  delete $this{db_result};
+  if(scalar keys %this){
+    return { %this };  
+  }
+  return undef;
+}
+
+
+sub BUILD {
+  my $self = shift;
+  my @resources;
+  push @resources, [
+    HGNC::Report::Gene::ExternalResource->new(
+      id     => sprintf('Search via NCBI Gene ', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
+      url    => sprintf('http://biogps.org/gene/%s/', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
+      source => 'Link only',
+      type   => 'BioGPS'
+    )
+  ] if $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene};
+
+  push @resources, [
+    HGNC::Report::Gene::ExternalResource->new(
+      id     => sprintf('Search via %s', $self->db_result->{symbol}),
+      url    => sprintf('http://genatlas.medecine.univ-paris5.fr/fiche.php?symbol=%s', $self->db_result->{symbol}),
+      source => 'Link only',
+      type   => 'GENATLAS'
+    )
+  ] unless $self->db_result->{locus_type} =~ m/RNA/;
+
+  push @resources, [
+    HGNC::Report::Gene::ExternalResource->new(
+      id     => sprintf('Search via HGNC:%s', $self->db_result->{hgnc_id}),
+      url    => sprintf('http://www.genecards.org/cgi-bin/carddisp.pl?id_type=hgnc&id=%s', $self->db_result->{hgnc_id}),
+      source => 'Link only',
+      type   => 'GeneCards'
+    )
+  ];
+
+  push @resources, [
+    HGNC::Report::Gene::ExternalResource->new(
+      id     => sprintf('Search via %s', $self->db_result->{symbol}),
+      url    => sprintf('http://www.gopubmed.org/search?t=hgnc&q=%s', $self->db_result->{symbol}),
+      source => 'Link only',
+      type   => 'GOPubmed'
+    )
+  ] unless $self->db_result->{locus_type} =~ m/RNA/;
+
+  push @resources, [
+    HGNC::Report::Gene::ExternalResource->new(
+      id     => sprintf('Search via %s', $self->db_result->{symbol}),
+      url    => sprintf('http://biodb.jp/hfs.cgi?db1=HUGO&type=GENE_SYMBOL&db2=Locusview&id=%s', $self->db_result->{symbol}),
+      source => 'Link only',
+      type   => 'H-InvDB'
+    )
+  ];
+
+  push @resources, [
+    HGNC::Report::Gene::ExternalResource->new(
+      id     => sprintf('Search via NCBI Gene ', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
+      url    => sprintf('http://www.wikigenes.org/e/gene/e/%s.html', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
+      source => 'Link only',
+      type   => 'WikiGenes'
+    )
+  ] if $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene};
+
+  $self->{resources} = \@resources;
+}
+
+__PACKAGE__->meta->make_immutable;
+1;

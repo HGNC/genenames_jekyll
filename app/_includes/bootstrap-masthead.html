@@ -1,0 +1,39 @@
+<header>
+  <nav class="navbar navbar-genenames">
+    <div class="container">
+      <!-- Brand and toggle get grouped for better mobile display -->
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target=".navbar-collapse" aria-expanded="false">
+          <span class="sr-only">Toggle navigation</span>
+          <i class="fa fa-bars"></i>
+          <span>Menu</span>
+          <i class="fa fa-search"></i>
+        </button>
+        <a class="navbar-brand" href="/">
+          <!--img alt="HGNC" src="/img/new-hgnc-logo-small-dark-bckgrnd.svg"-->
+          <img alt="HGNC" src="/img/hgnc-logo-dark-bckgrnd-small.svg">
+        </a>
+      </div>
+
+      <!-- Collect the nav links, forms, and other content for toggling -->
+      <div class="collapse navbar-collapse">
+        <div class="navbar-form navbar-right" role="search">
+          <search-bar></search-bar>
+          <a class="help" title="Help" href="http://www.genenames.org/help/search">
+            <i class="fa fa-question-circle fa-lg"></i>
+          </a>
+        </div>
+      </div><!-- /.navbar-collapse -->
+      <div class="collapse navbar-collapse">
+        {% include bootstrap-nav.html %}
+      </div><!-- /.navbar-collapse -->
+    </div><!-- /.container-fluid -->
+  </nav>
+</header>
+<noscript>
+  <p class="warning col-xs-12 col-sm-12">
+    <strong>Warning:</strong>
+    Search requires JavaScript to function.
+    <a target="_blank" title="Learn how to enable JavaScript" href="/help/browser">more...</a>
+  </p>
+</noscript>

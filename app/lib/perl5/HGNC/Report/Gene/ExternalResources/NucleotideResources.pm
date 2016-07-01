@@ -1,0 +1,94 @@
+package HGNC::Report::Gene::ExternalResources::NucleotideResources;
+
+use Modern::Perl '2010';
+use Moose;
+use HGNC::Report::Gene::ExternalResource;
+use namespace::autoclean;
+
+has db_result => (
+  is  => 'ro',
+  isa => 'HashRef',
+  required => 1
+);
+
+has resources => (
+  is => 'ro',
+  isa => 'Maybe[ArrayRef]',
+);
+
+
+sub _split_by_comma {
+  my $to_split = shift;
+  if ($to_split){
+    return [split(m/,\s+/, $to_split)];
+  }
+  return undef;
+}
+
+sub TO_JSON {
+  my %this = %{ shift() };
+  delete $this{db_result};
+  if(scalar keys %this){
+    return { %this };  
+  }
+  return undef;
+}
+
+sub BUILD {
+  my $self = shift;
+
+  my @resources;
+  
+
+
+  if(my $values = _split_by_comma($self->db_result->{"curated_insdc"})){
+    my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, source => 'HGNC', type => 'INSDC', links => [
+      {
+        type => 'ENA',
+        url  => sprintf('http://www.ebi.ac.uk/ena/data/view/%s', $_),
+      },
+      {
+        type => 'GenBank',
+        url  => sprintf('http://www.ncbi.nlm.nih.gov/nuccore/%s', $_),
+      },
+      {
+        type => 'DDBJ',
+        url  => sprintf('http://getentry.ddbj.nig.ac.jp/search/get_entry?accnumber=%s', $_),
+      }
+    ])} @$values;
+    #$self->{insdc} = \@arr;
+    push @resources, \@arr;
+  }
+
+  if(my $values = _split_by_comma($self->db_result->{"curated_refseq"})){
+    my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, url => "http://www.ncbi.nlm.nih.gov/nuccore?term=$_", source => 'HGNC', type => 'RefSeq', links => [
+      {
+        type => 'NCBI sequence viewer',
+        url  => sprintf('http://www.ncbi.nlm.nih.gov/projects/sviewer/?id=%s', $_),
+      }
+    ])} @$values;
+    #$self->{refseq} = \@arr;
+    push @resources, \@arr;
+  }
+  elsif($values = _split_by_comma($self->db_result->{"derived_refseq"})){
+    my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, url => "http://www.ncbi.nlm.nih.gov/nuccore?term=$_", source => 'NCBI', type => 'RefSeq', links => [
+      {
+        type => 'NCBI sequence viewer',
+        url  => sprintf('http://www.ncbi.nlm.nih.gov/projects/sviewer/?id=%s', $_),
+      }
+    ])} @$values;
+    #$self->{refseq} = \@arr;
+    push @resources, \@arr;
+  }
+
+  if(my $values = _split_by_comma($self->db_result->{"curated_ccds"})){
+    my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, url => "http://www.ncbi.nlm.nih.gov/nuccore?term=$_", source => 'HGNC', type => 'CCDS')} @$values;
+    #$self->{ccds} = \@arr;
+    push @resources, \@arr;
+  }
+
+  $self->{resources} = \@resources;
+}
+
+__PACKAGE__->meta->make_immutable;
+1;

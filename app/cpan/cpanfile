@@ -1,0 +1,12 @@
+#perl 5.10.1
+requires 'Moose';
+requires 'CGI';
+requires 'JSON';
+requires 'LWP::UserAgent';
+requires 'LWP::Protocol::https';
+requires 'Modern::Perl', '== 1.20140107';
+requires 'namespace::autoclean';
+requires 'Sort::Naturally';
+requires 'Mail::Send';
+requires 'Email::Valid';
+requires 'Encoding::FixLatin';

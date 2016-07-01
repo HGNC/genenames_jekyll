@@ -1,0 +1,120 @@
+angular
+  .module('hgnc.hcop')
+  .controller('PredictionCtrl', PredictionCtrl);
+PredictionCtrl.$inject = ['$scope', '$log', '$sce'];
+function PredictionCtrl($scope, $log, $sce){
+  var ctrl = this;
+
+  var trusted = {};
+
+  ctrl.evidencePopover = function(orthResource){
+    var url = ctrl.evidenceSourceToLogo[orthResource];
+    return trusted[orthResource] || (trusted[orthResource] = $sce.trustAsHtml(
+      '<img src="'+url+'" alt="'+orthResource+'" height="60" width="145">'
+    ));
+  };
+
+  ctrl.reciprocolPopover = function(){
+    return trusted['ReciprocolHelp'] || (trusted['ReciprocolHelp'] = $sce.trustAsHtml([
+      'The <strong>Reciprocal Search</strong> option displayed in the results for each orthology',
+      'prediction search enables users to run the reverse species-to-species search. The search',
+      'uses either the Ensembl ID or the NCBI Entrez Gene ID for the returned ortholog, i.e. a',
+      'human to mouse search with ABCA1 hits mouse Ensembl ID ENSMUSG00000015243, so the',
+      'reciprocal search would be for mouse to human with Ensembl ID ENSMUSG00000015243. Sometimes',
+      'a one-to-one relation between human and mouse is a one-to-many relation from mouse to human.'
+    ].join('')));
+  };
+
+  ctrl.doReciprocalSearch = function(){
+    var species = speciesOrder[ctrl.prediction.tax_id];
+    if(ctrl.prediction.ensembl_id){
+      ctrl.reciprocalSearch({
+        qtype: 'ensembl',
+        query: ctrl.prediction.ensembl_id,
+        species: species
+      });
+    } else if(ctrl.prediction.ncbi_gene_id){
+      ctrl.reciprocalSearch({
+        qtype: 'egene',
+        query: ctrl.prediction.ncbi_gene_id,
+        species: species
+      });
+    } else {
+      $log.info('BUGGER');
+    }
+  };
+
+  ctrl.evidenceSourceToLogo = {
+    EggNOG:     '/img/eggnog_logo.png',
+    Ensembl:    '/img/ensembl_logo.png',
+    HGNC:       '/img/hgnc_logo.png',
+    HomoloGene: '/img/homologene_logo.png',
+    Inparanoid: '/img/inparanoid_logo.png',
+    OMA:        '/img/oma_logo.png',
+    OrthoDB:    '/img/orthodb_logo.png',
+    OrthoMCL:   '/img/orthomcl_logo.png',
+    Panther:    '/img/panther_logo.png',
+    PhylomeDB:  '/img/phylomedb_logo.png',
+    Treefam:    '/img/treefam_logo.png',
+    ZFIN:       '/img/zfin_logo.png'
+  };
+
+  ctrl.taxIdsToImg = {
+    4932:  '/img/species-4932-thumbnail.png',
+    6239:  '/img/species-6239-thumbnail.png',
+    7227:  '/img/species-7227-thumbnail.png',
+    7955:  '/img/species-7955-thumbnail.png',
+    9031:  '/img/species-9031-thumbnail.png',
+    9258:  '/img/species-9258-thumbnail.png',
+    9544:  '/img/species-9544-thumbnail.png',
+    9598:  '/img/species-9598-thumbnail.png',
+    9606:  '/img/species-9606-thumbnail.png',
+    9615:  '/img/species-9615-thumbnail.png',
+    9796:  '/img/species-9796-thumbnail.png',
+    9823:  '/img/species-9823-thumbnail.png',
+    9913:  '/img/species-9913-thumbnail.png',
+    10090: '/img/species-10090-thumbnail.png',
+    10116: '/img/species-10116-thumbnail.png',
+    13616: '/img/species-13616-thumbnail.png',
+    28377: '/img/species-28377-thumbnail.png',
+    8364:  '/img/species-8364-thumbnail.png'
+  };
+
+  ctrl.evidenceSourceToFavicon = {
+    EggNOG:     '/img/eggnog_favicon.png',
+    Ensembl:    '/img/ensembl_favicon.png',
+    HGNC:       '/img/hgnc_favicon.png',
+    HomoloGene: '/img/homologene_favicon.png',
+    Inparanoid: '/img/inparanoid_favicon.png',
+    OMA:        '/img/oma_favicon.png',
+    OrthoDB:    '/img/orthodb_favicon.png',
+    OrthoMCL:   '/img/orthomcl_favicon.png',
+    Panther:    '/img/panther_favicon.png',
+    PhylomeDB:  '/img/phylomedb_favicon.png',
+    Treefam:    '/img/treefam_favicon.png',
+    ZFIN:       '/img/zfin_favicon.png'
+  };
+
+  var speciesOrder = {
+    9606:  0,
+    9598:  1,
+    9544:  2,
+    10090: 3,
+    10116: 4,
+    9615:  5,
+    9796:  6,
+    9913:  7,
+    13616: 8,
+    9823:  9,
+    9258:  10,
+    9031:  11,
+    28377: 12,
+    8364:  13,
+    7955:  14,
+    6239:  15,
+    7227:  16,
+    4932:  17
+  };
+
+   
+}

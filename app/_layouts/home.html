@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{page.title}} | HUGO Gene Nomenclature Committee</title>
+
+    <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
+    <!-- build:css(app) /css/genenames.css -->
+    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/bootstrap/dist/css/bootstrap.css">
+    <link type="text/css" rel="stylesheet" media="all" href="/css/jquery.cookiebar.css">
+    <link type="text/css" rel="stylesheet" media="all" href="/css/genenames.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/css/firefox.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/css/github-syntax-hl.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/css/toc.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/css/home.css" />
+    <!-- endbuild -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    
+    <!-- build:js(app) /js/modernizr.js -->
+    <script type="text/javascript" src="/_bower_components/modernizr/modernizr.js"></script>
+    <!-- endbuild -->
+  </head>
+  <body ng-app="hgnc.home" class="home">
+    <div class="page">
+      <div class="jumbotron">
+        {% include bootstrap-mini-masthead.html %}
+        <div class="container">
+          <div class="larger-screens">
+            <div class="col-xs-12 logo">
+              <div class="hgnc-logo-block">
+                <h1>
+                  <!--img alt="HGNC - HUGO Gene Nomenclature Committee" src="/img/new-hgnc-logo-large-dark-bckgrnd.svg"/-->
+                  <img alt="HGNC - HUGO Gene Nomenclature Committee" src="/img/hgnc-logo-dark-bckgrnd-large.svg"/>
+                </h1>
+              </div>
+            </div>
+            <div class="col-xs-12 search-container">
+              <div class="search-bar">
+                <search-bar></search-bar>
+                <div class="help-container">
+                  <a class="help" title="Help" href="http://www.genenames.org/help/search">
+                    <i class="fa fa-question-circle fa-lg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <!-- /#page-inner, /#page -->
+    <script src="http://www.google-analytics.com/ga.js" async="" type="text/javascript"></script>
+    <!-- build:js(app) /js/home-genenames.js -->
+    <script type="text/javascript" src="/_bower_components/jquery/dist/jquery.js"></script>
+    <script type="text/javascript" src="/_bower_components/bootstrap/dist/js/bootstrap.js"></script>
+    <script type="text/javascript" src="/_bower_components/angular/angular.js"></script>
+    <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.component.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.component.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/home/home.module.js"></script>
+    <script type="text/javascript" src="/js/main.js"></script>
+    <!-- endbuild -->
+  </body>
+</html>

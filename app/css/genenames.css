@@ -1,0 +1,696 @@
+@font-face{
+  font-family:'EBI-Conceptual';
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Conceptual/fonts/EBI-Conceptual.eot');
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Conceptual/fonts/EBI-Conceptual.eot?#iefix') format('embedded-opentype'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Conceptual/fonts/EBI-Conceptual.woff') format('woff'),
+      local('☺'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Conceptual/fonts/EBI-Conceptual.svg#EBI-Conceptual') format('svg'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Conceptual/fonts/EBI-Conceptual.ttf') format('truetype');
+  font-weight:normal;
+  font-style:normal
+}
+
+@font-face{
+  font-family:'EBI-Functional';
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Functional/fonts/EBI-Functional.eot');
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Functional/fonts/EBI-Functional.eot?#iefix') format('embedded-opentype'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Functional/fonts/EBI-Functional.woff') format('woff'),
+      local('☺'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Functional/fonts/EBI-Functional.svg#EBI-Functional') format('svg'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Functional/fonts/EBI-Functional.ttf') format('truetype');
+  font-weight:normal;
+  font-style:normal
+}
+
+@font-face{
+  font-family:'EBI-Generic';
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Generic/fonts/EBI-Generic.eot');
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Generic/fonts/EBI-Generic.eot?#iefix') format('embedded-opentype'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Generic/fonts/EBI-Generic.woff') format('woff'),
+      local('☺'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Generic/fonts/EBI-Generic.svg#EBI-Generic') format('svg'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Generic/fonts/EBI-Generic.ttf') format('truetype');
+  font-weight:normal;
+  font-style:normal
+}
+
+@font-face{
+  font-family:'EBI-Species';
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Species/fonts/EBI-Species.eot');
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Species/fonts/EBI-Species.eot?#iefix') format('embedded-opentype'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Species/fonts/EBI-Species.woff') format('woff'),
+      local('☺'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Species/fonts/EBI-Species.svg#EBI-Species') format('svg'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Species/fonts/EBI-Species.ttf') format('truetype');
+  font-weight:normal;
+  font-style:normal
+}
+
+@font-face{
+  font-family:'EBI-SocialMedia';
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-SocialMedia/fonts/EBI-SocialMedia.eot');
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-SocialMedia/fonts/EBI-SocialMedia.eot?#iefix') format('embedded-opentype'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-SocialMedia/fonts/EBI-SocialMedia.woff') format('woff'),
+      local('☺'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-SocialMedia/fonts/EBI-SocialMedia.svg#EBI-SocialMedia') format('svg'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-SocialMedia/fonts/EBI-SocialMedia.ttf') format('truetype');
+  font-weight:normal;
+  font-style:normal
+}
+
+@font-face{
+  font-family:'EBI-FileFormats';
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-FileFormats/fonts/EBI-FileFormats.eot');
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-FileFormats/fonts/EBI-FileFormats.eot?#iefix') format('embedded-opentype'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-FileFormats/fonts/EBI-FileFormats.woff') format('woff'),
+      local('☺'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-FileFormats/fonts/EBI-FileFormats.svg#EBI-Functional') format('svg'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-FileFormats/fonts/EBI-FileFormats.ttf') format('truetype');
+  font-weight:normal;
+  font-style:normal
+}
+
+@font-face{
+  font-family:'EBI-Chemistry';
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Chemistry/fonts/EBI-Chemistry.eot');
+  src:url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Chemistry/fonts/EBI-Chemistry.eot?#iefix') format('embedded-opentype'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Chemistry/fonts/EBI-Chemistry.woff') format('woff'),
+      local('☺'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Chemistry/fonts/EBI-Chemistry.svg#EBI-Chemistry') format('svg'),
+      url('http://www.ebi.ac.uk/web_guidelines/fonts/EBI-Chemistry/fonts/EBI-Chemistry.ttf') format('truetype');
+  font-weight:normal;
+  font-style:normal
+}
+
+input[type="file"] {
+  height: auto;
+}
+
+.icon.home-conceptual {
+  font-family:'EBI-Conceptual';
+  text-align: center;
+  font-size: 250%;
+}
+
+.icon.home-functional {
+  font-family:'EBI-Functional';
+  text-align: center;
+  font-size: 250%;
+}
+
+html {
+  background-color: #d0d3d6;
+}
+
+div.page {
+  background-color: #fff;
+}
+
+div#cookie-bar {
+  height: auto;
+}
+
+/* NAV bar for bootstrap-masthead */
+
+.navbar-genenames {
+  background-color:#003366;
+  border-radius: 0;
+}
+
+.navbar-genenames .navbar-brand {
+  padding-top:10px; padding-bottom:10px; height: 30px;
+}
+
+.navbar-genenames .navbar-brand img {
+  height: 29px;
+}
+
+/* jumbotron search-bar */
+
+
+
+/* nav search*/
+.navbar-genenames .navbar-form .search {
+  float: left;
+}
+
+.navbar-genenames .navbar-form .search button {
+  color: #003366;
+  background: #ecd894;
+  background: -moz-linear-gradient(top,  #ecd894 0%, #fab700 100%);
+  background: -webkit-linear-gradient(top,  #ecd894 0%,#fab700 100%);
+  background: linear-gradient(to bottom,  #ecd894 0%,#fab700 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ecd894', endColorstr='#fab700',GradientType=0 );
+  border-color: #ccc;
+  border-left: none;
+  padding: 4px 10px 4px 10px;
+}
+
+.navbar-genenames .navbar-form .search button:hover {
+  color:#337ab7;
+}
+
+.navbar-genenames .navbar-form .form-control {
+  border-right-color: #fff;
+  width:300px;
+  padding:0;
+  padding-left: 5px;
+  height:30px;
+  border-left: none;
+}
+
+.navbar-genenames .navbar-collapse.collapse.in .navbar-form .form-control {
+  border-radius: 4px 0 0 4px;
+  width: 240px;
+  border-left: 1px solid #ccc; 
+}
+
+.navbar-genenames .navbar-form .styled-select
+{
+  height: 30px;
+  overflow: hidden;
+  background: #ecd894;
+  background: -moz-linear-gradient(top,  #ecd894 0%, #fab700 100%);
+  background: -webkit-linear-gradient(top,  #ecd894 0%,#fab700 100%);
+  background: linear-gradient(to bottom,  #ecd894 0%,#fab700 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ecd894', endColorstr='#fab700',GradientType=0 );
+  border: 1px solid #ccc;
+  border-radius: 4px 0 0 4px;
+}
+
+
+.navbar-genenames .navbar-collapse.collapse.in .navbar-form .styled-select{
+  border-radius: 4px;
+  display: block;
+  width: 275px;
+  margin-bottom: 5px;
+}
+
+.navbar-genenames .navbar-form .styled-select select {
+  background: transparent url(/img/select-arrow.svg) 95% 50% no-repeat;
+  background-size: 8px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding: 5px;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  line-height: inherit;
+  height: 28px;
+  color: #003366;
+  font-weight: bold;
+  cursor: pointer;
+}
+.navbar-genenames .navbar-form .styled-select,
+.navbar-genenames .navbar-form .styled-select select {
+  width: 120px;
+}
+
+.navbar-genenames .navbar-collapse.collapse.in .navbar-form .styled-select select {
+  width: 275px;
+}
+
+.navbar-genenames .navbar-form a.help {
+  text-decoration:none;
+  color:#7f9ed3;
+}
+
+.navbar-genenames .navbar-form a.help:hover {
+  color:#fab700;
+}
+
+/* nav menus */
+.navbar-genenames .navbar-collapse.collapse {
+  padding-left: 0;
+}
+
+.navbar-genenames .navbar-collapse.collapse.in {
+  padding-left: 15px;
+}
+
+.navbar-genenames .navbar-nav {
+  width: 100%;
+}
+.navbar-genenames .navbar-nav>li {
+  border-left: 1px solid #001a33;
+}
+
+.navbar-genenames .navbar-nav>li>a {
+  border-left: 1px solid #194775;
+  padding: 8px;
+  color: #fff;
+}
+
+.navbar-genenames .navbar-nav>li>a:hover,
+.navbar-genenames .navbar-nav>li.open>a,
+.navbar-genenames .navbar-nav>li.open>a:focus,
+.navbar-genenames .navbar-nav>li.open>a:hover,
+.navbar-genenames .navbar-nav>li>a:focus
+ {
+  border-bottom: 2px solid #337ab7;
+  padding-top:6px;
+  background-color:#001a33;
+  color: #fff;
+}
+
+.navbar-genenames .navbar-nav>li.request {
+  float: none;
+  display: block;
+  overflow: hidden;
+  border-left: 0;
+}
+.navbar-genenames .navbar-nav>li.request>a {
+  /*color: #fab700;*/
+  color: #ffc21b;
+  border-left: 0;
+  float: right;
+}
+
+.navbar-genenames .navbar-collapse.collapse.in .navbar-nav>li.request,
+.navbar-genenames .navbar-collapse.collapse.in .navbar-nav>li.request>a{
+  float: left;
+  border-left-color: #fab700;
+  border-left-style: none;
+  border-left-width: 0;
+  width: 100%;
+}
+
+.navbar-genenames .navbar-nav>li.request>a:hover {
+  border-bottom: 2px solid #fab700;
+  padding-top: 6px;
+}
+
+.navbar-genenames .navbar-nav .dropdown-menu .menu-title{
+  color: #ef981c;
+  font-weight: bold;
+}
+
+.navbar-genenames .navbar-collapse.collapse .navbar-nav .dropdown-menu>li>a:hover,
+.navbar-genenames .navbar-collapse.collapse .navbar-nav .dropdown-menu>li>a:focus {
+  background-color: #003366;
+  color: #fff;
+}
+
+.navbar-genenames .navbar-collapse.collapse.in .navbar-nav .dropdown-menu>li>a {
+  color: #fff;
+}
+
+.navbar-genenames .navbar-collapse.collapse.in .navbar-nav .dropdown-menu>li>a:hover,
+.navbar-genenames .navbar-collapse.collapse.in .navbar-nav .dropdown-menu>li>a:focus
+ {
+  color: #333;
+  background-color:#fff;
+}
+
+.navbar-genenames .navbar-toggle .icon-bar {
+  background-color: #fff;
+
+}
+
+.navbar-toggle {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 20px;
+  color: #fff;
+}
+
+header {
+  border-bottom: 1px solid #194775;
+}
+
+header > .navbar {
+  border-bottom: 1px solid #001a33;
+  margin-bottom: 0;
+}
+
+.styled-select select option {
+  background-color: #fff;
+}
+
+/* This hides native dropdown button arrow in IE */
+.styled-select select::-ms-expand {
+  display: none;
+}
+
+/* FOOTER */
+footer .footer-top {
+  border-top: 6px solid #c0c3c6;
+  background-color: #DEE0E2;
+  color: #454a4c;
+}
+
+footer .footer-middle {
+  background-color: #DEE0E2;
+  color: #454a4c;
+}
+
+footer .footer-bottom {
+  background-color: #d0d3d6;
+  border-top: 1px solid #ebedee;
+}
+
+.grantinfo p {
+  text-align: center;
+}
+
+footer .link-container {
+  display: block;
+  width: 300px;
+  margin: auto;
+}
+
+.footer-links {
+  padding: 10px;
+  border-left: 1px solid #f9fafa;
+  border-right: 1px solid #c3c7ca;
+  float: left;
+}
+
+.footer-links.first {
+  border-left: none;
+}
+
+.footer-links.last {
+  border-right: none;
+}
+
+.social-media {
+  font-size: 20px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.social-media.last {
+  margin-right: 0;
+}
+
+.terms {
+  margin-right: 5px;
+}
+
+a.footerlogoshref:hover {
+  text-decoration: none;
+}
+
+.footerlogoshref img {
+  height: 45px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  margin-top: 10px;
+}
+
+.copyright-block,
+.footer-logo-block {
+  display: block;
+  margin: 0 auto 0 auto;
+}
+
+.copyright-block {
+  width: 330px;
+  padding-top: 10px; 
+}
+
+.footer-logo-block {
+  width: 252px
+}
+
+.footerlogoshref.nhgri img {
+  margin-left: 50px;
+}
+
+.footer-social-media-block {
+  display: block;
+  padding: 0;
+  width: 94px;
+  margin: auto; 
+}
+.footer-links-block {
+  float: none;
+  display: block;
+  margin: auto;
+  margin-top: 4px;
+  width: 298px;
+  margin-bottom: 60px; 
+}
+
+@media (min-width: 410px) {
+  footer .link-container {
+    width: 392px;
+  }
+
+  .footer-social-media-block {
+    padding-left: 10px;
+    padding-top: 10px;
+  }
+
+  .footer-links-block {
+    float: left;
+    margin-top: 4px;
+    margin-bottom: 0;
+  }
+  
+  .footer-middle {
+    padding-bottom: 10px;
+  }
+}
+
+@media (min-width: 500px) {
+  .footer-logo-block {
+    width: 430px;
+  }
+
+  .footerlogoshref.nhgri img {
+    margin-left: 10px;
+  }
+
+  .footerlogoshref img {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 992px){
+  .copyright-block {
+    display: inline-block;
+    padding: 23px 0 0 0;
+    margin: 0;
+  }
+
+  .footer-logo-block {
+    float: right;
+  }
+}
+
+.tw-header {
+  color: #333;
+  text-decoration: none;
+}
+
+.tw-header:hover {
+  color: #333;
+  text-decoration: underline;
+}
+
+.tw-button {
+  margin-top: 26px;
+}
+
+.responsive-map {
+  height: 300px;
+}
+
+.page h1 {
+  color: #003366;
+}
+
+.page h2 {
+  color: #003366;
+}
+
+.page h3 {
+  font-size: 18px;
+}
+
+
+
+
+/* NEW STUFF*/
+/*csslint unqualified-attributes: false*/
+[ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x-ng-cloak {
+  display: none !important;
+}
+/*csslint unqualified-attributes: true*/
+
+a.external::after {
+  font: normal normal normal 10px/1 FontAwesome;
+  content: " \f08e";
+}
+
+.panel-primary {
+  border-color: #003366;
+}
+
+.panel-primary > .panel-heading {
+  background-color: #003366;
+  border-color: #003366;
+}
+
+.panel-default {
+  border-color: #DEE0E2;
+}
+
+.panel-default > .panel-heading {
+  color: #3d3d3d;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #DEE0E2;
+  border-color: #DEE0E2;
+}
+
+.panel-default .panel-heading a.title{
+  color: #3d3d3d !important;
+}
+
+.panel-primary > .panel-heading a {
+  color: #fab800 !important;
+}
+
+.panel-primary > .panel-heading a:hover,
+.panel-primary > .panel-heading a:focus {
+  color: #ffd258 !important;
+}
+
+.break-word {
+  word-wrap: break-word;
+}
+
+.clickable {
+  color: #7f9ed3;
+}
+
+.clickable:hover {
+  color: #fab700;
+}
+
+.bracket::before {
+  content: "(";
+}
+.bracket::after {
+  content: ")";
+}
+
+.external {
+  white-space: nowrap;
+}
+
+.comma::after {
+  content: ",\00a0";
+}
+
+.nopadding {
+   padding: 0 !important;
+   margin: 0 !important;
+}
+
+.highlight {
+  color: #EF981B;
+}
+
+#spinner-container {
+  position: fixed;
+  background: #333;
+  color: #fff;
+  width: 100%;
+  height: 100%;
+  margin: 0px auto auto 0px;
+  top: 0%;
+  left: 0%;
+  z-index: 3;
+  /*display: none;*/
+  opacity: 0.5;
+}
+
+table .stripe {
+  background-color: #ececec;
+}
+
+.panel-primary {
+  border-color: #003366;
+}
+
+.panel-primary > .panel-heading {
+  background-color: #003366;
+  border-color: #003366;
+}
+
+.table > thead {
+  background-color: #DEE0E2;
+}
+
+.table > tfoot {
+  background-color: #DEE0E2;
+}
+
+.panel > .table-responsive > .table {
+  margin-bottom: 20px;
+}
+
+/* FOOTER */
+footer .footer-brand {
+  width: 82px;
+  margin-bottom: 10px;
+}
+footer .home-link:hover,
+footer .home-link:focus {
+  text-decoration: none;
+}
+
+footer .home-link .fa-home {
+  font-size: 24px;
+}
+
+footer h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+footer ul {
+  list-style: none;
+  padding-left: 10px;
+}
+
+span.copyright {
+  margin-right: 5px;
+}
+
+@media (max-width: 767px){
+  footer h3 {
+    cursor: pointer;
+    border-top: 1px solid #ebedee;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  footer h3::after {
+    content: '+';
+    float: right;
+    cursor: pointer;
+  }
+}
+
+@media (min-width: 768px){
+  footer .ng-hide:not(.ng-hide-animate) {
+    display: block!important;
+  }
+}
+
+
+@media (max-width: 330px){
+  .copyright-block {
+    width: 163px;
+    padding-top: 10px;
+  }
+  span.copyright {
+    display: block;
+  }
+} 
