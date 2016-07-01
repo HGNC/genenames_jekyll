@@ -18,6 +18,6 @@
     "angular-file-saver": "^1.1.1",
     "angular-no-captcha": "^0.6.0",
     "ng-table": "https://github.com/HGNC/ng-table.git#master",
-    "ng-table-export": https://github.com/davisford/ng-table-export.git#master"
+    "ng-table-export": "https://github.com/davisford/ng-table-export.git#master"
   }
 }
