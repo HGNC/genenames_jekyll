@@ -44,7 +44,7 @@ angular.module('hgnc.footer').component('hgncFooter', {
               '<li><a href="/about/meetings">Meetings</a></li>',
               '<li><a href="/about/publications">Publications</a></li>',
               '<li><a href="/about/sab">Scientific advisory board</a></li>',
-              '<li><a href="/genefamilies/specialists">Specialist advisors !</a></li>',
+              '<li><a href="/about/specialist-advisors">Specialist advisors</a></li>',
               '<li><a href="/about/workshops">Workshops</a></li>',
             '</ul>',
           '</div>',
