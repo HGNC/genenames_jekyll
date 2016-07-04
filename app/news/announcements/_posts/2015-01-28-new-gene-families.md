@@ -2,7 +2,6 @@
 layout: post
 title:  "Beta release of the new gene families & minor changes"
 date:   2015-01-28
-categories: changes
 ---
 
 New gene families beta released, minor REST API change and search result improvements.

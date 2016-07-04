@@ -72,7 +72,7 @@ angular.module('hgnc.footer').component('hgncFooter', {
             '</ul>',
             '<h3 ng-click="vm.newsListIsCollapsed = !vm.newsListIsCollapsed">News</h3>',
             '<ul id="news-list" ng-hide="vm.newsListIsCollapsed">',
-              '<li><a href="/news/announcements">Announcements !</a></li>',
+              '<li><a href="/news/announcements">HGNC announcements</a></li>',
               '<li><a href="/newsletters/2015/11/27/HGNC-Newsletter-Autumn-2015.html">Current newsletter !</a></li>',
               '<li><a href="/newsletters">Newsletter archive !</a></li>',
             '</ul>',

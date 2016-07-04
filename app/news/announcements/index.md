@@ -1,6 +1,6 @@
 ---
 layout:     default
-title:      New features and changes
+title:      HGNC announcements 
 date:       2015-06-09
 mod_date:   Thursday, May 5, 2016
 author:     Kristian Gray
@@ -8,7 +8,7 @@ editor:     Kristian Gray
 published:  true
 ---
 
-{% for post in site.categories['changes']  limit:1 %}
+{% for post in site.categories['announcements']  limit:1 %}
 ## {{ post.title }}
   {{ post.date | date: "%b %-d, %Y" }}
   
@@ -16,7 +16,7 @@ published:  true
 {% endfor %}
 
 ## Previous introduced features and changes
-{% for post in site.categories['changes'] offset:1 %}
+{% for post in site.categories['announcements'] offset:1 %}
 ### {{ post.title }} ({{ post.date | date: "%b %-d, %Y" }})
   {{ post.excerpt | strip_html | truncatewords:50 }}
 
