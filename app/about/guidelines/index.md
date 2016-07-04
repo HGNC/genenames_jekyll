@@ -2,7 +2,7 @@
 layout:     default
 title:      HGNC Guidelines
 date:       2016-05-10
-mod_date:   Thursday, May 12, 2016
+mod_date:   Monday, July 4, 2016
 author:     Kristian Gray
 editor:     Kristian Gray
 published:  true
