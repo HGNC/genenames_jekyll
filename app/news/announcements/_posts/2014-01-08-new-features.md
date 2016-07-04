@@ -2,7 +2,6 @@
 layout: post
 title:  "New features"
 date:   2014-01-08
-categories: changes
 ---
 
 Introducing a new solr search, a REST web service a root symbol word cloud and many other changes.
