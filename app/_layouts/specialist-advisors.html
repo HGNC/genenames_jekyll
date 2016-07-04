@@ -40,7 +40,7 @@
           <div class="panel-heading">Gene family specialist advisors</div>
           <div class="panel-body">
             <table ng-table="vm.tableParams" export-csv='csv' class="table" show-filter="true">
-              <tr ng-repeat-start="row in $data | orderBy : familyName" ng-init="outerOdd = $odd" ng-class="{stripe: $odd}">
+              <tr ng-repeat-start="row in $data | orderBy : familyName" vstore="outerOdd=$odd" ng-class="{stripe: $odd}">
                 
                 <td title="'Family'" data-th="Family" filter="{ familyName: '/filters/family' }" rowspan="{[{ row.advisors.length }]}">
                   <a ng-href="">{[{ row.familyName }]}</a>
@@ -84,6 +84,8 @@
     <script type="text/javascript" src="/_bower_components/ng-table/dist/ng-table.js"></script>
     <script type="text/javascript" src="/_bower_components/angular-spinner/angular-spinner.js"></script>
     <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
+    <script type="text/javascript" src="/js/angularjs/variable-store/variable-store.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/variable-store/variable-store.directive.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.module.js"></script>
