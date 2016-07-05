@@ -319,6 +319,10 @@ header {
   border-bottom: 1px solid #194775;
 }
 
+header.nl-header {
+  border-bottom: none;
+}
+
 header > .navbar {
   border-bottom: 1px solid #001a33;
   margin-bottom: 0;

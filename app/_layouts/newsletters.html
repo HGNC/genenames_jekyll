@@ -1,14 +1,14 @@
 ---
-layout: default
+layout: default-no-toc
 ---
 <div class="post">
 
-  <header class="post-header">
+  <header class="nl-header">
     <p class="post-meta">{{ page.date | date: "%b %-d, %Y" }}</p>
   </header>
 
   <article class="post-content">
-    {{ content }}
+    {{ content | toc_generate }}
   </article>
 
   <footer>
@@ -18,7 +18,7 @@ layout: default
     <a href="mailto:hgnc@genenames.org">hgnc@genenames.org</a>
     </p>
     <p>
-      <a href="http://www.genenames.org/hgncnews/hgnc-newsletter-all-issues">View the HGNC Newsletter Archive</a>
+      <a href="/news/newsletters">View the HGNC Newsletter Archive</a>
     </p>
   </footer>
 </div>

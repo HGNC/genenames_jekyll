@@ -2,8 +2,13 @@ require 'nokogiri'
 
 module Jekyll
   module TOCGenerator
-    TOGGLE_HTML = '<div id="toctitle"><h2>%1</h2>%2</div>'
-    TOC_CONTAINER_HTML = '<div id="toc-container"><table class="toc" id="toc"><tbody><tr><td>%1<ul>%2</ul></td></tr></tbody></table></div>'
+    #TOGGLE_HTML = '<div id="toctitle"><h2>%1</h2>%2</div>'
+    TOGGLE_HTML = '<div id="toctitle"><a role="button" href="" class="title">
+      <i class="fa ng-scope fa-caret-square-o-up"></i>
+      %1
+    </a> %2</div>'
+    #TOC_CONTAINER_HTML = '<div id="toc-container"><table class="toc" id="toc"><tbody><tr><td>%1<ul>%2</ul></td></tr></tbody></table></div>'
+    TOC_CONTAINER_HTML = '<div id="toc-container" class="panel panel-default"><div class="panel-heading">%1</div><div class="panel-body"><ol>%2</ol></div></div>'
     HIDE_HTML = '<span class="toctoggle">[<a id="toctogglelink" class="internal" href="#">%1</a>]</span>'
 
    def toc_generate(html)
@@ -102,7 +107,7 @@ private
   
     def create_level_html(anchor_id, toc_level, toc_section, tocNumber, tocText, tocInner)
         #href="#%1" 
-        link = '<a data-ng-anchor="#%1"><span class="tocnumber">%2</span> <span class="toctext">%3</span></a>%4'
+        link = '<a data-ng-anchor="#%1"><span class="tocnumber"></span> <span class="toctext">%3</span></a>%4'
             .gsub('%1', anchor_id.to_s)
             .gsub('%2', tocNumber.to_s)
             .gsub('%3', tocText)

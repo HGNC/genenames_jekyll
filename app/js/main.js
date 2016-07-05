@@ -18,5 +18,13 @@ $(document).ready(
       policyText: 'Privacy Policy',
       policyURL: 'http://www.ebi.ac.uk/about/terms-of-use'
     });
-  } 
+
+    var $trigger = $('#toctitle a');
+    var $icon = $('#toctitle i');
+    var $panel = $('#toc-container .panel-body');
+    $trigger.on("click", function() {
+      $icon.toggleClass("fa-caret-square-o-up fa-caret-square-o-down");
+      $panel.toggle();
+    });
+  }
 );
