@@ -680,6 +680,10 @@ span.copyright {
     float: right;
     cursor: pointer;
   }
+
+  .embed-pdf {
+    display: none;
+  }
 }
 
 @media (min-width: 768px){
