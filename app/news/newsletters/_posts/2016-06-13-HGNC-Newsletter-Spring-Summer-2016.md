@@ -10,7 +10,7 @@ categories: newsletters
 ---
 
 <p><img style="float: right;" class="img-responsive active" alt="" src="/img/summer-tree.png" width="300" height="270" /></p>
-<h2>Welcome to Bryoni</h2>
+<h2>Welcome to Bryony</h2>
 <p>
   We would like to introduce a new member of our team: Dr Bryony Braschi, who joined the project in March 2016 as maternity cover for Dr Ruth Seal. Bryony completed a BSc in Biochemistry in 2001 and a PhD in Molecular Evolution in 2005 at the University of York.
 </p>
