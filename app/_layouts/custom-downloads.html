@@ -25,7 +25,49 @@
 
       <div id="main" class="container">
         <h1 class="title">{{ page.title }}</h1>
-    
+        <h2>Select column data</h2>
+        <h3>Curated by the HGNC</h3>
+        <div class="checkbox" ng-repeat="attr in vm.hgncAttributes">
+          <label>
+            <input type="checkbox" ng-model="vm.query.attrs[attr.value]" ng-true-value="'1'" ng-false-value="'0'"> {[{ attr.name }]}
+          </label>
+        </div>
+
+        <h3>Downloaded from external sources <small>(These IDs have not been manually curated by the HGNC)</small></h3>
+        <div class="checkbox" ng-repeat="attr in vm.externalAttributes">
+          <label>
+            <input type="checkbox" ng-model="vm.query.attrs[attr.value]" ng-true-value="'1'" ng-false-value="'0'"> <span>{[{ attr.name }]}<div><small>(supplied by {[{ attr.source }]})</small></div></span>
+          </label>
+        </div>
+        
+        <h2>Select status</h2>
+        <div class="checkbox" ng-repeat="stat in vm.statuses">
+          <label>
+            <input type="checkbox" ng-model="vm.query.status[stat.value]" ng-true-value="'1'" ng-false-value="'0'"> {[{ stat.name }]}
+          </label>
+        </div>
+        
+        <h2>Select chromosomes</h2>
+        <p class="help-block">Use the checkboxes to filter the results by chromosome. (Default = all chromosomes).</p>
+        <div class="checkbox" ng-repeat="chrom in vm.chromosomes">
+          <label>
+            <input type="checkbox" ng-model="vm.query.chrs[chrom]" ng-true-value="'1'" ng-false-value="'0'"> {[{ chrom }]}
+          </label>
+        </div>
+
+        <h2>Advanced filtering</h2>
+        <p class="help-block">Please read the Pattern Matching information and the "Quick Column Reference" section below before using the advanced filter.</p>
+        <textarea></textarea>
+
+        <h2>Output settings</h2>
+        <div class="form-group">
+          <label for="order-by" class="control-label">Order by</label>
+          <select id="order-by"
+                  class="form-control"
+                  ng-options="order.name for order in vm.orderBy"
+                  ng-model="vm.query.orderBy"></select>
+        </div>
+
       </div>
     
       <hgnc-footer></hgnc-footer>
@@ -50,6 +92,7 @@
     <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.component.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/custom-downloads/custom-downloads.module.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/custom-downloads/custom-downloads.config.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/custom-downloads/custom-downloads.constant.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/custom-downloads/custom-downloads.controller.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/custom-downloads/custom-downloads.factory.js"></script>
     <script type="text/javascript" src="/js/main.js"></script>
