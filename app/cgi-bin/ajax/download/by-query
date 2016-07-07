@@ -1,0 +1,27 @@
+#!/usr/bin/env perl
+{
+  package Download::ByQuery;
+
+  use Modern::Perl '2010';
+  use Moose;
+  use Apache2::RequestUtil;
+  use Apache2::Request;
+  use JSON qw( decode_json encode_json );
+  use bytes;
+  use Data::Dumper;
+  use HGNC::DB::Connection;
+
+  sub BUILD {
+    my ( $self ) = @_;
+    my $r = Apache2::RequestUtil->request;
+    my $req = Apache2::Request->new($r);
+    my %for_json = ();
+    my $json = JSON->new;
+    my $json_text = $json->encode(\%for_json);
+    
+    $r->content_type('application/json; charset=UTF-8');
+    $r->print($json_text);
+  }
+}
+
+Download::ByQuery->new;
