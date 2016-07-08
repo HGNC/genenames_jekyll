@@ -61,5 +61,8 @@ angular.module('hgnc.customDownloads').constant('formFields', {
       {name: 'Mouse genome database ID', source: 'MGI',     value: 'md_mgd_id'},
       {name: 'Rat genome database ID',   source: 'RGD',     value: 'md_rgd_id'}
     ]
-  }
+  },
+  OUTPUT: [
+    'Text', 'JSON', 'Make perl code', 'Make tiny URL'
+  ]
 });

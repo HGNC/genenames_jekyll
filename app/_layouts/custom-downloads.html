@@ -18,6 +18,12 @@
     <!-- build:js(app) /js/modernizr.js -->
     <script type="text/javascript" src="/_bower_components/modernizr/modernizr.js"></script>
     <!-- endbuild -->
+    <script type="text/ng-template" id="/filters/external-name">
+      <input type="text" name="{[{name}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by external name" />
+    </script>
+    <script type="text/ng-template" id="/filters/database-name">
+      <input type="text" name="{[{value}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by database name" />
+    </script>
   </head>
   <body>
     <div class="page">
@@ -25,51 +31,129 @@
 
       <div id="main" class="container">
         <h1 class="title">{{ page.title }}</h1>
+
         <h2>Select column data</h2>
         <h3>Curated by the HGNC</h3>
-        <div class="checkbox" ng-repeat="attr in vm.hgncAttributes">
-          <label>
-            <input type="checkbox" ng-model="vm.query.attrs[attr.value]" ng-true-value="'1'" ng-false-value="'0'"> {[{ attr.name }]}
-          </label>
+        <div class="row">
+          <div class="col-lg-3 col-md-3 col-sm-4" ng-repeat="attr in vm.hgncAttributes">
+            <div class="checkbox">
+              <label>
+                <input type="checkbox" ng-model="vm.query.attrs[attr.value]" ng-true-value="'1'" ng-false-value="'0'"> {[{ attr.name }]}
+              </label>
+            </div>
+          </div>
         </div>
 
         <h3>Downloaded from external sources <small>(These IDs have not been manually curated by the HGNC)</small></h3>
-        <div class="checkbox" ng-repeat="attr in vm.externalAttributes">
-          <label>
-            <input type="checkbox" ng-model="vm.query.attrs[attr.value]" ng-true-value="'1'" ng-false-value="'0'"> <span>{[{ attr.name }]}<div><small>(supplied by {[{ attr.source }]})</small></div></span>
-          </label>
+        <div class="row">
+          <div class="col-lg-3 col-md-3 col-sm-4" ng-repeat="attr in vm.externalAttributes">
+            <div class="checkbox">
+              <label>
+                <input type="checkbox" ng-model="vm.query.attrs[attr.value]" ng-true-value="'1'" ng-false-value="'0'"> <span>{[{ attr.name }]}<div><small>(supplied by {[{ attr.source }]})</small></div></span>
+              </label>
+            </div>
+          </div>
         </div>
-        
+        <hr/>
         <h2>Select status</h2>
-        <div class="checkbox" ng-repeat="stat in vm.statuses">
-          <label>
-            <input type="checkbox" ng-model="vm.query.status[stat.value]" ng-true-value="'1'" ng-false-value="'0'"> {[{ stat.name }]}
-          </label>
+        <div class="row">
+          <div class="col-xs-12">
+            <label class="checkbox-inline" ng-repeat="stat in vm.statuses">
+              <input type="checkbox" ng-model="vm.query.status[stat.value]" ng-true-value="'1'" ng-false-value="'0'"> {[{ stat.name }]}
+            </label>
+          </div>
         </div>
+        <hr/>
         
         <h2>Select chromosomes</h2>
-        <p class="help-block">Use the checkboxes to filter the results by chromosome. (Default = all chromosomes).</p>
-        <div class="checkbox" ng-repeat="chrom in vm.chromosomes">
-          <label>
-            <input type="checkbox" ng-model="vm.query.chrs[chrom]" ng-true-value="'1'" ng-false-value="'0'"> {[{ chrom }]}
-          </label>
+        <div class="row">
+          <p class="help-block col-xs-12">Use the checkboxes to filter the results by chromosome. (Default = all chromosomes).</p>
+          <div class="col-sm-2 col-xs-6" ng-repeat="chrom in vm.chromosomes">
+            <div class="checkbox">
+              <label>
+                <input type="checkbox" ng-model="vm.query.chrs[chrom]" ng-true-value="'1'" ng-false-value="'0'"> {[{ chrom }]}
+              </label>
+            </div>
+          </div>
         </div>
-
+        <hr/>
         <h2>Advanced filtering</h2>
-        <p class="help-block">Please read the Pattern Matching information and the "Quick Column Reference" section below before using the advanced filter.</p>
-        <textarea></textarea>
-
-        <h2>Output settings</h2>
-        <div class="form-group">
-          <label for="order-by" class="control-label">Order by</label>
-          <select id="order-by"
-                  class="form-control"
-                  ng-options="order.name for order in vm.orderBy"
-                  ng-model="vm.query.orderBy"></select>
+        <div class="row">
+          <p class="help-block col-xs-12">Please read the Pattern Matching information and the "Quick Column Reference" section below before using the advanced filter.</p>
+          <div class="col-xs-12">
+            <textarea name="advanced-filter" class="form-control" rows="5" ng-model="vm.query.whereClause"></textarea>
+          </div>
         </div>
-
+        <hr/>
+        <h2>Output settings</h2>
+        <div class="row">
+          <div class="form-group col-sm-4">
+            <label for="order-by" class="control-label">Order by</label>
+            <select id="order-by"
+                    class="form-control"
+                    ng-options="order.name for order in vm.orderBy"
+                    ng-model="vm.query.orderBy"></select>
+          </div>
+          <div class="form-group col-sm-4">
+            <label for="output" class="control-label">Output format</label>
+            <select id="output"
+                    class="form-control"
+                    ng-options="output for output in vm.output"
+                    ng-model="vm.query.output"></select>
+          </div>
+          <div class="form-group col-sm-4">
+            <label for="limit" class="control-label">Limit</label>
+            <input type="number" name="limit" class="form-control" ng-model="vm.query.limit">
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="checkbox">
+              <label>
+                <input type="checkbox" id="prefix" class="pull-right" ng-true-value="'1'" ng-false-value="'0'" ng-model="vm.query.prefix"/>
+                Use HGNC Database Identifier
+              </label>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group pull-right">
+              <button type="submit" class="btn btn-primary" ng-click="vm.submit()">Submit</button>
+              <button type="button" class="btn btn-default" ng-click="vm.reset()">Reset</button>
+            </div>
+          </div>
+          <p class="col-xs-12">If you have any problems using this application please feel free to contact us using our <a href="/contact/feedback">feedback</a> form.</p>
+           
+        </div>
+        
+        
+        
+        <hr class="divide"/>
+        
+        <h2>Column Reference</h2>
+        <p>
+          If limiting results using the '<strong>Advanced filtering</strong>' field, use the 'Database name' rather than the 'External Name'. See the <a href="/help/custom-downloads">Custom downloads help</a> for more information.
+        </p>
+        <ul>
+          <li>The gd_ prefix signifies data that has been curated by the HGNC</li>
+          <li>md_ prefix signifies <a href="/help/custom-downloads#mapped_data">Mapped Data</a></li>
+          <li>The _id suffix indicates the field contains a single ID number</li>
+          <li>_ids indicates a comma delimited list of IDs</li>
+          <li>Following the retirement of the NCBI's LocusLink database in 2005 and its replacement with <a href="http://www.ncbi.nlm.nih.gov/gene">NCBI Gene</a>. LocusLink IDs have moved into the fields gd_eg_id and md_eg_id.</li>
+        </ul>
+        <div class="row">
+          <div class="col-xs-12">
+            <table ng-table="vm.tableParams" class="table" show-filter="true">
+              <tr ng-repeat="row in $data | orderBy : familyName" vstore="outerOdd=$odd" ng-class="{stripe: $odd}">
+                <td title="'External name'" data-th="External name" filter="{ name: '/filters/external-name' }">
+                  <span ng-bind="row.name"></span>
+                </td>
+                <td title="'Database name'" data-th="Database name" filter="{ value: '/filters/database-name'}">
+                  <span ng-bind="row.value"></span>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
       </div>
-    
       <hgnc-footer></hgnc-footer>
     </div>
     <!-- /#page-inner, /#page -->
@@ -81,6 +165,7 @@
     <script type="text/javascript" src="/_bower_components/jquery.customSelect/jquery.customSelect.js"></script>
     <script type="text/javascript" src="/_bower_components/bootstrap/dist/js/bootstrap.js"></script>
     <script type="text/javascript" src="/_bower_components/angular/angular.js"></script>
+    <script type="text/javascript" src="/_bower_components/ng-table/dist/ng-table.js"></script>
     <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>

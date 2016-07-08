@@ -39,7 +39,7 @@
         <div class="panel panel-primary" ng-cloak>
           <div class="panel-heading">Gene family specialist advisors</div>
           <div class="panel-body">
-            <table ng-table="vm.tableParams" export-csv='csv' class="table" show-filter="true">
+            <table ng-table="vm.tableParams" class="table" show-filter="true">
               <tr ng-repeat-start="row in $data | orderBy : familyName" vstore="outerOdd=$odd" ng-class="{stripe: $odd}">
                 
                 <td title="'Family'" data-th="Family" filter="{ familyName: '/filters/family' }" rowspan="{[{ row.advisors.length }]}">
