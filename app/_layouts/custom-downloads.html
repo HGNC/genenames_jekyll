@@ -24,6 +24,7 @@
     <script type="text/ng-template" id="/filters/database-name">
       <input type="text" name="{[{value}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by database name" />
     </script>
+    <base href="/download/custom/" target="_blank">
   </head>
   <body>
     <div class="page">
@@ -71,7 +72,7 @@
           <div class="col-sm-2 col-xs-6" ng-repeat="chrom in vm.chromosomes">
             <div class="checkbox">
               <label>
-                <input type="checkbox" ng-model="vm.query.chrs[chrom]" ng-true-value="'1'" ng-false-value="'0'"> {[{ chrom }]}
+                <input type="checkbox" ng-model="vm.query.chrs[chrom.value]" ng-true-value="'1'" ng-false-value="'0'"> {[{ chrom.name }]}
               </label>
             </div>
           </div>
@@ -79,9 +80,9 @@
         <hr/>
         <h2>Advanced filtering</h2>
         <div class="row">
-          <p class="help-block col-xs-12">Please read the Pattern Matching information and the "Quick Column Reference" section below before using the advanced filter.</p>
+          <p class="help-block col-xs-12">Please read the Pattern Matching information and the "Column reference" section below before using the advanced filter.</p>
           <div class="col-xs-12">
-            <textarea name="advanced-filter" class="form-control" rows="5" ng-model="vm.query.whereClause"></textarea>
+            <textarea name="advanced-filter" class="form-control" rows="5" ng-model="vm.query.where"></textarea>
           </div>
         </div>
         <hr/>
@@ -128,7 +129,7 @@
         
         <hr class="divide"/>
         
-        <h2>Column Reference</h2>
+        <h2>Column reference</h2>
         <p>
           If limiting results using the '<strong>Advanced filtering</strong>' field, use the 'Database name' rather than the 'External Name'. See the <a href="/help/custom-downloads">Custom downloads help</a> for more information.
         </p>

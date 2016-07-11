@@ -1,8 +1,9 @@
 /*global angular:false */
 angular.module('hgnc.customDownloads').config(config);
 
-config.$inject = ['$interpolateProvider'];
+config.$inject = ['$interpolateProvider', '$locationProvider'];
 
-function config($interpolateProvider){
+function config($interpolateProvider, $locationProvider){
   $interpolateProvider.startSymbol('{[{').endSymbol('}]}');
+  $locationProvider.html5Mode(true);
 }
