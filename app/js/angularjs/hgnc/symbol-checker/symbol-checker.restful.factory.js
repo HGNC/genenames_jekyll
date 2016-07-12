@@ -11,7 +11,7 @@ function symbolCheckerService ($location, $q, $httpParamSerializerJQLike, $http,
 
 
   function submit(params){
-    var url = '/cgi-bin/ajax/tools/symbol-check';
+    var url = '/cgi-bin/tools/symbol-check';
     
     return $http({
       url: url,

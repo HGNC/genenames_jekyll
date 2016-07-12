@@ -12,7 +12,7 @@ function geneSymbolStats ($q, $http, $exceptionHandler, $log){
   };
 
   function getTotalStats(){
-    var url = '/cgi-bin/ajax/statistics/symbol-reports-by-chromosome';
+    var url = '/cgi-bin/statistics/symbol-reports-by-chromosome';
     return $http.get(url)
                 .then(getSymbolReportComplete)
                 .catch(getSymbolReportFailed);
@@ -27,7 +27,7 @@ function geneSymbolStats ($q, $http, $exceptionHandler, $log){
   }
 
   function getAltLociStats(chr){
-    var url = '/cgi-bin/ajax/statistics/symbol-reports-by-chromosome?ref-type=alt&chr='+chr;
+    var url = '/cgi-bin/statistics/symbol-reports-by-chromosome?ref-type=alt&chr='+chr;
     return $http.get(url)
                 .then(getAltLociStatsComplete)
                 .catch(getAltLociStatsFailed);
@@ -42,7 +42,7 @@ function geneSymbolStats ($q, $http, $exceptionHandler, $log){
   }
 
   function getReferenceStats(chr){
-    var url = '/cgi-bin/ajax/statistics/symbol-reports-by-chromosome?ref-type=reference&chr='+chr;
+    var url = '/cgi-bin/statistics/symbol-reports-by-chromosome?ref-type=reference&chr='+chr;
     return $http.get(url)
                 .then(getReferenceStatsComplete)
                 .catch(getReferenceStatsFailed);
