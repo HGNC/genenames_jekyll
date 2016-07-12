@@ -18,6 +18,62 @@
     builder => '_build_apache_request'
   );
 
+  has attrs => (
+    is => 'ro',
+    isa => 'ArrayRef',
+    lazy => 1,
+    builder => '_build_attrs'
+  );
+
+  has statuses => (
+    is => 'ro',
+    isa => 'Maybe[ArrayRef]',
+    lazy => 1,
+    builder => '_build_statuses'
+  );
+
+  has chrs => (
+    is => 'ro',
+    isa => 'Maybe[ArrayRef]',
+    lazy => 1,
+    builder => '_build_chrs'
+  );
+
+  has where => (
+    is => 'ro',
+    isa => 'Maybe[Str]',
+    lazy => 1,
+    builder => '_build_where'
+  );
+
+  has order => (
+    is => 'ro',
+    isa => 'Maybe[Str]',
+    lazy => 1,
+    builder => '_build_order'
+  );
+
+  has output => (
+    is => 'ro',
+    isa => 'Maybe[Str]',
+    lazy => 1,
+    builder => '_build_output'
+  );
+
+  has limit => (
+    is => 'ro',
+    isa => 'Maybe[Int]',
+    lazy => 1,
+    builder => '_build_limit'
+  );
+
+  has prefix => (
+    is => 'ro',
+    isa => 'Maybe[Bool]',
+    lazy => 1,
+    builder => '_build_prefix'
+  );
+
   has _db  => (
     isa      => 'HGNC::DB::Connection',
     is       => 'ro',
@@ -32,17 +88,32 @@
     return $r;
   }
 
+  sub _build_attrs {
+    my $self = shift;
+    my $r = $self->request_util;
+    my $req = Apache2::Request->new($r);
+    my @params = $req->param('col');
+    return \@params;
+  }
+
+  sub _build_statuses {
+    my $self = shift;
+    my $r = $self->request_util;
+    my $req = Apache2::Request->new($r);
+    my @params = $req->param('status');
+    return \@params if scalar @params;
+    return undef;
+  }
+
   sub BUILD {
     my ( $self ) = @_;
-    my $r = Apache2::RequestUtil->request;
-    my $req = Apache2::Request->new($r);
+    my $r = $self->request_util;
     
-
-
-
-
     
-    my %for_json = ();
+    my %for_json = (
+      attr => $self->attrs,
+      statuses => $self->statuses,
+    );
     my $json = JSON->new;
     my $json_text = $json->encode(\%for_json);
     
