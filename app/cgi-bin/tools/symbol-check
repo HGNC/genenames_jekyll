@@ -249,8 +249,7 @@
 
   sub BUILD {
     my ( $self ) = @_;
-    my $r = Apache2::RequestUtil->request;
-    my $req = Apache2::Request->new($r);
+    my $r = $self->request_util;
     
     my @results;
     foreach my $candidate (@{$self->queries}){
