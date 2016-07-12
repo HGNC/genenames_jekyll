@@ -13,7 +13,7 @@ function specialistAdvisorsService ($location, $q, $httpParamSerializerJQLike, $
 
 
   function getAllAdvisors(params){
-    var url = '/cgi-bin/ajax/advisor/index';
+    var url = '/cgi-bin/advisor/index';
     return $http.get(url)
                 .then(getAllAdvisorsComplete)
                 .catch(getAllAdvisorsFailed);

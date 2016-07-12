@@ -11,7 +11,7 @@ function feedbackService ($location, $q, $httpParamSerializerJQLike, $http, $exc
 
 
   function submit(params){
-    var url = '/cgi-bin/ajax/feedback';
+    var url = '/cgi-bin/contact/feedback';
     
     return $http({
       url: url,

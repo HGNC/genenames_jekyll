@@ -1,11 +1,11 @@
 /*global angular:false */
 
 angular.module('hgnc.customDownloads')
-       .controller('CustomDownloadsCtrl', DownloadFileCtrl);
+       .controller('CustomDownloadsCtrl', CustomDownloadsCtrl);
 
-DownloadFileCtrl.$inject = ['$log', '$location', 'formFields', 'customDownloadsService', 'NgTableParams'];
+CustomDownloadsCtrl.$inject = ['$log', '$location', '$window', 'formFields', 'NgTableParams'];
 
-function DownloadFileCtrl($log, $location, formFields, customDownloadsService, NgTableParams){
+function CustomDownloadsCtrl($log, $location, $window, formFields, NgTableParams){
   'use strict';
   var vm = this;
   
@@ -15,18 +15,32 @@ function DownloadFileCtrl($log, $location, formFields, customDownloadsService, N
   vm.hgncAttributes = formFields.ATTRIBUTES.HGNC;
   vm.externalAttributes = formFields.ATTRIBUTES.EXTERNAL;
   vm.attrLookUp = {};
+  vm.attrTable = [];
   for (var i = 0; i < formFields.ATTRIBUTES.HGNC.length; i++) {
     vm.attrLookUp[formFields.ATTRIBUTES.HGNC[i].value] = true;
+    vm.attrTable.push(formFields.ATTRIBUTES.HGNC[i]);
   }
   for (var i = 0; i < formFields.ATTRIBUTES.EXTERNAL.length; i++) {
     vm.attrLookUp[formFields.ATTRIBUTES.EXTERNAL[i].value] = true;
-  }  
+    vm.attrTable.push({
+      name:  formFields.ATTRIBUTES.EXTERNAL[i].name,
+      value: formFields.ATTRIBUTES.EXTERNAL[i].name
+    });
+  }
   vm.output = formFields.OUTPUT;
 
-  vm.tableParams = new NgTableParams({count: 10}, {dataset: vm.orderBy, counts: [5, 10, 20, 40]}); 
+  vm.tableParams = new NgTableParams({count: 10}, {dataset: vm.attrTable, counts: [5, 10, 20, 40]}); 
 
   vm.submit = function(){
     $log.info(vm.query);
+    var patt = /^Make URL/;
+    if(patt.test(vm.query.output)){
+      var url = createURI(vm.query)
+      $log.info(url);
+    } else {
+      var url = createURI(vm.query)
+      $window.location.href = (url);
+    }
   };
 
   vm.reset = function (){
@@ -52,15 +66,72 @@ function DownloadFileCtrl($log, $location, formFields, customDownloadsService, N
       }
     };
     vm.query = parseURI(uriParams, defaultParams);
+    if(vm.query.submit === '1'){
+      vm.submit();
+    }
   };
 
   vm.reset();
 }
 
+function createURI(query){
+  var rootPath = '/cgi-bin/download/custom?';
+  var cols = [];
+  for (var key in query.attrs){
+    cols.push('col='+key);
+  }
+  rootPath = rootPath.concat(cols.join('&'));
+
+  var statuses = [];
+  for (var key in query.status){
+    statuses.push('status='+encodeURI(key));
+  }
+  if(statuses.length){
+    rootPath = rootPath.concat('&', statuses.join('&'));
+  }
+  
+  var chrs = [];
+  for (var key in query.chrs){
+    chrs.push('chr='+key);
+  }
+  if(chrs.length){
+    rootPath = rootPath.concat('&', chrs.join('&'));
+  }
+  
+  if(query.prefix){
+    rootPath = rootPath.concat('&hgnc_dbtag=on');
+  }
+
+  if(query.limit){
+    rootPath = rootPath.concat('&limit=', query.limit);
+  }
+
+  if(query.orderBy){
+    rootPath = rootPath.concat('&order_by=', query.orderBy.value);
+  }
+
+  if(query.output){
+    var patt = /JSON$/;
+    if(patt.test(query.output)){
+      rootPath = rootPath.concat('&format=json');
+    } else {
+      rootPath = rootPath.concat('&format=text');
+    }
+  }
+
+  if(query.where){
+    rootPath = rootPath.concat('&where=', encodeURI(query.where));
+  }
+
+  rootPath = rootPath.concat('&submit=submit');
+
+  return rootPath;
+}
+
 function parseURI(params, query){
   if(! jQuery.isEmptyObject(params)){
+    
     //attributes
-
     if(typeof params.col !== 'undefined'){
       if( typeof params.col === 'string' ) {
         params.col = [ params.col ];
@@ -142,6 +213,10 @@ function parseURI(params, query){
       query.prefix = '1';
     }
 
+    //submit
+    if(typeof params.hgnc_dbtag === 'string'){
+      query.submit = '1';
+    }
   }
   return query;
 }

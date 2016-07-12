@@ -11,7 +11,7 @@ function requestSymbolService ($location, $q, $httpParamSerializerJQLike, $http,
 
 
   function submit(params){
-    var url = '/cgi-bin/ajax/request-symbol';
+    var url = '/cgi-bin/contact/request-symbol';
     
     return $http({
       url: url,

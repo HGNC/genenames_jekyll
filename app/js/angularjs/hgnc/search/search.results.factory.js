@@ -13,13 +13,13 @@ function search ($location, $q, $http, $log){
 
   function createURL(){
     var ajaxURL = {
-      '/all': '/cgi-bin/ajax/search',
-      '/genes': '/cgi-bin/ajax/gene-search',
-      '/families': '/cgi-bin/ajax/family-search',
-      '/site': '/cgi-bin/ajax/site-search'
+      '/all': '/cgi-bin/search/all',
+      '/genes': '/cgi-bin/search/gene',
+      '/families': '/cgi-bin/search/family',
+      '/site': '/cgi-bin/search/site'
     };
 
-    var searchURL = ajaxURL[$location.path()] || '/cgi-bin/ajax/search';
+    var searchURL = ajaxURL[$location.path()] || '/cgi-bin/search/all';
 
     var params = [];
     var paramObjs = $location.search();
