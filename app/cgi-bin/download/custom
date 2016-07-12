@@ -1,6 +1,6 @@
 #!/usr/bin/env perl
 {
-  package Download::ByQuery;
+  package Download::Custom;
 
   use Modern::Perl '2010';
   use Moose;
@@ -11,10 +11,37 @@
   use Data::Dumper;
   use HGNC::DB::Connection;
 
+  has request_util => (
+    is => 'ro',
+    isa => 'Object',
+    lazy => 1,
+    builder => '_build_apache_request'
+  );
+
+  has _db  => (
+    isa      => 'HGNC::DB::Connection',
+    is       => 'ro',
+    lazy => 1,
+    init_arg => undef,
+    default  => sub{return HGNC::DB::Connection->new(db => 'g4public')},
+  );
+
+  sub _build_apache_request {
+    my $self = shift;
+    my $r = Apache2::RequestUtil->request;
+    return $r;
+  }
+
   sub BUILD {
     my ( $self ) = @_;
     my $r = Apache2::RequestUtil->request;
     my $req = Apache2::Request->new($r);
+    
+
+
+
+
+    
     my %for_json = ();
     my $json = JSON->new;
     my $json_text = $json->encode(\%for_json);
@@ -24,4 +51,4 @@
   }
 }
 
-Download::ByQuery->new;
+Download::Custom->new;
