@@ -3,12 +3,11 @@
 angular.module('hgnc.customDownloads')
        .controller('CustomDownloadsCtrl', CustomDownloadsCtrl);
 
-CustomDownloadsCtrl.$inject = ['$log', '$location', '$window', 'formFields', 'NgTableParams'];
+CustomDownloadsCtrl.$inject = ['$log', '$location', '$window', 'formFields', 'NgTableParams', 'modal'];
 
-function CustomDownloadsCtrl($log, $location, $window, formFields, NgTableParams){
+function CustomDownloadsCtrl($log, $location, $window, formFields, NgTableParams, modal){
   'use strict';
   var vm = this;
-  
   vm.chromosomes = formFields.CHROMOSOMES.HUMAN;
   vm.statuses = formFields.STATUSES;
   vm.orderBy = formFields.ORDER_BY;
@@ -32,15 +31,22 @@ function CustomDownloadsCtrl($log, $location, $window, formFields, NgTableParams
   vm.tableParams = new NgTableParams({count: 10}, {dataset: vm.attrTable, counts: [5, 10, 20, 40]}); 
 
   vm.submit = function(){
-    $log.info(vm.query);
-    var patt = /^Make URL/;
-    if(patt.test(vm.query.output)){
-      var url = createURI(vm.query)
-      $log.info(url);
+    if(jQuery.isEmptyObject(vm.query.attrs)){
+      modal.open({content: 'Cannot submit without any column data attributes.', title: 'Error'});
     } else {
-      var url = createURI(vm.query)
-      $window.location.href = (url);
+      var patt = /^Make URL/;
+      if(patt.test(vm.query.output)){
+        var url = createURI(vm.query);
+        modal.open({
+          title: 'URL for your query',
+          content: '<a href="http://www.genenames.org'+url+'">http://www.genenames.org'+url+'</a>'
+        });
+      } else {
+        var url = createURI(vm.query);
+        $window.location.href = (url);
+      }
     }
+    
   };
 
   vm.reset = function (){
@@ -65,12 +71,45 @@ function CustomDownloadsCtrl($log, $location, $window, formFields, NgTableParams
         'Entry Withdrawn': '1'
       }
     };
-    vm.query = parseURI(uriParams, defaultParams);
+    vm.query = parseURI(uriParams, defaultParams, vm, $log);
     if(vm.query.submit === '1'){
       vm.submit();
     }
   };
 
+  vm.hgncAttrsToggleText = 'Select all';
+  vm.toggleHGNCAttrs = function (){
+    if (vm.hgncAttrsToggleText !== 'Select all'){
+      for (var i = 0; i < formFields.ATTRIBUTES.HGNC.length; i++) {
+        if(vm.query.attrs[formFields.ATTRIBUTES.HGNC[i].value]){
+          delete vm.query.attrs[formFields.ATTRIBUTES.HGNC[i].value];
+        }
+      }
+      vm.hgncAttrsToggleText = 'Select all';
+    } else {
+      for (var i = 0; i < formFields.ATTRIBUTES.HGNC.length; i++) {
+        vm.query.attrs[formFields.ATTRIBUTES.HGNC[i].value] = '1';
+      }
+      vm.hgncAttrsToggleText = 'Deselect all';
+    }
+  }
+
+  vm.extAttrsToggleText = 'Select all';
+  vm.toggleExtAttrs = function (){
+    if (vm.extAttrsToggleText !== 'Select all'){
+      for (var i = 0; i < formFields.ATTRIBUTES.EXTERNAL.length; i++) {
+        if(vm.query.attrs[formFields.ATTRIBUTES.EXTERNAL[i].value]){
+          delete vm.query.attrs[formFields.ATTRIBUTES.EXTERNAL[i].value];
+        }
+      }
+      vm.extAttrsToggleText = 'Select all';
+    } else {
+      for (var i = 0; i < formFields.ATTRIBUTES.EXTERNAL.length; i++) {
+        vm.query.attrs[formFields.ATTRIBUTES.EXTERNAL[i].value] = '1';
+      }
+      vm.extAttrsToggleText = 'Deselect all';
+    }
+  }
   vm.reset();
 }
 
@@ -128,9 +167,8 @@ function createURI(query){
   return rootPath;
 }
 
-function parseURI(params, query){
+function parseURI(params, query, vm, $log){
   if(! jQuery.isEmptyObject(params)){
-    
     //attributes
     if(typeof params.col !== 'undefined'){
       if( typeof params.col === 'string' ) {
@@ -180,7 +218,7 @@ function parseURI(params, query){
 
     //where
     if(typeof params.where === 'string' ){
-      query.where  = decodeURI(params.where);
+      query.where  = params.where;
     }
 
     //orderBy
@@ -214,7 +252,7 @@ function parseURI(params, query){
     }
 
     //submit
-    if(typeof params.hgnc_dbtag === 'string'){
+    if(typeof params.submit === 'string'){
       query.submit = '1';
     }
   }

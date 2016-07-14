@@ -58,6 +58,10 @@ hr.divide {
     border-top: none;
 }
 
+.modal-body .content {
+  word-break: break-word;
+}
+
 @media (min-width: 768px) {
   .table td:before,
   .table th:before {

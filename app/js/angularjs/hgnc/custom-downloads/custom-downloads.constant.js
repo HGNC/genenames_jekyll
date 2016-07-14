@@ -122,6 +122,6 @@ angular.module('hgnc.customDownloads').constant('formFields', {
     {name: 'Rat genome database ID (supplied by RGD)',   value: 'md_rgd_id'}
 ],
   OUTPUT: [
-    'Text', 'JSON', 'Make URL for JSON', 'Make URL for text'
+    'Text', 'Make URL for text'
   ]
 });
