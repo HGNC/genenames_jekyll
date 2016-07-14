@@ -44,6 +44,9 @@
             </div>
           </div>
         </div>
+        <div class="row"><div class="col-xs-12">
+          <button class="btn btn-default pull-right" ng-bind="vm.hgncAttrsToggleText" ng-click="vm.toggleHGNCAttrs()"></button>
+        </div></div>
 
         <h3>Downloaded from external sources <small>(These IDs have not been manually curated by the HGNC)</small></h3>
         <div class="row">
@@ -55,6 +58,9 @@
             </div>
           </div>
         </div>
+        <div class="row"><div class="col-xs-12">
+          <button class="btn btn-default pull-right" ng-bind="vm.extAttrsToggleText" ng-click="vm.toggleExtAttrs()"></button>
+        </div></div>
         <hr/>
         <h2>Select status</h2>
         <div class="row">
@@ -167,7 +173,11 @@
     <script type="text/javascript" src="/_bower_components/bootstrap/dist/js/bootstrap.js"></script>
     <script type="text/javascript" src="/_bower_components/angular/angular.js"></script>
     <script type="text/javascript" src="/_bower_components/ng-table/dist/ng-table.js"></script>
+    <script type="text/javascript" src="/_bower_components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
     <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
+    <script type="text/javascript" src="/js/angularjs/uib/modal/modal.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/uib/modal/modal.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/uib/modal/modal.service.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.module.js"></script>

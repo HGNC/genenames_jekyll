@@ -25,6 +25,12 @@
     builder => '_build_attrs'
   );
 
+  has attr2common_name => (
+    is => 'ro',
+    isa => 'HashRef',
+    builder => '_build_attr2common_name'
+  );
+
   has statuses => (
     is => 'ro',
     isa => 'Maybe[ArrayRef]',
@@ -74,6 +80,14 @@
     builder => '_build_prefix'
   );
 
+  has sql => (
+    is => 'ro',
+    isa => 'Str',
+    lazy => 1,
+    builder => '_build_sql'
+  );
+
+
   has _db  => (
     isa      => 'HGNC::DB::Connection',
     is       => 'ro',
@@ -96,6 +110,50 @@
     return \@params;
   }
 
+  sub _build_attr2common_name {
+    my $self = shift;
+    return {
+      'gd_hgnc_id'          => 'HGNC ID',
+      'gd_app_sym'          => 'Approved symbol',
+      'gd_app_name'         => 'Approved name',
+      'gd_status'           => 'Status',
+      'gd_locus_type'       => 'Locus type',
+      'gd_locus_group'      => 'Locus group',
+      'gd_prev_sym'         => 'Previous symbols',
+      'gd_prev_name'        => 'Previous name',
+      'gd_aliases'          => 'Synonyms',
+      'gd_name_aliases'     => 'Name synonyms',
+      'gd_pub_chrom_map'    => 'Chromosome',
+      'gd_date2app_or_res'  => 'Date approved',
+      'gd_date_mod'         => 'Date modified',
+      'gd_date_sym_change'  => 'Date symbol changed',
+      'gd_date_name_change' => 'Date name changed',
+      'gd_pub_acc_ids'      => 'Accession numbers',
+      'gd_enz_ids'          => 'Enzyme IDs',
+      'gd_pub_eg_id'        => 'NCBI Gene ID',
+      'gd_pub_ensembl_id'   => 'Ensembl gene ID',
+      'gd_mgd_id'           => 'Mouse genome database ID',
+      'gd_other_ids'        => 'Specialist database links',
+      'gd_other_ids_list'   => 'Specialist database IDs',
+      'gd_pubmed_ids'       => 'Pubmed IDs',
+      'gd_pub_refseq_ids'   => 'RefSeq IDs',
+      'family.id'           => 'Gene family ID',
+      'family.name'         => 'Gene family name',
+      'gd_ccds_ids'         => 'CCDS IDs',
+      'gd_vega_ids'         => 'Vega IDs',
+      'gd_lsdb_links'       => 'Locus specific databases',
+      'md_eg_id'            => 'NCBI Gene ID(supplied by NCBI)',
+      'md_mim_id'           => 'OMIM ID(supplied by OMIM)',
+      'md_refseq_id'        => 'RefSeq(supplied by NCBI)',
+      'md_prot_id'          => 'UniProt ID(supplied by UniProt)',
+      'md_ensembl_id'       => 'Ensembl ID(supplied by Ensembl)',
+      'md_vega_id'          => 'Vega ID(supplied by Vega)',
+      'md_ucsc_id'          => 'UCSC ID(supplied by UCSC)',
+      'md_mgd_id'           => 'Mouse genome database ID(supplied by MGI)',
+      'md_rgd_id'           => 'Rat genome database ID(supplied by RGD)'
+    };
+  }
+
   sub _build_statuses {
     my $self = shift;
     my $r = $self->request_util;
@@ -105,20 +163,240 @@
     return undef;
   }
 
+  sub _build_chrs {
+    my $self = shift;
+    my $r = $self->request_util;
+    my $req = Apache2::Request->new($r);
+    my @params = $req->param('chr');
+    return \@params if scalar @params;
+    return undef;
+  }
+
+  sub _build_where {
+    my $self = shift;
+    my $r = $self->request_util;
+    my $req = Apache2::Request->new($r);
+    return $req->param('where') if $req->param('where');
+    return undef;
+  }
+
+  sub _build_order {
+    my $self = shift;
+    my $r = $self->request_util;
+    my $req = Apache2::Request->new($r);
+    return $req->param('order_by') if $req->param('order_by');
+    return undef;
+  }
+
+  sub _build_output {
+    my $self = shift;
+    my $r = $self->request_util;
+    my $req = Apache2::Request->new($r);
+    return $req->param('format') if $req->param('format');
+    return undef;
+  }
+
+  sub _build_limit {
+    my $self = shift;
+    my $r = $self->request_util;
+    my $req = Apache2::Request->new($r);
+    return $req->param('limit') if $req->param('limit');
+    return undef;
+  }
+
+  sub _build_prefix {
+    my $self = shift;
+    my $r = $self->request_util;
+    my $req = Apache2::Request->new($r);
+    if ($req->param('hgnc_dbtag') && $req->param('hgnc_dbtag') eq 'on'){
+      return 1;
+    }
+    return undef;
+  }
+
+  sub _build_sql {
+    my $self = shift;
+    my $sql = sprintf 'SELECT %s FROM pub_hgnc',  join(', ', @{$self->attrs});
+    if ($self->prefix) {
+      $sql =~ s/gd_hgnc_id/CONCAT('HGNC:', gd_hgnc_id) AS gd_hgnc_id/g;
+    }
+
+    $sql =~ s/family\.id/group_concat(family.id SEPARATOR '|') AS id/g;
+    $sql =~ s/family\.name/group_concat(family.name SEPARATOR '|') AS name/g;
+
+    $sql .= q{
+      left outer join gene_has_family on pub_hgnc.gd_hgnc_id = gene_has_family.hgnc_id
+      left outer join family_new family on gene_has_family.family_id = family.id
+    };
+
+    my $where_used = 0;
+    my $use_and = 0;
+
+    # Chromosome
+    if ($self->chrs) {
+      my @chr_sql;
+      foreach my $chr (@{$self->chrs}) {
+        given($chr){
+          when ([1..2])    { push @chr_sql, qq(REGEXP '^$chr([^0-9|\$])'); }
+          when (m/^XandY/) { push @chr_sql, "LIKE 'X%Y%'"; }
+          when (m/^mito/)  { push @chr_sql, q(= 'mitochondria'); }
+          when (m/^res/)   { push @chr_sql, q(= 'reserved'); }
+          when (m/(X|Y)/i) { push @chr_sql, "LIKE '%$1\%'"; }
+          when ([3..22])   { push @chr_sql, "LIKE '$chr\%'";}
+        }
+      }
+
+      unless ($where_used) {
+        $sql .= ' WHERE ';
+        $where_used = 1;
+      }
+      $sql .= ' (gd_pub_chrom_map ' . join(' OR gd_pub_chrom_map ', @chr_sql) . ')';
+      $use_and = 1;
+    }
+    
+    # Parse status
+    if($self->statuses){
+      my @status = @{$self->statuses};
+      my $num_statuses = scalar @status;
+      warn 'HOW MANY STATUSES? ', scalar @status;
+      if (@status && $num_statuses != 2) {
+        unless ($where_used) {
+          $sql .= ' WHERE ';
+          $where_used = 1;
+        }
+        if ($use_and) {
+          $sql .= ' AND ';
+        }
+        $sql .= q{(gd_status = '} . join(q{' OR gd_status = '}, @status);
+        if ($sql =~ /Entry Withdrawn/) {
+          $sql .= q{' OR gd_status = 'Symbol Withdrawn')};
+        }
+        else {
+          $sql .= q{')};
+        }
+        $use_and = 1;
+      }
+    }
+
+    # The WHERE clause
+    # yes this is a target for an SQL injection attack however the
+    # public webserver client is only allowed to execute SELECT statements.
+    if ($self->where && $self->where =~ /(.+)/s) {
+      my $where = $1;
+
+      # safety net if they type in WHERE at the start
+      $where =~ s/^\s*WHERE//i;
+      $where =~ s/\r|\n/ /g;
+
+      # remove HGNC: prefix
+      $where =~ s/\bHGNC:(\d+)/$1/gi;
+      unless ($where_used) {
+        $sql .= ' WHERE ';
+        $where_used = 1;
+      }
+      if ($use_and) {
+        $sql .= ' AND ';
+      }
+      $sql .= " $where ";
+      $use_and= 1;
+    }
+    # MySQL does not support ILIKE so to make old URL's backwards compatible
+    $sql =~ s{ ILIKE }{ LIKE }g;
+
+    my @group = grep {!/^family/} @{$self->attrs};
+    my $grouping_clause = sprintf ' GROUP BY %s', join( ', ', @group);
+    $sql .= $grouping_clause;
+
+    ####################################################################
+    # Adding ORDER BY                                                  #
+    ####################################################################
+    if ($self->order && $self->order =~ /([\w_]+)/) {
+      $sql .= " ORDER BY $1 ";
+    }
+
+    ####################################################################
+    # Adding LIMIT                                                     #
+    ####################################################################
+
+    if ($self->limit && $self->limit =~ /(\d+)/) {
+      $sql .= " LIMIT $1";
+    }
+    return $sql;
+  }
+
+  sub get_data {
+    my $self = shift;
+    $self->_db->dbh->do(q{set session sort_buffer_size=512*1024;});
+    my $sth = $self->_db->dbh->prepare($self->sql);
+    $sth->execute;
+    my $data;
+    if($self->output eq 'json'){
+      $self->json_data($sth);
+    }
+    else{
+      $data = $self->text_data($sth);
+    }
+    $sth->finish;
+    $self->_db->dbh->do(q{set session sort_buffer_size=256*1024;});
+  }
+
+  sub json_data {
+    my ($self, $sth) = @_;
+    my $r = $self->request_util;
+    $r->content_type('application/json; charset=UTF-8');
+    my @for_json;
+    while(my $row = $sth->fetchrow_hashref){
+      my %record;
+      foreach my $attr (@{$self->attrs}){
+        if($row->{$attr}){
+          $record{$self->attr2common_name->{$attr}} = $row->{$attr};
+        }
+      }
+      push @for_json, \%record;
+    }
+    my $json = JSON->new;
+    $r->print($json->encode(\@for_json));
+  }
+
+  sub text_data {
+    my ($self, $sth) = @_;
+    my $r = $self->request_util;
+    $r->content_type('text/plain; charset=UTF-8');
+    
+    my @header;
+    foreach my $attr (@{$self->attrs}){
+      push @header, $self->attr2common_name->{$attr};
+    }
+    my $data = join "\t", @header;
+    $data .= "\n";
+    while(my $row = $sth->fetchrow_hashref){
+      my @data_row;
+      foreach my $attr (@{$self->attrs}){
+        my $d = $row->{$attr} || '';
+        push @data_row, $d;
+      }
+      $data .= join "\t", @data_row;
+      $data .= "\n";
+    }
+    $r->print($data);
+  }
+
   sub BUILD {
     my ( $self ) = @_;
     my $r = $self->request_util;
-    
-    
     my %for_json = (
-      attr => $self->attrs,
+      attrs => $self->attrs,
       statuses => $self->statuses,
+      chrs => $self->chrs,
+      where => $self->where,
+      order => $self->order,
+      output => $self->output,
+      limit => $self->limit,
+      prefix => $self->prefix,
+      sql => $self->sql,
     );
-    my $json = JSON->new;
-    my $json_text = $json->encode(\%for_json);
-    
-    $r->content_type('application/json; charset=UTF-8');
-    $r->print($json_text);
+    warn Dumper \%for_json;
+    $self->get_data;
   }
 }
 
