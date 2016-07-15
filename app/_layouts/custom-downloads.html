@@ -24,6 +24,17 @@
     <script type="text/ng-template" id="/filters/database-name">
       <input type="text" name="{[{value}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by database name" />
     </script>
+    <script type="text/ng-template" id="myModalContent.html">
+      <div class="modal-header">
+          <h3 class="modal-title" ng-bind="title"></h3>
+      </div>
+      <div class="modal-body">
+          <div ng-bind-html="content"></div>
+      </div>
+      <div class="modal-footer">
+          <button class="btn btn-primary" type="button" ng-click="ok()">Close</button>
+      </div>
+    </script>
     <base href="/download/custom/" target="_blank">
   </head>
   <body>
@@ -31,7 +42,12 @@
       {% include bootstrap-masthead.html %}
 
       <div id="main" class="container">
-        <h1 class="title">{{ page.title }}</h1>
+        <h1 class="title">
+          {{ page.title }}
+          <a class="clickable help" title="Help" href="/help/custom-downloads/">
+            <i class="fa fa-question-circle"></i>
+          </a>
+        </h1>
 
         <h2>Select column data</h2>
         <h3>Curated by the HGNC</h3>
@@ -39,7 +55,9 @@
           <div class="col-lg-3 col-md-3 col-sm-4" ng-repeat="attr in vm.hgncAttributes">
             <div class="checkbox">
               <label>
-                <input type="checkbox" ng-model="vm.query.attrs[attr.value]" ng-true-value="'1'" ng-false-value="'0'"> {[{ attr.name }]}
+                <input type="checkbox" ng-model="vm.query.attrs[attr.value]" ng-true-value="'1'" ng-false-value="'0'">
+                {[{ attr.name }]}
+                <a href="/help/custom-downloads/#{[{ attr.value }]}" class="clickable" ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Custom downloads help'})"><i class="fa fa-question-circle"></i></a>
               </label>
             </div>
           </div>
@@ -53,7 +71,12 @@
           <div class="col-lg-3 col-md-3 col-sm-4" ng-repeat="attr in vm.externalAttributes">
             <div class="checkbox">
               <label>
-                <input type="checkbox" ng-model="vm.query.attrs[attr.value]" ng-true-value="'1'" ng-false-value="'0'"> <span>{[{ attr.name }]}<div><small>(supplied by {[{ attr.source }]})</small></div></span>
+                <input type="checkbox" ng-model="vm.query.attrs[attr.value]" ng-true-value="'1'" ng-false-value="'0'">
+                <span>
+                  {[{ attr.name }]}
+                  <a href="/help/custom-downloads/#{[{ attr.value }]}" class="clickable" ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Custom downloads help'})"><i class="fa fa-question-circle"></i></a>
+                  <div><small>(supplied by {[{ attr.source }]})</small></div>
+                </span>
               </label>
             </div>
           </div>
@@ -86,7 +109,7 @@
         <hr/>
         <h2>Advanced filtering</h2>
         <div class="row">
-          <p class="help-block col-xs-12">Please read the Pattern Matching information and the "Column reference" section below before using the advanced filter.</p>
+          <p class="help-block col-xs-12">Please read the <a href="/help/custom-downloads/#/#patternmatching">Pattern matching</a> information and the "Column reference" section below before using the advanced filter.</p>
           <div class="col-xs-12">
             <textarea name="advanced-filter" class="form-control" rows="5" ng-model="vm.query.where"></textarea>
           </div>
@@ -178,6 +201,9 @@
     <script type="text/javascript" src="/js/angularjs/uib/modal/modal.module.js"></script>
     <script type="text/javascript" src="/js/angularjs/uib/modal/modal.controller.js"></script>
     <script type="text/javascript" src="/js/angularjs/uib/modal/modal.service.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.service.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>
     <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.module.js"></script>

@@ -86,6 +86,10 @@ input[type="file"] {
   height: auto;
 }
 
+h1 .clickable.help {
+  font-size: 25px;
+}
+
 .icon.home-conceptual {
   font-family:'EBI-Conceptual';
   text-align: center;

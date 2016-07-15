@@ -11,7 +11,7 @@ published:  true
 
 <h2>Overview</h2>
 <ol>
-  <li>Select columns to display from the checkboxes at the top of the page (see <a href="/help/custom-downloads#fielddefinitions">Field Definitions</a> for more information about what the columns represent).</li>
+  <li>Select columns to display from the checkboxes at the top of the page (see <a href="/help/custom-downloads/#/#fielddefinitions">Field Definitions</a> for more information about what the columns represent).</li>
   <li>
     Select Status to be displayed:
     <ul>
@@ -40,39 +40,55 @@ published:  true
 </p>
 
 <h2><a name="fielddefinitions"></a>Curated field definitions</h2>
-<p>The SQL data type is listed in brackets after the field name.</p>
+<p>The SQL data type is listed in brackets after the field name and the columns are tab delimited.</p>
 
-<p><a name="CD"></a><strong>CD</strong> indicates the field can contain multiple values as a comma delimited list.</p>
+<div id="gd_hgnc_id" class="attribute">
+  <h3>
+    <a name="gd_hgnc_id"></a>HGNC ID <small>(int)</small>
+  </h3>
+  <div>
+    <p>A unique ID provided by the HGNC. In the HTML results page this ID links to the HGNC Symbol Report for that gene.</p>
+  </div>
+</div>
 
-<p><a name="PD"></a><strong>PD</strong> indicates the field can contain multiple values as a pipe (i.e |) delimited list.</p>
+<div id="gd_app_sym" class="attribute">
+  <h3>
+    <a name="gd_app_sym"></a>Approved Symbol <small>(varchar(255))</small>
+  </h3>
+  <div>
+    <p>The official gene symbol that has been approved by the HGNC and is publicly available. Symbols are approved based on specific <a href="/about/guidelines">HGNC nomenclature guidelines</a>. In the HTML results page this ID links to the HGNC Symbol Report for that gene.</p>
+  </div>
+</div>
 
-<p><a name="QCD"></a><strong>QCD</strong> indicates the field can contain multiple values. Each value is enclosed in double quote marks and placed in a comma delimited list.</p>
+<div id="gd_app_name" class="attribute">
+  <h3>
+    <a name="gd_app_name"></a>Approved Name <small>(text)</small>
+  </h3>
+  <div>
+    <p>The official gene name that has been approved by the HGNC and is publicly available. Names are approved based on specific <a href="/about/guidelines">HGNC nomenclature guidelines</a>.</p>
+  </div>
+</div>
 
-<p>Text output columns are tab delimited.</p>
-
-<dl>
-  <dt>HGNC ID <small>(int)</small></dt>
-  <dd>A unique ID provided by the HGNC. In the HTML results page this ID links to the HGNC Symbol Report for that gene.</dd>
-
-  <dt>Approved Symbol <small>(varchar(255))</small></dt>
-  <dd>The official gene symbol that has been approved by the HGNC and is publicly available. Symbols are approved based on specific <a href="/about/guidelines">HGNC nomenclature guidelines</a>. In the HTML results page this ID links to the HGNC Symbol Report for that gene.</dd>
-
-  <dt>Approved Name <small>(text)</small></dt>
-  <dd>The official gene name that has been approved by the HGNC and is publicly available. Names are approved based on specific <a href="/about/guidelines">HGNC nomenclature guidelines</a>.</dd>
-
-  <dt>Status <small>(varchar(50))</small></dt>
-  <dd>
-    Indicates whether the gene is classified as:
+<div id="gd_status" class="attribute">
+  <h3>
+    <a name="gd_status"></a>Status <small>(varchar(50))</small>
+  </h3>
+  <div>
+    <p>Indicates whether the gene is classified as:</p>
     <ul>
       <li><em>Approved</em> - these genes have HGNC-approved gene symbols</li>
       <li><em>Entry withdrawn</em> - these previously approved genes are no longer thought to exist</li>
       <li><em>Symbol withdrawn</em> - a previously approved record that has since been merged into a another record</li>
     </ul>
-  </dd>
+  </div>
+</div>
 
-  <dt><a name="locus_type"></a>Locus Type <small>(varchar(100))</small></dt>
-  <dd>
-    Specifies the type of locus described by the given entry:
+<div id="gd_locus_type" class="attribute">
+  <h3>
+    <a name="gd_locus_type"></a>Locus Type <small>(varchar(100))</small>
+  </h3>
+  <div>
+    <p>Specifies the type of locus described by the given entry:</p>
     <ul>
       <li><em>complex locus constituent</em> - transcriptional unit that is part of a named complex locus</li>
       <li><em>endogenous retrovirus</em> - integrated retroviral elements that are transmitted through the germline</li>
@@ -101,11 +117,15 @@ published:  true
       <li><em>unknown</em> - entries where the locus type is currently unknown</li>
       <li><em>virus integration site</em> - target sequence for the integration of viral DNA into the genome</li>
     </ul>
-  </dd>
+  </div>
+</div>
 
-  <dt>Locus Group <small>(varchar(100))</small></dt>
-  <dd>
-    Groups <a href="/help/custom-downloads#locus_type">locus types</a> together into related sets. Below is a list of groups and the locus types within the group:
+<div id="gd_locus_group" class="attribute">
+  <h3>
+    <a name="gd_locus_group"></a>Locus Group <small>(varchar(100))</small>
+  </h3>
+  <div>
+    <p>Groups <a href="/help/custom-downloads/#/#gd_locus_type">locus types</a> together into related sets. Below is a list of groups and the locus types within the group:</p>
     <ul>
       <li><em>protein-coding gene</em> - contains the "gene with protein product" locus type</li>
       <li>
@@ -148,62 +168,168 @@ published:  true
         </ul>
       </li>
     </ul>
-  </dd>
+  </div>
+</div>
 
-  <dt>Previous Symbols <small>(text)</small> <a href="/help/custom-downloads#CD" data-toggle="tooltip" title="comma delimited list">CD</a></dt>
-  <dd>Symbols previously approved by the HGNC for this gene</dd>
+<div id="gd_prev_sym" class="attribute">
+  <h3>
+    <a name="gd_prev_sym"></a>Previous Symbols <small>(text)</small>
+  </h3>
+  <div>
+    <p>Symbols previously approved by the HGNC for this gene. This field can contain multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>Previous Names <small>(text)</small> <a href="/help/custom-downloads#QCD" data-toggle="tooltip" title="quoted comma delimited list">QCD</a></dt>
-  <dd>Gene names previously approved by the HGNC for this gene</dd>
+<div id="gd_prev_name" class="attribute">
+  <h3>
+    <a name="gd_prev_name"></a>Previous Names <small>(text)</small>
+  </h3>
+  <div>
+    <p>Gene names previously approved by the HGNC for this gene. This field can contain multiple values. Each value is enclosed in double quote marks and placed in a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>Synonyms <small>(text)</small> <a href="/help/custom-downloads#CD" data-toggle="tooltip" title="comma delimited list">CD</a></dt>
-  <dd>Other symbols used to refer to this gene</dd>
+<div id="gd_aliases" class="attribute">
+  <h3>
+    <a name="gd_aliases"></a>Synonyms <small>(text)</small>
+  </h3>
+  <div>
+    <p>Other symbols used to refer to this gene. This field can contain multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>Name Synonyms <small>(text)</small> <a href="/help/custom-downloads#QCD" data-toggle="tooltip" title="quoted comma delimited list">QCD</a></dt>
-  <dd>Other names used to refer to this gene</dd>
+<div id="gd_name_aliases" class="attribute">
+  <h3>
+    <a name="gd_name_aliases"></a>Name Synonyms <small>(text)</small>
+  </h3>
+  <div>
+    <p>Other names used to refer to this gene. This field can contain multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>Chromosome <small>(varchar(255))</small></dt>
-  <dd>Indicates the location of the gene or region on the chromosome</dd>
+<div id="gd_pub_chrom_map" class="attribute">
+  <h3>
+    <a name="gd_pub_chrom_map"></a>Chromosome <small>(varchar(255))</small>
+  </h3>
+  <div>
+    <p>Indicates the location of the gene or region on the chromosome.</p>
+  </div>
+</div>
 
-  <dt>Date Approved <small>(date)</small></dt>
-  <dd> Date the gene symbol and name were approved by the HGNC</dd>
+<div id="gd_date2app_or_res" class="attribute">
+  <h3>
+    <a name="gd_date2app_or_res"></a>Date Approved <small>(date)</small>
+  </h3>
+  <div>
+    <p>Date the gene symbol and name were approved by the HGNC.</p>
+  </div>
+</div>
 
-  <dt>Date Modified <small>(date)</small></dt>
-  <dd>If applicable, the date the entry was modified by the HGNC</dd>
+<div id="gd_date_mod" class="attribute">
+  <h3>
+    <a name="gd_date_mod"></a>Date Modified <small>(date)</small>
+  </h3>
+  <div>
+    <p>If applicable, the date the entry was modified by the HGNC.</p>
+  </div>
+</div>
 
-  <dt>Date Symbol Changed <small>(date)</small></dt>
-  <dd> If applicable, the date the gene symbol was last changed by the HGNC from a previously approved symbol. Many genes receive approved symbols and names which are viewed as temporary (eg C2orf#) or are non-ideal when considered in the light of subsequent information. In the case of individual genes a change to the name (and subsequently the symbol) is only made if the original name is seriously misleading.</dd>
+<div id="gd_date_sym_change" class="attribute">
+  <h3>
+    <a name="gd_date_sym_change"></a>Date Symbol Changed <small>(date)</small>
+  </h3>
+  <div>
+    <p>If applicable, the date the gene symbol was last changed by the HGNC from a previously approved symbol. Many genes receive approved symbols and names which are viewed as temporary (eg C2orf#) or are non-ideal when considered in the light of subsequent information. In the case of individual genes a change to the name (and subsequently the symbol) is only made if the original name is seriously misleading.</p>
+  </div>
+</div>
 
-  <dt>Date Name Changed <small>(date)</small></dt>
-  <dd>If applicable, the date the gene name was last changed by the HGNC from a previously approved name</dd>
+<div id="gd_date_name_change" class="attribute">
+  <h3>
+    <a name="gd_date_name_change"></a>Date Name Changed <small>(date)</small>
+  </h3>
+  <div>
+    <p>If applicable, the date the gene name was last changed by the HGNC from a previously approved name.</p>
+  </div>
+</div>
 
-  <dt>Accession Numbers <small>(text)</small> <a href="/help/custom-downloads#CD" data-toggle="tooltip" title="comma delimited list">CD</a></dt>
-  <dd>Accession numbers for each entry selected by the HGNC</dd>
+<div id="gd_pub_acc_ids" class="attribute">
+  <h3>
+    <a name="gd_pub_acc_ids"></a>Accession Numbers <small>(text)</small>
+  </h3>
+  <div>
+    <p>Accession numbers for each entry selected by the HGNC. This field can contain multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>Enzyme ID <small>(text)</small> <a href="/help/custom-downloads#CD" data-toggle="tooltip" title="comma delimited list">CD</a></dt>
-  <dd>Enzyme entries have <a href="http://www.chem.qmul.ac.uk/iubmb/enzyme/">Enzyme Commission (EC)</a> numbers associated with them that indicate the hierarchical functional classes to which they belong</dd>
+<div id="gd_enz_ids" class="attribute">
+  <h3>
+    <a name="gd_enz_ids"></a>Enzyme ID <small>(text)</small>
+  </h3>
+  <div>
+    <p>Enzyme entries have <a href="http://www.chem.qmul.ac.uk/iubmb/enzyme/">Enzyme Commission (EC)</a> numbers associated with them that indicate the hierarchical functional classes to which they belong. This field can contain multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>NCBI Gene ID <small>(int)</small></dt>
-  <dd> <a href="http://www.ncbi.nlm.nih.gov/gene">Gene</a> at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. In the HTML results page this ID links to the NCBI Gene page for that gene.</dd>
+<div id="gd_pub_eg_id" class="attribute">
+  <h3>
+    <a name="gd_pub_eg_id"></a>NCBI Gene ID <small>(int)</small>
+  </h3>
+  <div>
+    <p><a href="http://www.ncbi.nlm.nih.gov/gene">Gene</a> at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. In the HTML results page this ID links to the NCBI Gene page for that gene.</p>
+  </div>
+</div>
 
-  <dt>CCDS ID <small>(text)</small></dt>
-  <dd><a href="https://www.ncbi.nlm.nih.gov/CCDS">The Consensus CDS (CCDS) project</a> is a collaborative effort to identify a core set of human and mouse protein coding regions that are consistently annotated and of high quality. The long term goal is to support convergence towards a standard set of gene annotations.</dd>
+<div id="gd_ccds_ids" class="attribute">
+  <h3>
+    <a name="gd_ccds_ids"></a>CCDS ID <small>(text)</small>
+  </h3>
+  <div>
+    <p><a href="https://www.ncbi.nlm.nih.gov/CCDS">The Consensus CDS (CCDS) project</a> is a collaborative effort to identify a core set of human and mouse protein coding regions that are consistently annotated and of high quality. The long term goal is to support convergence towards a standard set of gene annotations. This field can contain multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>VEGA ID <small>(text)</small></dt>
-  <dd>This contains a curated <a href="http://vega.sanger.ac.uk">VEGA</a> gene ID</dd>
+<div id="gd_vega_ids" class="attribute">
+  <h3>
+    <a name="gd_vega_ids"></a>VEGA ID <small>(text)</small>
+  </h3>
+  <div>
+    <p>This contains a curated <a href="http://vega.sanger.ac.uk">VEGA</a> gene ID.</p>
+  </div>
+</div>
 
-  <dt>Locus Specific Databases <small>(text)</small></dt>
-  <dd>This contains a list of links to databases or database entries pertinent to the gene</dd>
+<div id="gd_lsdb_links" class="attribute">
+  <h3>
+    <a name="gd_lsdb_links"></a>Locus Specific Databases <small>(text)</small>
+  </h3>
+  <div>
+    <p>This contains a list of links to databases or database entries pertinent to the gene.</p>
+  </div>
+</div>
 
-  <dt>Mouse Genome Database ID <small>(varchar(50))</small></dt>
-  <dd><a href="http://www.informatics.jax.org/">MGI</a> identifier. In the HTML results page this ID links to the MGI Report for that gene.</dd>
+<div id="gd_mgd_id" class="attribute">
+  <h3>
+    <a name="gd_mgd_id"></a>Mouse Genome Database ID <small>(varchar(50))</small>
+  </h3>
+  <div>
+    <p><a href="http://www.informatics.jax.org/">MGI</a> identifier. In the HTML results page this ID links to the MGI Report for that gene. This field can contain multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>Specialist Database Links <small>(text)</small> <a href="/help/custom-downloads#CD" data-toggle="tooltip" title="comma delimited list">CD</a></dt>
-  <dd>This column contains links to specialist databases with a particular interest in that symbol/gene (also see Specialist Database IDs).</dd>
+<div id="gd_other_ids" class="attribute">
+  <h3>
+    <a name="gd_other_ids"></a>Specialist Database Links <small>(text)</small>
+  </h3>
+  <div>
+    <p>This column contains links to specialist databases with a particular interest in that symbol/gene (also see Specialist Database IDs). This field contains multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>Specialist Database IDs <small>(text)</small> <a href="/help/custom-downloads#CD" data-toggle="tooltip" title="comma delimited list">CD</a></dt>
-  <dd>
-    The Specialist Database Links column contains HTML links to the database in question. This column contains the database ID only. It is a comma delimited list with each position dedicated to a particular database:
+<div id="gd_other_ids_list" class="attribute">
+  <h3>
+    <a name="gd_other_ids_list"></a>Specialist Database IDs <small>(text)</small>
+  </h3>
+  <div>
+    <p>The Specialist Database Links column contains HTML links to the database in question. This column contains the database ID only. It is a comma delimited list with each position dedicated to a particular database:</p>
     <ol>
       <li><a href="http://microrna.sanger.ac.uk/">miRBase</a> the microRNA database</li>
       <li><a href="http://genome.weizmann.ac.il/horde/pages/about_us">HORDE ID</a> Human Olfactory Receptor Data Exploratorium</li>
@@ -224,60 +350,144 @@ published:  true
       <li><a href="http://lncrnadb.com/">lncRNAdb</a> a database providing comprehensive annotations of eukaryotic long non-coding RNAs (lncRNAs).</li>
       <li><a href="http://www.bioparadigms.org/slc/intro.htm">BioParadigms SLC tables</a> provides the latest up-to-date information on the SLC families and their members.</li>
     </ol>
-    Most of these IDs have undergone manual curation, however a few are mapped from regularly updated files kindly provided by the specialist database. When we add new databases these will be appended to the end of this list.
-  </dd>
+    <p>Most of these IDs have undergone manual curation, however a few are mapped from regularly updated files kindly provided by the specialist database. When we add new databases these will be appended to the end of this list. This field contains multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>Ensembl Gene ID <small>varchar(50)</small></dt>
-  <dd>This column contains a manually curated Ensembl Gene ID</dd>
+<div id="gd_pub_ensembl_id" class="attribute">
+  <h3>
+    <a name="gd_pub_ensembl_id"></a>Ensembl Gene ID <small>varchar(50)</small>
+  </h3>
+  <div>
+    <p>This column contains a manually curated Ensembl Gene ID.</p>
+  </div>
+</div>
 
-  <dt>Pubmed IDs <small>(text)</small> <a href="/help/custom-downloads#CD" data-toggle="tooltip" title="comma delimited list">CD</a></dt>
-  <dd>Identifier that links to published articles relevant to the entry in the NCBI's <a href="http://www.ncbi.nlm.nih.gov/pubmed">PubMed database</a>.</dd>
+<div id="gd_pubmed_ids" class="attribute">
+  <h3>
+    <a name="gd_pubmed_ids"></a>Pubmed IDs <small>(text)</small>
+  </h3>
+  <div>
+    <p>Identifier that links to published articles relevant to the entry in the NCBI's <a href="http://www.ncbi.nlm.nih.gov/pubmed">PubMed database</a>. This field may contains multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>RefSeq IDs <small>(varchar(50))</small> <a href="/help/custom-downloads#CD" data-toggle="tooltip" title="comma delimited list">CD</a></dt>
-  <dd>The Reference Sequence (RefSeq) identifier for that entry, provided by the NCBI. As we do not aim to curate all variants of a gene only one selected RefSeq is displayed per gene report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses. In the HTML results page this ID links to the RefSeq page for that entry.</dd>
+<div id="gd_pub_refseq_ids" class="attribute">
+  <h3>
+    <a name="gd_pub_refseq_ids"></a>RefSeq IDs <small>(varchar(50))</small>
+  </h3>
+  <div>
+    <p>The Reference Sequence (RefSeq) identifier for that entry, provided by the NCBI. As we do not aim to curate all variants of a gene only one selected RefSeq is displayed per gene report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses. In the HTML results page this ID links to the RefSeq page for that entry. This field may contains multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>Gene Family ID <small>(int)</small> <a href="/help/custom-downloads#PD" data-toggle="tooltip" title="pipe delimited list">PD</a></dt>
-  <dd>ID used to designate a gene family or group the gene has been assigned to. Each gene family has an associated family ID and family name. If a particular gene is a member of more than one gene family, the IDs and the names will be shown in the same order delimited by a pipe.</dd>
+<div id="family.id" class="attribute">
+  <h3>
+    <a name="family.id"></a>Gene Family ID <small>(int)</small>
+  </h3>
+  <div>
+    <p>ID used to designate a gene family or group the gene has been assigned to. Each gene family has an associated family ID and family name. If a particular gene is a member of more than one gene family, the IDs and the names will be shown in the same order. This field can contain multiple values as a pipe (i.e |) delimited list.</p>
+  </div>
+</div>
 
-  <dt>Gene Family Name <small>(text)</small> <a href="/help/custom-downloads#PD" data-toggle="tooltip" title="pipe delimited list">PD</a></dt>
-  <dd>Name given to a gene family or group the gene has been assigned to. Each gene family has an associated family ID and family name. If a particular gene is a member of more than one gene family, the IDs and the names will be shown in the same order delimited by a pipe.</dd>
-</dl>
+<div id="family.name" class="attribute">
+  <h3>
+    <a name="family.name"></a>Gene Family Name <small>(text)</small>
+  </h3>
+  <div>
+    <p>Name given to a gene family or group the gene has been assigned to. Each gene family has an associated family ID and family name. If a particular gene is a member of more than one gene family, the IDs and the names will be shown in the same order. This field can contain multiple values as a pipe (i.e |) delimited list.</p>
+  </div>
+</div>
 
 <h2>Mapped field definitions</h2>
 <p>Please note that <strong>mapped data</strong> are derived from external sources and as such are not subject to our strict checking and curation procedures. They should therefore be treated with some caution.</p>
-<dl>
-  <dt>Mouse Genome Database ID <small>(varchar(50))</small></dt>
-  <dd><a href="http://www.informatics.jax.org/">MGI</a> identifier. In the HTML results page this ID links to the MGI Report for that gene.</dd>
 
-  <dt>Rat Genome Database ID <small>(varchar(50))</small></dt>
-  <dd><a href="http://rgd.mcw.edu/">RGD</a> identifier. In the HTML results page this ID links to the RGD Report for that gene.</dd>
+<div id="md_mgd_id" class="attribute">
+  <h3>
+    <a name="md_mgd_id"></a>Mouse Genome Database ID <small>(varchar(50))</small>
+  </h3>
+  <div>
+    <p><a href="http://www.informatics.jax.org/">MGI</a> identifier. In the HTML results page this ID links to the MGI Report for that gene. This field may contains multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>NCBI Gene ID <small>(int)</small></dt>
-  <dd><a href="https://www.ncbi.nlm.nih.gov/gene">Gene</a> at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. In the HTML results page this ID links to the Entrez Gene page for that gene. Entrez Gene has replaced LocusLink.</dd>
+<div id="md_rgd_id" class="attribute">
+  <h3>
+    <a name="md_rgd_id"></a>Rat Genome Database ID <small>(varchar(50))</small>
+  </h3>
+  <div>
+    <p><a href="http://rgd.mcw.edu/">RGD</a> identifier. In the HTML results page this ID links to the RGD Report for that gene. This field may contains multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>OMIM ID <small>(varchar(50))</small></dt>
-  <dd>Identifier provided by <a href="http://www.omim.org/">Online Mendelian Inheritance in Man</a> (OMIM). This database is described as a catalog of human genes and genetic disorders containing textual information and links to additional related resources. In the HTML results page this ID links to the OMIM page for that entry.</dd>
+<div id="md_eg_id" class="attribute">
+  <h3>
+    <a name="md_eg_id"></a>NCBI Gene ID <small>(int)</small>
+  </h3>
+  <div>
+    <p><a href="https://www.ncbi.nlm.nih.gov/gene">Gene</a> at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. In the HTML results page this ID links to the Entrez Gene page for that gene. Entrez Gene has replaced LocusLink.</p>
+  </div>
+</div>
 
-  <dt>RefSeq <small>(varchar(50))</small></dt>
-  <dd>The Reference Sequence (<a href="https://www.ncbi.nlm.nih.gov/refseq/">RefSeq</a>) identifier for that entry, provided by the NCBI. As we do not aim to curate all variants of a gene only one mapped RefSeq is displayed per gene report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses. In the HTML results page this ID links to the RefSeq page for that entry.</dd>
+<div id="md_mim_id" class="attribute">
+  <h3>
+    <a name="md_mim_id"></a>
+  </h3>
+  <div>
+    <p>Identifier provided by <a href="http://www.omim.org/">Online Mendelian Inheritance in Man</a> (OMIM). This database is described as a catalog of human genes and genetic disorders containing textual information and links to additional related resources. In the HTML results page this ID links to the OMIM page for that entry. This field may contains multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>UniProt ID <small>(varchar(50))</small></dt>
-  <dd>The UniProt identifier, provided by the <a href="http://www.ebi.ac.uk/">EBI</a>. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases. In the HTML results page this ID links to the <a href="http://www.ebi.uniprot.org/index.shtml">UniProt</a> page for that entry.</dd>
+<div id="md_refseq_id" class="attribute">
+  <h3>
+    <a name="md_refseq_id"></a>RefSeq <small>(varchar(50))</small>
+  </h3>
+  <div>
+    <p>The Reference Sequence (<a href="https://www.ncbi.nlm.nih.gov/refseq/">RefSeq</a>) identifier for that entry, provided by the NCBI. As we do not aim to curate all variants of a gene only one mapped RefSeq is displayed per gene report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses. In the HTML results page this ID links to the RefSeq page for that entry. This field may contains multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>Ensembl Gene ID <small>(varchar(50))</small></dt>
-  <dd>The Ensembl ID is derived from the current build of the <a href="http://www.ensembl.org/">Ensembl</a> database and provided by the Ensembl team.</dd>
+<div id="md_prot_id" class="attribute">
+  <h3>
+    <a name="md_prot_id"></a>UniProt ID <small>(varchar(50))</small>
+  </h3>
+  <div>
+    <p>The UniProt identifier, provided by the <a href="http://www.ebi.ac.uk/">EBI</a>. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases. In the HTML results page this ID links to the <a href="http://www.ebi.uniprot.org/index.shtml">UniProt</a> page for that entry. This field may contains multiple values as a comma delimited list.</p>
+  </div>
+</div>
 
-  <dt>Vega gene ID <small>(varchar(50))</small></dt>
-  <dd>The Vega gene ID is derived from the current build of the <a href="http://vega.sanger.ac.uk/">Vega</a> database and provided by the Vega team.</dd>
+<div id="md_ensembl_id" class="attribute">
+  <h3>
+    <a name="md_ensembl_id"></a>Ensembl Gene ID <small>(varchar(50))</small>
+  </h3>
+  <div>
+    <p>The Ensembl ID is derived from the current build of the <a href="http://www.ensembl.org/">Ensembl</a> database and provided by the Ensembl team.</p>
+  </div>
+</div>
 
-  <dt>UCSC <small>(varchar(50))</small></dt>
-  <dd>The UCSC ID is derived from the current build of the <a href="http://genome.cse.ucsc.edu/">UCSC</a> database</dd>
-</dl>
+<div id="md_vega_id" class="attribute">
+  <h3>
+    <a name="md_vega_id"></a>Vega gene ID <small>(varchar(50))</small>
+  </h3>
+  <div>
+    <p>The Vega gene ID is derived from the current build of the <a href="http://vega.sanger.ac.uk/">Vega</a> database and provided by the Vega team.</p>
+  </div>
+</div>
+
+<div id="md_ucsc_id" class="attribute">
+  <h3>
+    <a name="md_ucsc_id"></a>UCSC <small>(varchar(50))</small>
+  </h3>
+  <div>
+    <p>The UCSC ID is derived from the current build of the <a href="http://genome.cse.ucsc.edu/">UCSC</a> database</p>
+  </div>
+</div>
+
 
 <h2><a name="patternmatching"></a>Pattern matching</h2>
 <p>SQL syntax can be used within the <strong>WHERE</strong> box to limit the data returned to a particular set. The main operators are <strong>=, LIKE, SIMILAR TO and ~</strong>. Negative versions of each of these operators can also be obtained (see below).</p>
 
-<p>The general syntax of an SQL pattern matching command is <tt>column_name OPERATOR 'pattern'</tt>. This specifies that you wish to select entries within column <tt>column_name</tt> that contain or match in some way the specified <tt>pattern</tt>. See <a href="/help/custom-downloads#fielddefinitions">Field Definitions</a> for a description of the content of each column.</p>
+<p>The general syntax of an SQL pattern matching command is <tt>column_name OPERATOR 'pattern'</tt>. This specifies that you wish to select entries within column <tt>column_name</tt> that contain or match in some way the specified <tt>pattern</tt>. See <a href="/help/custom-downloads/#/#fielddefinitions">Field Definitions</a> for a description of the content of each column.</p>
 
 <p>For more information on patten matching see the <a href="http://dev.mysql.com/doc/refman/5.1/en/string-comparison-functions.html">MySQL reference pages</a></p>
 
