@@ -3,9 +3,9 @@
 angular.module('hgnc.customDownloads')
        .controller('CustomDownloadsCtrl', CustomDownloadsCtrl);
 
-CustomDownloadsCtrl.$inject = ['$log', '$location', '$window', 'formFields', 'NgTableParams', 'modal'];
+CustomDownloadsCtrl.$inject = ['$log', '$location', '$window', 'formFields', 'NgTableParams', 'modal', 'helpModal'];
 
-function CustomDownloadsCtrl($log, $location, $window, formFields, NgTableParams, modal){
+function CustomDownloadsCtrl($log, $location, $window, formFields, NgTableParams, modal, helpModal){
   'use strict';
   var vm = this;
   vm.chromosomes = formFields.CHROMOSOMES.HUMAN;
@@ -23,12 +23,13 @@ function CustomDownloadsCtrl($log, $location, $window, formFields, NgTableParams
     vm.attrLookUp[formFields.ATTRIBUTES.EXTERNAL[i].value] = true;
     vm.attrTable.push({
       name:  formFields.ATTRIBUTES.EXTERNAL[i].name,
-      value: formFields.ATTRIBUTES.EXTERNAL[i].name
+      value: formFields.ATTRIBUTES.EXTERNAL[i].value
     });
   }
   vm.output = formFields.OUTPUT;
 
   vm.tableParams = new NgTableParams({count: 10}, {dataset: vm.attrTable, counts: [5, 10, 20, 40]}); 
+  vm.openHelp = helpModal.open;
 
   vm.submit = function(){
     if(jQuery.isEmptyObject(vm.query.attrs)){
