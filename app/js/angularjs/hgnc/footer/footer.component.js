@@ -25,7 +25,7 @@ angular.module('hgnc.footer').component('hgncFooter', {
             '<h3 ng-click="vm.dataListIsCollapsed = !vm.dataListIsCollapsed">Gene data</h3>',
             '<ul id="data-list" ng-hide="vm.dataListIsCollapsed">',
               '<li><a href="/tools/search/#/genes" target="_self">Gene symbol reports</a></li>',
-              '<li><a href="http://www.genenames.org/cgi-bin/genefamilies/" target="_self">Gene family reports !</a></li>',
+              '<li><a href="/genefamily" target="_self">Gene family reports</a></li>',
             '</ul>',
             '<h3 ng-click="vm.toolsListIsCollapsed = !vm.toolsListIsCollapsed">Tools</h3>',
             '<ul id="tools-list" ng-hide="vm.toolsListIsCollapsed">',
