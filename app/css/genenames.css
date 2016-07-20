@@ -82,6 +82,14 @@
   font-style:normal
 }
 
+dl.group-spaced dt {
+  margin-top: 10px;
+}
+
+dl.group-spaced dt:first-child {
+  margin-top: 0;
+}
+
 input[type="file"] {
   height: auto;
 }
