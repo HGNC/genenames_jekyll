@@ -23,15 +23,16 @@
     <!-- endbuild -->
   </head>
   <body>
+    {% include ie-warning.html %}
     <div class="symbol-checker">
       {% include bootstrap-masthead.html %}
-      <div id="main" class="container" ng-cloak>
+      <div id="main" class="container page" ng-cloak>
         <h1 class="title">Multi-symbol checker</h1>
         <p>
           Multi-symbol checker replaces the list search tool but contains the same functionality as the old application. We have added a sortable results table and increased the speed of the search for large symbol lists. Duplicated symbols submitted to this tool will be removed in the final result.
         </p>
         <p>
-          See <a href="">Multi-symbol checker help --Broken link--</a> for information about the tool.
+          See <a href="/help/multi-symbol-checker">Multi-symbol checker help</a> for information about the tool.
         </p>
         <form name="symbolCheckerForm" class="form row" novalidate>
           <div class="col-md-9">

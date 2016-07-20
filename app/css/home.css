@@ -1,3 +1,11 @@
+div#cookie-bar {
+  height: auto;
+  position: absolute;
+  z-index: 9999;
+  bottom: 1%;
+  width: 100%;
+}
+
 /* JUMBOTRON */
 .jumbotron {
   background-color: #003366;
@@ -5,16 +13,28 @@
   padding-top: 0;
   margin-bottom: 0;
   padding-bottom: 0;
-  overflow: auto;
 }
 
 .jumbotron .navbar {
   margin-bottom: 0;
   min-height: 0;
+  border-bottom: 1px solid #194775;
+}
+
+.jumbotron .navbar .container {
+  border-bottom: 1px solid #001a33;
 }
 
 .jumbotron .navbar-toggle {
   margin: 0;
+}
+
+.jumbotron .navbar-fixed-top {
+  position: absolute;
+}
+
+.jumbotron .navbar-collapse.in {
+  overflow-y: visible;
 }
 
 .jumbotron h1 {
@@ -379,7 +399,8 @@ html, body, div.page {
 
 .larger-screens {
   position: absolute;
-  top: 40%;
+  top: 50%;
+  -ms-transform: translateY(-50%); /* IE 9 */
   transform: translateY(-50%);
 }
 
@@ -408,7 +429,8 @@ html, body, div.page {
 
   .home .larger-screens {
     position: absolute;
-    top: 40%;
+    top: 50%;
+    -ms-transform: translateY(-50%); /* IE 9 */
     transform: translateY(-100%);
   }
 }
