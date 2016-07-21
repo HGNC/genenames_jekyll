@@ -9,7 +9,7 @@ published:  true
 ---
 
 <p>
-Each gene with an approved HGNC symbol has its own Symbol Report that contains our manually curated data and links to many other external biomedical resources.  The HGNC "core data" is displayed at the top of the page in a separate box and presents the approved nomenclature, the unique HGNC ID number, synonyms, previous nomenclature, locus type, chromosomal location, gene families and a HCOP orthology prediction link. The table below the HGNC "core data" provides links to external resources such as homologs in other species (i.e mouse and rat), nucleotide sequences, gene resources, protein resources, clinical resources, publications and other database links.
+Each gene with an approved HGNC symbol has its own Symbol Report that contains our manually curated data and links to many other external biomedical resources.  The HGNC "core data" is displayed at the top of the page in a separate box and presents the approved nomenclature, the unique HGNC ID number, synonyms, previous nomenclature, locus type, chromosomal location, gene families and a HCOP orthology prediction link. The table below the HGNC "core data" provides links to external resources such as homologs in other species (i.e mouse and rat), nucleotide resources, gene resources, protein resources, clinical resources, publications and other database links.
 </p>
 
 <h2>Symbols</h2>
@@ -33,14 +33,14 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
 <h2>Core Data fields</h2>
 <div id="app_sym">
   <h3>
-    <a name="app_sym"></a>Approved Symbol
+    <a name="app_sym"></a>Approved symbol
   </h3>
   <p>
     The official gene symbol approved by the HGNC, which is a short abbreviated form of the gene name. Symbols are approved in accordance with the Guidelines for Human Gene Nomenclature (please refer to our <a href="/about/guidelines">guidelines</a> page).
   </p>
 </div>
 <div id="app_name">
-  <h3><a name="app_name"></a>Approved Name</h3>
+  <h3><a name="app_name"></a>Approved name</h3>
   <p>
     The full gene name approved by the HGNC; corresponds to the approved symbol above.
   </p>
@@ -55,7 +55,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
 </div>
 <div id="prev_syms">
   <h3>
-    <a name="prev_syms"></a>Previous Gene Symbol &amp; Names
+    <a name="prev_syms"></a>Previous gene symbols
   </h3>
   <p>
     This field displays any symbols that were previously HGNC-approved nomenclature. Many genes will have no data in this field as the approved name has never changed. In some instances, only previous gene names will appear as gene names are sometimes updated without a change to the approved gene symbol.
@@ -63,7 +63,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
 </div>
 <div id="prev_names">
   <h3>
-    <a name="prev_names"></a>Previous Names
+    <a name="prev_names"></a>Previous names
   </h3>
   <p>
     This field displays any names that were previously HGNC-approved nomenclature. Many genes will have no data in this field as the approved symbol has never been changed.
@@ -115,7 +115,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
   </ul>
 </div>
 <div id="chr">
-  <h3><a name="chr"></a>Chromosomal Location</h3>
+  <h3><a name="chr"></a>Chromosomal location</h3>
   <p>
     Indicates the cytogenetic location of the gene or region on the chromosome.
   </p>
@@ -132,9 +132,9 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     A link to orthology search results for the gene in question from the HGNC Comparison of Orthology Predictions tool (<a href="/cgi-bin/hcop">HCOP</a>).
   </p>
 </div>
-<h2>All other Symbol Report Data fields</h2>
+<h2>All other symbol report data fields</h2>
 <div id="spec_db">
-  <h3><a name="spec_db"></a>Specialist Database</h3>
+  <h3><a name="spec_db"></a>Specialist database</h3>
   <p>
     This section only appears on Symbol Reports if the gene in question is listed in an external database which is specific to certain classes of genes. A full list is provided here:
   </p>
@@ -167,7 +167,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
   </ol>
 </div>
 <div id="sequences">
-  <h3><a name="sequences"></a>Nucleotide Sequences</h3>
+  <h3><a name="sequences"></a>Nucleotide resources</h3>
   <p>
     A list of links to nucleotide sequences associated with the gene. Links are to the following nucleotide resources:
   </p>
@@ -179,7 +179,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
   </ol>
 </div>
 <div id="gene">
-  <h3><a name="gene"></a>Gene Resources</h3>
+  <h3><a name="gene"></a>Gene resources</h3>
   <p>
     Provides links to external pages dedicated to information on the gene and to genome browsers. Links are to the following pages:
   </p>
@@ -191,7 +191,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
   </ol>
 </div>
 <div id="protein">
-  <h3><a name="protein"></a>Protein Resources</h3>
+  <h3><a name="protein"></a>Protein resources</h3>
   <p>
     Information on proteins encoded by the gene in question. There are two possible links per Symbol Report:
   </p>
@@ -201,7 +201,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
   </ol>
 </div>
 <div id="clinical">
-  <h3><a name="clinical"></a>Clinical Resources</h3>
+  <h3><a name="clinical"></a>Clinical resources</h3>
   <p>
     Provides links to associated phenotypes, diseases and mutations associated with the gene. If the gene has no links to related clinical resources this section is not shown. Possible links are as follows:
   </p>
@@ -223,7 +223,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
   </p>
 </div>
 <div id="other_db">
-  <h3><a name="other_db"></a>Other Database Links</h3>
+  <h3><a name="other_db"></a>Other database links</h3>
   <p>
     Links to other external resources that provide useful information on the gene. The links are only present for databases that have entries specific to the gene in question. Here is a list of these resources:
   </p>
