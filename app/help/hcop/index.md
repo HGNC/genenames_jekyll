@@ -19,7 +19,9 @@ published:  true
 
 <h2>Search results</h2>
 <p>The latest version of HCOP has changed the way in which the results are displayed to make it more user friendly. Each query term that has an ortholog assignment in one or more of the ortholog species selected will have a results panel like this:</p>
-<img src="/img/hcop-result-946x622.png" class="img-responsive center-block" alt="Responsive image">
+<figure>
+  <img src="/img/hcop-result-946x622.png" class="img-responsive center-block" alt="Example HCOP result">
+</figure>
 <p>At the top of the results panel in the blue section you will see data relating to the query term you supplied. Below this you will see a section for each ortholog that has been returned. For the both the query and orthologs you should see:</p>
 <dl class="group-spaced">
   <dt>Gene symbol</dt>

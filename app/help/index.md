@@ -1,5 +1,5 @@
 ---
-layout:     default
+layout:     default-no-toc
 title:      Help index
 date:       2016-06-14
 mod_date:   Tuesday, June 14, 2016
@@ -15,7 +15,7 @@ published:  true
 <p>Since there are many different browsers and versions of browser being used across the world, here are some helpful tips to which browsers to use and how to enable javascript on your browser to make sure your user experience of our site is a good one.</p>
 <h2><a href="/help/custom-downloads" target="_self">Custom downloads help</a></h2>
 <p>The <a href="/download/custom">HGNC Custom Database Download script</a> serves as a front end for a <a href="http://www.mysql.com/">MySQL</a> database and provides a web-based interface which allows users to select columns of data for output, execute limited SQL queries, and save searches for future reference.</p>
-<h2><a href="/help/gene-families" target="_self">Gene families help</a></h2>
+<h2><a href="/help/genefamily" target="_self">Gene family help</a></h2>
 <p>Help and information related to the new gene families reports.</p>
 <h2><a href="/help/request-symbol">Gene symbol request help</a></h2>
 <p>Information to help fill out the gene symbol request form.</p>
@@ -31,7 +31,7 @@ published:  true
 <p>Our search options allow users to search all of our active gene symbol reports, gene family reports and static web pages quickly and with ease. The search server utilises Apache Solr which offers a powerful full-text search, hit highlighting and faceted searching. Faceted searching allows you to search for a particular keyword and then filter the results by record/page type, locus group and locus type.</p>
 <p>The search form can be found within the mast head of each page. Enter a search term within the search input box and click on the spy glass icon; the default option searches the whole site including gene symbol reports and gene families. Users can also click on the drop down to the left of the input box and search only specific areas of the site (i.e symbols, gene families or static web pages).</p>
 <h2><a href="/help/statistics-and-downloads" target="_self">Statistics &amp; downloads help</a></h2>
-<p>Details about the download files&nbsp;<a href="http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/"></a>contained within the <a href="http://www.genenames.org/cgi-bin/statistics">statistics &amp; downloads</a> page and fields contain within.</p>
+<p>Details about the download files&nbsp;<a href="http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/"></a>contained within the <a href="/download/statistics-and-files">statistics &amp; downloads</a> page and fields contain within.</p>
 <h2><a href="/help/symbol-report" target="_self">Symbol report help</a></h2>
 <p>Each gene with an approved HGNC symbol has its own Symbol Report that contains our manually curated data and links to many other external biomedical resources. The HGNC "core data" is displayed at the top of the page in a separate box and presents the approved nomenclature, the unique HGNC ID number, synonyms, previous nomenclature, locus type, chromosomal location, gene families and a HCOP orthology prediction link. The table below the HGNC "core data" provides links to external resources such as homologs in other species (i.e mouse and rat), nucleotide sequences, gene resources, protein resources, clinical resources, publications and other database links.</p>
 <h2><a href="/useful/links/">Useful links</a></h2>

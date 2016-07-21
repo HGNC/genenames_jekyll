@@ -47,7 +47,7 @@
               <tr ng-repeat="row in $data | orderBy : familyName" vstore="outerOdd=$odd" ng-class="{stripe: $odd}">
                 
                 <td title="'Family'" data-th="Family" filter="{ familyName: '/filters/family' }">
-                  <a ng-href="/data/gene-family/set/{[{row.familyID}]}">{[{ row.familyName }]}</a>
+                  <a ng-href="/data/genefamily/set/{[{row.familyID}]}">{[{ row.familyName }]}</a>
                 </td>
                 <!-- filter="{ advisors: 'text'}" sortable="'advisors'" -->
                 <td title="'Root symbol'" data-th="Root symbol" filter="{ rootSymbol: '/filters/root-symbol'}" ng-bind="row.rootSymbol"></td>
