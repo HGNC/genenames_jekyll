@@ -21,19 +21,19 @@ published:  true
 <h2 id="Fields_within_the_tsv_and_JSON_files">Fields within the tsv and JSON files</h2>
 <dl class="group-spaced">
   <dt>hgnc_id</dt>
-  <dd><a href="/help/symbol-report/#/#hgnc_id" target="_blank">HGNC ID</a>. A unique ID created by the HGNC for every approved symbol.</dd>
+  <dd><a href="/help/symbol-report#hgnc_id" target="_blank">HGNC ID</a>. A unique ID created by the HGNC for every approved symbol.</dd>
 
   <dt>symbol</dt>
-  <dd>The HGNC approved gene symbol. Equates to the "<a href="/help/symbol-report/#/#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report.</dd>
+  <dd>The HGNC approved gene symbol. Equates to the "<a href="/help/symbol-report#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report.</dd>
 
   <dt>name</dt>
-  <dd>HGNC approved name for the gene. Equates to the "<a href="/help/symbol-report/#/#app_name" target="_blank">Approved name</a>" field within the gene symbol report.</dd>
+  <dd>HGNC approved name for the gene. Equates to the "<a href="/help/symbol-report#app_name" target="_blank">Approved name</a>" field within the gene symbol report.</dd>
 
   <dt>locus_group</dt>
   <dd>A group name for a set of related locus types as defined by the HGNC (e.g. non-coding RNA).</dd>
 
   <dt>locus_type</dt>
-  <dd>The <a href="/help/symbol-report/#/#locus_type" target="_blank">locus type</a> as set by the HGNC.</dd>
+  <dd>The <a href="/help/symbol-report#locus_type" target="_blank">locus type</a> as set by the HGNC.</dd>
 
   <dt>status</dt>
   <dd>Status of the symbol report, which can be either "Approved" or "Entry Withdrawn".</dd>
@@ -45,19 +45,19 @@ published:  true
   <dd>Same as "location" but single digit chromosomes are prefixed with a 0 enabling them to be sorted in correct numerical order (e.g. 02q34).</dd>
 
   <dt>alias_symbol</dt>
-  <dd>Other symbols used to refer to this gene as seen in the "<a href="/help/symbol-report/#/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report.</dd>
+  <dd>Other symbols used to refer to this gene as seen in the "<a href="/help/symbol-report#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report.</dd>
 
   <dt>alias_name</dt>
-  <dd>Other names used to refer to this gene as seen in the "<a href="/help/symbol-report/#/#alias_names" target="_blank">Alias names</a>" field in the gene symbol report.</dd>
+  <dd>Other names used to refer to this gene as seen in the "<a href="/help/symbol-report#alias_names" target="_blank">Alias names</a>" field in the gene symbol report.</dd>
 
   <dt>prev_symbol</dt>
-  <dd>Gene symbols previously approved by the HGNC for this gene. Equates to the "<a href="/help/symbol-report/#/#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report.</dd>
+  <dd>Gene symbols previously approved by the HGNC for this gene. Equates to the "<a href="/help/symbol-report#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report.</dd>
 
   <dt>prev_name</dt>
-  <dd>Gene names previously approved by the HGNC for this gene. Equates to the "<a href="/help/symbol-report/#/#prev_names" target="_blank">Previous names</a>" field within the gene symbol report.</dd>
+  <dd>Gene names previously approved by the HGNC for this gene. Equates to the "<a href="/help/symbol-report#prev_names" target="_blank">Previous names</a>" field within the gene symbol report.</dd>
 
   <dt>gene_family</dt>
-  <dd>The <a href="/help/genefamily/#/#family_name_root" target="_blank">gene family name</a> as set by the HGNC and seen at the top of the gene family reports.</dd>
+  <dd>The <a href="/help/genefamily#family_name_root" target="_blank">gene family name</a> as set by the HGNC and seen at the top of the gene family reports.</dd>
   
   <dt>gene_family_id</dt>
   <dd>ID used to designate a gene family or group the gene has been assigned to.</dd>
@@ -66,46 +66,46 @@ published:  true
   <dd>The date the entry was first approved.</dd>
 
   <dt>date_symbol_changed</dt>
-  <dd>The date the <a href="/help/symbol-report/#/#app_sym" target="_blank">approved symbol</a> was last changed.</dd>
+  <dd>The date the <a href="/help/symbol-report#app_sym" target="_blank">approved symbol</a> was last changed.</dd>
 
   <dt>date_name_changed</dt>
-  <dd>The date the <a href="/help/symbol-report/#/#app_name" target="_blank">approved name</a> was last changed.</dd>
+  <dd>The date the <a href="/help/symbol-report#app_name" target="_blank">approved name</a> was last changed.</dd>
 
   <dt>date_modified</dt>
   <dd>Date the entry was last modified.</dd>
 
   <dt>entrez_id</dt>
-  <dd><a href="http://www.ncbi.nlm.nih.gov/gene">NCBI gene</a> ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="http://www.ncbi.nlm.nih.gov/gene">NCBI gene</a> ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
 
   <dt>ensembl_gene_id</dt>
-  <dd><a href="http://www.ensembl.org/">Ensembl</a> gene ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="http://www.ensembl.org/">Ensembl</a> gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
 
   <dt>vega_id</dt>
-  <dd><a href="http://vega.sanger.ac.uk/">Vega</a> gene ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="http://vega.sanger.ac.uk/">Vega</a> gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
 
   <dt>ucsc_id</dt>
-  <dd><a href="http://genome.cse.ucsc.edu/">UCSC</a> gene ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="http://genome.cse.ucsc.edu/">UCSC</a> gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
 
   <dt>ena</dt>
-  <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="http://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="http://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>) accession number(s). Found within the "<a href="/help/symbol-report/#/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="http://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="http://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>) accession number(s). Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
 
   <dt>refseq_accession</dt>
-  <dd><a href="http://www.ncbi.nlm.nih.gov/refseq">RefSeq</a> nucleotide accession(s). Found within the "<a href="/help/symbol-report/#/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="http://www.ncbi.nlm.nih.gov/refseq">RefSeq</a> nucleotide accession(s). Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
 
   <dt>ccds_id</dt>
-  <dd><a href="http://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. Found within the "<a href="/help/symbol-report/#/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="http://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
 
   <dt>uniprot_ids</dt>
-  <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="/help/symbol-report/#/#protein" target="_blank">Protein resource</a>" section of the gene symbol report.</dd>
+  <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="/help/symbol-report#protein" target="_blank">Protein resource</a>" section of the gene symbol report.</dd>
 
   <dt>pubmed_id</dt>
   <dd><a href="http://www.ncbi.nlm.nih.gov/pubmed">Pubmed</a> and <a href="http://europepmc.org/">Europe Pubmed Central</a> PMID(s).</dd>
 
   <dt>mgd_id</dt>
-  <dd><a href="http://www.informatics.jax.org/">Mouse genome informatics</a> database ID. Found within the "<a href="/help/symbol-report/#/#homologs" target="_blank">Homologs</a>" section of the gene symbol report.</dd>
+  <dd><a href="http://www.informatics.jax.org/">Mouse genome informatics</a> database ID. Found within the "<a href="/help/symbol-report#homologs" target="_blank">Homologs</a>" section of the gene symbol report.</dd>
 
   <dt>rgd_id</dt>
-  <dd><a href="http://rgd.mcw.edu/">Rat genome database</a> gene ID. Found within the "<a href="/help/symbol-report/#/#homologs" target="_blank">Homologs</a>" section of the gene symbol report.</dd>
+  <dd><a href="http://rgd.mcw.edu/">Rat genome database</a> gene ID. Found within the "<a href="/help/symbol-report#homologs" target="_blank">Homologs</a>" section of the gene symbol report.</dd>
 
   <dt>lsdb</dt>
   <dd>The name of the <a href="http://www.hgvs.org/dblist/glsdb.html">Locus Specific Mutation Database</a> and URL for the gene separated by a | character, e.g. Mutations of the ATP-binding Cassette Transporter Retina|http://www.retina-international.org/files/sci-news/abcrmut.htm</dd>

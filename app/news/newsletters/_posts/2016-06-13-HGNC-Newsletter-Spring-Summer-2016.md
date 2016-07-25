@@ -19,7 +19,7 @@ categories: newsletters
   As many of you already know, the remit of the HGNC has expanded to naming the orthologs of human genes across vertebrates.  We are currently transferring human gene names to their chimp orthologs. Initially, data from our <a href="/tools/hcop/">HCOP tool</a> is used to find the consensus from resources providing ortholog predictions. Then we also look at mapping tracks for both species from Ensembl and NCBI and check for overlap in their gene model predictions for the chimp genes; in addition it is helpful to look for conserved flanking genes to help ensure we transfer names to the true orthologs.
 </p>
 <p>
-  We are also keen to avoid the use of human phenotypes in gene nomenclature wherever possible as they may not be relevant across non-human species. In many cases, the symbol associated with a gene has become so well established in the literature it would not be helpful to change it. So in these situations we retain the symbol, but add a more descriptive, functional name where possible.  For example, we have updated the name of <a href="/data/gene-symbol-report/#/hgnc_id/HGNC:9884">RB1</a> from "retinoblastoma 1" to "RB transcriptional corepressor 1".
+  We are also keen to avoid the use of human phenotypes in gene nomenclature wherever possible as they may not be relevant across non-human species. In many cases, the symbol associated with a gene has become so well established in the literature it would not be helpful to change it. So in these situations we retain the symbol, but add a more descriptive, functional name where possible.  For example, we have updated the name of <a href="/data/gene-symbol-report/#!/hgnc_id/HGNC:9884">RB1</a> from "retinoblastoma 1" to "RB transcriptional corepressor 1".
 </p>
 <h2>HGNC is tweeting...</h2>
 <p>
@@ -34,7 +34,7 @@ categories: newsletters
 </p>
 <h2>Gene Symbols in the News</h2>
 <p>
-  There has been some <a href="http://www.musculardystrophyuk.org/news/news/new-results-towards-gene-therapy-from-a-dog-model-of-duchenne-muscular-dystrophy/">promising research into gene therapy for Duchenne Muscular Dystrophy</a>, caused by mutation of <a href="/data/gene-symbol-report/#/hgnc_id/HGNC:2928">DMD</a>, coding for the protein dystrophin. This is a particularly large gene (2.5mb, containing 79 exons) which causes a problem in its delivery using a gene therapy vector.
+  There has been some <a href="http://www.musculardystrophyuk.org/news/news/new-results-towards-gene-therapy-from-a-dog-model-of-duchenne-muscular-dystrophy/">promising research into gene therapy for Duchenne Muscular Dystrophy</a>, caused by mutation of <a href="/data/gene-symbol-report/#!/hgnc_id/HGNC:2928">DMD</a>, coding for the protein dystrophin. This is a particularly large gene (2.5mb, containing 79 exons) which causes a problem in its delivery using a gene therapy vector.
 </p>
 <p>
   Researchers at the University of Missouri have developed a "microgene" version of the DMD gene and used an adeno-associated virus to deliver it into the muscles of their dog model. The dogs began to show disease symptoms at 2-3 months old, when they were injected and they then showed normal development at 6-7 months old when the study ended.

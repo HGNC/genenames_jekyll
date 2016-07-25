@@ -1,6 +1,6 @@
 /*global angular:false */
 
-angular.module('hgnc.genefamiliesIndex', [
+angular.module('hgnc.genefamilyIndex', [
 	'hgnc.searchBar', 'hgnc.footer', 'variableStore',
 	'ngTable', 'angularSpinner'
 ]);

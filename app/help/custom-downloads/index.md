@@ -11,7 +11,7 @@ published:  true
 
 <h2>Overview</h2>
 <ol>
-  <li>Select columns to display from the checkboxes at the top of the page (see <a href="/help/custom-downloads/#/#fielddefinitions">Field Definitions</a> for more information about what the columns represent).</li>
+  <li>Select columns to display from the checkboxes at the top of the page (see <a href="/help/custom-downloads#fielddefinitions">Field Definitions</a> for more information about what the columns represent).</li>
   <li>
     Select Status to be displayed:
     <ul>
@@ -125,7 +125,7 @@ published:  true
     <a name="gd_locus_group"></a>Locus Group <small>(varchar(100))</small>
   </h3>
   <div>
-    <p>Groups <a href="/help/custom-downloads/#/#gd_locus_type">locus types</a> together into related sets. Below is a list of groups and the locus types within the group:</p>
+    <p>Groups <a href="/help/custom-downloads#gd_locus_type">locus types</a> together into related sets. Below is a list of groups and the locus types within the group:</p>
     <ul>
       <li><em>protein-coding gene</em> - contains the "gene with protein product" locus type</li>
       <li>
@@ -487,7 +487,7 @@ published:  true
 <h2><a name="patternmatching"></a>Pattern matching</h2>
 <p>SQL syntax can be used within the <strong>WHERE</strong> box to limit the data returned to a particular set. The main operators are <strong>=, LIKE, SIMILAR TO and ~</strong>. Negative versions of each of these operators can also be obtained (see below).</p>
 
-<p>The general syntax of an SQL pattern matching command is <tt>column_name OPERATOR 'pattern'</tt>. This specifies that you wish to select entries within column <tt>column_name</tt> that contain or match in some way the specified <tt>pattern</tt>. See <a href="/help/custom-downloads/#/#fielddefinitions">Field Definitions</a> for a description of the content of each column.</p>
+<p>The general syntax of an SQL pattern matching command is <tt>column_name OPERATOR 'pattern'</tt>. This specifies that you wish to select entries within column <tt>column_name</tt> that contain or match in some way the specified <tt>pattern</tt>. See <a href="/help/custom-downloads#fielddefinitions">Field Definitions</a> for a description of the content of each column.</p>
 
 <p>For more information on patten matching see the <a href="http://dev.mysql.com/doc/refman/5.1/en/string-comparison-functions.html">MySQL reference pages</a></p>
 

@@ -86,7 +86,7 @@
   has url => (
     isa     => 'Str',
     is      => 'rw',
-    default => '/tools/search/#/all'
+    default => '/tools/search/#!/all'
   );
 
   sub _facet_set {

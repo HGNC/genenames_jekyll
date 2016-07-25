@@ -1,7 +1,8 @@
 angular.module('hgnc.symbolReport').config(config);
 
-config.$inject = ['$interpolateProvider'];
+config.$inject = ['$interpolateProvider', '$locationProvider'];
 
-function config($interpolateProvider){
+function config($interpolateProvider, $locationProvider){
   $interpolateProvider.startSymbol('{[{').endSymbol('}]}');
+  $locationProvider.hashPrefix('!');
 }

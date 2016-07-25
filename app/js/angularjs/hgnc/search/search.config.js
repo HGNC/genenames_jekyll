@@ -31,8 +31,8 @@ function config($interpolateProvider, $locationProvider, $routeProvider){
       templateUrl: '/partial/search/families.html',
       controller: 'SearchCtrl',
       controllerAs: 'vm'
-    })
-    ;
+    });
+    $locationProvider.hashPrefix('!');
 }
 
 

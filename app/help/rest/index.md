@@ -373,7 +373,7 @@ published:  true
   </tbody>
  </table>
  <p>If a phrase (ie multiple words) is used as within a search term, the term will have to be double quoted and URL encoded. For example the term "Entry withdrawn" would become %22Entry%20withdrawn%22 and so an alternative to the last example within the table above would be <a href="http://rest.genenames.org/search/symbol:ZNF*+AND+status:%22Entry%20withdrawn%22">http://rest.genenames.org/search/symbol:ZNF*+AND+status:%22Entry%20withdrawn%22</a></p>
- <p>See the <a href="/help/search/#/#Advanced_search">Advanced search</a> topic in the search help page for more information about searching.</p>
+ <p>See the <a href="/help/search#Advanced_search">Advanced search</a> topic in the search help page for more information about searching.</p>
  <p>Below are examples of a JSON and an XML response for the query&nbsp;<a href="http://rest.genenames.org/search/name:%22MAP%20kinase%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22">http://rest.genenames.org/search/name:%22MAP%20kinase%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22</a>:</p>
  <pre style="background: rgba(238,238,238,0.92); color: #000;"><strong>JSON output</strong>
 
@@ -454,32 +454,32 @@ published:  true
 <p>Below is a definition list containing the fields that can be used to <strong>fetch</strong> and <strong>search</strong> records found on our server with example URLs for each field.</p>
 <dl class="group-spaced">
  <dt id="alias_name"><strong>alias_name</strong></dt>
- <dd><span>Other names used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report/#/#alias_names" target="_blank">Alias names</a>" field in the gene symbol report.</dd>
+ <dd><span>Other names used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report#alias_names" target="_blank">Alias names</a>" field in the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22">http://rest.genenames.org/search/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="alias_symbol"><strong>alias_symbol</strong></dt>
- <dd><span>Other symbols used to refer to this gene</span>as seen in the "<a href="/help/symbol-report/#/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report.</dd>
+ <dd><span>Other symbols used to refer to this gene</span>as seen in the "<a href="/help/symbol-report#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/alias_symbol/BRAF1">http://rest.genenames.org/search/alias_symbol/BRAF1</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="ccds_id"><strong>ccds_id</strong></dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a>&nbsp;ID. This field may be found within the "<a href="/help/symbol-report/#/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="http://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a>&nbsp;ID. This field may be found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/ccds_id/CCDS5863">http://rest.genenames.org/search/ccds_id/CCDS5863</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="ena"><strong>ena</strong></dt>
- <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="http://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="http://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report/#/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="http://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="http://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/ena/M95712">http://rest.genenames.org/search/ena/M95712</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="ensembl_gene_id"><strong>ensembl_gene_id</strong></dt>
- <dd><a href="http://www.ensembl.org/">Ensembl</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="http://www.ensembl.org/">Ensembl</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/ensembl_gene_id/ENSG00000157764">http://rest.genenames.org/search/ensembl_gene_id/ENSG00000157764</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="entrez_id"><strong>entrez_id</strong></dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/gene">Entrez gene</a>&nbsp;ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="http://www.ncbi.nlm.nih.gov/gene">Entrez gene</a>&nbsp;ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/entrez_id/673">http://rest.genenames.org/search/entrez_id/673</a></dd>
  <dd></dd>
  <dd></dd>
@@ -499,32 +499,32 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt id="mgd_id"><strong>mgd_id</strong></dt>
- <dd><a href="http://www.informatics.jax.org/">Mouse genome informatics</a>&nbsp;database ID. Found within the "<a href="/help/symbol-report/#/#homologs" target="_blank">Homologs</a>" section of the gene symbol report.</dd>
+ <dd><a href="http://www.informatics.jax.org/">Mouse genome informatics</a>&nbsp;database ID. Found within the "<a href="/help/symbol-report#homologs" target="_blank">Homologs</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/mgd_id/%22MGI:88190%22">http://rest.genenames.org/search/mgd_id/%22MGI:88190%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="name"><strong>name</strong></dt>
- <dd>HGNC approved name for the gene. Equates to the "<a href="/help/symbol-report/#/#app_name" target="_blank">Approved name</a>" field within the gene symbol report.</dd>
+ <dd>HGNC approved name for the gene. Equates to the "<a href="/help/symbol-report#app_name" target="_blank">Approved name</a>" field within the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/name/%22zinc%20finger%20protein%20536%22">http://rest.genenames.org/search/name/%22zinc%20finger%20protein%20536%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="prev_name"><strong>prev_name</strong></dt>
- <dd><span>Gene names previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report/#/#prev_names" target="_blank">Previous names</a>" field within the gene symbol report.</dd>
+ <dd><span>Gene names previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report#prev_names" target="_blank">Previous names</a>" field within the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/prev_name/%22solute%20carrier%20family%205%20(choline%20transporter),%20member%207%22">http://rest.genenames.org/search/prev_name/%22solute%20carrier%20family%205%20(choline%20transporter),%20member%207%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="prev_symbol"><strong>prev_symbol</strong></dt>
- <dd><span>Symbols previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report/#/#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report.</dd>
+ <dd><span>Symbols previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/prev_symbol/RN5S49">http://rest.genenames.org/search/prev_symbol/RN5S49</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="refseq_accession"><strong>refseq_accession</strong></dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/refseq">RefSeq</a>&nbsp;nucleotide accession. This field may be found within the "<a href="/help/symbol-report/#/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="http://www.ncbi.nlm.nih.gov/refseq">RefSeq</a>&nbsp;nucleotide accession. This field may be found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/refseq_accession/NM_033360">http://rest.genenames.org/search/refseq_accession/NM_033360</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="rgd_id"><strong>rgd_id</strong></dt>
- <dd><a href="http://rgd.mcw.edu/">Rat genome database</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report/#/#homologs" target="_blank">Homologs</a>" section of the gene symbol report.</dd>
+ <dd><a href="http://rgd.mcw.edu/">Rat genome database</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report#homologs" target="_blank">Homologs</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/rgd_id/%22RGD:2981%22">http://rest.genenames.org/search/rgd_id/%22RGD:2981%22</a></dd>
  <dd></dd>
  <dd></dd>
@@ -534,22 +534,22 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt id="symbol"><strong>symbol</strong></dt>
- <dd>The HGNC approved gene symbol. Equates to the "<a href="/help/symbol-report/#/#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report.</dd>
+ <dd>The HGNC approved gene symbol. Equates to the "<a href="/help/symbol-report#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/symbol/KLF4">http://rest.genenames.org/search/symbol/KLF4</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="ucsc_id"><strong>ucsc_id</strong></dt>
- <dd><a href="http://genome.cse.ucsc.edu/">UCSC</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="http://genome.cse.ucsc.edu/">UCSC</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/ucsc_id/%22uc001rgp%22">http://rest.genenames.org/search/ucsc_id/%22uc001rgp%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="uniprot_ids"><strong>uniprot_ids</strong></dt>
- <dd><a href="http://www.uniprot.org/">UniProt</a>&nbsp;protein accession. Found within the "<a href="/help/symbol-report/#/#protein" target="_blank">Protein resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="http://www.uniprot.org/">UniProt</a>&nbsp;protein accession. Found within the "<a href="/help/symbol-report#protein" target="_blank">Protein resources</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/uniprot_ids/P00568">http://rest.genenames.org/search/uniprot_ids/P00568</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="vega_id"><strong>vega_id</strong></dt>
- <dd><a href="http://vega.sanger.ac.uk/">Vega</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="http://vega.sanger.ac.uk/">Vega</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/vega_id/OTTHUMG00000020722">http://rest.genenames.org/search/vega_id/OTTHUMG00000020722</a></dd>
  <dd></dd>
  <dd></dd>
@@ -560,11 +560,11 @@ published:  true
 
 <dl class="group-spaced">
  <dt><strong>alias_name (string array)</strong></dt>
- <dd>See <a href="#/#alias_name">alias_name</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#alias_name">alias_name</a> within the searchable fields for the definition</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>alias_symbol<strong>&nbsp;(string array)</strong></strong></dt>
- <dd>See <a href="#/#alias_symbol">alias_symbol</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#alias_symbol">alias_symbol</a> within the searchable fields for the definition</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>bioparadigms_slc (string)</strong></dt>
@@ -573,7 +573,7 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt><strong>ccds_id&nbsp;<strong>&nbsp;(string array)</strong></strong></dt>
- <dd>See <a href="#/#ccds_id">ccds_id</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#ccds_id">ccds_id</a> within the searchable fields for the definition</dd>
  <dd>http://www.ncbi.nlm.nih.gov/CCDS/CcdsBrowse.cgi?REQUEST=CCDS&amp;DATA=&lt;CCDS ID&gt;</dd>
  <dd></dd>
  <dd></dd>
@@ -596,25 +596,25 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt><strong>date_name_changed (date)</strong></dt>
- <dd>The date the gene <a href="#/#name">name</a> was last changed.</dd>
+ <dd>The date the gene <a href="#name">name</a> was last changed.</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>date_symbol_changed (date)</strong></dt>
- <dd>The date the gene <a href="#/#symbol">symbol</a> was last changed.</dd>
+ <dd>The date the gene <a href="#symbol">symbol</a> was last changed.</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>ena (string array)</strong></dt>
- <dd>See <a href="#/#ena">ena</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#ena">ena</a> within the searchable fields for the definition</dd>
  <dd>http://www.ebi.ac.uk/ena/data/view/&lt;ENA ACCESSION&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>ensembl_gene_id (string)</strong></dt>
- <dd>See <a href="#/#ensembl_gene_id">ensembl_gene_id</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#ensembl_gene_id">ensembl_gene_id</a> within the searchable fields for the definition</dd>
  <dd>http://www.ensembl.org/Homo_sapiens/Gene/Summary?g=&lt;ENSEMBL GENE ID&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>entrez_id (string)</strong></dt>
- <dd>See <a href="#/#entrez_id">entrez_id</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#entrez_id">entrez_id</a> within the searchable fields for the definition</dd>
  <dd>http://www.ncbi.nlm.nih.gov/gene/&lt;ID&gt;</dd>
  <dd></dd>
  <dd></dd>
@@ -634,8 +634,8 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt><strong>hgnc_id (string)</strong></dt>
- <dd>See <a href="#/#hgnc_id">hgnc_id</a> within the searchable fields for the definition</dd>
- <dd>/data/gene-symbol-report/#/hgnc_id/&lt;HGNC ID&gt;</dd>
+ <dd>See <a href="#hgnc_id">hgnc_id</a> within the searchable fields for the definition</dd>
+ <dd>/data/gene-symbol-report/#!/hgnc_id/&lt;HGNC ID&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>homeodb (int)</strong></dt>
@@ -678,11 +678,11 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt><strong>locus_group (string)</strong></dt>
- <dd>See <a href="#/#locus_group">locus_group</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#locus_group">locus_group</a> within the searchable fields for the definition</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>locus_type (string)</strong></dt>
- <dd>See <a href="#/#locus_type">locus_type</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#locus_type">locus_type</a> within the searchable fields for the definition</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>lsdb (string array)</strong></dt>
@@ -701,7 +701,7 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt><strong>mgd_id (string array)</strong></dt>
- <dd>See <a href="#/#mgd_id">mgd_id</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#mgd_id">mgd_id</a> within the searchable fields for the definition</dd>
  <dd>http://www.informatics.jax.org/marker/&lt;MGD ID&gt;</dd>
  <dd></dd>
  <dd></dd>
@@ -711,7 +711,7 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt><strong>name (string)</strong></dt>
- <dd>See <a href="#/#name">name</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#name">name</a> within the searchable fields for the definition</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>omim_id (int array)</strong></dt>
@@ -725,11 +725,11 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt><strong>prev_name (string array)</strong></dt>
- <dd>See <a href="#/#prev_name">prev_name</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#prev_name">prev_name</a> within the searchable fields for the definition</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>prev_symbol (string array)</strong></dt>
- <dd>See <a href="#/#prev_symbol">prev_symbol</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#prev_symbol">prev_symbol</a> within the searchable fields for the definition</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>pseudogene.org (string)</strong></dt>
@@ -743,12 +743,12 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt><strong>refseq_accession (string array)</strong></dt>
- <dd>See <a href="#/#refseq_accession">refseq_accession</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#refseq_accession">refseq_accession</a> within the searchable fields for the definition</dd>
  <dd>http://www.ncbi.nlm.nih.gov/nuccore/&lt;REFSEQ ACCESSION&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>rgd_id (string array)</strong></dt>
- <dd>See <a href="#/#rgd_id">rgd_id</a> within the searchable fields for the definition. To use the ID to link to RGD remove "RGD:" from the ID</dd>
+ <dd>See <a href="#rgd_id">rgd_id</a> within the searchable fields for the definition. To use the ID to link to RGD remove "RGD:" from the ID</dd>
  <dd>http://rgd.mcw.edu/rgdweb/report/gene/main.html?id=&lt;RGD ID&gt;</dd>
  <dd></dd>
  <dd></dd>
@@ -758,19 +758,19 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt><strong>status (string)</strong></dt>
- <dd>See <a href="#/#status">status</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#status">status</a> within the searchable fields for the definition</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>symbol (string)</strong></dt>
- <dd>See <a href="#/#symbol">symbol</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#symbol">symbol</a> within the searchable fields for the definition</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>ucsc_id (string)</strong></dt>
- <dd>See <a href="#/#ucsc_id">ucsc_id</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#ucsc_id">ucsc_id</a> within the searchable fields for the definition</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>uniprot_ids (string array)</strong></dt>
- <dd>See <a href="#/#uniprot_ids">uniprot_ids</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#uniprot_ids">uniprot_ids</a> within the searchable fields for the definition</dd>
  <dd>http://www.uniprot.org/uniprot/&lt;UNIPROT ID&gt;</dd>
  <dd></dd>
  <dd></dd>
@@ -779,7 +779,7 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt><strong>vega_id (string)</strong></dt>
- <dd>See <a href="#/#vega_id">vega_id</a> within the searchable fields for the definition</dd>
+ <dd>See <a href="#vega_id">vega_id</a> within the searchable fields for the definition</dd>
  <dd>http://vega.sanger.ac.uk/Homo_sapiens/Gene/Sequence?db=core;g=&lt;VEGA GENE ID&gt;</dd>
 </dl>
 

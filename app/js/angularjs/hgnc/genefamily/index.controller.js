@@ -1,10 +1,10 @@
 /*global angular:false */
-angular.module('hgnc.genefamiliesIndex')
-       .controller('GenefamiliesIndexCtrl', GenefamiliesIndexCtrl);
+angular.module('hgnc.genefamilyIndex')
+       .controller('GenefamilyIndexCtrl', GenefamilyIndexCtrl);
 
-GenefamiliesIndexCtrl.$inject = ['$scope', '$log', '$exceptionHandler', 'genefamiliesIndexService', 'NgTableParams', 'usSpinnerService'];
+GenefamilyIndexCtrl.$inject = ['$scope', '$log', '$exceptionHandler', 'genefamilyIndexService', 'NgTableParams', 'usSpinnerService'];
 
-function GenefamiliesIndexCtrl($scope, $log, $exceptionHandler, genefamiliesIndexService, NgTableParams, usSpinnerService){
+function GenefamilyIndexCtrl($scope, $log, $exceptionHandler, genefamilyIndexService, NgTableParams, usSpinnerService){
   var vm = this;
   vm.spin = false;
   
@@ -13,7 +13,7 @@ function GenefamiliesIndexCtrl($scope, $log, $exceptionHandler, genefamiliesInde
     vm.message = undefined;
     vm.data = undefined;
     vm.spin = true;
-    genefamiliesIndexService.getAllFamilies()
+    genefamilyIndexService.getAllFamilies()
       .then(function(response){
         vm.data = response.data;
         vm.spin = false;

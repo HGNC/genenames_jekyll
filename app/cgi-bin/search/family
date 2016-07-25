@@ -78,7 +78,7 @@
   has url => (
     isa     => 'Str',
     is      => 'rw',
-    default => '/tools/search/#/family'
+    default => '/tools/search/#!/family'
   );
 
   with 'HGNC::Servable';

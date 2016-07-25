@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js"  ng-app="hgnc.genefamilySet" ng-controller="GenefamilySetCtrl as vm">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title ng-bind="vm.headTitle"></title>
+
+    <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
+    <!-- build:css(app) /css/family-genenames.css -->
+    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/bootstrap/dist/css/bootstrap.css">
+    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/font-awesome/css/font-awesome.css">
+    <link type="text/css" rel="stylesheet" media="all" href="/css/jquery.cookiebar.css">
+    <link type="text/css" rel="stylesheet" media="all" href="/css/genenames.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/css/firefox.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/css/github-syntax-hl.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/css/toc.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/css/symbol-report.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/css/hcop.css" />
+    <!-- endbuild -->
+    
+    
+  </head>
+  <body>
+    {% include ie-warning.html %}
+    <div class="symbol-report">
+      {% include bootstrap-masthead.html %}
+      <div id="main" class="container page" ng-cloak>
+        <div id="spinner-container" ng-show="vm.spin">
+          <span us-spinner="{radius:30, width:8, length: 16, color:'#FFF'}"></span>
+        </div>
+      </div>
+      
+      <hgnc-footer></hgnc-footer>
+      
+    </div>
+    <!-- build:js(app) /js/family-genenames.js -->
+    <script type="text/javascript" src="/_bower_components/jquery/dist/jquery.js"></script>
+    <script type="text/javascript" src="/_bower_components/bootstrap/dist/js/bootstrap.js"></script>
+    <script type="text/javascript" src="/_bower_components/spin.js/spin.js"></script>
+    <script type="text/javascript" src="/_bower_components/superfish/dist/js/superfish.js"></script>
+    <script type="text/javascript" src="/_bower_components/angular/angular.js"></script>
+    <script type="text/javascript" src="/_bower_components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
+    <script type="text/javascript" src="/_bower_components/angular-spinner/angular-spinner.js"></script>
+    <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.component.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/pubmedalizer/pubmedalizer.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/pubmedalizer/pubmedalizer.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/pubmedalizer/pubmedalizer.component.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/pubmedalizer/pubmedalizer.factory.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.service.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.a-recog-self.controller.js"></script><!--?-->
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.a-recog-self.component.js"></script><!--?-->
+    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.a-external-to-tab.directive.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.controller.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.component.js"></script>
+
+    <script type="text/javascript" src="/js/angularjs/hgnc/genefamily/genefamily.module.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/genefamily/genefamily.config.js"></script>
+    <script type="text/javascript" src="/js/angularjs/hgnc/genefamily/genefamily.controller.js"></script>
+    <script type="text/javascript" src="/js/main.js"></script>
+    <!-- endbuild -->
+  </body>
+</html>

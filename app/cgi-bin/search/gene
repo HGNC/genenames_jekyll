@@ -86,7 +86,7 @@
   has url => (
     isa     => 'Str',
     is      => 'rw',
-    default => '/tools/search/#/genes'
+    default => '/tools/search/#!/genes'
   );
 
   has filters => (

@@ -1,12 +1,12 @@
 /*global angular:false */
 
 angular
-  .module('hgnc.genefamiliesIndex')
-  .factory('genefamiliesIndexService', genefamiliesIndexService);
+  .module('hgnc.genefamilyIndex')
+  .factory('genefamilyIndexService', genefamilyIndexService);
 
-genefamiliesIndexService.$inject = ['$location', '$q', '$httpParamSerializerJQLike', '$http', '$exceptionHandler', '$log'];
+genefamilyIndexService.$inject = ['$location', '$q', '$httpParamSerializerJQLike', '$http', '$exceptionHandler', '$log'];
 
-function genefamiliesIndexService ($location, $q, $httpParamSerializerJQLike, $http, $exceptionHandler, $log){
+function genefamilyIndexService ($location, $q, $httpParamSerializerJQLike, $http, $exceptionHandler, $log){
   return {
     getAllFamilies: getAllFamilies
   };
