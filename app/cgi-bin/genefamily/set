@@ -1,0 +1,258 @@
+#!/usr/bin/env perl
+{
+  package GeneFamily::Set;
+
+  use Modern::Perl '2010';
+  use Moose;
+  use Apache2::RequestUtil;
+  use Apache2::Request;
+  use utf8;
+  use open qw(:std :utf8);
+  use Encoding::FixLatin qw(fix_latin);
+  use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
+  use JSON qw( decode_json encode_json );
+  use Sort::Naturally;
+  use bytes;
+  use HGNC::DB::Connection;
+
+  has request_util => (
+    is => 'ro',
+    isa => 'Object',
+    default => sub{return Apache2::RequestUtil->request},
+  );
+
+  has db_connection => (
+    isa      => 'HGNC::DB::Connection',
+    is       => 'ro',
+    lazy => 1,
+    init_arg => undef,
+    default  => sub{return HGNC::DB::Connection->new(db => 'g4public')},
+  );
+
+  has set => (
+    isa => 'HashRef',
+    is  => 'ro',
+    lazy => 1,
+    init_arg => undef,
+    builder => '_build_set'
+  );
+
+  has id => (
+    is => 'ro',
+    isa => 'Int',
+    builder => '_build_id'
+  );
+
+  has sub_families => (
+    isa => 'Maybe[ArrayRef]',
+    is  => 'ro',
+    lazy => 1,
+    init_arg => undef,
+    builder => '_build_sub_families'
+  );
+
+  has super_families => (
+    isa => 'Maybe[ArrayRef]',
+    is  => 'ro',
+    lazy => 1,
+    init_arg => undef,
+    builder => '_build_super_families'
+  );
+
+  has genes_within_family => (
+    isa => 'Maybe[ArrayRef]',
+    is  => 'ro',
+    lazy => 1,
+    init_arg => undef,
+    builder => '_build_genes_within_family'
+  );
+
+  sub _build_id {
+    my $self = shift;
+    my $r = $self->request_util;
+    my $req = Apache2::Request->new($r);
+    return $req->param('id');
+  }
+
+  sub _build_set {
+    my $self = shift;
+    my $sth = $self->db_connection->dbh->prepare(q{
+      SELECT  f.id,
+              f.abbreviation,
+              f.name,
+              f.external_note,
+              f.pubmed_ids,
+              f.desc_comment,
+              f.desc_label,
+              f.desc_source,
+              f.desc_go,
+              f.typical_gene,
+              h.md_prot_id
+      FROM family_new f
+      LEFT OUTER JOIN pub_hgnc h ON (f.typical_gene = h.gd_app_sym)
+      WHERE f.id = ?
+    });
+    $sth->execute($self->id);
+    
+    my $genefam = {};
+    if (my $row = $sth->fetchrow_hashref){
+      $genefam->{familyID} = $row->{id};
+      $genefam->{rootSymbol} = $row->{abbreviation} if $row->{abbreviation};
+      $genefam->{familyName} = fix_latin($row->{name});
+      $genefam->{comments} = $row->{external_note} if $row->{external_note};
+      $genefam->{pubmedIDs} = $row->{pubmed_ids} if $row->{pubmed_ids};
+      if($row->{desc_comment}){
+        $genefam->{description} = {
+          body => $row->{desc_comment}
+        };
+        $genefam->{description}->{label} = $row->{desc_label} if $row->{desc_label};
+        $genefam->{description}->{source} = $row->{desc_source} if $row->{desc_source};
+        $genefam->{description}->{go} = $row->{desc_go} if $row->{desc_go};
+      }
+      $genefam->{typicalGene} = $row->{typical_gene} if $row->{typical_gene};
+      $genefam->{typicalUniProt} = $row->{typicalUniProt} if $row->{md_prot_id};
+      $genefam->{subFamilies} = $self->sub_families if $self->sub_families;
+      $genefam->{superFamilies} = $self->super_families if $self->super_families;
+      $genefam->{genes} = $self->genes_within_family if $self->genes_within_family;
+    }
+    $sth->finish;
+
+    return $genefam;
+  }
+
+  sub _build_sub_families {
+    my $self = shift;
+    my $sth = $self->db_connection->dbh->prepare(q{
+      select f.id,
+             f.name,
+             f.abbreviation
+      FROM family_new f, hierarchy h
+      where h.parent_fam_id = ?
+      and h.child_fam_id = f.id
+    });
+    $sth->execute($self->id);
+    my @subs;
+    while (my $row = $sth->fetchrow_hashref){
+      my $sub = {
+        familyName => fix_latin($row->{name}),
+        familyID   => $row->{id}
+      };
+      push @subs, $sub;
+    }
+    $sth->finish;
+    if(scalar @subs){
+      my @subs = sort { ncmp($a->{familyName}, $b->{familyName})} @subs;
+      return \@subs;
+    }
+    return undef;
+  }
+
+  sub _build_super_families {
+    my $self = shift;
+    my $sth = $self->db_connection->dbh->prepare(q{
+      select f.id,
+             f.name,
+             f.abbreviation
+      FROM family_new f, hierarchy h
+      where h.child_fam_id = ?
+      and h.parent_fam_id = f.id
+    });
+    $sth->execute($self->id);
+    my @supers;
+    while (my $row = $sth->fetchrow_hashref){
+      my $super = {
+        familyName => fix_latin($row->{name}),
+        familyID   => $row->{id}
+      };
+      push @supers, $super;
+    }
+    $sth->finish;
+    if(scalar @supers){
+      my @supers = sort { ncmp($a->{familyName}, $b->{familyName})} @supers;
+      return \@supers;
+    }
+    return undef;
+  }
+
+  sub _build_genes_within_family {
+    my $self = shift;
+    my $sth = $self->db_connection->dbh->prepare(q{
+      SELECT  h.gd_hgnc_id,
+              h.gd_app_sym,
+              h.gd_app_name,
+              h.gd_prev_sym,
+              h.gd_aliases,
+              h.gd_pub_chrom_map,
+              h.gd_locus_type,
+              ghf.custom_sort
+      FROM gene_has_family ghf, pub_hgnc h
+      WHERE ghf.family_id = ?
+      AND ghf.hgnc_id = h.gd_hgnc_id
+      AND h.gd_status = 'Approved'
+    });
+    $sth->execute($self->id);
+    my @genes;
+    while (my $row = $sth->fetchrow_hashref){
+      my $gene = {
+        hgncID         => $row->{gd_hgnc_id},
+        approvedSymbol => $row->{gd_app_sym},
+        approvedName   => $row->{gd_app_name},
+        locusType      => $row->{gd_locus_type}
+      };
+      $gene->{chromosome} = $row->{gd_pub_chrom_map} if $row->{gd_pub_chrom_map};
+      $gene->{geneSort}   = $row->{custom_sort} if $row->{custom_sort};
+      my @synonyms = split m/,\s?/, $row->{gd_aliases} if $row->{gd_aliases};
+      my @prevsyms = split m/,\s?/, $row->{gd_prev_sym} if $row->{gd_prev_sym};
+      if($row->{custom_sort} eq $row->{gd_app_sym}){
+        $gene->{highlight} = \1;
+      }
+
+      my @syns;
+      foreach my $syn (@synonyms){
+        my $syn_data = {
+          symbol => $syn
+        };
+        $syn_data->{highlight} = \1 if $syn eq $row->{custom_sort};
+        push @syns, $syn_data;
+      }
+      $gene->{synonymSymbols} = \@syns if scalar @syns;
+
+      my @prevs;
+      foreach my $prev (@prevsyms){
+        my $prev_data = {
+          symbol => $prev
+        };
+        $prev_data->{highlight} = \1 if $prev eq $row->{custom_sort};
+        push @prevs, $prev_data;
+      }
+      $gene->{previousSymbols} = \@prevs if scalar @prevs;
+      push @genes, $gene;
+    }
+    $sth->finish;
+    if(scalar @genes){
+      my @genes = sort { ncmp($a->{geneSort}, $b->{geneSort})} @genes;
+      return \@genes;
+    }
+    return undef;
+  }
+
+  sub BUILD {
+    my ( $self ) = @_;
+    my $r = $self->request_util;
+    
+    if($self->set){
+      my $json = JSON->new;
+      my $json_text = $json->encode($self->set);
+      $r->content_type('application/json; charset=UTF-8');
+      $r->print($json_text);
+    }
+    else{
+      $r->status(204);
+      $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
+      return Apache2::Const::DONE;
+    }
+    
+  }
+}
+
+GeneFamily::Set->new;

@@ -78,7 +78,7 @@
   has url => (
     isa     => 'Str',
     is      => 'rw',
-    default => '/tools/search/#/site'
+    default => '/tools/search/#!/site'
   );
 
   with 'HGNC::Servable';

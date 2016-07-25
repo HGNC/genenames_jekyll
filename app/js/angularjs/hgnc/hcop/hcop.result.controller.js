@@ -20,7 +20,7 @@ function ResultCtrl($scope, $window, $log){
     } else {
       var ttaxId = species === 0 ? 'all' : 9606;
       $window.location.href = [
-        '/tools/hcop/#?q=',
+        '/tools/hcop/#!/?q=',
         query,
         '&qtype=',
         qtype,

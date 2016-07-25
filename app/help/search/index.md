@@ -38,92 +38,92 @@ published:  true
 <p>As discussed above the default operator is <code style="font-weight: bold;">OR</code>, so if a search using the term <code style="font-weight: bold;">protein arginine methyltransferase 1</code> was used the actual search term will be <code style="font-weight: bold;">protein OR arginine OR methyltransferase OR 1</code>. This can be addressed by simply quoting the query so that the search knows to treat the quoted block as one term like <code style="font-weight: bold;">"protein arginine methyltransferase 1"</code>.</p>
 
 <h3>Indexed fields</h3>
-<p>Users may search within a specific indexed field by using the information seen in the indexed fields section below using a very basic notation. To specify an index the user need only to type in to the search field the indexed field key followed immediately with a colon (:) and then the query eg <a href="/tools/search/#/all?query=refseq_accession:NM_033360"><code>refseq_accession:NM_033360</code></a>. If the query is not an ID or a keyword "<a href="#/#phrasing">phrases</a>" can be used after the colon eg <a href="/tools/search/#/all?query=gene_alias_name:%22A-kinase%20anchor%20protein,%20350kDa%22"><code>gene_alias_name:"A-kinase anchor protein, 350kDa"</code></a>.</p>
+<p>Users may search within a specific indexed field by using the information seen in the indexed fields section below using a very basic notation. To specify an index the user need only to type in to the search field the indexed field key followed immediately with a colon (:) and then the query eg <a href="/tools/search/#!/all?query=refseq_accession:NM_033360"><code>refseq_accession:NM_033360</code></a>. If the query is not an ID or a keyword "<a href="#phrasing">phrases</a>" can be used after the colon eg <a href="/tools/search/#!/all?query=gene_alias_name:%22A-kinase%20anchor%20protein,%20350kDa%22"><code>gene_alias_name:"A-kinase anchor protein, 350kDa"</code></a>.</p>
 
 <h2>Indexed fields</h2>
 <h3>"Search everything" fields</h3>
 <dl class="group-spaced">
  
  <dt>ccds_id</dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. This field may be found within the "<a href="/help/symbol-report/#/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/all?query=ccds_id:CCDS5863">CCDS5863</a></dd>
+ <dd><a href="http://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ccds_id:CCDS5863">CCDS5863</a></dd>
  
  <dt>ena</dt>
- <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="http://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="http://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report/#/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/all?query=ena:M95712">M95712</a></dd>
+ <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="http://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="http://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ena:M95712">M95712</a></dd>
  
  <dt>ensembl_gene_id</dt>
- <dd><a href="http://www.ensembl.org">Ensembl</a> gene ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/all?query=ensembl_gene_id:ENSG00000157764">ENSG00000157764</a></dd>
+ <dd><a href="http://www.ensembl.org">Ensembl</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ensembl_gene_id:ENSG00000157764">ENSG00000157764</a></dd>
  
  <dt>entrez_id</dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/gene">Entrez gene</a> ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/all?query=entrez_id:673">673</a></dd>
+ <dd><a href="http://www.ncbi.nlm.nih.gov/gene">Entrez gene</a> ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=entrez_id:673">673</a></dd>
  
  <dt>family_alias</dt>
- <dd><span>Other names used to refer to this</span> family as seen within the gene family reports under the "<a href="/help/genefamily/#/#also_known_as" target="_blank">Also known as</a>" field e.g. <a href="/tools/search/#/all?query=family_alias:LPAAT">LPAAT</a></dd>
+ <dd><span>Other names used to refer to this</span> family as seen within the gene family reports under the "<a href="/help/genefamily/#also_known_as" target="_blank">Also known as</a>" field e.g. <a href="/tools/search/#!/all?query=family_alias:LPAAT">LPAAT</a></dd>
  
  <dt>family_id</dt>
- <dd>The HGNC gene family ID which can be seen in the URL for a gene family page after the word "set" e.g. <a href="/tools/search/#/all?query=family_id:46">46</a></dd>
+ <dd>The HGNC gene family ID which can be seen in the URL for a gene family page after the word "set" e.g. <a href="/tools/search/#!/all?query=family_id:46">46</a></dd>
  
  <dt>family_name</dt>
- <dd>The <a href="/help/genefamily/#/#family_name_root" target="_blank">gene family name</a> as set by the HGNC and seen at the top of the gene family reports e.g. <a href="/tools/search/#/all?query=family_name:%221-acylglycerol-3-phosphate%20O-acyltransferases%22">1-acylglycerol-3-phosphate O-acyltransferases</a></dd>
+ <dd>The <a href="/help/genefamily/#family_name_root" target="_blank">gene family name</a> as set by the HGNC and seen at the top of the gene family reports e.g. <a href="/tools/search/#!/all?query=family_name:%221-acylglycerol-3-phosphate%20O-acyltransferases%22">1-acylglycerol-3-phosphate O-acyltransferases</a></dd>
  
  <dt>gene_alias_name</dt>
- <dd><span>Other names used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report/#/#alias_names" target="_blank">Alias names</a>" field in the gene symbol report e.g. <a href="/tools/search/#/all?query=gene_alias_name:%22A-kinase%20anchor%20protein,%20350kDa%22">A-kinase anchor protein, 350kDa</a></dd>
+ <dd><span>Other names used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report/#alias_names" target="_blank">Alias names</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_alias_name:%22A-kinase%20anchor%20protein,%20350kDa%22">A-kinase anchor protein, 350kDa</a></dd>
  
  <dt>gene_alias_symbol</dt>
- <dd><span>Other symbols used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report/#/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#/all?query=gene_alias_symbol:BRAF1">BRAF1</a></dd>
+ <dd><span>Other symbols used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_alias_symbol:BRAF1">BRAF1</a></dd>
  
  <dt>gene_name</dt>
- <dd>HGNC approved name for the gene. Equates to the "<a href="/help/symbol-report/#/#app_name" target="_blank">Approved name</a>" field within the gene symbol report e.g. <a href="/tools/search/#/all?query=gene_name:%22zinc%20finger%20protein%20536%22">zinc finger protein 536</a></dd>
+ <dd>HGNC approved name for the gene. Equates to the "<a href="/help/symbol-report/#app_name" target="_blank">Approved name</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_name:%22zinc%20finger%20protein%20536%22">zinc finger protein 536</a></dd>
  
  <dt>gene_prev_name</dt>
- <dd><span>Gene names previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report/#/#prev_names" target="_blank">Previous names</a>" field within the gene symbol report e.g. <a href="/tools/search/#/all?query=gene_prev_name:%22solute%20carrier%20family%205%20(choline%20transporter),%20member%207%22">solute carrier family 5 (choline transporter), member 7</a></dd>
+ <dd><span>Gene names previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report/#prev_names" target="_blank">Previous names</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_prev_name:%22solute%20carrier%20family%205%20(choline%20transporter),%20member%207%22">solute carrier family 5 (choline transporter), member 7</a></dd>
  
  <dt>gene_prev_symbol</dt>
- <dd><span>Gene symbols previously approved by the HGNC for this gene.</span>&nbsp;Equates to the "<a href="/help/symbol-report/#/#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report e.g. <a href="/tools/search/#/all?query=gene_prev_symbol:RN5S49">RN5S49</a></dd>
+ <dd><span>Gene symbols previously approved by the HGNC for this gene.</span>&nbsp;Equates to the "<a href="/help/symbol-report/#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_prev_symbol:RN5S49">RN5S49</a></dd>
  
  <dt>gene_symbol</dt>
- <dd>The HGNC approved gene symbol. Equates to the "<a href="/help/symbol-report/#/#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report e.g. <a href="/tools/search/#/all?query=gene_symbol:KLF4">KLF4</a></dd>
+ <dd>The HGNC approved gene symbol. Equates to the "<a href="/help/symbol-report/#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_symbol:KLF4">KLF4</a></dd>
  
  <dt>hgnc_id</dt>
- <dd><a href="/help/symbol-report/#/#hgnc_id" target="_blank">HGNC ID</a>.&nbsp;<span>A unique ID created by the HGNC for every approved symbol</span> e.g. <a href="/tools/search/#/all?query=hgnc_id:1097">1097</a></dd>
+ <dd><a href="/help/symbol-report/#hgnc_id" target="_blank">HGNC ID</a>.&nbsp;<span>A unique ID created by the HGNC for every approved symbol</span> e.g. <a href="/tools/search/#!/all?query=hgnc_id:1097">1097</a></dd>
  
  <dt>locus_group</dt>
- <dd>A group name for a set of related locus types as defined by the HGNC e.g. <a href="/tools/search/#/genes?query=locus_group:%22non-coding%20RNA%22">non-coding RNA</a>.</dd>
+ <dd>A group name for a set of related locus types as defined by the HGNC e.g. <a href="/tools/search/#!/genes?query=locus_group:%22non-coding%20RNA%22">non-coding RNA</a>.</dd>
  
  <dt>locus_type</dt>
- <dd>The <a href="/help/symbol-report/#/#locus_type" target="_blank">locus type</a> as set by the HGNC e.g.<a href="/tools/search/#/genes?query=locus_type:%22RNA,%20long%20non-coding%22">RNA, long non-coding</a></dd>
+ <dd>The <a href="/help/symbol-report/#locus_type" target="_blank">locus type</a> as set by the HGNC e.g.<a href="/tools/search/#!/genes?query=locus_type:%22RNA,%20long%20non-coding%22">RNA, long non-coding</a></dd>
  
  <dt>mgd_id</dt>
- <dd><a href="http://www.informatics.jax.org">Mouse genome informatics</a> database ID. Found within the "<a href="/help/symbol-report/#/#homologs" target="_blank">Homologs</a>" section of the gene symbol report e.g. <a href="/tools/search/#/all?query=mgd_id:%22MGI:88190%22">MGI:88190</a></dd>
+ <dd><a href="http://www.informatics.jax.org">Mouse genome informatics</a> database ID. Found within the "<a href="/help/symbol-report/#homologs" target="_blank">Homologs</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=mgd_id:%22MGI:88190%22">MGI:88190</a></dd>
  
  <dt>page_content</dt>
- <dd>Text contained within the static web page (i.e text within news or help pages) e.g. <a href="/tools/search/#/all?query=page_content:%22human%20TBX18%20gene%22">"human TBX18 gene"</a></dd>
+ <dd>Text contained within the static web page (i.e text within news or help pages) e.g. <a href="/tools/search/#!/all?query=page_content:%22human%20TBX18%20gene%22">"human TBX18 gene"</a></dd>
  
  <dt>page_title</dt>
- <dd>The title of the static web page (i.e text within news or help pages) e.g. <a href="/tools/search/#/all?query=page_title:%22TBX18%20gene%20therapy%22">"TBX18 gene therapy"</a></dd>
+ <dd>The title of the static web page (i.e text within news or help pages) e.g. <a href="/tools/search/#!/all?query=page_title:%22TBX18%20gene%20therapy%22">"TBX18 gene therapy"</a></dd>
  
  <dt>page_url</dt>
- <dd>The URL of the indexed static web page (i.e text within news or help pages) e.g. <a href="/tools/search/#/all?query=page_url:hgnc-newsletter-winter-2012-2013">hgnc-newsletter-winter-2012-2013</a></dd>
+ <dd>The URL of the indexed static web page (i.e text within news or help pages) e.g. <a href="/tools/search/#!/all?query=page_url:hgnc-newsletter-winter-2012-2013">hgnc-newsletter-winter-2012-2013</a></dd>
  
  <dt>refseq_accession</dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/refseq">RefSeq</a> nucleotide accession. This field may be found within the "<a href="/help/symbol-report/#/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/all?query=refseq_accession:NM_033360">NM_033360</a></dd>
+ <dd><a href="http://www.ncbi.nlm.nih.gov/refseq">RefSeq</a> nucleotide accession. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=refseq_accession:NM_033360">NM_033360</a></dd>
  
  <dt>rgd_id</dt>
- <dd><a href="http://rgd.mcw.edu/">Rat genome database</a> gene ID. Found within the "<a href="/help/symbol-report/#/#homologs" target="_blank">Homologs</a>" section of the gene symbol report e.g. <a href="/tools/search/#/all?query=rgd_id:%22RGD:2981%22">RGD:2981</a></dd>
+ <dd><a href="http://rgd.mcw.edu/">Rat genome database</a> gene ID. Found within the "<a href="/help/symbol-report/#homologs" target="_blank">Homologs</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=rgd_id:%22RGD:2981%22">RGD:2981</a></dd>
  
  <dt>root_symbol</dt>
- <dd>The <a href="/help/genefamily/#/#family_name_root" target="_blank">common root gene symbol</a> associated to a family if a common root symbol exists.</dd>
+ <dd>The <a href="/help/genefamily/#family_name_root" target="_blank">common root gene symbol</a> associated to a family if a common root symbol exists.</dd>
  
  <dt>symbol_status</dt>
- <dd><span>Status of the symbol report, which can be either "Approved" or "Entry Withdrawn"</span> e.g. <a href="/tools/search/#/all?query=symbol_status:Approved">Approved</a></dd>
+ <dd><span>Status of the symbol report, which can be either "Approved" or "Entry Withdrawn"</span> e.g. <a href="/tools/search/#!/all?query=symbol_status:Approved">Approved</a></dd>
  
  <dt>ucsc_id</dt>
- <dd><a href="http://genome.cse.ucsc.edu">UCSC</a> gene ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/all?query=ucsc_id:%22uc001rgp.1%22">uc001rgp.1</a></dd>
+ <dd><a href="http://genome.cse.ucsc.edu">UCSC</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ucsc_id:%22uc001rgp.1%22">uc001rgp.1</a></dd>
  
  <dt>uniprot_id</dt>
- <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="/help/symbol-report/#/#protein" target="_blank">Protein resource</a>" section of the gene symbol report e.g. <a href="/tools/search/#/all?query=uniprot_id:P00568">P00568</a></dd>
+ <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="/help/symbol-report/#protein" target="_blank">Protein resource</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=uniprot_id:P00568">P00568</a></dd>
  
  <dt>vega_id</dt>
- <dd><a href="http://vega.sanger.ac.uk">Vega</a> gene ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/all?query=vega_id:OTTHUMG00000020722">OTTHUMG00000020722</a></dd>
+ <dd><a href="http://vega.sanger.ac.uk">Vega</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=vega_id:OTTHUMG00000020722">OTTHUMG00000020722</a></dd>
 </dl>
 
 
@@ -136,109 +136,109 @@ published:  true
 <dl class="group-spaced">
  
  <dt>alias_name</dt>
- <dd><span>Other names used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report/#/#alias_names" target="_blank">Alias names</a>" field in the gene symbol report e.g. <a href="/tools/search/#/genes?query=alias_name:%22A-kinase%20anchor%20protein,%20350kDa%22">A-kinase anchor protein, 350kDa</a></dd>
+ <dd><span>Other names used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report/#alias_names" target="_blank">Alias names</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/genes?query=alias_name:%22A-kinase%20anchor%20protein,%20350kDa%22">A-kinase anchor protein, 350kDa</a></dd>
  
  <dt>alias_symbol</dt>
- <dd><span>Other symbols used to refer to this gene</span>as seen in the "<a href="/help/symbol-report/#/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#/genes?query=alias_symbol:BRAF1">BRAF1</a></dd>
+ <dd><span>Other symbols used to refer to this gene</span>as seen in the "<a href="/help/symbol-report/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/genes?query=alias_symbol:BRAF1">BRAF1</a></dd>
  
  <dt>ccds_id</dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. This field may be found within the "<a href="/help/symbol-report/#/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/genes?query=ccds_id:CCDS5863">CCDS5863</a></dd>
+ <dd><a href="http://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=ccds_id:CCDS5863">CCDS5863</a></dd>
  
  <dt>ena</dt>
- <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="http://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="http://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report/#/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/genes?query=ena:M95712">M95712</a></dd>
+ <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="http://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="http://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=ena:M95712">M95712</a></dd>
  
  <dt>ensembl_gene_id</dt>
- <dd><a href="http://www.ensembl.org">Ensembl</a> gene ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/genes?query=ensembl_gene_id:ENSG00000157764">ENSG00000157764</a></dd>
+ <dd><a href="http://www.ensembl.org">Ensembl</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=ensembl_gene_id:ENSG00000157764">ENSG00000157764</a></dd>
  
  <dt>entrez_id</dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/gene">Entrez gene</a> ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/genes?query=entrez_id:673">673</a></dd>
+ <dd><a href="http://www.ncbi.nlm.nih.gov/gene">Entrez gene</a> ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=entrez_id:673">673</a></dd>
  
  <dt>hgnc_id</dt>
- <dd><a href="/help/symbol-report/#/#hgnc_id" target="_blank">HGNC ID</a>. A unique ID created by the HGNC for every approved symbol e.g. <a href="/tools/search/#/genes?query=hgnc_id:1097">1097</a></dd>
+ <dd><a href="/help/symbol-report/#hgnc_id" target="_blank">HGNC ID</a>. A unique ID created by the HGNC for every approved symbol e.g. <a href="/tools/search/#!/genes?query=hgnc_id:1097">1097</a></dd>
  
  <dt>locus_group</dt>
- <dd><span>A group name for a set of related locus types as defined by the HGNC</span>&nbsp;e.g. <a href="/tools/search/#/genes?query=locus_group:%22non-coding%20RNA%22">non-coding RNA</a></dd>
+ <dd><span>A group name for a set of related locus types as defined by the HGNC</span>&nbsp;e.g. <a href="/tools/search/#!/genes?query=locus_group:%22non-coding%20RNA%22">non-coding RNA</a></dd>
  
  <dt>locus_type</dt>
- <dd>The <a href="/help/symbol-report/#/#locus_type" target="_blank">locus type</a> as set by the HGNC e.g. <a href="/tools/search/#/genes?query=locus_type:%22RNA,%20long%20non-coding%22">RNA, long non-coding</a></dd>
+ <dd>The <a href="/help/symbol-report/#locus_type" target="_blank">locus type</a> as set by the HGNC e.g. <a href="/tools/search/#!/genes?query=locus_type:%22RNA,%20long%20non-coding%22">RNA, long non-coding</a></dd>
  
  <dt>mgd_id</dt>
- <dd><a href="http://www.informatics.jax.org">Mouse genome informatics</a> database ID. Found within the "<a href="/help/symbol-report/#/#homologs" target="_blank">Homologs</a>" section of the gene symbol report e.g. <a href="/tools/search/#/genes?query=mgd_id:%22MGI:88190%22">MGI:88190</a></dd>
+ <dd><a href="http://www.informatics.jax.org">Mouse genome informatics</a> database ID. Found within the "<a href="/help/symbol-report/#homologs" target="_blank">Homologs</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=mgd_id:%22MGI:88190%22">MGI:88190</a></dd>
  
  <dt>name</dt>
- <dd>HGNC approved name for the gene. Equates to the "<a href="/help/symbol-report/#/#app_name" target="_blank">Approved name</a>" field within the gene symbol report e.g. <a href="/tools/search/#/genes?query=name:%22zinc%20finger%20protein%20536%22">zinc finger protein 536</a></dd>
+ <dd>HGNC approved name for the gene. Equates to the "<a href="/help/symbol-report/#app_name" target="_blank">Approved name</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=name:%22zinc%20finger%20protein%20536%22">zinc finger protein 536</a></dd>
  
  <dt>prev_name</dt>
- <dd><span>Gene names previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report/#/#prev_names" target="_blank">Previous names</a>" field within the gene symbol report. e.g. <a href="/tools/search/#/genes?query=prev_name:%22solute%20carrier%20family%205%20(choline%20transporter),%20member%207%22">solute carrier family 5 (choline transporter), member 7</a></dd>
+ <dd><span>Gene names previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report/#prev_names" target="_blank">Previous names</a>" field within the gene symbol report. e.g. <a href="/tools/search/#!/genes?query=prev_name:%22solute%20carrier%20family%205%20(choline%20transporter),%20member%207%22">solute carrier family 5 (choline transporter), member 7</a></dd>
  
  <dt>prev_symbol</dt>
- <dd><span>Symbols previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report/#/#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report e.g. <a href="/tools/search/#/genes?query=prev_symbol:RN5S49">RN5S49</a></dd>
+ <dd><span>Symbols previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report/#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=prev_symbol:RN5S49">RN5S49</a></dd>
  
  <dt>refseq_accession</dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/refseq">RefSeq</a> nucleotide accession. This field may be found within the "<a href="/help/symbol-report/#/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/genes?query=refseq_accession:NM_033360">NM_033360</a></dd>
+ <dd><a href="http://www.ncbi.nlm.nih.gov/refseq">RefSeq</a> nucleotide accession. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=refseq_accession:NM_033360">NM_033360</a></dd>
  
  <dt>rgd_id</dt>
- <dd><a href="http://rgd.mcw.edu/">Rat genome database</a> gene ID. Found within the "<a href="/help/symbol-report/#/#homologs" target="_blank">Homologs</a>" section of the gene symbol report e.g. <a href="/tools/search/#/genes?query=rgd_id:%22RGD:2981%22">RGD:2981</a></dd>
+ <dd><a href="http://rgd.mcw.edu/">Rat genome database</a> gene ID. Found within the "<a href="/help/symbol-report/#homologs" target="_blank">Homologs</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=rgd_id:%22RGD:2981%22">RGD:2981</a></dd>
  
  <dt>status</dt>
- <dd>HGNC status for gene symbol reports the values of which will either be "Approved" or "Entry Withdrawn" e.g. <a href="/tools/search/#/genes?query=status:Approved">Approved</a></dd>
+ <dd>HGNC status for gene symbol reports the values of which will either be "Approved" or "Entry Withdrawn" e.g. <a href="/tools/search/#!/genes?query=status:Approved">Approved</a></dd>
  
  <dt>symbol</dt>
- <dd>The HGNC approved gene symbol. Equates to the "<a href="/help/symbol-report/#/#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report e.g. <a href="/tools/search/#/genes?query=symbol:KLF4">KLF4</a></dd>
+ <dd>The HGNC approved gene symbol. Equates to the "<a href="/help/symbol-report/#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=symbol:KLF4">KLF4</a></dd>
  
  <dt>ucsc_id</dt>
- <dd><a href="http://genome.cse.ucsc.edu">UCSC</a> gene ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/genes?query=ucsc_id:%22uc001rgp.1%22">uc001rgp.1</a></dd>
+ <dd><a href="http://genome.cse.ucsc.edu">UCSC</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=ucsc_id:%22uc001rgp.1%22">uc001rgp.1</a></dd>
  
  <dt>uniprot_ids</dt>
- <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="/help/symbol-report/#/#protein" target="_blank">Protein resource</a>" section of the gene symbol report e.g. <a href="/tools/search/#/genes?query=uniprot_ids:P00568">P00568</a></dd>
+ <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="/help/symbol-report/#protein" target="_blank">Protein resource</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=uniprot_ids:P00568">P00568</a></dd>
  
  <dt>vega_id</dt>
- <dd><a href="http://vega.sanger.ac.uk">Vega</a> gene ID. Found within the "<a href="/help/symbol-report/#/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#/genes?query=vega_id:OTTHUMG00000020722">OTTHUMG00000020722</a></dd>
+ <dd><a href="http://vega.sanger.ac.uk">Vega</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=vega_id:OTTHUMG00000020722">OTTHUMG00000020722</a></dd>
 </dl>
 
 <h3>"Gene family search" fields</h3>
 <dl class="group-spaced">
 
  <dt>family_alias</dt>
- <dd><span>Other names used to refer to this</span> family as seen within the gene family reports under the "<a href="/help/genefamily/#/#also_known_as" target="_blank">Also known as</a>" field e.g. <a href="/tools/search/#/genes?query=family_alias:LPAAT">LPAAT</a></dd>
+ <dd><span>Other names used to refer to this</span> family as seen within the gene family reports under the "<a href="/help/genefamily/#also_known_as" target="_blank">Also known as</a>" field e.g. <a href="/tools/search/#!/genes?query=family_alias:LPAAT">LPAAT</a></dd>
 
  <dt>family_id</dt>
- <dd>The HGNC gene family ID which can be seen in the URL for a gene family page after the word "set" e.g. <a href="/tools/search/#/genes?query=family_id:46">46</a></dd>
+ <dd>The HGNC gene family ID which can be seen in the URL for a gene family page after the word "set" e.g. <a href="/tools/search/#!/genes?query=family_id:46">46</a></dd>
 
  <dt>family_name</dt>
- <dd>The <a href="/help/genefamily/#/#family_name_root" target="_blank">gene family name</a> as set by the HGNC and seen at the top of the gene family reports e.g. <a href="/tools/search/#/genes?query=family_name:%221-acylglycerol-3-phosphate O-acyltransferases%22">1-acylglycerol-3-phosphate O-acyltransferases</a></dd>
+ <dd>The <a href="/help/genefamily/#family_name_root" target="_blank">gene family name</a> as set by the HGNC and seen at the top of the gene family reports e.g. <a href="/tools/search/#!/genes?query=family_name:%221-acylglycerol-3-phosphate O-acyltransferases%22">1-acylglycerol-3-phosphate O-acyltransferases</a></dd>
 
  <dt>gene_alias_name</dt>
- <dd><span>Other names used to refer to</span> a gene associated with the family and seen in the "<a href="/help/symbol-report/#/#alias_names" target="_blank">Alias names</a>" field in the gene symbol report e.g. <a href="/tools/search/#/genes?query=gene_alias_name:%22lysophosphatidic acid acyltransferase, beta%22">lysophosphatidic acid acyltransferase, beta</a></dd>
+ <dd><span>Other names used to refer to</span> a gene associated with the family and seen in the "<a href="/help/symbol-report/#alias_names" target="_blank">Alias names</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_alias_name:%22lysophosphatidic acid acyltransferase, beta%22">lysophosphatidic acid acyltransferase, beta</a></dd>
 
  <dt>gene_alias_symbol</dt>
- <dd><span>Other symbols used to refer to</span> a&nbsp;gene associated with the family and&nbsp;&nbsp;seen in the "<a href="/help/symbol-report/#/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#/genes?query=gene_alias_symbol:MAG1">MAG1</a></dd>
+ <dd><span>Other symbols used to refer to</span> a&nbsp;gene associated with the family and&nbsp;&nbsp;seen in the "<a href="/help/symbol-report/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_alias_symbol:MAG1">MAG1</a></dd>
 
  <dt>gene_name</dt>
- <dd>HGNC approved name for a gene&nbsp;associated with the family and equates to the "<a href="/help/symbol-report/#/#app_name" target="_blank">Approved name</a>" field within the gene symbol report e.g. <a href="/tools/search/#/genes?query=gene_name:%22zinc%20finger%20protein%20536%22">zinc finger protein 536</a></dd>
+ <dd>HGNC approved name for a gene&nbsp;associated with the family and equates to the "<a href="/help/symbol-report/#app_name" target="_blank">Approved name</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_name:%22zinc%20finger%20protein%20536%22">zinc finger protein 536</a></dd>
 
  <dt>gene_prev_name</dt>
- <dd><span>Gene names previously approved by the HGNC for genes associated</span> with the gene family and equates to the "<a href="/help/symbol-report/#/#prev_names" target="_blank">Previous names</a>" field within the gene symbol report e.g. <a href="/tools/search/#/genes?query=gene_prev_name:%22Berardinelli-Seip congenital lipodystrophy%22">Berardinelli-Seip congenital lipodystrophy</a></dd>
+ <dd><span>Gene names previously approved by the HGNC for genes associated</span> with the gene family and equates to the "<a href="/help/symbol-report/#prev_names" target="_blank">Previous names</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_prev_name:%22Berardinelli-Seip congenital lipodystrophy%22">Berardinelli-Seip congenital lipodystrophy</a></dd>
 
  <dt>gene_prev_symbol</dt>
- <dd><span>Gene symbols previously approved by the HGNC for genes associated</span> with the gene family&nbsp;and equates to the "<a href="/help/symbol-report/#/#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report e.g. <a href="/tools/search/#/genes?query=gene_prev_symbol:BSCL">BSCL</a></dd>
+ <dd><span>Gene symbols previously approved by the HGNC for genes associated</span> with the gene family&nbsp;and equates to the "<a href="/help/symbol-report/#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_prev_symbol:BSCL">BSCL</a></dd>
 
  <dt>gene_symbol</dt>
- <dd>The HGNC approved gene symbol for a gene associated to the gene family and equates to the "<a href="/help/symbol-report/#/#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report e.g. <a href="/tools/search/#/genes?query=gene_symbol:AGPAT1">AGPAT1</a></dd>
+ <dd>The HGNC approved gene symbol for a gene associated to the gene family and equates to the "<a href="/help/symbol-report/#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_symbol:AGPAT1">AGPAT1</a></dd>
 
  <dt>hgnc_id</dt>
- <dd><a href="/help/symbol-report/#/#hgnc_id" target="_blank">HGNC ID</a>. <span>A unique ID created by the HGNC for every approved symbol</span> e.g. <a href="/tools/search/#/genes?query=hgnc_id:324">HGNC:324</a></dd>
+ <dd><a href="/help/symbol-report/#hgnc_id" target="_blank">HGNC ID</a>. <span>A unique ID created by the HGNC for every approved symbol</span> e.g. <a href="/tools/search/#!/genes?query=hgnc_id:324">HGNC:324</a></dd>
 
  <dt>root_symbol</dt>
- <dd>The <a href="/help/genefamily/#/#family_name_root" target="_blank">common root gene symbol</a> associated to a family if a common root symbol exists e.g. <a href="/tools/search/#/genes?query=root_symbol:AGPAT">AGPAT</a></dd>
+ <dd>The <a href="/help/genefamily/#family_name_root" target="_blank">common root gene symbol</a> associated to a family if a common root symbol exists e.g. <a href="/tools/search/#!/genes?query=root_symbol:AGPAT">AGPAT</a></dd>
 </dl>
 
 <h3>"Site search" fields</h3>
 <dl class="group-spaced">
  <dt>page_content</dt>
- <dd>Text contained within a static web page (i.e text within news or help pages) e.g. <a href="/tools/search/#/site?query=page_content:%22human%20TBX18%20gene%22">"human TBX18 gene"</a></dd>
+ <dd>Text contained within a static web page (i.e text within news or help pages) e.g. <a href="/tools/search/#!/site?query=page_content:%22human%20TBX18%20gene%22">"human TBX18 gene"</a></dd>
  <dt>page_title</dt>
- <dd>The title of a static web page (i.e text within news or help pages) e.g. <a href="/tools/search/#/site?query=page_title:%22TBX18%20gene%20therapy%22">"TBX18 gene therapy"</a></dd>
+ <dd>The title of a static web page (i.e text within news or help pages) e.g. <a href="/tools/search/#!/site?query=page_title:%22TBX18%20gene%20therapy%22">"TBX18 gene therapy"</a></dd>
  <dt>page_url</dt>
- <dd>The URL of an indexed static web page (i.e text within news or help pages) e.g. <a href="/tools/search/#/site?query=page_url:hgnc-newsletter-winter-2012-2013">hgnc-newsletter-winter-2012-2013</a></dd>
+ <dd>The URL of an indexed static web page (i.e text within news or help pages) e.g. <a href="/tools/search/#!/site?query=page_url:hgnc-newsletter-winter-2012-2013">hgnc-newsletter-winter-2012-2013</a></dd>
 </dl>

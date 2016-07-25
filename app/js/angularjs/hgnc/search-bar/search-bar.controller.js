@@ -51,16 +51,16 @@ function SearchBarCtrl($scope, $window, $location){
   vm.search = function(option, query) {
     switch(option.value){
       case 'all':
-        $window.location.href = '/tools/search/#/all?query='+query;
+        $window.location.href = '/tools/search/#!/all?query='+query;
         break;
       case 'genes':
-        $window.location.href = '/tools/search/#/genes?query='+query;
+        $window.location.href = '/tools/search/#!/genes?query='+query;
         break;
       case 'families':
-        $window.location.href = '/tools/search/#/families?query='+query;
+        $window.location.href = '/tools/search/#!/families?query='+query;
         break;
       case 'site':
-        $window.location.href = '/tools/search/#/site?query='+query;
+        $window.location.href = '/tools/search/#!/site?query='+query;
         break;
     }
     return;

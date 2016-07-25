@@ -5,5 +5,6 @@ config.$inject = ['$interpolateProvider', '$locationProvider'];
 
 function config($interpolateProvider, $locationProvider){
   $interpolateProvider.startSymbol('{[{').endSymbol('}]}');
-  $locationProvider.html5Mode(true);
+  //$locationProvider.html5Mode(true);
+  $locationProvider.hashPrefix('!');
 }

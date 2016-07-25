@@ -1,6 +1,6 @@
 #!/usr/bin/env perl
 {
-  package Advisor::Index;
+  package GeneFamily::Index;
 
   use Modern::Perl '2010';
   use Moose;
@@ -94,4 +94,4 @@
   }
 }
 
-Advisor::Index->new;
+GeneFamily::Index->new;
