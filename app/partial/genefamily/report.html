@@ -1,0 +1,37 @@
+<div id="main" class="container" ng-cloak>
+  <h1 class="title">
+    <span class="prefix">Gene family:</span>
+    <span class="suffix">
+      {[{vm.family.familyName}]}
+      <span ng-if="vm.family.rootSymbol">({[{vm.family.rootSymbol}]})</span>
+    </span>
+
+  </h1>
+  <div ng-if="vm.family.aliases.length">
+    <strong class="section-header">Also known as</strong>
+    <span ng-bind="vm.family.aliases"></span>
+  </div>
+  
+  <div ng-if="vm.family.superFamilies.length">
+    <strong class="section-header">A subset of</strong>
+    <span ng-repeat="fam in vm.family.superFamilies">
+      "<a ng-href="/data/genefamily/#!/set/{[{fam.familyID}]}" ng-bind="fam.familyName"></a>"<span ng-if="! $last">,</span>
+    </span>
+  </div>
+
+  <div ng-if="vm.family.description">
+    <p>
+      <strong ng-bind="vm.family.description.label" class="section-header"></strong>
+      <span ng-bind="vm.family.description.body"></span>
+      <span ng-if="vm.family.description.source || vm.family.description.go">[ <span>Source: <a ng-href="{[{vm.family.description.sourceURL}]}" ng-bind="vm.family.description.source"></a>. </span><span ng-if="vm.family.description.go">See also <a ng-href="{[{vm.family.description.go}]}">GO</a></span> ]</span>
+    </p>
+  </div>
+
+  <div ng-if="vm.family.genes.length">
+    <h2>Genes contained within the family:&nbsp;<span ng-bind="vm.family.genes.length"></span></h2>
+  </div>
+  
+  <div id="spinner-container" ng-show="vm.spin">
+    <span us-spinner="{radius:30, width:8, length: 16, color:'#FFF'}"></span>
+  </div>
+</div>

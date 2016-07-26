@@ -1,7 +1,7 @@
 /*global angular:false */
 
 angular
-  .module('hgnc.genefamilyIndex')
+  .module('hgnc.genefamily')
   .factory('genefamilyIndexService', genefamilyIndexService);
 
 genefamilyIndexService.$inject = ['$location', '$q', '$httpParamSerializerJQLike', '$http', '$exceptionHandler', '$log'];

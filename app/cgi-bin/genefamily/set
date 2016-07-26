@@ -87,10 +87,23 @@
               f.desc_source,
               f.desc_go,
               f.typical_gene,
-              h.md_prot_id
+              h.md_prot_id,
+              group_concat(CONCAT("""", fa.alias, """" ) separator ', ') as aliases
       FROM family_new f
       LEFT OUTER JOIN pub_hgnc h ON (f.typical_gene = h.gd_app_sym)
+      LEFT OUTER JOIN family_alias fa ON (fa.family_id = f.id)
       WHERE f.id = ?
+      GROUP BY f.id,
+               f.abbreviation,
+               f.name,
+               f.external_note,
+               f.pubmed_ids,
+               f.desc_comment,
+               f.desc_label,
+               f.desc_source,
+               f.desc_go,
+               f.typical_gene,
+               h.md_prot_id
     });
     $sth->execute($self->id);
     
@@ -101,12 +114,17 @@
       $genefam->{familyName} = fix_latin($row->{name});
       $genefam->{comments} = $row->{external_note} if $row->{external_note};
       $genefam->{pubmedIDs} = $row->{pubmed_ids} if $row->{pubmed_ids};
+      $genefam->{aliases} = $row->{aliases} if $row->{aliases};
       if($row->{desc_comment}){
         $genefam->{description} = {
           body => $row->{desc_comment}
         };
         $genefam->{description}->{label} = $row->{desc_label} if $row->{desc_label};
-        $genefam->{description}->{source} = $row->{desc_source} if $row->{desc_source};
+        if ($row->{desc_source}){
+          my ($source, $url) = split /\|/, $row->{desc_source};
+          $genefam->{description}->{source} = $source if $source;
+          $genefam->{description}->{sourceURL} = $url if $url;
+        }
         $genefam->{description}->{go} = $row->{desc_go} if $row->{desc_go};
       }
       $genefam->{typicalGene} = $row->{typical_gene} if $row->{typical_gene};
