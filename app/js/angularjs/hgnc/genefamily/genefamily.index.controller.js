@@ -1,19 +1,20 @@
 /*global angular:false */
-angular.module('hgnc.genefamilyIndex')
+angular.module('hgnc.genefamily')
        .controller('GenefamilyIndexCtrl', GenefamilyIndexCtrl);
 
-GenefamilyIndexCtrl.$inject = ['$scope', '$log', '$exceptionHandler', 'genefamilyIndexService', 'NgTableParams', 'usSpinnerService'];
+GenefamilyIndexCtrl.$inject = ['$scope', '$window', '$log', '$exceptionHandler', 'genefamilyService', 'NgTableParams', 'usSpinnerService'];
 
-function GenefamilyIndexCtrl($scope, $log, $exceptionHandler, genefamilyIndexService, NgTableParams, usSpinnerService){
+function GenefamilyIndexCtrl($scope, $window, $log, $exceptionHandler, genefamilyService, NgTableParams, usSpinnerService){
   var vm = this;
   vm.spin = false;
+  $window.document.title = 'Gene family index | HUGO Gene Nomenclature Committee';
   
   vm.fetchAdvisors = function(){
     vm.error = undefined;
     vm.message = undefined;
     vm.data = undefined;
     vm.spin = true;
-    genefamilyIndexService.getAllFamilies()
+    genefamilyService.getFamilyIndex()
       .then(function(response){
         vm.data = response.data;
         vm.spin = false;
