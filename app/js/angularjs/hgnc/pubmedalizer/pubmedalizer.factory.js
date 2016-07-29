@@ -10,8 +10,8 @@ function europePMC ($q, $http, $exceptionHandler){
   };
 
   function getReference(pmids){
-    
-    var query = pmids.split(',')
+    var re = /\s*,\s*/;
+    var query = pmids.split(re)
                      .map(makePmidParam)
                      .join(' OR ');
     var url = [

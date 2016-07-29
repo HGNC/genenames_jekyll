@@ -1,0 +1,11 @@
+<div class="panel panel-primary">
+  <div class="panel-heading">
+      <a role="button" ng-click="ctrl.togglePanel();" class="title" tooltip-placement="top" uib-tooltip="Toggle open/close map">
+        <i class="fa ng-scope fa-caret-square-o-up" ng-class="{'fa-caret-square-o-up': ctrl.panelOpen, 'fa-caret-square-o-down': !ctrl.panelOpen}"></i>
+        Gene family hierarchy map
+      </a>
+  </div>
+  <div class="panel-body" ng-show="ctrl.panelOpen">
+    <div id='family-hag' data-gf-id="{[{ ctrl.family }]}"></div>
+  </div>
+</div>

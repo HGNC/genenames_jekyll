@@ -59,12 +59,28 @@
     builder => '_build_super_families'
   );
 
+  has recursive_gene_count => (
+    isa => 'Maybe[Int]',
+    is  => 'ro',
+    lazy => 1,
+    init_arg => undef,
+    builder => '_build_recursive_gene_count'
+  );
+
   has genes_within_family => (
     isa => 'Maybe[ArrayRef]',
     is  => 'ro',
     lazy => 1,
     init_arg => undef,
     builder => '_build_genes_within_family'
+  );
+
+  has specialist_advisors => (
+    isa => 'Maybe[ArrayRef]',
+    is  => 'ro',
+    lazy => 1,
+    init_arg => undef,
+    builder => '_build_specialist_advisors'
   );
 
   sub _build_id {
@@ -88,6 +104,7 @@
               f.desc_go,
               f.typical_gene,
               h.md_prot_id,
+              h.gd_hgnc_id,
               group_concat(CONCAT("""", fa.alias, """" ) separator ', ') as aliases
       FROM family_new f
       LEFT OUTER JOIN pub_hgnc h ON (f.typical_gene = h.gd_app_sym)
@@ -103,7 +120,8 @@
                f.desc_source,
                f.desc_go,
                f.typical_gene,
-               h.md_prot_id
+               h.md_prot_id,
+               h.gd_hgnc_id
     });
     $sth->execute($self->id);
     
@@ -128,14 +146,43 @@
         $genefam->{description}->{go} = $row->{desc_go} if $row->{desc_go};
       }
       $genefam->{typicalGene} = $row->{typical_gene} if $row->{typical_gene};
-      $genefam->{typicalUniProt} = $row->{typicalUniProt} if $row->{md_prot_id};
+      $genefam->{typicalUniProt} = $row->{md_prot_id} if $row->{md_prot_id};
+      $genefam->{typicalGeneID} = $row->{gd_hgnc_id} if $row->{gd_hgnc_id};
       $genefam->{subFamilies} = $self->sub_families if $self->sub_families;
       $genefam->{superFamilies} = $self->super_families if $self->super_families;
       $genefam->{genes} = $self->genes_within_family if $self->genes_within_family;
+      $genefam->{recursiveGeneCount} = $self->recursive_gene_count if $self->recursive_gene_count;
+      $genefam->{advisors} = $self->specialist_advisors if $self->specialist_advisors;
     }
     $sth->finish;
 
     return $genefam;
+  }
+
+  sub _build_specialist_advisors {
+    my $self = shift;
+    my $sth = $self->db_connection->dbh->prepare(q{
+      select s.name, s.address, s.url
+      from family_has_specialist fs, specialist s
+      where fs.specialist_id = s.id
+      and fs.fam_id = ?
+    });
+    $sth->execute($self->id);
+    my @ads;
+    while (my $row = $sth->fetchrow_hashref){
+      my $ad = {
+        name => fix_latin($row->{name}),
+      };
+      $ad->{address} = $row->{address} if $row->{address};
+      $ad->{url} = $row->{url} if $row->{url};
+      push @ads, $ad;
+    }
+    $sth->finish;
+    if(scalar @ads){
+      my @ads = sort { ncmp($a->{name}, $b->{name})} @ads;
+      return \@ads;
+    }
+    return undef;
   }
 
   sub _build_sub_families {
@@ -153,7 +200,8 @@
     while (my $row = $sth->fetchrow_hashref){
       my $sub = {
         familyName => fix_latin($row->{name}),
-        familyID   => $row->{id}
+        familyID   => $row->{id},
+        rootSymbol => $row->{abbreviation}
       };
       push @subs, $sub;
     }
@@ -180,6 +228,7 @@
     while (my $row = $sth->fetchrow_hashref){
       my $super = {
         familyName => fix_latin($row->{name}),
+        rootSymbol => $row->{abbreviation},
         familyID   => $row->{id}
       };
       push @supers, $super;
@@ -189,6 +238,27 @@
       my @supers = sort { ncmp($a->{familyName}, $b->{familyName})} @supers;
       return \@supers;
     }
+    return undef;
+  }
+  sub _build_recursive_gene_count {
+    my $self = shift;
+    my $sth = $self->db_connection->dbh->prepare(q{
+      select count(DISTINCT h.gd_hgnc_id) as count
+      from hierarchy_closure hc, pub_hgnc h, gene_has_family ghf, family_new f
+      where hc.parent_fam_id = ?
+      and hc.child_fam_id = f.id
+      and f.id != ?
+      and hc.child_fam_id = ghf.family_id
+      and ghf.hgnc_id = h.gd_hgnc_id
+      and h.gd_status = 'Approved'
+    });
+    $sth->execute($self->id, $self->id);
+    if(my $row = $sth->fetchrow_hashref){
+      my $count = $row->{count};
+      $sth->finish;
+      return $count;
+    }
+
     return undef;
   }
 

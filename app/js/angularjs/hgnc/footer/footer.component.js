@@ -59,7 +59,7 @@ angular.module('hgnc.footer').component('hgncFooter', {
             '<ul id="downloads-list" ng-hide="vm.downloadsListIsCollapsed">',
               '<li><a href="http://biomart.genenames.org/" target="_self">BioMart</a></li>',
               '<li><a href="/download/custom" target="_self">Custom downloads</a></li>',
-              '<li><a href="/help/rest-web-service" target="_self">REST service !</a></li>',
+              '<li><a href="/help/rest" target="_self">REST service</a></li>',
               '<li><a href="/download/statistics-and-files" target="_self">Statistics &amp; download files</a></li>',
             '</ul>',
           '</div>',

@@ -1,36 +1,98 @@
-<div id="main" class="container" ng-cloak>
+<div id="main" class="container genefamily-report" ng-cloak>
   <h1 class="title">
     <span class="prefix">Gene family:</span>
     <span class="suffix">
       {[{vm.family.familyName}]}
       <span ng-if="vm.family.rootSymbol">({[{vm.family.rootSymbol}]})</span>
     </span>
-
   </h1>
-  <div ng-if="vm.family.aliases.length">
+
+  <div ng-if="vm.family.aliases.length" class="section">
     <strong class="section-header">Also known as</strong>
     <span ng-bind="vm.family.aliases"></span>
   </div>
   
-  <div ng-if="vm.family.superFamilies.length">
+  <div ng-if="vm.family.superFamilies.length" class="section">
     <strong class="section-header">A subset of</strong>
     <span ng-repeat="fam in vm.family.superFamilies">
-      "<a ng-href="/data/genefamily/#!/set/{[{fam.familyID}]}" ng-bind="fam.familyName"></a>"<span ng-if="! $last">,</span>
+      "<a ng-href="/data/genefamily/#!/set/{[{fam.familyID}]}">{[{ fam.familyName }]}<span ng-if="fam.rootSymbol"> ({[{ fam.rootSymbol }]})</span></a>"<span ng-if="! $last">,</span>
     </span>
   </div>
 
+  <hag-map data-family="vm.family.familyID" ng-if="vm.family.subFamilies.length || vm.family.superFamilies.length"></hag-map>
+
   <div ng-if="vm.family.description">
     <p>
-      <strong ng-bind="vm.family.description.label" class="section-header"></strong>
+      <strong ng-bind="vm.family.description.label" class="section-header desc-label" ng-if="vm.family.description.label"></strong>
       <span ng-bind="vm.family.description.body"></span>
-      <span ng-if="vm.family.description.source || vm.family.description.go">[ <span>Source: <a ng-href="{[{vm.family.description.sourceURL}]}" ng-bind="vm.family.description.source"></a>. </span><span ng-if="vm.family.description.go">See also <a ng-href="{[{vm.family.description.go}]}">GO</a></span> ]</span>
+      <span ng-if="vm.family.description.source || vm.family.description.go">[ <span>Source: <a ng-href="{[{vm.family.description.sourceURL}]}" ng-bind="vm.family.description.source" ng-if="vm.family.description.sourceURL"></a><span ng-if="! vm.family.description.sourceURL" ng-bind="vm.family.description.source"></span>. </span><span ng-if="vm.family.description.go">See also <a ng-href="{[{vm.family.description.go}]}">GO</a></span> ]</span>
     </p>
   </div>
 
-  <div ng-if="vm.family.genes.length">
-    <h2>Genes contained within the family:&nbsp;<span ng-bind="vm.family.genes.length"></span></h2>
+  <dom-draw data-uniprot="vm.family.typicalUniProt" data-gene="vm.family.typicalGene" data-gene-id="vm.family.typicalGeneID" ng-if="vm.family.typicalGeneID"></dom-draw>
+
+  <div ng-if="vm.family.subFamilies.length">
+    <h2>Family contains the following subsets</h2>
+    <div class="columns">
+      <ul>
+        <li ng-repeat="fam in vm.family.subFamilies">
+          <a ng-href="/data/genefamily/#!/set/{[{fam.familyID}]}">
+            {[{ fam.familyName }]} <span ng-if="fam.rootSymbol">({[{ fam.rootSymbol }]})</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <genes-in-node ng-if="vm.family.genes.length" data-genes="vm.family.genes" data-family="vm.family.familyID"></genes-in-node>
+
+  <genes-in-branch ng-if="vm.family.recursiveGeneCount" data-count="vm.family.recursiveGeneCount" data-family="vm.family.familyID"></genes-in-branch>
+  
+  <div ng-if="vm.family.comments" class="row key-val-container">
+    <div class="col-md-3 col-sm-4 key-label">Comments</div>
+    <div class="col-md-9 col-sm-8 value-container">
+      <span ng-bind="vm.family.comments"></span>
+    </div>
+  </div>
+
+  <div ng-if="vm.family.advisors" class="row key-val-container">
+    <div class="col-md-3 col-sm-4 key-label">Specialist advisors</div>
+    <div class="col-md-9 col-sm-8 value-container">
+      <div ng-repeat="ad in vm.family.advisors" class="field-value">
+        <span ng-if="ad.url">
+          <a ng-href="{[{ad.url}]}" ng-bind="ad.name"></a>
+        </span>
+        <span ng-if="! ad.url" ng-bind="ad.name"></span>
+      </div>
+    </div>
+  </div>
+
+  <div ng-if="vm.family.pubmedIDs" class="row key-val-container">
+    <div class="col-md-3 col-sm-4 key-label">Publications</div>
+    <div class="col-md-9 col-sm-8 value-container">
+      <pubmedalizer class="pubmed" data-pubmed-ids="vm.family.pubmedIDs"></pubmedalizer>
+    </div>
   </div>
   
+  <div ng-if="vm.family" class="row key-val-container">
+    <div class="col-md-3 col-sm-4 key-label">Downloads</div>
+    <div class="col-md-9 col-sm-8 value-container">
+      <div ng-if="vm.family.recursiveGeneCount" class="field-value"><a href="" tooltip-placement="top" uib-tooltip="Tab separated">Genes within the set and subsets</a></div>
+      <div ng-if="vm.family.genes.length" class="field-value"><a href="" tooltip-placement="top" uib-tooltip="Tab separated">Genes within the current set only</a></div>
+    </div>
+  </div>
+
+  <div class="col-xs-12">
+    <div class="pull-right">
+      <a href="/data/genefamily">
+        <i class="fa fa-list-alt fa-lg"  aria-hidden="true"></i>
+        back to index ...
+      </a>
+    </div>
+  </div>
+
+
+
   <div id="spinner-container" ng-show="vm.spin">
     <span us-spinner="{radius:30, width:8, length: 16, color:'#FFF'}"></span>
   </div>
