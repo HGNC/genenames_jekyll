@@ -1,0 +1,24 @@
+<h2>
+  Genes contained within the family:
+  <span ng-bind="ctrl.genes.length"></span>
+  <a ng-if="ctrl.stats" ng-click="ctrl.showStats()"  class="clickable" href="" tooltip-placement="top" uib-tooltip="Locus type counts within the family"><i class="fa fa-pie-chart" aria-hidden="true"></i></a>
+  <a ng-if="ctrl.tableParams" ng-click="ctrl.toggleTable()" class="clickable" href="" tooltip-placement="top" uib-tooltip="Toggle open/close table"><i class="fa" ng-class="ctrl.showTable ? 'fa-minus-square' : 'fa-plus-square'" aria-hidden="true"></i></a>
+  <a ng-click="csv.generate($event, 'family-' + ctrl.family + '.csv', ctrl.tableParams)" class="clickable" href="" tooltip-placement="top" uib-tooltip="Download table as comma delimited file"><i class="fa fa-download" aria-hidden="true" ng-show="ctrl.showTable"></i></a>
+</h2>
+<table ng-table="ctrl.tableParams" class="table table-bordered table-condensed" export-csv='csv' ng-show="ctrl.showTable">
+  <tr ng-repeat="row in $data" vstore="outerOdd=$odd" ng-class="{stripe: $odd}">
+    <td title="'Approved symbol'" data-th="Approved symbol">
+      <a class="indent" ng-href="/data/gene-symbol-report/#!/hgnc_id/{[{row.hgncID}]}">
+        <span ng-bind="row.approvedSymbol" ng-class="{'sorted-by-value': row.highlight}"></span>
+      </a>
+    </td>
+    <td title="'Approved name'" data-th="Approved name">
+      <span class="indent" ng-bind="row.approvedName"></span>
+    </td>
+    <td title="'Previous symbols'" data-th="Previous symbols"><span class="indent"><span ng-repeat="sym in row.previousSymbols"><span ng-bind="sym.symbol" ng-class="{'sorted-by-value': sym.highlight}"></span><span ng-if="! $last">, </span></span></span></td>
+    <td title="'Synonyms'" data-th="Synonyms"><span class="indent"><span ng-repeat="sym in row.synonymSymbols"><span ng-bind="sym.symbol" ng-class="{'sorted-by-value': sym.highlight}"></span><span ng-if="! $last">, </span></span></span></td>
+    <td title="'Chromosome'" data-th="Chromosome">
+      <span class="indent" ng-bind="row.chromosome"></span>
+    </td>
+  </tr>
+</table>

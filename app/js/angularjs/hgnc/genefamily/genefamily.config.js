@@ -14,7 +14,7 @@ function config($interpolateProvider, $locationProvider, $routeProvider){
     }).
     when('/set/:familyID', {
       templateUrl: '/partial/genefamily/report.html',
-      controller: 'GenefamilySetCtrl',
+      controller: 'GenefamilyReportCtrl',
       controllerAs: 'vm'
     }).
     otherwise('/');

@@ -10,7 +10,7 @@ function modal ($uibModal){
           '<h3 class="modal-title" ng-bind="title"></h3>',
         '</div>',
         '<div class="modal-body">',
-          '<div><p ng-bind-html="content" class="content"></p></div>',
+          '<div ng-bind-html="content" class="content"></div>',
         '</div>',
         '<div class="modal-footer">',
           '<button class="btn btn-primary" type="button" ng-click="ok()">Close</button>',

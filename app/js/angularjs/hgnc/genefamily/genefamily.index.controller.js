@@ -27,7 +27,6 @@ function GenefamilyIndexCtrl($scope, $window, $log, $exceptionHandler, genefamil
         } else {
           var data = vm.data;
           vm.tableParams = new NgTableParams({count: 25}, {dataset: data});
-          $log.info(vm.tableParams.total());
         }
       })
       .catch(function(error){

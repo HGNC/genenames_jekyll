@@ -14,7 +14,13 @@ function PubmedalizerCtrl(europePMC, $log){
       height: '150px'
   };
   ctrl.loading = true;
-  getReferences();
+
+  ctrl.$onChanges = function (changesObj) {
+    ctrl.loading = true;
+    getReferences();
+  };
+
+  
 
   function getReferences(){
     europePMC
