@@ -83,7 +83,7 @@ sub BUILD {
     )
   ] if $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene};
 
-  $self->{resources} = \@resources;
+  $self->{resources} = \@resources if scalar @resources;
 }
 
 __PACKAGE__->meta->make_immutable;

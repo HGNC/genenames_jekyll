@@ -5,6 +5,7 @@ use Moose;
 use HGNC::DB::Connection;
 use HGNC::Report::Gene::ExternalResource::HomologResource;
 use namespace::autoclean;
+use Sort::Naturally;
 
 has db_result => (
   is  => 'ro',
@@ -39,10 +40,10 @@ sub BUILD {
       SELECT rms_sym
       FROM rat_mus_symbol
       WHERE rms_id = ?
-      order by rms_sym ASC
     );
+
     my $homsth = $db_con->dbh->prepare($homologs_query);
-    my (@mgds, @rgds);
+    my (@mgds, @rgds, @vgnc);
     if($self->db_result->{curated_mgd_ids}){
       my @cur_mgd_ids = split m/,\s?/, $self->db_result->{curated_mgd_ids};
       foreach my $mgd_id (@cur_mgd_ids){
@@ -77,7 +78,11 @@ sub BUILD {
         }
       }
     }
-    push @species, \@mgds;
+    if (scalar @mgds){
+      my @s = sort { ncmp($a->{symbol}, $b->{symbol})} @mgds;
+      push @species, \@s;
+    }
+
     if($self->db_result->{derived_rgd_ids}){
       my @der_rgd_ids = split m/,\s?/, $self->db_result->{derived_rgd_ids};
       foreach my $rgd_id (@der_rgd_ids){
@@ -95,8 +100,48 @@ sub BUILD {
         }
       }
     }
-    push @species, \@rgds;
-    $self->{species} = \@species;
+    if (scalar @rgds){
+      my @s = sort { ncmp($a->{symbol}, $b->{symbol})} @rgds;
+      push @species, \@s;
+    }
+    
+
+    my $vgnc_con = HGNC::DB::Connection->new(db => 'vgnc_public');
+    my $vgnc_query = qq(
+      select g.assigned_id, g.assigned_symbol, REPLACE(s.ensembl_species_name, '_', ' ') as species
+      from genefam_orthologs o, genefam g, species s
+      where o.db_id_a = ?
+      and o.genefam_id_b = g.genefam_id
+      and g.taxon_id = s.taxon_id
+    );
+    my $vgncsth = $vgnc_con->dbh->prepare($vgnc_query);
+    
+    $vgncsth->execute(sprintf('HGNC:%d', $self->db_result->{hgnc_id}));
+    my @vgnc_data = @{$vgncsth->fetchall_arrayref({})};
+    
+    my %species;
+    foreach my $orth (@vgnc_data){
+      my $species = ucfirst $orth->{species};
+      $species{$species} = [] unless($species{$species});
+      my $u = sprintf 'http://vertebrate.genenames.org/data/gene-symbol-report/#/vgnc_id/%s', $orth->{assigned_id};
+      push @{$species{$species}}, HGNC::Report::Gene::ExternalResource::HomologResource->new(
+        species => $species,
+        id      => $orth->{assigned_id},
+        url     => $u,
+        symbol  => $orth->{assigned_symbol},
+        type    => 'VGNC',
+        source  => 'VGNC'
+      );
+    }
+    foreach my $sp (keys %species){
+      my @s = sort { ncmp($a->{symbol}, $b->{symbol})} @{$species{$sp}};
+      push @species, \@s;
+    }
+    
+
+    my @species = sort { ncmp($a->[0]->{species}, $b->[0]->{species})} @species;
+
+    $self->{species} = \@species  if scalar @species;
   }
 }
 

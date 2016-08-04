@@ -1,0 +1,277 @@
+#!/usr/bin/env perl
+{
+  package GeneFamily::Download::Node;
+
+  use Modern::Perl '2010';
+  use Moose;
+  use Apache2::RequestUtil;
+  use Apache2::Request;
+  use utf8;
+  use open qw(:std :utf8);
+  use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
+  use JSON qw( decode_json encode_json );
+  use Sort::Naturally;
+  use bytes;
+  use HGNC::DB::Connection;
+
+  has request_util => (
+    is => 'ro',
+    isa => 'Object',
+    default => sub{return Apache2::RequestUtil->request},
+  );
+
+  has db_connection => (
+    isa      => 'HGNC::DB::Connection',
+    is       => 'ro',
+    lazy => 1,
+    init_arg => undef,
+    default  => sub{return HGNC::DB::Connection->new(db => 'g4public')},
+  );
+
+  has id => (
+    is => 'ro',
+    isa => 'Int',
+    lazy => 1,
+    builder => '_build_id'
+  );
+
+  has format => (
+    is => 'ro',
+    isa => 'Maybe[Str]',
+    lazy => 1,
+    builder => '_build_format'
+  );
+
+  has type => (
+    is => 'ro',
+    isa => 'Maybe[Str]',
+    lazy => 1,
+    builder => '_build_type'
+  );
+
+  has sql => (
+    is => 'ro',
+    isa => 'HashRef',
+    lazy => 1,
+    default => sub { return {
+      node   => q(
+        select  h.gd_hgnc_id as 'hgncID',
+              h.gd_app_sym as 'approvedSymbol',
+              h.gd_app_name as 'approvedName',
+              h.gd_status as 'status',
+              h.gd_prev_sym as 'previousSymbols',
+              h.gd_aliases as 'synonyms',
+              h.gd_pub_chrom_map as 'chromosome',
+              h.gd_locus_type as 'locusType',
+              coalesce(gd_pub_eg_id, md_eg_id) as 'ncbiGeneID',
+              coalesce(gd_pub_ensembl_id, md_ensembl_id) as 'ensemblGeneID',
+              coalesce(gd_vega_ids, md_vega_id) as 'vegaGeneID',
+              f.abbreviation as 'commonRootSymbol',
+              f.name as 'familyName',
+              ghf.family_id as 'familyID'
+        from pub_hgnc h, gene_has_family ghf, family_new f
+        where f.id = ?
+        and ghf.family_id  = f.id
+        and ghf.hgnc_id = h.gd_hgnc_id
+        and h.gd_status = 'Approved'
+        order by f.name ASC, ghf.custom_sort ASC;
+      ),
+      branch => q(
+        select distinct h.gd_hgnc_id as 'hgncID',
+                      h.gd_app_sym as 'approvedSymbol',
+                      h.gd_app_name as 'approvedName',
+                      h.gd_status as 'status',
+                      h.gd_prev_sym as 'previousSymbols',
+                      h.gd_aliases as 'synonyms',
+                      h.gd_pub_chrom_map as 'chromosome',
+                      h.gd_locus_type as 'locusType',
+                      coalesce(gd_pub_eg_id, md_eg_id) as 'ncbiGeneID',
+                      coalesce(gd_pub_ensembl_id, md_ensembl_id) as 'ensemblGeneID',
+                      coalesce(gd_vega_ids, md_vega_id) as 'vegaGeneID',
+                      f.abbreviation as 'commonRootSymbol',
+                      f.name as 'familyName',
+                      ghf.family_id as 'familyID'
+        from hierarchy_closure hc, pub_hgnc h, gene_has_family ghf, family_new f
+        where hc.parent_fam_id = ?
+        and hc.child_fam_id = f.id
+        and hc.child_fam_id = ghf.family_id
+        and ghf.hgnc_id = h.gd_hgnc_id
+        and h.gd_status = 'Approved'
+        order by f.name ASC, ghf.custom_sort ASC;
+      )
+    }}
+  );
+
+  
+
+  has attr2common_name => (
+    is => 'ro',
+    isa => 'ArrayRef',
+    builder => '_build_attr2common_name'
+  );
+
+  sub _build_attr2common_name {
+    my $self = shift;
+    return [
+      {
+        text_label => 'HGNC ID',
+        db_label   => 'hgncID'
+      },
+      {
+        text_label => 'Approved symbol',
+        db_label   => 'approvedSymbol'
+      },
+      {
+        text_label => 'Approved name',
+        db_label   => 'approvedName'
+      },
+      {
+        text_label => 'Status',
+        db_label   => 'status'
+      },
+      {
+        text_label => 'Locus type',
+        db_label   => 'locusType'
+      },
+      {
+        text_label => 'Previous symbols',
+        db_label   => 'previousSymbols'
+      },
+      {
+        text_label => 'Synonyms',
+        db_label   => 'synonyms'
+      },
+      {
+        text_label => 'Chromosome',
+        db_label   => 'chromosome'
+      },
+      {
+        text_label => 'NCBI Gene ID',
+        db_label   => 'ncbiGeneID'
+      },
+      {
+        text_label => 'Ensembl gene ID',
+        db_label   => 'ensemblGeneID'
+      },
+      {
+        text_label => 'Vega gene ID',
+        db_label   => 'vegaGeneID'
+      },
+      {
+        text_label => 'Family ID',
+        db_label   => 'familyID'
+      },
+      {
+        text_label => 'Family name',
+        db_label   => 'familyName'
+      }
+    ];
+  }
+
+  sub _build_format {
+    my $self = shift;
+    my $r = $self->request_util;
+    my $req = Apache2::Request->new($r);
+    return $req->param('format') if $req->param('format');
+    return undef;
+  }
+
+  sub _build_id {
+    my $self = shift;
+    my $r = $self->request_util;
+    my $req = Apache2::Request->new($r);
+    return $req->param('id');
+  }
+
+  sub _build_type {
+    my $self = shift;
+    my $r = $self->request_util;
+    my $req = Apache2::Request->new($r);
+    return $req->param('type');
+  }
+
+  sub get_data {
+    my $self = shift;
+    my $sql = $self->type eq 'branch' ? $self->sql->{branch} : $self->sql->{node};
+    my $sth = $self->db_connection->dbh->prepare($sql);
+    $sth->execute($self->id);
+    my $data;
+    if($self->format eq 'json'){
+      $self->json_data($sth);
+    }
+    else{
+      $data = $self->text_data($sth);
+    }
+    $sth->finish;
+  }
+
+  sub json_data {
+    my ($self, $sth) = @_;
+    my $r = $self->request_util;
+    $r->content_type('application/json; charset=UTF-8');
+    my @for_json;
+    while(my $row = $sth->fetchrow_hashref){
+      my %record;
+      foreach my $attr (@{$self->attr2common_name}){
+        if($row->{$attr->{db_label}}){
+          if($attr->{db_label} eq 'previousSymbols' || $attr->{db_label} eq 'synonyms'){
+            if ($row->{$attr->{db_label}} =~ m/,/){
+              my @ary = split m/,\s*/, $row->{$attr->{db_label}};
+              $record{$attr->{db_label}} = \@ary;
+            }
+            else {
+              $record{$attr->{db_label}} = $row->{$attr->{db_label}};
+            }
+            
+          }
+          elsif($attr->{db_label} eq 'familyID' || $attr->{db_label} eq 'ncbiGeneID'){
+            $record{$attr->{db_label}} = int($row->{$attr->{db_label}});
+          }
+          elsif($attr->{db_label} eq 'hgncID'){
+            $record{$attr->{db_label}} = sprintf 'HGNC:%d', $row->{$attr->{db_label}};
+          }
+          else {
+            $record{$attr->{db_label}} = $row->{$attr->{db_label}};
+          }
+          
+        }
+      }
+      push @for_json, \%record;
+    }
+    my $json = JSON->new;
+    $r->print($json->encode(\@for_json));
+  }
+
+  sub text_data {
+    my ($self, $sth) = @_;
+    my $r = $self->request_util;
+    $r->content_type('text/plain; charset=UTF-8');
+    
+    my @header;
+    foreach my $attr (@{$self->attr2common_name}){
+      push @header, $attr->{text_label};
+    }
+    my $data = join "\t", @header;
+    $data .= "\n";
+    while(my $row = $sth->fetchrow_hashref){
+      my @data_row;
+      foreach my $attr (@{$self->attr2common_name}){
+        my $d = $row->{$attr->{db_label}} || '';
+        $d = "HGNC:$d" if $attr->{db_label} eq 'hgncID';
+        push @data_row, $d;
+      }
+      $data .= join "\t", @data_row;
+      $data .= "\n";
+    }
+    $r->print($data);
+  }
+
+  sub BUILD {
+    my $self = shift;
+    my $r = $self->request_util;
+    
+    $self->get_data;
+  }
+}
+
+GeneFamily::Download::Node->new;

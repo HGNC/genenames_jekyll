@@ -18,9 +18,7 @@
 .table td {
   display: block;
 }
-.table td:first-child {
-  padding-top: .5em;
-}
+
 .table td:last-child {
   padding-bottom: .5em;
 }
@@ -128,6 +126,7 @@
   font-size: 22px;
   color: #003366;
   font-weight: 800;
+  padding-right: 0;
 }
 
 .genefamily-report .value-container {

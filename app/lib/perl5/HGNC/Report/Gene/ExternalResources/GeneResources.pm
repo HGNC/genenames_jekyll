@@ -91,7 +91,7 @@ sub BUILD {
     push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://genome.cse.ucsc.edu/cgi-bin/hgGene?org=Human&hgg_chrom=none&hgg_type=knownGene&hgg_gene=$value", source => 'UCSC', type => 'UCSC')];
   }
   
-  $self->{resources} = \@resources;
+  $self->{resources} = \@resources if scalar @resources;
 }
 
 __PACKAGE__->meta->make_immutable;

@@ -1,3 +1,15 @@
+<script type="text/ng-template" id="myModalContent.html">
+  <div class="modal-header">
+      <h3 class="modal-title" ng-bind="title"></h3>
+  </div>
+  <div class="modal-body">
+      <div ng-bind-html="content"></div>
+  </div>
+  <div class="modal-footer">
+      <button class="btn btn-primary" type="button" ng-click="ok()">Close</button>
+  </div>
+</script>
+
 <div id="main" class="container genefamily-report" ng-cloak>
   <h1 class="title">
     <span class="prefix">Gene family:</span>
@@ -5,15 +17,18 @@
       {[{vm.family.familyName}]}
       <span ng-if="vm.family.rootSymbol">({[{vm.family.rootSymbol}]})</span>
     </span>
+    <a class="clickable help" title="Help" href="/help/genefamily/">
+      <i class="fa fa-question-circle"></i>
+    </a>
   </h1>
 
   <div ng-if="vm.family.aliases.length" class="section">
-    <strong class="section-header">Also known as</strong>
+    <strong class="section-header">Also known as <a href="/help/genefamily/#core-fields" class="clickable" ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene family help'})"><i class="fa fa-question-circle"></i></a>:</strong>
     <span ng-bind="vm.family.aliases"></span>
   </div>
   
   <div ng-if="vm.family.superFamilies.length" class="section">
-    <strong class="section-header">A subset of</strong>
+    <strong class="section-header">A subset of <a href="/help/genefamily/#core-fields" class="clickable" ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene family help'})"><i class="fa fa-question-circle"></i></a>:</strong>
     <span ng-repeat="fam in vm.family.superFamilies">
       "<a ng-href="/data/genefamily/#!/set/{[{fam.familyID}]}">{[{ fam.familyName }]}<span ng-if="fam.rootSymbol"> ({[{ fam.rootSymbol }]})</span></a>"<span ng-if="! $last">,</span>
     </span>
@@ -32,7 +47,7 @@
   <dom-draw data-uniprot="vm.family.typicalUniProt" data-gene="vm.family.typicalGene" data-gene-id="vm.family.typicalGeneID" ng-if="vm.family.typicalGeneID"></dom-draw>
 
   <div ng-if="vm.family.subFamilies.length">
-    <h2>Family contains the following subsets</h2>
+    <h2>Family contains the following subsets <a href="/help/genefamily/#core-fields" class="clickable" ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene family help'})"><i class="fa fa-question-circle"></i></a></h2>
     <div class="columns">
       <ul>
         <li ng-repeat="fam in vm.family.subFamilies">
@@ -49,14 +64,14 @@
   <genes-in-branch ng-if="vm.family.recursiveGeneCount" data-count="vm.family.recursiveGeneCount" data-family="vm.family.familyID"></genes-in-branch>
   
   <div ng-if="vm.family.comments" class="row key-val-container">
-    <div class="col-md-3 col-sm-4 key-label">Comments</div>
+    <div class="col-md-3 col-sm-4 key-label">Comments <a href="/help/genefamily/#core-fields" class="clickable" ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene family help'})"><i class="fa fa-question-circle"></i></a></div>
     <div class="col-md-9 col-sm-8 value-container">
       <span ng-bind="vm.family.comments"></span>
     </div>
   </div>
 
   <div ng-if="vm.family.advisors" class="row key-val-container">
-    <div class="col-md-3 col-sm-4 key-label">Specialist advisors</div>
+    <div class="col-md-3 col-sm-4 key-label">Specialist advisors <a href="/help/genefamily/#core-fields" class="clickable" ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene family help'})"><i class="fa fa-question-circle"></i></a></div>
     <div class="col-md-9 col-sm-8 value-container">
       <div ng-repeat="ad in vm.family.advisors" class="field-value">
         <span ng-if="ad.url">
@@ -67,18 +82,46 @@
     </div>
   </div>
 
+  <div ng-if="vm.family.resources" class="row key-val-container">
+    <div class="col-md-3 col-sm-4 key-label">External resources <a href="/help/genefamily/#core-fields" class="clickable" ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene family help'})"><i class="fa fa-question-circle"></i></a></div>
+    <div class="col-md-9 col-sm-8 value-container">
+      <div ng-repeat="r in vm.family.resources" class="field-value">
+        <span ng-if="r.url">
+          <a ng-href="{[{r.url}]}" ng-bind="r.name"></a>
+        </span>
+        <span ng-if="! r.url" ng-bind="r.name"></span>
+      </div>
+    </div>
+  </div>
+
   <div ng-if="vm.family.pubmedIDs" class="row key-val-container">
-    <div class="col-md-3 col-sm-4 key-label">Publications</div>
+    <div class="col-md-3 col-sm-4 key-label">Publications <a href="/help/genefamily/#core-fields" class="clickable" ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene family help'})"><i class="fa fa-question-circle"></i></a></div>
     <div class="col-md-9 col-sm-8 value-container">
       <pubmedalizer class="pubmed" data-pubmed-ids="vm.family.pubmedIDs"></pubmedalizer>
     </div>
   </div>
   
   <div ng-if="vm.family" class="row key-val-container">
-    <div class="col-md-3 col-sm-4 key-label">Downloads</div>
-    <div class="col-md-9 col-sm-8 value-container">
-      <div ng-if="vm.family.recursiveGeneCount" class="field-value"><a href="" tooltip-placement="top" uib-tooltip="Tab separated">Genes within the set and subsets</a></div>
-      <div ng-if="vm.family.genes.length" class="field-value"><a href="" tooltip-placement="top" uib-tooltip="Tab separated">Genes within the current set only</a></div>
+    <div class="col-md-3 col-sm-4 key-label">Downloads <a href="/help/genefamily/#core-fields" class="clickable" ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene family help'})"><i class="fa fa-question-circle"></i></a></div>
+    <div class="col-md-9 col-sm-8">
+      <div ng-if="vm.family.recursiveGeneCount" class="field-value">
+        Genes within the set and subsets:
+        <a href="/cgi-bin/genefamily/download?id={[{ vm.family.familyID }]}&type=branch" tooltip-placement="top" uib-tooltip="Tab separated">
+          <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text">
+        </a>
+        <a href="/cgi-bin/genefamily/download?id={[{ vm.family.familyID }]}&type=branch&format=json" tooltip-placement="top" uib-tooltip="JSON format">
+          <img src="/img/json_file_coquette_easyicon_net_32.png" alt="text">
+        </a>
+      </div>
+      <div ng-if="vm.family.genes.length" class="field-value">
+        Genes within the current set only:
+        <a href="/cgi-bin/genefamily/download?id={[{ vm.family.familyID }]}&type=node" tooltip-placement="top" uib-tooltip="Tab separated">
+          <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text">
+        </a>
+        <a href="/cgi-bin/genefamily/download?id={[{ vm.family.familyID }]}&type=node&format=json" tooltip-placement="top" uib-tooltip="JSON format">
+          <img src="/img/json_file_coquette_easyicon_net_32.png" alt="text">
+        </a>
+      </div>
     </div>
   </div>
 
