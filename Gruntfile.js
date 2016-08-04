@@ -340,7 +340,11 @@ module.exports = function (grunt) {
       all: [
         'Gruntfile.js',
         '<%= yeoman.app %>/js/**/*.js',
-        'test/spec/**/*.js'
+        'test/spec/**/*.js',
+        '!<%= yeoman.app %>/js/hgnc/iHAG.js',
+        '!<%= yeoman.app %>/js/hgnc/pfam-dom-draw.js',
+        '!<%= yeoman.app %>/js/raphael.js',
+        '!<%= yeoman.app %>/js/jquery.cookiebar.js'
       ]
     },
     csslint: {

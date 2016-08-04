@@ -76,8 +76,9 @@ function ResultCtrl($scope, $window, $log){
   };
 
   var resToKeep = {};
+  var i;
   if(ctrl.resources){
-    for (var i = 0; i < ctrl.resources.length; i++) {
+    for (i = 0; i < ctrl.resources.length; i++) {
       if(ctrl.resources[i].filter){
         resToKeep[ctrl.resources[i].name] = true;
       }
@@ -85,7 +86,7 @@ function ResultCtrl($scope, $window, $log){
   }
   
   var predictions = [];
-  for (var i = 0; i < order.length; i++) {
+  for (i = 0; i < order.length; i++) {
     var species = order[i].name;
     if(ctrl.hcop.predictions[species]){
       if( Object.keys(resToKeep).length){

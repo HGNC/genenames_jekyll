@@ -2,9 +2,13 @@
 angular.module('hgnc.genefamily')
        .controller('GenefamilyIndexCtrl', GenefamilyIndexCtrl);
 
-GenefamilyIndexCtrl.$inject = ['$scope', '$window', '$log', '$exceptionHandler', 'genefamilyService', 'NgTableParams', 'usSpinnerService'];
+GenefamilyIndexCtrl.$inject = [
+  '$scope', '$window', '$log', '$exceptionHandler', 'genefamilyService', 'NgTableParams', 'usSpinnerService'
+];
 
-function GenefamilyIndexCtrl($scope, $window, $log, $exceptionHandler, genefamilyService, NgTableParams, usSpinnerService){
+function GenefamilyIndexCtrl(
+  $scope, $window, $log, $exceptionHandler, genefamilyService, NgTableParams, usSpinnerService
+){
   var vm = this;
   vm.spin = false;
   $window.document.title = 'Gene family index | HUGO Gene Nomenclature Committee';

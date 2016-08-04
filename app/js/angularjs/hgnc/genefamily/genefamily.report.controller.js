@@ -1,9 +1,15 @@
 angular.module('hgnc.genefamily')
        .controller('GenefamilyReportCtrl', GenefamilyReportCtrl);
 
-GenefamilyReportCtrl.$inject = ['$scope', '$window', '$log', '$exceptionHandler', '$routeParams', 'NgTableParams', 'usSpinnerService', 'genefamilyService', 'helpModal'];
+GenefamilyReportCtrl.$inject = [
+  '$scope', '$window', '$log', '$exceptionHandler', '$routeParams', 'NgTableParams',
+  'usSpinnerService', 'genefamilyService', 'helpModal'
+];
 
-function GenefamilyReportCtrl($scope, $window, $log, $exceptionHandler, $routeParams, NgTableParams, usSpinnerService, genefamilyService, helpModal){
+function GenefamilyReportCtrl(
+  $scope, $window, $log, $exceptionHandler, $routeParams, NgTableParams,
+  usSpinnerService, genefamilyService, helpModal
+){
   var vm = this;
   vm.spin = false;
   vm.openHelp = helpModal.open;

@@ -1,3 +1,4 @@
+/* jshint maxlen: 400 */
 angular.module('hgnc.search').component('pageFacets',{
   template: [
     '<span class="settings-header">Page type</span>',

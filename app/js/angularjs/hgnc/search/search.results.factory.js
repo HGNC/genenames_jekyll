@@ -61,8 +61,9 @@ function search ($location, $q, $http, $log){
 
     function getSearchResultsComplete(response){
       for (var i = 0; i < response.data.documents.length; i++) {
+        var j;
         if(response.data.documents[i].type === 'gene'){
-          for (var j = 0; j < response.data.documents[i].display.length; j++){
+          for (j = 0; j < response.data.documents[i].display.length; j++){
             if(response.data.documents[i].display[j].label === 'HGNC ID'){
               response.data.documents[i].url = '/data/gene-symbol-report/#!/hgnc_id/';
               response.data.documents[i].url += response.data.documents[i].display[j].value;
@@ -72,7 +73,7 @@ function search ($location, $q, $http, $log){
         }
         if(response.data.documents[i].type === 'family'){
 
-          for (var j = 0; j < response.data.documents[i].display.length; j++){
+          for (j = 0; j < response.data.documents[i].display.length; j++){
             if(response.data.documents[i].display[j].label === 'HGNC Family ID'){
               response.data.documents[i].url = '/data/genefamily/#!/set/';
               response.data.documents[i].url += response.data.documents[i].display[j].value;

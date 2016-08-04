@@ -1,12 +1,12 @@
 angular.module('hgnc.genefamily')
        .controller('HAGCtrl', HAGCtrl);
-HAGCtrl.$inject = ['$log'];
-function HAGCtrl($log){
+HAGCtrl.$inject = ['$log', 'drawFamilyMap'];
+function HAGCtrl($log, drawFamilyMap){
   var ctrl = this;
   ctrl.panelOpen = true;
 
-  drawGFMap('family-hag', {
-    titleColor: "#F1F4F7",
+  drawFamilyMap('family-hag', {
+    titleColor: '#F1F4F7',
     minWidth: '700'
   }, ctrl.family);
 

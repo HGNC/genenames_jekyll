@@ -94,9 +94,9 @@ padding: 1px 5px;
 border: solid 1px #00375A;
 color: #00375A;
 background-color: white;
-border-radius: 3px;
 -moz-border-radius: 3px;
 -webkit-border-radius: 3px;
+border-radius: 3px;
 }
 ul.pages li a:hover {
 background: #00375A;

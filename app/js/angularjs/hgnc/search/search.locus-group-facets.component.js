@@ -1,3 +1,4 @@
+/* jshint maxlen: 400 */
 angular.module('hgnc.search').component('locusGroupFacets',{
   template: [
     '<span class="settings-header">Gene locus groups</span>',

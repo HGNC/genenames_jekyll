@@ -1,3 +1,4 @@
+/* jshint quotmark: false */
 angular
   .module('hgnc.hcop')
   .factory('HCOPFileSaver', HCOPFileSaver);
@@ -10,17 +11,19 @@ HCOPFileSaver.$inject = ['FileSaver', 'Blob', '$log'];
 function HCOPFileSaver (FileSaver, Blob, $log){
   
 
-  var HCOPFileSaver = function(data, resources) {
+  var hcopFileSaver = function(data, resources) {
     this.data = data;
     this.resources = resources;
   };
 
-  HCOPFileSaver.prototype.toText = function() {
+  hcopFileSaver.prototype.toText = function() {
     var self = this;
     var time = Date.now();
     var orderedData = [];
     for (var query in self.data) {
-      orderedData[self.data[query].index] = self.data[query].data;
+      if(self.data.hasOwnProperty(query)) {
+        orderedData[self.data[query].index] = self.data[query].data;
+      }
     }
     var header = [
       'Primary species',
@@ -75,12 +78,12 @@ function HCOPFileSaver (FileSaver, Blob, $log){
     FileSaver.saveAs(blob, 'hcop-'+time+'.txt');
   };
   
-  HCOPFileSaver.prototype.toJSON = function() {
+  hcopFileSaver.prototype.toJSON = function() {
     var self = this;
     var time = Date.now();
     var blob = new Blob([angular.toJson(self.data)], { type: 'application/json' });
     FileSaver.saveAs(blob, 'hcop-'+time+'.json');
   };
 
-  return HCOPFileSaver;
+  return hcopFileSaver;
 }

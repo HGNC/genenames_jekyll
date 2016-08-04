@@ -1,12 +1,11 @@
 angular.module('hgnc.genefamily')
        .controller('DomCtrl', DomCtrl);
-DomCtrl.$inject = ['$log'];
-function DomCtrl($log){
+DomCtrl.$inject = ['$log', 'drawProtein'];
+function DomCtrl($log, drawProtein){
   var ctrl = this;
   ctrl.panelOpen = true;
   ctrl.$onChanges = function (changesObj) {
-    $log.info(changesObj);
-    pfam_doms(
+    drawProtein(
       ctrl.gene,
       ctrl.uniprot,
       {

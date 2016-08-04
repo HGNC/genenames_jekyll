@@ -12,7 +12,7 @@ function tco(f) {// Flattens out recursion methods to save stack memory
       active = false;
       return value;
     }
-  }
+  };
 }
 
 Raphael.fn.createPath = function (obj1, obj2) {
@@ -126,7 +126,7 @@ function wrapString(string, wrap){
     }
   });
   return newStr;
-};
+}
 
 function centric(levels, paperY) {
   for (var i = 0, ii = levels.length; i < ii; i++) {

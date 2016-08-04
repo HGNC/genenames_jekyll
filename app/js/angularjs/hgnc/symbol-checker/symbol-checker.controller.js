@@ -5,9 +5,15 @@ angular.module('hgnc.symbolChecker')
 angular.module('hgnc.symbolChecker')
        .controller('SymbolCheckerCtrl', SymbolCheckerCtrl);
 
-SymbolCheckerCtrl.$inject = ['$scope', 'Modernizr', '$log', '$exceptionHandler', 'symbolCheckerService', 'NgTableParams', 'usSpinnerService'];
+SymbolCheckerCtrl.$inject = [
+  '$scope', 'Modernizr', '$log', '$exceptionHandler',
+  'symbolCheckerService', 'NgTableParams', 'usSpinnerService'
+];
 
-function SymbolCheckerCtrl($scope, Modernizr, $log, $exceptionHandler, symbolCheckerService, NgTableParams, usSpinnerService){
+function SymbolCheckerCtrl(
+  $scope, Modernizr, $log, $exceptionHandler,
+  symbolCheckerService, NgTableParams, usSpinnerService
+){
   var vm = this;
   
   vm.browser = {
@@ -29,7 +35,7 @@ function SymbolCheckerCtrl($scope, Modernizr, $log, $exceptionHandler, symbolChe
     vm.query = undefined;
     vm.data = undefined;
     vm.error = undefined;
-    angular.element("input[type='file']").val(null);
+    angular.element('input[type=\'file\']').val(null);
   };
 
   vm.send = function(){
@@ -71,7 +77,7 @@ function SymbolCheckerCtrl($scope, Modernizr, $log, $exceptionHandler, symbolChe
   $scope.$watch('vm.query', function(newVal, oldVal){
     if(typeof newVal !== 'undefined' && /\S/.test(newVal)){
       vm.queries = [];
-      angular.element("input[type='file']").val(null);
+      angular.element('input[type=\'file\']').val(null);
       var queryStr = newVal.replace(/^\s+|\s+$/gm,'');
       vm.queries = queryStr.replace( /,\s*|\s+/g, ' ' ).split( ' ' );
     }

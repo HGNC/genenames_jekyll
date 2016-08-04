@@ -38,7 +38,7 @@ function SymbolReportCtrl ($scope, $location, $window, $exceptionHandler, symbol
   });
 
   vm.getHCOP = function(hgncID){
-    if(vm.hgncID != hgncID){
+    if(vm.hgncID !== hgncID){
       vm.spin = true;
       symbolReport.getHCOP(hgncID)
                   .then(function(data){

@@ -1,8 +1,16 @@
+/* jshint maxparams: 12 */
 angular.module('hgnc.search')
        .controller('SearchCtrl', SearchCtrl);
-SearchCtrl.$inject = ['$scope', '$http', '$window', '$location', '$route', '$routeParams', '$rootScope', '$log',
-                      'search', 'urlManip', 'toTrustedHTMLFilter'];
-function SearchCtrl($scope, $http, $window, $location, $route, $routeParams, $rootScope, $log, search, urlManip, toTrustedHTMLFilter) {
+SearchCtrl.$inject = [
+  '$scope', '$http', '$window', '$location', '$route',
+  '$routeParams', '$rootScope', '$log',
+  'search', 'urlManip', 'toTrustedHTMLFilter'
+];
+function SearchCtrl(
+  $scope, $http, $window, $location, $route,
+  $routeParams, $rootScope, $log,
+  search, urlManip, toTrustedHTMLFilter
+) {
   'use strict';
   var vm = this;
   vm.params = $location.search();

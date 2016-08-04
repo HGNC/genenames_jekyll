@@ -6,9 +6,10 @@ function showErrorsConfig() {
   var _showSuccess;
   _showSuccess = false;
   this.showSuccess = function (showSuccess) {
-    return _showSuccess = showSuccess;
+    _showSuccess = showSuccess;
+    return _showSuccess;
   };
   this.$get = function () {
     return { showSuccess: _showSuccess };
   };
-};
+}
