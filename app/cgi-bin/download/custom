@@ -395,7 +395,6 @@
       prefix => $self->prefix,
       sql => $self->sql,
     );
-    warn Dumper \%for_json;
     $self->get_data;
   }
 }

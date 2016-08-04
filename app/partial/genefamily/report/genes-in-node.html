@@ -7,18 +7,23 @@
 </h2>
 <table ng-table="ctrl.tableParams" class="table table-bordered table-condensed" export-csv='csv' ng-show="ctrl.showTable">
   <tr ng-repeat="row in $data" vstore="outerOdd=$odd" ng-class="{stripe: $odd}">
+    <td title="'HGNC ID (gene)'" data-th="HGNC ID (gene)">
+      <a class="indent" ng-href="/data/gene-symbol-report/#!/hgnc_id/HGNC:{[{row.hgncID}]}">
+        HGNC:{[{row.hgncID}]}
+      </a>
+    </td>
     <td title="'Approved symbol'" data-th="Approved symbol">
-      <a class="indent" ng-href="/data/gene-symbol-report/#!/hgnc_id/{[{row.hgncID}]}">
+      <a class="indent" ng-href="/data/gene-symbol-report/#!/hgnc_id/HGNC:{[{row.hgncID}]}">
         <span ng-bind="row.approvedSymbol" ng-class="{'sorted-by-value': row.highlight}"></span>
       </a>
     </td>
     <td title="'Approved name'" data-th="Approved name">
-      <span class="indent" ng-bind="row.approvedName"></span>
+      <div class="indent" ng-bind="row.approvedName"></div>
     </td>
-    <td title="'Previous symbols'" data-th="Previous symbols"><span class="indent"><span ng-repeat="sym in row.previousSymbols"><span ng-bind="sym.symbol" ng-class="{'sorted-by-value': sym.highlight}"></span><span ng-if="! $last">, </span></span></span></td>
-    <td title="'Synonyms'" data-th="Synonyms"><span class="indent"><span ng-repeat="sym in row.synonymSymbols"><span ng-bind="sym.symbol" ng-class="{'sorted-by-value': sym.highlight}"></span><span ng-if="! $last">, </span></span></span></td>
+    <td title="'Previous symbols'" data-th="Previous symbols"><div class="indent" ng-if="row.previousSymbols"><span ng-repeat="sym in row.previousSymbols"><span ng-bind="sym.symbol" ng-class="{'sorted-by-value': sym.highlight}"></span><span ng-if="! $last">,<br/></span></span></div></td>
+    <td title="'Synonyms'" data-th="Synonyms"><div class="indent" ng-if="row.synonymSymbols"><span ng-repeat="sym in row.synonymSymbols"><span ng-bind="sym.symbol" ng-class="{'sorted-by-value': sym.highlight}"></span><span ng-if="! $last">,<br/></span></span></div></td>
     <td title="'Chromosome'" data-th="Chromosome">
-      <span class="indent" ng-bind="row.chromosome"></span>
+      <span class="indent" ng-bind="row.chromosome" ng-if="row.chromosome"></span>
     </td>
   </tr>
 </table>

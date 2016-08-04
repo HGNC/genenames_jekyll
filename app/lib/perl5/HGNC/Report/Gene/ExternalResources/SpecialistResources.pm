@@ -159,7 +159,7 @@ sub BUILD {
     )
   ] if $other_ids[17];
 
-  $self->{resources} = \@resources;
+  $self->{resources} = \@resources if scalar @resources;
 }
 
 __PACKAGE__->meta->make_immutable;

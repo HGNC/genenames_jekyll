@@ -133,7 +133,7 @@ sub BUILD {
       type   => 'COSMIC'
     )];
   }
-  $self->{resources} = \@resources;
+  $self->{resources} = \@resources if scalar @resources;
 }
 
 __PACKAGE__->meta->make_immutable;

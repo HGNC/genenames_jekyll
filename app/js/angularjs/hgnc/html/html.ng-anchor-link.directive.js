@@ -35,15 +35,15 @@ function ngAnchor($location, $anchorScroll, $log) {
       }
       // Since the anchor is really the fragment INSIDE the fragment,
       // we have to build two levels of fragment.
-      var routeValue = ( "#" + $location.url().split( "#" ).shift() );
-
-      $log.info(routeValue);
-
+      var routeValue = ( "#!" + $location.url().split( "#" ).shift() );
+      routeValue = routeValue.match(/#!$/) ? (routeValue+'/') : routeValue;
       
-      var fragmentValue = routeValue.match(/#\//) ? ( "#" + fragment ) : ( "/#" + fragment );
+      
+      var fragmentValue = routeValue.match(/#!\//) ? ( "#" + fragment ) : ( "/#" + fragment );
       //var fragmentValue = ( "/#" + fragment );
-      $log.info(fragmentValue);
+      
       attributes.$set( "href", ( routeValue + fragmentValue ) );
+      
     }
   }
 }

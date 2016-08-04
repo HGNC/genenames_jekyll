@@ -88,7 +88,7 @@ angular.module('hgnc.footer').component('hgncFooter', {
                 '<a class="terms" href="http://www.ebi.ac.uk/about/terms-of-use" target="_self">Terms of use</a>',
                 '<a class="social-media" href="https://twitter.com/genenames" target="_self"><i class="fa fa-twitter"></i></a>',
                 '<a class="social-media" href="https://github.com/HGNC" target="_self"><i class="fa fa-github"></i></a>',
-                '<a class="social-media last" href="http://www.genenames.org/cgi-bin/feedback" target="_self"><i class="fa fa-comment"></i></a>',
+                '<a class="social-media last" href="/contact/feedback" target="_self"><i class="fa fa-comment"></i></a>',
               '</div>',
               '<div class="footer-logo-block">',
                 '<a href="http://www.ebi.ac.uk/" target="_blank" class="footerlogoshref ebi">',
