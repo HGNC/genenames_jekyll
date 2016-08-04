@@ -17,7 +17,7 @@ function hcopResultService ($location, $q, $http, $exceptionHandler, $log){
     var query = params.query;
     query = query.replace(/[\*]/g, '%');
     query = query.replace(/[%]/g, function(m){
-      return (m === '"' || m === '\\') ? " " : "%" + m.charCodeAt(0).toString(16);
+      return (m === '"' || m === '\\') ? ' ' : '%' + m.charCodeAt(0).toString(16);
     });
 
     var urlParams = [
@@ -50,7 +50,7 @@ function hcopResultService ($location, $q, $http, $exceptionHandler, $log){
     var query = params.query;
     query = query.replace(/[\*]/g, '%');
     query = query.replace(/[%]/g, function(m){
-      return (m === '"' || m === '\\') ? " " : "%" + m.charCodeAt(0).toString(16);
+      return (m === '"' || m === '\\') ? ' ' : '%' + m.charCodeAt(0).toString(16);
     });
     var suffix = 'a';
     if(params.qTaxID !== 9606){

@@ -22,8 +22,8 @@ $(document).ready(
     var $trigger = $('#toctitle a');
     var $icon = $('#toctitle i');
     var $panel = $('#toc-container .panel-body');
-    $trigger.on("click", function() {
-      $icon.toggleClass("fa-caret-square-o-up fa-caret-square-o-down");
+    $trigger.on('click', function() {
+      $icon.toggleClass('fa-caret-square-o-up fa-caret-square-o-down');
       $panel.toggle();
     });
   }

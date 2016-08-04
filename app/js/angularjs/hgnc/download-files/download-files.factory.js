@@ -14,8 +14,8 @@ function geneSymbolStats ($q, $http, $exceptionHandler, $log){
   function getTotalStats(){
     var url = '/cgi-bin/statistics/symbol-reports-by-chromosome';
     return $http.get(url)
-                .then(getSymbolReportComplete)
-                .catch(getSymbolReportFailed);
+                .then(getTotalStatsComplete)
+                .catch(getTotalStatsFailed);
 
     function getTotalStatsComplete(response){
       return response.data;
@@ -55,4 +55,4 @@ function geneSymbolStats ($q, $http, $exceptionHandler, $log){
       $exceptionHandler('XHR Failed for getReferenceStats.' + error.data);
     }
   }
-};
+}

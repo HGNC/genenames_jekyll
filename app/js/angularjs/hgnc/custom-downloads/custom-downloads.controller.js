@@ -19,7 +19,7 @@ function CustomDownloadsCtrl($log, $location, $window, formFields, NgTableParams
     vm.attrLookUp[formFields.ATTRIBUTES.HGNC[i].value] = true;
     vm.attrTable.push(formFields.ATTRIBUTES.HGNC[i]);
   }
-  for (var i = 0; i < formFields.ATTRIBUTES.EXTERNAL.length; i++) {
+  for (i = 0; i < formFields.ATTRIBUTES.EXTERNAL.length; i++) {
     vm.attrLookUp[formFields.ATTRIBUTES.EXTERNAL[i].value] = true;
     vm.attrTable.push({
       name:  formFields.ATTRIBUTES.EXTERNAL[i].name,
@@ -43,8 +43,7 @@ function CustomDownloadsCtrl($log, $location, $window, formFields, NgTableParams
           content: '<a href="http://www.genenames.org'+url+'">http://www.genenames.org'+url+'</a>'
         });
       } else {
-        var url = createURI(vm.query);
-        $window.location.href = (url);
+        $window.location.href = (createURI(vm.query));
       }
     }
     
@@ -80,59 +79,68 @@ function CustomDownloadsCtrl($log, $location, $window, formFields, NgTableParams
 
   vm.hgncAttrsToggleText = 'Select all';
   vm.toggleHGNCAttrs = function (){
+    var i;
     if (vm.hgncAttrsToggleText !== 'Select all'){
-      for (var i = 0; i < formFields.ATTRIBUTES.HGNC.length; i++) {
+      for (i = 0; i < formFields.ATTRIBUTES.HGNC.length; i++) {
         if(vm.query.attrs[formFields.ATTRIBUTES.HGNC[i].value]){
           delete vm.query.attrs[formFields.ATTRIBUTES.HGNC[i].value];
         }
       }
       vm.hgncAttrsToggleText = 'Select all';
     } else {
-      for (var i = 0; i < formFields.ATTRIBUTES.HGNC.length; i++) {
+      for (i = 0; i < formFields.ATTRIBUTES.HGNC.length; i++) {
         vm.query.attrs[formFields.ATTRIBUTES.HGNC[i].value] = '1';
       }
       vm.hgncAttrsToggleText = 'Deselect all';
     }
-  }
+  };
 
   vm.extAttrsToggleText = 'Select all';
   vm.toggleExtAttrs = function (){
+    var i;
     if (vm.extAttrsToggleText !== 'Select all'){
-      for (var i = 0; i < formFields.ATTRIBUTES.EXTERNAL.length; i++) {
+      for (i = 0; i < formFields.ATTRIBUTES.EXTERNAL.length; i++) {
         if(vm.query.attrs[formFields.ATTRIBUTES.EXTERNAL[i].value]){
           delete vm.query.attrs[formFields.ATTRIBUTES.EXTERNAL[i].value];
         }
       }
       vm.extAttrsToggleText = 'Select all';
     } else {
-      for (var i = 0; i < formFields.ATTRIBUTES.EXTERNAL.length; i++) {
+      for (i = 0; i < formFields.ATTRIBUTES.EXTERNAL.length; i++) {
         vm.query.attrs[formFields.ATTRIBUTES.EXTERNAL[i].value] = '1';
       }
       vm.extAttrsToggleText = 'Deselect all';
     }
-  }
+  };
   vm.reset();
 }
 
 function createURI(query){
   var rootPath = '/cgi-bin/download/custom?';
   var cols = [];
-  for (var key in query.attrs){
-    cols.push('col='+key);
+  var key;
+  for (key in query.attrs){
+    if(query.attrs.hasOwnProperty(key)) {
+      cols.push('col='+key);
+    }
   }
   rootPath = rootPath.concat(cols.join('&'));
 
   var statuses = [];
-  for (var key in query.status){
-    statuses.push('status='+encodeURI(key));
+  for (key in query.status){
+    if(query.status.hasOwnProperty(key)) {
+      statuses.push('status='+encodeURI(key));
+    }
   }
   if(statuses.length){
     rootPath = rootPath.concat('&', statuses.join('&'));
   }
   
   var chrs = [];
-  for (var key in query.chrs){
-    chrs.push('chr='+key);
+  for (key in query.chrs){
+    if(query.chrs.hasOwnProperty(key)) {
+      chrs.push('chr='+key);
+    }
   }
   if(chrs.length){
     rootPath = rootPath.concat('&', chrs.join('&'));
@@ -170,12 +178,13 @@ function createURI(query){
 
 function parseURI(params, query, vm, $log){
   if(! jQuery.isEmptyObject(params)){
+    var i;
     //attributes
     if(typeof params.col !== 'undefined'){
       if( typeof params.col === 'string' ) {
         params.col = [ params.col ];
       }
-      for (var i = 0; i < params.col.length; i++) {  
+      for (i = 0; i < params.col.length; i++) {  
         if(i === 0){
           query.attrs = {};
         }
@@ -190,7 +199,7 @@ function parseURI(params, query, vm, $log){
       if( typeof params.status === 'string' ) {
         params.status = [ params.status ];
       }
-      for (var i = 0; i < params.status.length; i++) {
+      for (i = 0; i < params.status.length; i++) {
         params.status[i] = params.status[i].replace('%20', ' ');
         if(i === 0){
           query.status = {};
@@ -206,7 +215,7 @@ function parseURI(params, query, vm, $log){
       if( typeof params.chr === 'string' ) {
         params.chr = [ params.chr ];
       }
-      for (var i = 0; i < params.chr.length; i++) {
+      for (i = 0; i < params.chr.length; i++) {
         var patt = /^(\d+|X|Y|mito|reserved|XandY)$/;
         if(i === 0){
           query.chrs = {};
@@ -224,7 +233,7 @@ function parseURI(params, query, vm, $log){
 
     //orderBy
     if(typeof params.order_by === 'string'){
-      for (var i = 0; i < vm.orderBy.length; i++) {
+      for (i = 0; i < vm.orderBy.length; i++) {
         if(vm.orderBy[i].value === params.order_by){
           query.orderBy = vm.orderBy[i];
           break;
@@ -234,7 +243,7 @@ function parseURI(params, query, vm, $log){
 
     //output
     if(typeof params.format === 'string'){
-      for (var i = 0; i < vm.output.length; i++) {
+      for (i = 0; i < vm.output.length; i++) {
         if(vm.output[i].value === params.format){
           query.output = vm.output[i];
           break;

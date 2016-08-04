@@ -618,9 +618,9 @@ a.external::after {
   color: #fff;
   width: 100%;
   height: 100%;
-  margin: 0px auto auto 0px;
-  top: 0%;
-  left: 0%;
+  margin: 0 auto auto 0;
+  top: 0;
+  left: 0;
   z-index: 3;
   /*display: none;*/
   opacity: 0.5;

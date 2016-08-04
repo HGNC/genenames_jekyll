@@ -44,15 +44,17 @@ function showErrors($timeout, showErrorsConfig) {
       return $timeout(function () {
         el.removeClass('has-error');
         el.removeClass('has-success');
-        return blurred = false;
+        blurred = false;
+        return blurred;
       }, 0, false);
     });
-    return toggleClasses = function (invalid) {
+    toggleClasses = function (invalid) {
       el.toggleClass('has-error', invalid);
       if (showSuccess) {
         return el.toggleClass('has-success', !invalid);
       }
     };
+    return toggleClasses;
   };
   
   return {
@@ -65,4 +67,4 @@ function showErrors($timeout, showErrorsConfig) {
       return linkFn;
     }
   };
-};
+}

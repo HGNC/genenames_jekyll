@@ -5,8 +5,14 @@ angular
 angular
   .module('hgnc.hcop')
   .controller('HCOPFormCtrl', HCOPFormCtrl);
-HCOPFormCtrl.$inject = ['$scope', '$location', '$log', '$sce', '$exceptionHandler', '$queueFactory', 'hcopResultService', 'Modernizr', 'HCOPFileSaver'];
-function HCOPFormCtrl($scope, $location, $log, $sce, $exceptionHandler, $queueFactory, hcopResultService, Modernizr, HCOPFileSaver){
+HCOPFormCtrl.$inject = [
+  '$scope', '$location', '$log', '$sce', '$exceptionHandler',
+  '$queueFactory', 'hcopResultService', 'Modernizr', 'HCOPFileSaver'
+];
+function HCOPFormCtrl(
+  $scope, $location, $log, $sce, $exceptionHandler,
+  $queueFactory, hcopResultService, Modernizr, HCOPFileSaver
+){
   var ctrl = this;
   
   ctrl.browser = {
@@ -342,12 +348,12 @@ function HCOPFormCtrl($scope, $location, $log, $sce, $exceptionHandler, $queueFa
     7955:  [0, 1,    3, 4, 5, 6, 7, 8, 9, 10, 11],//Zebrafish
     6239:  [0, 1,    3, 4, 5, 6, 7, 8, 9, 10],//Nematode
     7227:  [0, 1,    3, 4, 5, 6, 7,    9, 10],//Fruitfly
-    4932:  [0, 1,    3, 4, 5, 6, 7, 8, 9, 10],//Yeast
+    4932:  [0, 1,    3, 4, 5, 6, 7, 8, 9, 10]//Yeast
   };
 
   ctrl.queryTaxID = ctrl.querySpecies[0];
   //ctrl.queryType = {value: 'ensembl', name: 'Ensembl Gene ID(s)'};
-  ctrl.queryType = ctrl.queryTypesArchive[ctrl.queryTaxID.value][0]
+  ctrl.queryType = ctrl.queryTypesArchive[ctrl.queryTaxID.value][0];
   ctrl.selectedAllComparitors = true;
   ctrl.selectedAllResources = true;
   ctrl.outputType = 'html';
@@ -376,11 +382,13 @@ function HCOPFormCtrl($scope, $location, $log, $sce, $exceptionHandler, $queueFa
     ctrl.dataset = {};
     //var sanitised = [];
     var counter = 0;
+    var params;
+    var symbols;
     for (var i = 0; i < ctrl.queries.length; i++) {
       if(ctrl.queries[i].match(/\*|%|_/)){
         if(ctrl.queryType.value === 'symbol'){
           symbols[ctrl.queries[i]] = {index: i, data: undefined};
-          var params = {
+          params = {
             query: ctrl.queries[i],
             qTaxID: ctrl.queryTaxID.value
           };
@@ -390,7 +398,7 @@ function HCOPFormCtrl($scope, $location, $log, $sce, $exceptionHandler, $queueFa
                   .getSymbols(params)
                   .then(function(data){
                     for (var j = 0; j < data.length; j++) {
-                      data[j]
+                      //data[j]
                       ctrl.dataset[data[j]] = {index: counter, data: undefined};
                       counter++;
                       var qparams = {
@@ -413,7 +421,7 @@ function HCOPFormCtrl($scope, $location, $log, $sce, $exceptionHandler, $queueFa
       } else {
         ctrl.dataset[ctrl.queries[i]] = {index: counter, data: undefined};
         counter++;
-        var params = {
+        params = {
           query:   ctrl.queries[i],
           qType:   ctrl.queryType.value,
           qTaxID:  ctrl.queryTaxID.value,
@@ -456,7 +464,7 @@ function HCOPFormCtrl($scope, $location, $log, $sce, $exceptionHandler, $queueFa
     ctrl.queries = [];
     
     if(ctrl.query){
-      angular.element("input[type='file']").val(null);
+      angular.element('input[type=\'file\']').val(null);
       var queryStr = ctrl.query.replace(/^\s+|\s+$/gm,'');
       ctrl.queries = queryStr.replace( /,\s*|\s+/g, ' ' ).split( ' ' );
     }
@@ -552,8 +560,15 @@ function HCOPFormCtrl($scope, $location, $log, $sce, $exceptionHandler, $queueFa
     }
   }, true);
 
-  if($location.search().q && $location.search().qtype && $location.search().qtax_id && $location.search().ttax_id && $location.search().submit){
-    for (var i = 0; i < ctrl.querySpecies.length; i++) {
+  if(
+    $location.search().q &&
+    $location.search().qtype &&
+    $location.search().qtax_id &&
+    $location.search().ttax_id &&
+    $location.search().submit
+  ){
+    var i;
+    for (i = 0; i < ctrl.querySpecies.length; i++) {
       if(ctrl.querySpecies[i].value === parseInt($location.search().qtax_id)){
         ctrl.queryTaxID = ctrl.querySpecies[i];
         break;
@@ -569,7 +584,7 @@ function HCOPFormCtrl($scope, $location, $log, $sce, $exceptionHandler, $queueFa
     
     var qtypes = ctrl.queryTypesArchive[$location.search().qtax_id];
     
-    for (var i = 0; i < qtypes.length; i++) {
+    for (i = 0; i < qtypes.length; i++) {
       if(qtypes[i].value === $location.search().qtype){
         ctrl.queryType = qtypes[i];
         break;

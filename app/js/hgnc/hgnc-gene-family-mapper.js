@@ -1,3 +1,5 @@
+/*global drawHAG */
+
 jQuery.browser = {};
 (function () {
   jQuery.browser.msie = false;
@@ -9,21 +11,22 @@ jQuery.browser = {};
 })();
 
 function drawGFMap(id, settings, familyID){
+  var defFont = 'Luxi Sans,Helvetica,Arial,Geneva,sans-serif';
   settings                      = settings                      ? settings                      : {};
-  settings.titleColor           = settings.titleColor           ? settings.titleColor           : "#003366";
-  settings.subjectNodeColor     = settings.subjectNodeColor     ? settings.subjectNodeColor     : "#EF981B";
-  settings.subjectNodeTextColor = settings.subjectNodeTextColor ? settings.subjectNodeTextColor : "#444";
-  settings.defaultNodeColor     = settings.defaultNodeColor     ? settings.defaultNodeColor     : "#003366";
-  settings.defaultNodeTextColor = settings.defaultNodeTextColor ? settings.defaultNodeTextColor : "#FFF";
+  settings.titleColor           = settings.titleColor           ? settings.titleColor           : '#003366';
+  settings.subjectNodeColor     = settings.subjectNodeColor     ? settings.subjectNodeColor     : '#EF981B';
+  settings.subjectNodeTextColor = settings.subjectNodeTextColor ? settings.subjectNodeTextColor : '#444';
+  settings.defaultNodeColor     = settings.defaultNodeColor     ? settings.defaultNodeColor     : '#003366';
+  settings.defaultNodeTextColor = settings.defaultNodeTextColor ? settings.defaultNodeTextColor : '#FFF';
   settings.minWidth             = settings.minWidth             ? settings.minWidth             : 1;
   settings.minHeight            = settings.minHeight            ? settings.minHeight            : 1;
   settings.spinnerColor         = settings.spinnerColor         ? settings.spinnerColor         : '#003366';
-  settings.qTipTextColor        = settings.qTipTextColor        ? settings.qTipTextColor        : "#003366";
-  settings.qTipColor            = settings.qTipColor            ? settings.qTipColor            : "#F1F5F8";
-  settings.fontFamily           = settings.fontFamily           ? settings.fontFamily           : 'Luxi Sans,Helvetica,Arial,Geneva,sans-serif';
+  settings.qTipTextColor        = settings.qTipTextColor        ? settings.qTipTextColor        : '#003366';
+  settings.qTipColor            = settings.qTipColor            ? settings.qTipColor            : '#F1F5F8';
+  settings.fontFamily           = settings.fontFamily           ? settings.fontFamily           : defFont;
 
   $('<div>').attr({id: id+'-setmap-spinner'}).css({margin: '0 auto', width: '10%'}).appendTo($('div#'+id));
-  $("#"+id+"-setmap-spinner").spinner({dashes: 120, innerRadius: 10, outerRadius: 15, color: settings.spinnerColor});
+  $('#'+id+'-setmap-spinner').spinner({dashes: 120, innerRadius: 10, outerRadius: 15, color: settings.spinnerColor});
 
   $.fn.qtip.styles.hgnc = {
     'font-size': '100%',
@@ -46,28 +49,29 @@ function drawGFMap(id, settings, familyID){
 
   var setID;
   if(familyID){
-    setID = familyID
+    setID = familyID;
   } else {
     setID = $('div#'+id).attr('data-gf-id');
   }
   
-  var jqxhr = $.getJSON( "http://www.genenames.org/cgi-bin/ajax/family_connections_ajax/" + setID, function(json) {
+  var jqxhr = $.getJSON( 'http://www.genenames.org/cgi-bin/ajax/family_connections_ajax/' + setID, function(json) {
+    
     var levels = drawHAG(json, {
       titleColor             : settings.titleColor,
-      titleText              : "Gene family hierarchy map",
+      titleText              : 'Gene family hierarchy map',
       titleFontFamily        : settings.fontFamily,
-      titleFontSize          : "19.2",
-      lineColor              : "#444",
-      highlightColor         : "#B40000",
+      titleFontSize          : '19.2',
+      lineColor              : '#444',
+      highlightColor         : '#B40000',
       subjectRectFillColor   : settings.subjectNodeColor,
       subjectRectStrokeColor : settings.subjectNodeColor,
       subjectTextColor       : settings.subjectNodeTextColor,
-      subjectActiveOpacity   : .25,
+      subjectActiveOpacity   : 0.25,
       subjectNormOpacity     : 1,
       defaultRectFillColor   : settings.defaultNodeColor,
       defaultRectStrokeColor : settings.defaultNodeColor,
       defaultTextColor       : settings.defaultNodeTextColor,
-      defaultActiveOpacity   : .25,
+      defaultActiveOpacity   : 0.25,
       defaultNormOpacity     : 1,
       minPaperX              : settings.minWidth,
       minPaperY              : settings.minHeight,
@@ -77,8 +81,10 @@ function drawGFMap(id, settings, familyID){
     });
     $.each(levels, function(levelNum, level){
       $.each(level, function(famNum, fam){
+        var content = '<div style="margin-top:5px"><a href="/data/genefamily/#!/set/';
+        content    += fam.id+'" style="color:#003366;">View family</a></div>';
         var qTipSettings = {
-          content: '<div style="margin-top:5px"><a href="/data/genefamily/#!/set/'+fam.id+'" style="color:#003366;">View family</a></div>',
+          content: content,
           show: {when: {event: 'mouseover'}},
           hide: { when: {event: 'mouseout'}, fixed: true, delay: 1000 },
           style: {
@@ -88,12 +94,12 @@ function drawGFMap(id, settings, familyID){
             padding: 5,
             background: settings.qTipColor,
             color: settings.qTipTextColor,
-            textAlign: "left",
+            textAlign: 'left',
             border: {
               radius: 3,
               color: settings.qTipTextColor
             },
-            tip: "bottomLeft",
+            tip: 'bottomLeft',
           },
           position: {
              corner: {
@@ -101,7 +107,7 @@ function drawGFMap(id, settings, familyID){
                 tooltip: 'bottomLeft'
              }
           }
-        }
+        };
         $('#text'+fam.id ).qtip(qTipSettings);
       });
     });

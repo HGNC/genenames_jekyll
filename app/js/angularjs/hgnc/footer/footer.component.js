@@ -1,4 +1,5 @@
 /* globals FooterCtrl */
+/* jshint maxlen: 400 */
 angular.module('hgnc.footer').component('hgncFooter', {
   controller: FooterCtrl,
   controllerAs: 'vm',
@@ -9,7 +10,8 @@ angular.module('hgnc.footer').component('hgncFooter', {
           '<div class="row">',
             '<div class="grantinfo col-sm-12">',
               '<p>',
-                'The work of the HGNC is supported by National Human Genome Research Institute (NHGRI) grant U41HG003345 and Wellcome Trust grant 099129/Z/12/Z.',
+                'The work of the HGNC is supported by National Human Genome Research Institute (NHGRI)',
+                'grant U41HG003345 and Wellcome Trust grant 099129/Z/12/Z.',
               '</p>',
             '</div>',
           '</div>',

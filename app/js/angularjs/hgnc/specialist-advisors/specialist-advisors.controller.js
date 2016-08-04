@@ -2,9 +2,15 @@
 angular.module('hgnc.specialistAdvisors')
        .controller('SpecialistAdvisorsCtrl', SpecialistAdvisorsCtrl);
 
-SpecialistAdvisorsCtrl.$inject = ['$scope', '$log', '$exceptionHandler', 'specialistAdvisorsService', 'NgTableParams', 'usSpinnerService'];
+SpecialistAdvisorsCtrl.$inject = [
+  '$scope', '$log', '$exceptionHandler',
+  'specialistAdvisorsService', 'NgTableParams', 'usSpinnerService'
+];
 
-function SpecialistAdvisorsCtrl($scope, $log, $exceptionHandler, specialistAdvisorsService, NgTableParams, usSpinnerService){
+function SpecialistAdvisorsCtrl(
+  $scope, $log, $exceptionHandler,
+  specialistAdvisorsService, NgTableParams, usSpinnerService
+){
   var vm = this;
   vm.spin = false;
   

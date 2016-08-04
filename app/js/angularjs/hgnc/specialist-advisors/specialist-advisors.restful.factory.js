@@ -4,9 +4,15 @@ angular
   .module('hgnc.specialistAdvisors')
   .factory('specialistAdvisorsService', specialistAdvisorsService);
 
-specialistAdvisorsService.$inject = ['$location', '$q', '$httpParamSerializerJQLike', '$http', '$exceptionHandler', '$log'];
+specialistAdvisorsService.$inject = [
+  '$location', '$q', '$httpParamSerializerJQLike',
+  '$http', '$exceptionHandler', '$log'
+];
 
-function specialistAdvisorsService ($location, $q, $httpParamSerializerJQLike, $http, $exceptionHandler, $log){
+function specialistAdvisorsService (
+  $location, $q, $httpParamSerializerJQLike,
+  $http, $exceptionHandler, $log
+){
   return {
     getAllAdvisors: getAllAdvisors
   };

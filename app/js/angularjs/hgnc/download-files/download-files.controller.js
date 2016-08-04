@@ -3,9 +3,9 @@
 angular.module('hgnc.downloadFiles')
        .controller('DownloadFileCtrl', DownloadFileCtrl);
 
-DownloadFileCtrl.$inject = ['$scope', '$window', '$log', 'geneSymbolStats'];
+DownloadFileCtrl.$inject = ['$scope', '$window', '$log', 'geneSymbolStats', '$exceptionHandler'];
 
-function DownloadFileCtrl($scope, $window, $log, geneSymbolStats){
+function DownloadFileCtrl($scope, $window, $log, geneSymbolStats, $exceptionHandler){
   'use strict';
   var vm = this;
   vm.chr = 'all';
@@ -33,14 +33,14 @@ function DownloadFileCtrl($scope, $window, $log, geneSymbolStats){
                   }
                   for ( var i = 0; i < vm.referenceStats.groups.length; i++){
                   	var groupFile = vm.referenceStats.groups[i].group.replace(/ /g, '_');
-                  	if(vm.chr == 'all'){
+                  	if(vm.chr === 'all'){
                   		vm.referenceStats.groups[i].file = groupFile;
                   	} else {
                   		vm.referenceStats.groups[i].file = groupFile+'_chr_'+vm.chr;
                   	}
                   	for (var j = 0; j < vm.referenceStats.groups[i].types.length; j++) {
                   		var typeFile = vm.referenceStats.groups[i].types[j].type.replace(/,? /g, '_');
-                  		if(vm.chr == 'all'){
+                  		if(vm.chr === 'all'){
                   			vm.referenceStats.groups[i].types[j].file = typeFile;
                   		} else{
                   			vm.referenceStats.groups[i].types[j].file = typeFile+'_chr_'+vm.chr;
@@ -61,14 +61,14 @@ function DownloadFileCtrl($scope, $window, $log, geneSymbolStats){
                   }
                   for ( var i = 0; i < vm.altLociStats.groups.length; i++){
                   	var groupFile = vm.altLociStats.groups[i].group.replace(/ /g, '_');
-                  	if(vm.chr == 'all'){
+                  	if(vm.chr === 'all'){
                   		vm.altLociStats.groups[i].file = groupFile+'_alt_loci';
                   	} else {
                   		vm.altLociStats.groups[i].file = groupFile+'_alt_loci_chr_'+vm.chr;
                   	}
                   	for (var j = 0; j < vm.altLociStats.groups[i].types.length; j++) {
                   		var typeFile = vm.altLociStats.groups[i].types[j].type.replace(/,? /g, '_');
-                  		if(vm.chr == 'all'){
+                  		if(vm.chr === 'all'){
                   			vm.altLociStats.groups[i].types[j].file = typeFile+'_alt_loci';
                   		} else{
                   			vm.altLociStats.groups[i].types[j].file = typeFile+'_alt_loci_chr_'+vm.chr;
