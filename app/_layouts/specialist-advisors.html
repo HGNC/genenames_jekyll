@@ -6,7 +6,7 @@
     <title>HGNC Specialist Advisors | HUGO Gene Nomenclature Committee</title>
 
     <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
-    <!-- build:css(app) /css/symbol-checker-genenames.css -->
+    <!-- build:css(app) /css/advisors-genenames.css -->
     <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/bootstrap/dist/css/bootstrap.css">
     <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/font-awesome/css/font-awesome.css">
     <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/ng-table/dist/ng-table.css">
@@ -17,9 +17,7 @@
     <!-- endbuild -->
 
 
-    <!-- build:js(app) /js/modernizr.js -->
-    <script type="text/javascript" src="/_bower_components/modernizr/modernizr.js"></script>
-    <!-- endbuild -->
+    
     <script type="text/ng-template" id="/filters/family">
       <input type="text" name="{[{familyName}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by family" />
     </script>
@@ -76,7 +74,7 @@
       </div>
       <hgnc-footer></hgnc-footer>
     </div>
-    <!-- build:js(app) /js/symbol-checker-genenames.js -->
+    <!-- build:js(app) /js/advisors-genenames.js -->
     <script type="text/javascript" src="/_bower_components/jquery/dist/jquery.js"></script>
     <script type="text/javascript" src="/_bower_components/bootstrap/dist/js/bootstrap.js"></script>
     <script type="text/javascript" src="/_bower_components/spin.js/spin.js"></script>
@@ -84,6 +82,7 @@
     <script type="text/javascript" src="/_bower_components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
     <script type="text/javascript" src="/_bower_components/ng-table/dist/ng-table.js"></script>
     <script type="text/javascript" src="/_bower_components/angular-spinner/angular-spinner.js"></script>
+    <script type="text/javascript" src="/_bower_components/modernizr/modernizr.js"></script>
     <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
     <script type="text/javascript" src="/js/angularjs/variable-store/variable-store.module.js"></script>
     <script type="text/javascript" src="/js/angularjs/variable-store/variable-store.directive.js"></script>
