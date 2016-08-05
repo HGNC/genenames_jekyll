@@ -6,7 +6,7 @@
     <title>{{ page.title }} | HUGO Gene Nomenclature Committee</title>
 
     <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
-    <!-- build:css(app) /css/download-files-genenames.css -->
+    <!-- build:css(app) /css/custom-downloads-genenames.css -->
     <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/bootstrap/dist/css/bootstrap.css">
     <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/font-awesome/css/font-awesome.css">
     <link type="text/css" rel="stylesheet" media="all" href="/css/jquery.cookiebar.css">
@@ -15,9 +15,6 @@
     <link type="text/css" rel="stylesheet" media="all" href="/css/custom-downloads.css" />
     <!-- endbuild -->
     
-    <!-- build:js(app) /js/modernizr.js -->
-    <script type="text/javascript" src="/_bower_components/modernizr/modernizr.js"></script>
-    <!-- endbuild -->
     <script type="text/ng-template" id="/filters/external-name">
       <input type="text" name="{[{name}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by external name" />
     </script>
@@ -188,7 +185,7 @@
     </div>
     <!-- /#page-inner, /#page -->
     <script src="http://www.google-analytics.com/ga.js" async="" type="text/javascript"></script>
-    <!-- build:js(app) /js/download-files-genenames.js -->
+    <!-- build:js(app) /js/custom-downloads-genenames.js -->
     <script type="text/javascript" src="/_bower_components/jquery/dist/jquery.js"></script>
     <script type="text/javascript" src="/_bower_components/superfish/dist/js/superfish.js"></script>
     <script type="text/javascript" src="/_bower_components/jquery-placeholder/jquery.placeholder.js"></script>
@@ -197,6 +194,7 @@
     <script type="text/javascript" src="/_bower_components/angular/angular.js"></script>
     <script type="text/javascript" src="/_bower_components/ng-table/dist/ng-table.js"></script>
     <script type="text/javascript" src="/_bower_components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
+    <script type="text/javascript" src="/_bower_components/modernizr/modernizr.js"></script>
     <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
     <script type="text/javascript" src="/js/angularjs/uib/modal/modal.module.js"></script>
     <script type="text/javascript" src="/js/angularjs/uib/modal/modal.controller.js"></script>
