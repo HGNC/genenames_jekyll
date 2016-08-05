@@ -527,11 +527,6 @@ module.exports = function (grunt) {
       'filerev',
       'usemin',
       'htmlmin',
-      'gitadd:dist',
-      'force:on',
-      'gitcommit:dist',
-      'force:off',
-      'gitpush:dist',
       'shell:apacheUp'
     );
   });
@@ -555,43 +550,8 @@ module.exports = function (grunt) {
     );
   });
 
-  grunt.registerTask('build', [], function(){
-    grunt.loadNpmTasks('grunt-contrib-clean');
-    grunt.loadNpmTasks('grunt-jekyll');
-    grunt.loadNpmTasks('grunt-contrib-copy');
-    grunt.loadNpmTasks('grunt-contrib-concat');
-    grunt.loadNpmTasks('grunt-contrib-csslint');
-    grunt.loadNpmTasks('grunt-contrib-cssmin');
-    grunt.loadNpmTasks('grunt-contrib-htmlmin');
-    grunt.loadNpmTasks('grunt-contrib-imagemin');
-    grunt.loadNpmTasks('grunt-contrib-jshint');
-    grunt.loadNpmTasks('grunt-contrib-uglify');
-    grunt.loadNpmTasks('grunt-filerev');
-    grunt.loadNpmTasks('grunt-usemin');
-    grunt.loadNpmTasks('grunt-git');
-    grunt.task.run(
-      'clean:dist',
-      // Jekyll cleans files from the target directory, so must run first
-      'jekyll:dist',
-      'copy:dist',
-      'useminPrepare',
-      'concat',
-      'cssmin',
-      'uglify',
-      'imagemin',
-      'filerev',
-      'usemin',
-      'htmlmin',
-      'gitadd:dist',
-      'force:on',
-      'gitcommit:dist',
-      'force:off',
-      'gitpush:dist'
-    );
-  });
-
   grunt.registerTask('default', [
     'check',
-    'build'
+    'adm-dev'
   ]);
 };
