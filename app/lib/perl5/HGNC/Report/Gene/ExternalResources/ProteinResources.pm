@@ -40,10 +40,11 @@ sub BUILD {
   my $self = shift;
   my @resources;
 
-  if($self->db_result->{"derived_uniprot"}){
-    my $value = $self->db_result->{"derived_uniprot"};
-    if($value){
-      push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://www.uniprot.org/uniprot/$value", source => 'HGNC', type => 'UniProt', links => [
+  if($self->db_result->{'derived_uniprot'}){
+    my $values = _split_by_comma($self->db_result->{'derived_uniprot'});
+    my @arr;
+    foreach my $value (@$values){
+      push @arr, HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://www.uniprot.org/uniprot/$value", source => 'UniProt', type => 'UniProt/Swiss-Prot', links => [
         {
           type => 'InterPro',
           url  => sprintf('http://www.ebi.ac.uk/interpro/ISearch?query=%s', $value),
@@ -54,14 +55,15 @@ sub BUILD {
         },
         {
           type => 'Reactome',
-          url  => sprintf('http://www.reactome.org/cgi-bin/search2?DB=gk_current&OPERATOR=ALL&SPECIES=48887&SUBMIT=Go&QUERY=%s', $value),
+          url  => sprintf('http://www.reactome.org/content/query?q=%s', $value),
         },
         {
           type => 'QuickGo',
           url  => sprintf('http://www.ebi.ac.uk/QuickGO/GProtein?ac=%s', $value),
         }
-      ])];
+      ]);
     }
+    push @resources, \@arr;
   }
 
   if($self->db_result->{"curated_enzyme_comm"}){
