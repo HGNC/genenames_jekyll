@@ -196,7 +196,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     Information on proteins encoded by the gene in question. There are two possible links per Symbol Report:
   </p>
   <ol>
-    <li>The <a href="http://www.uniprot.org/">UniProt</a> page for the encoded gene protein product. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases.</li>
+    <li>The <a href="http://www.uniprot.org/">UniProt</a> page for the encoded gene protein product. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases. We do not map to TrEMBL entries within UniProt, we only map to Swiss-Prot entries as these are manually annotated and reviewed.</li>
     <li>The <a href="http://www.ebi.ac.uk/interpro/">InterPro</a> UniProtKB match page for the encoded protein. InterPro is described as an integrated database of predictive protein "signatures" used for the classification and automatic annotation of proteins and genomes. The match page shows all predicted protein signatures for the encoded protein.</li>
   </ol>
 </div>
