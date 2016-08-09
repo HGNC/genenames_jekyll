@@ -70,7 +70,7 @@ sub BUILD {
       },
       {
         type => 'Vega gene sequence',
-        url  => sprintf('http://vega.sanger.ac.uk/Homo_sapiens/Gene/Sequence?g=e%s', $value),
+        url  => sprintf('http://vega.sanger.ac.uk/Homo_sapiens/Gene/Sequence?g=%s', $value),
       }
     ])];
   }
@@ -82,7 +82,7 @@ sub BUILD {
       },
       {
         type => 'Vega gene sequence',
-        url  => sprintf('http://vega.sanger.ac.uk/Homo_sapiens/Gene/Sequence?g=e%s', $value),
+        url  => sprintf('http://vega.sanger.ac.uk/Homo_sapiens/Gene/Sequence?g=%s', $value),
       }
     ])];
   }

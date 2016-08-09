@@ -31,7 +31,7 @@ sub BUILD {
   my @resources;
   push @resources, [
     HGNC::Report::Gene::ExternalResource->new(
-      id     => sprintf('Search via NCBI Gene ', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
+      id     => sprintf('Search via NCBI Gene ID %d', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
       url    => sprintf('http://biogps.org/gene/%s/', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
       source => 'Link only',
       type   => 'BioGPS'
@@ -76,7 +76,7 @@ sub BUILD {
 
   push @resources, [
     HGNC::Report::Gene::ExternalResource->new(
-      id     => sprintf('Search via NCBI Gene ', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
+      id     => sprintf('Search via NCBI Gene ID %d', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
       url    => sprintf('http://www.wikigenes.org/e/gene/e/%s.html', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
       source => 'Link only',
       type   => 'WikiGenes'

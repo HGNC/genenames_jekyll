@@ -154,7 +154,10 @@
         $genefam->{description}->{go} = $row->{desc_go} if $row->{desc_go};
       }
       $genefam->{typicalGene} = $row->{typical_gene} if $row->{typical_gene};
-      $genefam->{typicalUniProt} = $row->{md_prot_id} if $row->{md_prot_id};
+      if ($row->{md_prot_id}){
+        my @accs = split m/,[ ]?/, $row->{md_prot_id};
+        $genefam->{typicalUniProt} = $accs[0];
+      }
       $genefam->{typicalGeneID} = $row->{gd_hgnc_id} if $row->{gd_hgnc_id};
       $genefam->{subFamilies} = $self->sub_families if $self->sub_families;
       $genefam->{superFamilies} = $self->super_families if $self->super_families;
