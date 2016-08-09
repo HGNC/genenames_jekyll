@@ -89,14 +89,13 @@ sub BUILD {
     push(@resources, \@lsdbs) if @lsdbs;
   }
   
-  unless ( $self->db_result->{locus_type} =~ m/RNA/){
-    push @resources, [HGNC::Report::Gene::ExternalResource->new(
-      id => sprintf('Search via %s', $self->db_result->{symbol}),
-      url => sprintf('http://www.genetests.org/by-gene/?gene=%s', $self->db_result->{symbol}),
-      source => 'Link only',
-      type => 'Gene Tests'
-    )];
-  }
+  
+  push @resources, [HGNC::Report::Gene::ExternalResource->new(
+    id => sprintf('Search via %s', $self->db_result->{symbol}),
+    url => sprintf('http://www.genetests.org/by-gene/?gene=%s', $self->db_result->{symbol}),
+    source => 'Link only',
+    type => 'Gene Tests'
+  )];
 
   push @resources, [HGNC::Report::Gene::ExternalResource->new(
     id => sprintf('Search via %s', $self->db_result->{symbol}),
@@ -105,12 +104,31 @@ sub BUILD {
     type => 'DECIPHER'
   )];
 
+  push @resources, [HGNC::Report::Gene::ExternalResource->new(
+    id => sprintf('Search via %s', $self->db_result->{symbol}),
+    url => sprintf('https://clinicalgenome.org/clingen-tools-and-work-products/?data_input=%s', $self->db_result->{symbol}),
+    source => 'Link only',
+    type => 'ClinGen'
+  )];
+
   if(my $eg_id = $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}){
     push @resources, [HGNC::Report::Gene::ExternalResource->new(
-      id => $eg_id,
+      id => sprintf('Search via NCBI Gene ID %d', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
       url => sprintf('http://www.ncbi.nlm.nih.gov/gtr/genes/%s/', $eg_id),
-      source => $self->db_result->{curated_ncbi_gene} ? 'HGNC' : 'NCBI',
+      source => 'Link only',
       type => 'Genetic Testing Registry'
+    )];
+    push @resources, [HGNC::Report::Gene::ExternalResource->new(
+      id => sprintf('Search via NCBI Gene ID %d', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
+      url => sprintf('http://www.ncbi.nlm.nih.gov/clinvar?LinkName=gene_clinvar&from_uid=%d', $eg_id),
+      source => 'Link only',
+      type => 'ClinVar'
+    )];
+    push @resources, [HGNC::Report::Gene::ExternalResource->new(
+      id => sprintf('Search via NCBI Gene ID %d', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
+      url => sprintf('http://www.ncbi.nlm.nih.gov/dbvar?LinkName=gene_dbvar&from_uid=%d', $eg_id),
+      source => 'Link only',
+      type => 'dbVar'
     )];
   }
   
