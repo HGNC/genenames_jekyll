@@ -2,7 +2,6 @@ package HGNC::Report::HCOP::Predictions;
 
 use Modern::Perl '2010';
 use Moose;
-use Data::Dumper;
 use HGNC::Report::HCOP::Prediction;
 
 use namespace::autoclean;

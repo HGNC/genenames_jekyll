@@ -6,8 +6,6 @@ function HGNCDataPanelCtrl($scope, $log, helpModal){
   ctrl.openHelp = helpModal.open;
   
   ctrl.arryLen = function(arry){
-    $log.info(arry);
-    $log.info(arry.length);
     return arry.length;
   };
 

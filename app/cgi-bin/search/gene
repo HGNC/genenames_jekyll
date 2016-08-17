@@ -1,348 +1,39 @@
 #!/usr/bin/env perl
-{
-  package Search;
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use JSON qw( decode_json encode_json );
+use HGNC::REST::Accessor::Solr::SearchGene;
 
-  use Modern::Perl '2010';
-  use Moose;
-  use Apache2::RequestUtil;
-  use Apache2::Request;
-  use LWP::Simple qw(get head);
-  use JSON qw( decode_json encode_json );
-  use bytes;
-
-  use Data::Dumper;
-
-  use HGNC::Solr::Doc::QuickGeneSearch;
-  
-  has num_found => (
-    isa => 'Maybe[Int]',
-    is  => 'rw'
-  );
-
-  has page => (
-    isa => 'Int',
-    is  => 'rw',
-    default => 0
-  );
-
-  has previous_page => (
-    isa => 'Int',
-    is  => 'rw',
-    default => 0
-  );
-
-  has max_score => (
-    isa => 'Maybe[Num]',
-    is  => 'rw',
-  );
-
-  has facets => (
-    isa => 'Maybe[HashRef]',
-    is => 'rw',
-    trigger => \&_facet_set,
-  );
-
-  has total_pages => (
-    isa => 'Maybe[Int]',
-    is  => 'rw',
-    default => 0,
-  );
-
-  has documents => (
-    isa => 'Maybe[ArrayRef]',
-    is  => 'rw',
-  );
-
-  has query => (
-    isa => 'Str',
-    is  => 'rw',
-    default => '',
-  );
-
-  has start => (
-    isa => 'Int',
-    is  => 'rw',
-    default => 0,
-  );
-
-  has rows => (
-    isa => 'Int',
-    is  => 'rw',
-    default => 10,
-  );
-
-  has start_row => (
-    isa => 'Int',
-    is  => 'rw',
-    default => 1
-  );
-
-  has rows_in_page => (
-    isa => 'Int',
-    is  => 'rw',
-    default => 1
-  );
-
-  has url => (
-    isa     => 'Str',
-    is      => 'rw',
-    default => '/tools/search/#!/genes'
-  );
-
-  has filters => (
-    isa => 'Maybe[ArrayRef]',
-    is  => 'rw'
-  );
-
-  with 'HGNC::Servable';
-  
-  sub _facet_set {
-    my ( $self, $facets ) = @_;
-    my %types =  @{$facets->{locus_type}};
-    my %groups = @{$facets->{locus_group}};
-
-
-    my @new_facets;
-    my $facet_template = [
-      {
-        name  => 'Protein-coding gene',
-        count => 0,
-        types => undef
-      },
-      {
-        name  => 'Non-coding RNA',
-        count => 0,
-        types => [
-          {
-            name  => 'RNA, cluster',
-            count => 0
-          },
-          {
-            name => 'RNA, long non-coding',
-            count => 0
-          },
-          {
-            name => 'RNA, micro',
-            count => 0
-          },
-          {
-            name => 'RNA, misc',
-            count => 0
-          },
-          {
-            name  => 'RNA, ribosomal',
-            count => 0
-          },
-          {
-            name => 'RNA, small cytoplasmic',
-            count => 0
-          },
-          {
-            name  => 'RNA, small nuclear',
-            count => 0
-          },
-          {
-            name  => 'RNA, small nucleolar',
-            count => 0
-          },
-          {
-            name  => 'RNA, transfer',
-            count => 0
-          },
-          {
-            name  => 'RNA, vault',
-            count => 0
-          },
-          {
-            name  => 'RNA, Y',
-            count => 0
-          }
-        ]
-      },
-      {
-        name =>'Phenotype',
-        count => 0,
-        types => undef
-      },
-      {
-        name => 'Pseudogene',
-        count => 0,
-        types => [
-          {
-            name  => 'Immunoglobulin pseudogene',
-            count => 0
-          },
-          {
-            name  => 'Pseudogene',
-            count => 0
-          },
-          {
-            name  => 'RNA, pseudogene',
-            count => 0
-          },
-          {
-            name  => 'T cell receptor pseudogene',
-            count => 0
-          }
-        ]
-      },
-      {
-        name  => 'Other',
-        count => 0,
-        types => [
-          {
-            name  => 'Complex locus constituent',
-            count => 0
-          },
-          {
-            name => 'Endogenous retrovirus',
-            count => 0
-          },
-          {
-            name => 'Fragile site',
-            count => 0
-          },
-          {
-            name => 'Immunoglobulin gene',
-            count => 0
-          },
-          {
-            name  => 'Protocadherin',
-            count => 0
-          },
-          {
-            name => 'Readthrough',
-            count => 0
-          },
-          {
-            name  => 'Region',
-            count => 0
-          },
-          {
-            name  => 'T cell receptor gene',
-            count => 0
-          },
-          {
-            name  => 'Transposable element',
-            count => 0
-          },
-          {
-            name  => 'Unknown',
-            count => 0
-          },
-          {
-            name  => 'Virus integration site',
-            count => 0
-          }
-        ]
-      },
-      {
-        name  => 'Withdrawn',
-        count => 0,
-        types => undef
-      },
-    ];
-
-    foreach my $group (@{$facet_template}){
-      if (exists $groups{lc $group->{name}}){
-        $group->{count} = $groups{lc $group->{name}};
-        my @new_types;
-        foreach my $type (@{$group->{types}}){
-          if($type && exists $types{lc $type->{name}}){
-            my $new_type = {
-              name  => $type->{name},
-              count => $types{lc $type->{name}}
-            };
-            push @new_types, $new_type;
-          }
-        }
-        if(scalar @new_types > 0){
-          $group->{types} = \@new_types;  
-        }
-        else {
-          $group->{types} = undef;
-        }
-        push @new_facets, $group;
-      }
-    }
-    $facets->{locus_set} = \@new_facets;
-    $self->{facets} = $facets;
-  }
-
-  sub roundup {
-    my ($n) = @_;
-    return(($n == int($n)) ? $n : int($n + 1))
-  }
-
-  sub TO_JSON { return { %{ shift() } }; }
-
-  sub BUILD {
-    my ( $self ) = @_;
-    my $r = Apache2::RequestUtil->request;
-    my $req = Apache2::Request->new($r);
-    
-    my $query = $req->param('query') || '';
-    my $start = $req->param('start') || 0;
-    my $rows = $req->param('rows') || 10;
-
-
-    my $show_scores = $req->param('show_scores') || 0;
-    my $filters = [];
-    $query =~ s/"/%22/g;
-    if($req->param('filter')){
-      my @filters = $req->param('filter');
-      foreach my $filter (@filters){
-        $filter =~ s/"/%22/g;
-        my ($facet_key, $facet_value) = split m/:/, $filter;
-        push @$filters, {
-          key   => $facet_key,
-          value => $facet_value
-        };
-      }
-    }
-    
-
-    my $search_url = $self->server_config->{solrServerHost} . '/solr/symbols/quick_search?q=%s&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=locus_type&facet.field=locus_group&facet.mincount=1&start=%d&rows=%d';
-    $search_url = sprintf $search_url, $query, $start, $rows;
-    foreach my $filter (@$filters){
-      $search_url .= sprintf "&fq=%s:%s", $filter->{key}, $filter->{value};
-      $filter->{value} =~ s/%22//g;
-    }
-
-    $self->filters($filters) if scalar @$filters;
-
-    my $result = get $search_url;
-    die "Could not get $search_url!" unless defined $result;
-    $result =~ tr/[\x01-\x7f]//cd;  # delete any byte with hi-bit set
-    
-    my $json = JSON->new;
-    my $solr = $json->decode( $result );
-    
-    $self->query($query);
-    $self->rows($rows);
-    $self->num_found($solr->{response}->{numFound});
-    $self->page(1 + int($start / $rows));
-    $self->previous_page($self->page - 1);
-    $self->max_score($solr->{response}->{maxScore});
-    $self->facets($solr->{facet_counts}->{facet_fields});
-    $self->total_pages(roundup($solr->{response}->{numFound} / $rows));
-    $self->start_row(($self->page * $self->rows) - $self->rows + 1);
-
-    my @docs;
-    foreach my $doc (@{$solr->{response}->{docs}}){
-      push @docs, HGNC::Solr::Doc::QuickGeneSearch->new($doc, $solr->{highlighting} );
-    }
-    
-    $self->rows_in_page(($self->rows * $self->previous_page) + scalar(@docs));
-    warn Dumper \@docs;
-    $self->documents(\@docs);
-    $json = $json->convert_blessed(1);
-    my $json_text = $json->encode($self);
-    
-
-    $r->content_type('application/json; charset=UTF-8');
-    $r->print($json_text);
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $query = $req->param('query') || '';
+$query =~ s/"/%22/g;
+my $start = $req->param('start') || 0;
+my $rows = $req->param('rows') || 10;
+my $filters;
+if($req->param('filter')){
+  $filters = [];
+  my @filters = $req->param('filter');
+  foreach my $filter (@filters){
+    $filter =~ s/"/%22/g;
+    my ($facet_key, $facet_value) = split m/:/, $filter;
+    push @$filters, {
+      key   => $facet_key,
+      value => $facet_value
+    };
   }
 }
 
-Search->new;
+
+my $search = HGNC::REST::Accessor::Solr::SearchGene->new(
+  query       => $query,
+  start       => $start,
+  rows        => $rows,
+  filters     => $filters
+);
+my $json = JSON->new;
+$json = $json->convert_blessed(1);
+my $json_text = $json->encode($search);
+$r->content_type('application/json; charset=UTF-8');
+$r->print($json_text);

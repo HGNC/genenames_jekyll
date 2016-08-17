@@ -44,15 +44,10 @@ function RequestSymbolCtrl($scope, $log, $exceptionHandler, $window, $uibModal, 
         $exceptionHandler(error);
         vm.failModal('', error.statusText + ': ' + error.data);
       });
-      $log.info('OK');
     } else {
       if(! $scope.gRecaptchaResponse){
         vm.captchaError = true;
         $log.info('gRecaptchaResponse: error');
-      }
-      else {
-        $log.info('VALID: ' + $scope.requestForm.$valid);
-        $log.info($scope.requestForm);
       }
     }
   };

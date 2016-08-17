@@ -1,122 +1,27 @@
 #!/usr/bin/env perl
-{
-  package Advisor::Index;
 
-  use Modern::Perl '2010';
-  use Moose;
-  use Apache2::RequestUtil;
-  use Apache2::Request;
-  use utf8;
-  use open qw(:std :utf8);
-  use Encoding::FixLatin qw(fix_latin);
-  use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
-  use JSON qw( decode_json encode_json );
-  use bytes;
-  use Data::Dumper;
-  use HGNC::DB::Connection;
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use utf8;
+use open qw(:std :utf8);
+use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
+use JSON qw( decode_json encode_json );
+use bytes;
+use HGNC::DB::Accessor::GeneFamily::Advisors::Index;
 
-  has all_genefam_advisors_query => (
-    is => 'ro',
-    isa => 'Str',
-    default => q{
-        SELECT f.id AS family_id,
-               f.name AS family,
-               f.abbreviation AS root_symbol,
-               s.name,
-               s.address,
-               s.url
-          FROM family_new f,
-               specialist s,
-               family_has_specialist fhs
-         WHERE f.id =  fhs.fam_id
-           AND fhs.specialist_id = s.id
-      ORDER BY family, name
-    },
-    init_arg => undef
-  );
+my $r = Apache2::RequestUtil->request;
+my $index = HGNC::DB::Accessor::GeneFamily::Advisors::Index->new;
 
-  has request_util => (
-    is => 'ro',
-    isa => 'Object',
-    default => sub{return Apache2::RequestUtil->request},
-
-  );
-
-  has db_connection => (
-    isa      => 'HGNC::DB::Connection',
-    is       => 'ro',
-    lazy => 1,
-    init_arg => undef,
-    default  => sub{return HGNC::DB::Connection->new(db => 'g4public')},
-  );
-
-  has all_genefam_advisors => (
-    isa => 'Maybe[ArrayRef]',
-    is  => 'ro',
-    lazy => 1,
-    init_arg => undef,
-    builder => '_build_all_genefam_advisors'
-  );
-
-  sub _build_all_genefam_advisors {
-    my $self = shift;
-    my $sth = $self->db_connection->dbh->prepare($self->all_genefam_advisors_query);
-    $sth->execute;
-    my @for_json;
-    my $current_id = 0;
-    my $prev_genefam;
-    while (my $row = $sth->fetchrow_hashref){
-      if($row->{family_id} eq $current_id){
-        push @{$prev_genefam->{advisors}}, {
-          name => $row->{name},
-          address => $row->{address},
-          url => $row->{url}
-        };
-      }
-      else {
-        if($prev_genefam){
-          push @for_json, $prev_genefam;
-        }
-        
-        $current_id = $row->{family_id};
-        $prev_genefam = {};
-        $prev_genefam->{familyID} = $row->{family_id};
-        $prev_genefam->{familyName} = fix_latin($row->{family});
-        $prev_genefam->{familyAbbrev} = $row->{root_symbol};
-        my @advisors;
-        push @advisors, {
-          name => fix_latin($row->{name}),
-          address => fix_latin($row->{address}),
-          url => $row->{url}
-        };
-        $prev_genefam->{advisors} = \@advisors;
-      }
-    }
-    push @for_json, $prev_genefam if $prev_genefam;
-    $sth->finish;
-    if(scalar @for_json){
-      return \@for_json;
-    }
-    return undef;
-  }
-
-  sub BUILD {
-    my ( $self ) = @_;
-    my $r = $self->request_util;
-    
-    if($self->all_genefam_advisors){
-      my $json = JSON->new;
-      my $json_text = $json->encode($self->all_genefam_advisors);
-      $r->content_type('application/json; charset=UTF-8');
-      $r->print($json_text);
-    }
-    else{
-      $r->status(204);
-      $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
-      return Apache2::Const::DONE;
-    }
-    
-  }
+  
+if($index->all_genefam_advisors){
+  my $json = JSON->new;
+  my $json_text = $json->encode($index->all_genefam_advisors);
+  $r->content_type('application/json; charset=UTF-8');
+  $r->print($json_text);
 }
-
-Advisor::Index->new;
+else{
+  $r->status(204);
+  $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
+  return Apache2::Const::DONE;
+}

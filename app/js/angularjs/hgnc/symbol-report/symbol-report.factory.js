@@ -13,7 +13,7 @@ function symbolReport ($location, $q, $http, $exceptionHandler, $log){
 
   function getSymbolReport(param){
 
-    var url = '/cgi-bin/report/symbol?'+param;
+    var url = '/cgi-bin/gene/symbol-report?'+param;
     
     return $http.get(url)
                 .then(getSymbolReportComplete)
@@ -49,7 +49,7 @@ function symbolReport ($location, $q, $http, $exceptionHandler, $log){
   }
 
   function getHCOP(hgncID){
-    var url = '/cgi-bin/report/hcop?q_type=hgnc&q='+hgncID+'&q_tax_id=9606&t_tax_id=all';
+    var url = '/cgi-bin/orthologs/hcop?q_type=hgnc&q='+hgncID+'&q_tax_id=9606&t_tax_id=all';
     return $http.get(url)
                 .then(getHCOPComplete)
                 .catch(getHCOPFailed);

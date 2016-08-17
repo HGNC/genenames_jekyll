@@ -1,0 +1,30 @@
+#!/usr/bin/env perl
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use JSON qw( decode_json encode_json );
+use HGNC::DB::Accessor::HCOP::Symbols;
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $suffix = $req->param( 'suffix' );
+my $query = $req->param( 'q' );
+my $tax_id = $req->param( 'taxID' );
+my $accessor = HGNC::DB::Accessor::HCOP::Symbols->new(
+  suffix   => $suffix,
+  query    => $query,
+  taxon_id => $tax_id
+);
+
+my $json = JSON->new;
+$json = $json->convert_blessed(1);
+my $json_text = '';
+if($accessor->error){
+  $json_text = $json->encode($accessor->error);
+}
+else {
+  $json_text = $json->encode($accessor->symbols);
+}
+
+$r->content_type('application/json; charset=UTF-8');
+$r->print($json_text);

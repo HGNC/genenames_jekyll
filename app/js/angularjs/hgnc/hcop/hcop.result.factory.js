@@ -12,7 +12,7 @@ function hcopResultService ($location, $q, $http, $exceptionHandler, $log){
 
 
   function getResult(params){
-    var baseUrl = '/cgi-bin/report/hcop';
+    var baseUrl = '/cgi-bin/orthologs/hcop';
     
     var query = params.query;
     query = query.replace(/[\*]/g, '%');
@@ -46,7 +46,7 @@ function hcopResultService ($location, $q, $http, $exceptionHandler, $log){
 
 
   function getMatchingSymbols(params){
-    var baseUrl = '/cgi-bin/report/hcop-symbols';
+    var baseUrl = '/cgi-bin/orthologs/hcop-symbols';
     var query = params.query;
     query = query.replace(/[\*]/g, '%');
     query = query.replace(/[%]/g, function(m){

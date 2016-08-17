@@ -72,9 +72,11 @@ function search ($location, $q, $http, $log){
           }
         }
         if(response.data.documents[i].type === 'family'){
-
           for (j = 0; j < response.data.documents[i].display.length; j++){
-            if(response.data.documents[i].display[j].label === 'HGNC Family ID'){
+            if(
+              response.data.documents[i].display[j].label === 'HGNC Family ID' ||
+              response.data.documents[i].display[j].label === 'HGNC family ID'
+            ){
               response.data.documents[i].url = '/data/genefamily/#!/set/';
               response.data.documents[i].url += response.data.documents[i].display[j].value;
               break;

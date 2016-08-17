@@ -48,7 +48,7 @@ function create_paper(id, length, scale, up, gene){
     
     geneText.node.setAttribute("class",gene+"-text");
     $('.'+gene+"-text").click(function(){
-      document.location.href='http://www.genenames.org/cgi-bin/gene_symbol_report?match='+gene;
+      document.location.href='/data/gene-symbol-report/#!/symbol/'+gene;
     });
 
     var upSize = (up.length + 5) * 3;
@@ -169,7 +169,7 @@ function draw_protein(settings, container, i, up, gene){
   $('<div>').attr({id: 'spinner'+i}).css({margin: '0 auto', width: '10%'}).appendTo($('#'+drawID));
   $("#spinner"+i).spinner({dashes: 120, innerRadius: 10, outerRadius: 15, color: settings.spinnerColor});
   // 'http://pfam.xfam.org/protein/' + up + '/graphic'
-  var jqxhr = $.getJSON('http://www.genenames.org/cgi-bin/ajax/pfam_dom_ajax?up='+up, function(data) {
+  var jqxhr = $.getJSON('/cgi-bin/protein/pfam-domains?up='+up, function(data) {
     var tot_len;
     $.each(data, function(index, prot) {
       var length = parseInt(prot.length);
@@ -232,9 +232,6 @@ function pfam_doms(gene, uniprot, settings){
   };
   if (IE.Version() > 7) {
     $('.pfamDomDrawContainer').each(function(index, container) {
-      //var uniprot = $(container).attr('data-uniprot');
-      //var gene = $(container).attr('data-gene');
-      //$(container).toggleClass('nodia dia');
       draw_protein(settings, container, index, uniprot, gene);
     });
   }

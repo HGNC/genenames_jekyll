@@ -16,7 +16,6 @@ function BulkDownloadCtrl($window, $log){
       ctrl.bulkOrthCols,
       '_column.txt.gz'
     ].join('');
-    $log.info(file);
     redirect(file);
   };
 
@@ -26,7 +25,6 @@ function BulkDownloadCtrl($window, $log){
       ctrl.bulkAllCols,
       '_column.txt.gz'
     ].join('');
-    $log.info(file);
     redirect(file);
   };
 

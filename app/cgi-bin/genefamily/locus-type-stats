@@ -1,158 +1,37 @@
 #!/usr/bin/env perl
-{
-  package GeneFamily::GenesUnderHierarchy;
 
-  use Modern::Perl '2010';
-  use Moose;
-  use Apache2::RequestUtil;
-  use Apache2::Request;
-  use utf8;
-  use open qw(:std :utf8);
-  use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
-  use JSON qw( decode_json encode_json );
-  use Sort::Naturally;
-  use bytes;
-  use HGNC::DB::Connection;
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use utf8;
+use open qw(:std :utf8);
+use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
+use JSON qw( decode_json encode_json );
+use bytes;
 
-  has request_util => (
-    is => 'ro',
-    isa => 'Object',
-    default => sub{return Apache2::RequestUtil->request},
-  );
+use HGNC::DB::Accessor::Stats::GeneFamily::LocusTypesInSetCount;
+use HGNC::DB::Accessor::Stats::GeneFamily::LocusTypesInSetAndSubsetsCount;
 
-  has db_connection => (
-    isa      => 'HGNC::DB::Connection',
-    is       => 'ro',
-    lazy => 1,
-    init_arg => undef,
-    default  => sub{return HGNC::DB::Connection->new(db => 'g4public')},
-  );
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $id = $req->param('id');
+my $recursive = $req->param('recursive') ? 1 : 0;
 
-  has id => (
-    is => 'ro',
-    isa => 'Int',
-    lazy => 1,
-    builder => '_build_id'
-  );
-
-  has recursive => (
-    is => 'ro',
-    isa => 'Bool',
-    builder => '_build_recursive'
-  );
-
-  has stats => (
-    is => 'ro',
-    isa => 'Maybe[HashRef]',
-    lazy => 1,
-    builder => '_build_stats'
-  );
-
-  sub _build_id {
-    my $self = shift;
-    my $r = $self->request_util;
-    my $req = Apache2::Request->new($r);
-    return $req->param('id');
-  }
-
-  sub _build_recursive {
-    my $self = shift;
-    my $r = $self->request_util;
-    my $req = Apache2::Request->new($r);
-    my $type = $req->param('recursive');
-    return 1 if $type;
-    return 0;
-  }
-
-  sub _build_stats {
-    my $self = shift;
-    if($self->recursive){
-      return $self->_get_recursive_locus_stats;
-    }
-    else {
-      return $self->_get_family_locus_stats;
-    }
-  }
-
-  sub _get_family_locus_stats {
-    my $self = shift;
-    my $sth = $self->db_connection->dbh->prepare(q(
-      SELECT pub_hgnc.gd_locus_type as 'locus_type', count(pub_hgnc.gd_locus_type) as 'count'
-      FROM gene_has_family, pub_hgnc
-      WHERE gene_has_family.family_id = ?
-      AND gene_has_family.hgnc_id = pub_hgnc.gd_hgnc_id
-      AND pub_hgnc.gd_status = 'Approved'
-      GROUP BY pub_hgnc.gd_locus_type
-      ORDER BY count DESC;
-    ));
-    $sth->execute($self->id);
-    my $total = 0;
-    my $result = {
-      total      => 0,
-      locusTypes => []
-    };
-    while(my $row = $sth->fetchrow_hashref){
-      push @{$result->{locusTypes}}, {
-        locusType => $row->{locus_type},
-        count     => int($row->{count})
-      };
-      $result->{total} += $row->{count};
-    }
-    $sth->finish;
-    return $result;
-  }
-
-  sub _get_recursive_locus_stats {
-    my $self = shift;
-    my $sth = $self->db_connection->dbh->prepare(q(
-      select hgnc.locus_type, count(hgnc.locus_type) as 'count'
-      from ( 
-        select distinct h.gd_hgnc_id as 'hgnc_id', h.gd_locus_type as 'locus_type'
-        from hierarchy_closure hc, pub_hgnc h, gene_has_family ghf, family_new f
-        where hc.parent_fam_id = ?
-        and hc.child_fam_id = f.id
-        and f.id != ?
-        and hc.child_fam_id = ghf.family_id
-        and ghf.hgnc_id = h.gd_hgnc_id
-        and h.gd_status = 'Approved'
-      ) hgnc
-      GROUP BY hgnc.locus_type
-      ORDER BY count DESC;
-    ));
-    $sth->execute($self->id, $self->id);
-    my $total = 0;
-    my $result = {
-      total      => 0,
-      locusTypes => []
-    };
-    while(my $row = $sth->fetchrow_hashref){
-      push @{$result->{locusTypes}}, {
-        locusType => $row->{locus_type},
-        count     => int($row->{count})
-      };
-      $result->{total} += $row->{count};
-    }
-    $sth->finish;
-    return $result;
-  }
-
-  sub BUILD {
-    my ( $self ) = @_;
-    my $r = $self->request_util;
-    
-    if($self->stats){
-      my $json = JSON->new->allow_nonref;
-      my $json_text = $json->encode($self->stats);
-      $r->content_type('application/json; charset=UTF-8');
-      $r->print($json_text);
-    }
-    else{
-      $r->status(204);
-      $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
-      return Apache2::Const::DONE;
-    }
-    
-  }
+my $stats;
+if($recursive){
+  $stats = HGNC::DB::Accessor::Stats::GeneFamily::LocusTypesInSetAndSubsetsCount->new(id => $id)->locus_type_counts;
 }
-
-GeneFamily::GenesUnderHierarchy->new;
+else {
+  $stats = HGNC::DB::Accessor::Stats::GeneFamily::LocusTypesInSetCount->new(id => $id)->locus_type_counts;
+}
+if($stats){
+  my $json = JSON->new->allow_nonref;
+  my $json_text = $json->encode($stats);
+  $r->content_type('application/json; charset=UTF-8');
+  $r->print($json_text);
+}
+else{
+  $r->status(204);
+  $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
+  return Apache2::Const::DONE;
+}

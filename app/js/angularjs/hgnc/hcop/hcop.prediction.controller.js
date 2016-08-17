@@ -39,8 +39,6 @@ function PredictionCtrl($scope, $log, $sce){
         query: ctrl.prediction.ncbi_gene_id,
         species: species
       });
-    } else {
-      $log.info('BUGGER');
     }
   };
 

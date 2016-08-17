@@ -2,7 +2,7 @@ package HGNC::Report::HCOP::ValidateInput;
 
 use Moose;
 use Modern::Perl '2010';
-use Data::Dumper;
+use namespace::autoclean;
 
 has request => (
   is => 'ro',
@@ -83,6 +83,9 @@ sub _set_species {
     $self->target_species(\@target_species);
   } else { # Default to Human vs. Any
     $self->_add_warning('Species', "Could not parse species pair, defaulting to Human vs. Any.");
+    @target_species = ('Any');
+    $self->target_species(\@target_species);
+    $self->query_species('9606');
   } 
 
 }
