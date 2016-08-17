@@ -1,97 +1,27 @@
 #!/usr/bin/env perl
-{
-  package GeneFamily::Index;
 
-  use Modern::Perl '2010';
-  use Moose;
-  use Apache2::RequestUtil;
-  use Apache2::Request;
-  use utf8;
-  use open qw(:std :utf8);
-  use Encoding::FixLatin qw(fix_latin);
-  use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
-  use JSON qw( decode_json encode_json );
-  use Sort::Naturally;
-  use bytes;
-  use Data::Dumper;
-  use HGNC::DB::Connection;
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use utf8;
+use open qw(:std :utf8);
+use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
+use JSON;
+use bytes;
+use HGNC::DB::Accessor::GeneFamily::Index;
 
-  has all_genefam_query => (
-    is => 'ro',
-    isa => 'Str',
-    default => q{
-        SELECT f.id AS family_id,
-               f.name AS family,
-               f.abbreviation AS root_symbol
-          FROM family_new f
-      ORDER BY family
-    },
-    init_arg => undef
-  );
+my $r = Apache2::RequestUtil->request;
+my $index = HGNC::DB::Accessor::GeneFamily::Index->new;
 
-  has request_util => (
-    is => 'ro',
-    isa => 'Object',
-    default => sub{return Apache2::RequestUtil->request},
-
-  );
-
-  has db_connection => (
-    isa      => 'HGNC::DB::Connection',
-    is       => 'ro',
-    lazy => 1,
-    init_arg => undef,
-    default  => sub{return HGNC::DB::Connection->new(db => 'g4public')},
-  );
-
-  has all_genefam => (
-    isa => 'Maybe[ArrayRef]',
-    is  => 'ro',
-    lazy => 1,
-    init_arg => undef,
-    builder => '_build_all_genefam'
-  );
-
-  sub _build_all_genefam {
-    my $self = shift;
-    my $sth = $self->db_connection->dbh->prepare($self->all_genefam_query);
-    $sth->execute;
-    my @for_json;
-    
-    while (my $row = $sth->fetchrow_hashref){
-      my $genefam = {};
-      $genefam->{familyName} = fix_latin($row->{family});
-      $genefam->{familyID} = $row->{family_id};
-      $genefam->{rootSymbol} = $row->{root_symbol};
-      push @for_json, $genefam;
-    }
-    $sth->finish;
-    
-    my @for_json = sort { ncmp($a->{familyName}, $b->{familyName})} @for_json;
-
-    if(scalar @for_json){
-      return \@for_json;
-    }
-    return undef;
-  }
-
-  sub BUILD {
-    my ( $self ) = @_;
-    my $r = $self->request_util;
-    
-    if($self->all_genefam){
-      my $json = JSON->new;
-      my $json_text = $json->encode($self->all_genefam);
-      $r->content_type('application/json; charset=UTF-8');
-      $r->print($json_text);
-    }
-    else{
-      $r->status(204);
-      $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
-      return Apache2::Const::DONE;
-    }
-    
-  }
+  
+if($index->all_genefam){
+  my $json = JSON->new;
+  my $json_text = $json->encode($index->all_genefam);
+  $r->content_type('application/json; charset=UTF-8');
+  $r->print($json_text);
 }
-
-GeneFamily::Index->new;
+else{
+  $r->status(204);
+  $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
+  return Apache2::Const::DONE;
+}

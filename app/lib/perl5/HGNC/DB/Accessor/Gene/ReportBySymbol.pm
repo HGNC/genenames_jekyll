@@ -1,43 +1,30 @@
-#!/usr/bin/env perl
-{
-  package Report::Symbol;
+package HGNC::DB::Accessor::Gene::ReportBySymbol;
 
-  use Modern::Perl '2010';
-  use Moose;
-  use Apache2::RequestUtil;
-  use Apache2::Request;
-  use JSON qw( decode_json encode_json );
-  use bytes;
-  use Data::Dumper;
-  use HGNC::DB::Connection;
-  use HGNC::Report::Gene;
+use Modern::Perl '2010';
+use Moose;
+use Encoding::FixLatin qw(fix_latin);
+use JSON qw( decode_json encode_json );
+use HGNC::Report::Gene;
+use namespace::autoclean;
 
-  has report => (
-    is => 'ro',
-    isa => 'HGNC::Report::Gene',
-    required => 1
-  );
+has symbol => (
+  is => 'ro',
+  isa => 'Str',
+  required => 1
+);
 
-  has request_util => (
-    is => 'ro',
-    isa => 'Object',
-    required => 1
-  );
+has report => (
+  is => 'ro',
+  isa => 'HGNC::Report::Gene',
+  lazy => 1,
+  builder => '_build_report'
+);
 
-  around BUILDARGS =>  sub {
-    my ($orig, $class) = @_;
-    my $r = Apache2::RequestUtil->request;
-    my $req = Apache2::Request->new($r);
-    
-    my $id = $req->param('id');
-    $id =~ s/^HGNC:// if $id;
-    my $symbol = $req->param('symbol');
-    die unless $id || $symbol;
-=head
-              md_ucsc_id as derived_ucsc_gene_id
-=cut
-    my $query = qq(
-      select  gd_hgnc_id as hgnc_id,
+with 'HGNC::DB::Accessor';
+
+sub _build_sql {
+  return q{
+    select  gd_hgnc_id as hgnc_id,
               gd_app_sym as symbol,
               gd_app_name as name,
               gd_status as status,
@@ -78,36 +65,22 @@
       left outer join (
         gene_has_family inner join family_new on gene_has_family.family_id = family_new.id
       ) on gene_has_family.hgnc_id = pub_hgnc.gd_hgnc_id
-    );
-    my $param = $id || $symbol;
-    $query = $id ? qq($query where pub_hgnc.gd_hgnc_id = ?) : qq($query where pub_hgnc.gd_app_sym = ?);
-    $query .= ' group by gd_hgnc_id, gd_app_sym, gd_app_name, gd_status, gd_prev_sym, gd_prev_name, gd_aliases, gd_name_aliases, gd_pub_chrom_map, gd_locus_group, gd_locus_type, gd_date2app_or_res, gd_date_mod, gd_date_name_change';
-
-    my $db_con = HGNC::DB::Connection->new(db => 'g4public');
-    my $sth = $db_con->dbh->prepare($query);
-    $sth->execute($param);
-    my @data = @{$sth->fetchall_arrayref({})};
-    if(scalar @data){
-      my $report = HGNC::Report::Gene->new(
-        db_result => $data[0]
-      );
-      $class->$orig(
-        request_util => $r,
-        report => $report
-      );
-    }
+      where pub_hgnc.gd_app_sym = ?
+      group by gd_hgnc_id, gd_app_sym, gd_app_name, gd_status, gd_prev_sym, gd_prev_name, gd_aliases, gd_name_aliases, gd_pub_chrom_map, gd_locus_group, gd_locus_type, gd_date2app_or_res, gd_date_mod, gd_date_name_change
   };
-
-  sub BUILD {
-    my ( $self ) = @_;
-    
-    my $json = JSON->new;
-    $json = $json->convert_blessed(1);
-    my $json_text = $json->encode($self->report);
-    
-    $self->request_util->content_type('application/json; charset=UTF-8');
-    $self->request_util->print($json_text);
-  }
 }
 
-Report::Symbol->new;
+sub _build_report {
+  my $self = shift;
+  my $sth = $self->db_connection->dbh->prepare($self->sql);
+  $sth->execute($self->symbol);
+  my @data = @{$sth->fetchall_arrayref({})};
+  if(scalar @data){
+    return HGNC::Report::Gene->new(
+      db_result => $data[0]
+    );
+  }
+  return undef;
+}
+
+__PACKAGE__->meta->make_immutable;

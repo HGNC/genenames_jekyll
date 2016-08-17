@@ -8,6 +8,7 @@ use POSIX qw(uname);
 has server_config => (
   isa => 'HashRef',
   is  => 'ro',
+  lazy => 1,
   default => sub{
     my ($os, $host, $kernel, $date, $arch) = uname();
     my $config = $HGNC::Servable::Config->{$host};

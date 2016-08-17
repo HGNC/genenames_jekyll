@@ -6,8 +6,6 @@ use HGNC::Report::Gene::ExternalResource;
 use HGNC::Report::Gene::ExternalResource::EnzymeResource;
 use namespace::autoclean;
 
-use Data::Dumper;
-
 has db_result => (
   is  => 'ro',
   isa => 'HashRef',

@@ -53,8 +53,8 @@ function drawGFMap(id, settings, familyID){
   } else {
     setID = $('div#'+id).attr('data-gf-id');
   }
-  
-  var jqxhr = $.getJSON( 'http://www.genenames.org/cgi-bin/ajax/family_connections_ajax/' + setID, function(json) {
+  //http://www.genenames.org/cgi-bin/ajax/family_connections_ajax/
+  var jqxhr = $.getJSON( '/cgi-bin/genefamily/connections?id=' + setID, function(json) {
     
     var levels = drawHAG(json, {
       titleColor             : settings.titleColor,

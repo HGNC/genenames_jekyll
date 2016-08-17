@@ -9,7 +9,7 @@ function DomCtrl($log, drawProtein){
       ctrl.gene,
       ctrl.uniprot,
       {
-        spinnerColor: '#999'
+        spinnerColor: '#003366'
       });
   };
   

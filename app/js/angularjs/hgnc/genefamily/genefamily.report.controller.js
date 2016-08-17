@@ -34,7 +34,6 @@ function GenefamilyReportCtrl(
             vm.familyMessage = 'Family not found';
           }
         } else {
-          $log.info(vm.family);
           $window.document.title = vm.family.familyName + ' | HUGO Gene Nomenclature Committee';
         }
       })

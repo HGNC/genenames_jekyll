@@ -1,0 +1,50 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use JSON qw( decode_json encode_json );
+use HGNC::Report::HCOP::ValidateInput;
+use HGNC::DB::Accessor::HCOP::ReportByHuman;
+use HGNC::DB::Accessor::HCOP::ReciprocalReport;
+use Carp qw(croak);
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+    
+my $input = HGNC::Report::HCOP::ValidateInput->new(request => $req);
+if($input->input_error){
+  foreach my $reason (keys %{$input->input_error}){
+    croak sprintf '%s: %s', $reason, $input->input_error->{$reason};
+  }
+}
+
+my $report;
+if ($input->query_species == 9606){
+  $report = HGNC::DB::Accessor::HCOP::ReportByHuman->new(
+    query_type => $input->query_type,
+    query_value => $input->query,
+    target_taxons => $input->target_species
+  );
+}
+else {
+  $report = HGNC::DB::Accessor::HCOP::ReciprocalReport->new(
+    query_type => $input->query_type,
+    query_taxon => $input->query_species,
+    query_value => $input->query,
+    target_taxons => $input->target_species
+  );
+}
+
+my $json = JSON->new;
+$json = $json->convert_blessed(1);
+my $json_text = '';
+if($report->error){
+  $json_text = $json->encode($report->error);
+}
+else {
+  $json_text = $json->encode($report->report);
+}
+
+$r->content_type('application/json; charset=UTF-8');
+$r->print($json_text);

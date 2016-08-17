@@ -2,7 +2,6 @@ package HGNC::Report::Error;
 
 use Modern::Perl '2010';
 use Moose;
-use Data::Dumper;
 
 use namespace::autoclean;
 

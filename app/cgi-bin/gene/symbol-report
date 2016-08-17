@@ -1,0 +1,31 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use JSON qw( decode_json encode_json );
+use bytes;
+use HGNC::DB::Accessor::Gene::ReportById;
+use HGNC::DB::Accessor::Gene::ReportBySymbol;
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $id = $req->param('id');
+$id =~ s/^HGNC:// if $id;
+my $symbol = $req->param('symbol');
+my $report;
+if($id){
+  $report = HGNC::DB::Accessor::Gene::ReportById->new(id => $id)->report;
+}
+elsif($symbol){
+  $report = HGNC::DB::Accessor::Gene::ReportBySymbol->new(symbol => $symbol)->report;
+}
+else{
+  die;
+}
+
+my $json = JSON->new;
+$json = $json->convert_blessed(1);
+my $json_text = $json->encode($report);
+$r->content_type('application/json; charset=UTF-8');
+$r->print($json_text);

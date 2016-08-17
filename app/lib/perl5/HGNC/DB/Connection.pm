@@ -3,6 +3,7 @@ package HGNC::DB::Connection;
 use Modern::Perl '2010';
 use Moose;
 use DBI;
+use namespace::autoclean;
 
 #========================
 # Class Attributes
