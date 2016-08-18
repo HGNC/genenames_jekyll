@@ -1,4 +1,4 @@
-package HGNC::DB::Accessor::GeneFamily::LocusTypes::LocusTypesInSetAndSubsetsCount;
+package HGNC::DB::Accessor::Stats::GeneFamily::LocusTypesInSetAndSubsetsCount;
 
 use Modern::Perl '2010';
 use Moose;
