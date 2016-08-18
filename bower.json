@@ -19,7 +19,10 @@
     "angular-no-captcha": "^0.6.0",
     "ng-table": "https://github.com/HGNC/ng-table.git#master",
     "ng-table-export": "https://github.com/HGNC/ng-table-export.git#master",
-    "malihu-custom-scrollbar-plugin": "https://github.com/malihu/malihu-custom-scrollbar-plugin.git#^3.1.5"
+    "malihu-custom-scrollbar-plugin": "https://github.com/malihu/malihu-custom-scrollbar-plugin.git#^3.1.5",
+    "jquery.raphael.spinner": "https://github.com/hunterae/jquery.raphael.spinner.git",
+    "qTip": "^1.0.0",
+    "jquery-mousewheel": "https://github.com/jquery/jquery-mousewheel.git#^3.1.13"
   },
   "resolutions": {
     "angular": "^1.5.0"
