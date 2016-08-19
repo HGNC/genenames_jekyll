@@ -228,7 +228,7 @@ with 'HGNC::Servable';
 
 sub _build_solr_url {
   my $self = shift;
-  my $search_url = $self->server_config->{solrServerHost} . '/solr/all/quick_search?q=%s&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=document_type&facet.field=locus_group&facet.field=locus_type&facet.mincount=1&start=%d&rows=%d';
+  my $search_url = $self->server_config->{solrServerHost} . '/solr/all-beta/quick_search?q=%s&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=document_type&facet.field=locus_group&facet.field=locus_type&facet.mincount=1&start=%d&rows=%d';
   $search_url = sprintf $search_url, $self->query, $self->start, $self->rows;
   return $search_url;
 }

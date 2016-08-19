@@ -22,7 +22,7 @@ sub _build_url {
 
 sub _build_solr_url {
   my $self = shift;
-  my $search_url = $self->server_config->{solrServerHost} . '/solr/nutch/quick_search?q=%s&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&start=%d&rows=%d&hl.fragsize=80&sort=score+desc,page_title_sort+asc';
+  my $search_url = $self->server_config->{solrServerHost} . '/solr/site-beta/quick_search?q=%s&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&start=%d&rows=%d&hl.fragsize=80&sort=score+desc,page_title_sort+asc';
   $search_url = sprintf $search_url, $self->query, $self->start, $self->rows;
   return $search_url;
 }

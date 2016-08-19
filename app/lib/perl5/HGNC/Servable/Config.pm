@@ -2,7 +2,7 @@ package HGNC::Servable::Config;
 
 $HGNC::Servable::Config = {
   'localhost.localdomain' => {
-    'solrServerHost' => 'http://ves-hx-d6.ebi.ac.uk:8080',
+    'solrServerHost' => 'http://ves-oy-d6.ebi.ac.uk:8080',
     'db'             => {
       'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
@@ -11,7 +11,7 @@ $HGNC::Servable::Config = {
     }
   },
   'ves-hx-bd.ebi.ac.uk' => {
-    'solrServerHost' => 'http://ves-hx-d6.ebi.ac.uk:8080',
+    'solrServerHost' => 'http://ves-oy-d6.ebi.ac.uk:8080',
     'db'             => {
       'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
@@ -20,7 +20,7 @@ $HGNC::Servable::Config = {
     }
   },
   'ves-hx-d5.ebi.ac.uk' => {
-    'solrServerHost' => 'http://ves-hx-d6.ebi.ac.uk:8080',
+    'solrServerHost' => 'http://ves-oy-d6.ebi.ac.uk:8080',
     'db'             => {
       'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
@@ -29,7 +29,7 @@ $HGNC::Servable::Config = {
     }
   },
   'ves-hx-d4.ebi.ac.uk' => {
-    'solrServerHost' => 'http://ves-hx-d6.ebi.ac.uk:8080',
+    'solrServerHost' => 'http://ves-oy-d6.ebi.ac.uk:8080',
     'db'             => {
       'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
