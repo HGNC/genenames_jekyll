@@ -24,7 +24,7 @@ function HGNCDataPanelCtrl($scope, $log, helpModal){
       ['hgnc_id',             'HGNC ID',              'hgnc_id'],
       ['prev_symbols',        'Previous symbols',     'prev_syms'],
       ['prev_names',          'Previous names',       'prev_names'],
-      ['alias_symbols',       'Alias symbols',        'alias_symbols'],
+      ['alias_symbols',       'Alias symbols',        'alias_syms'],
       ['alias_names',         'Alias names',          'alias_names'],
       ['chromosome_location', 'Chromosomal location', 'chromosome_location'],
       ['families',            'Gene families',        'gene_fam']
