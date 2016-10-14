@@ -16,6 +16,15 @@ has resources => (
   isa => 'Maybe[ArrayRef]',
 );
 
+
+sub _split_by_comma {
+  my $to_split = shift;
+  if ($to_split){
+    return [split(m/,\s+/, $to_split)];
+  }
+  return undef;
+}
+
 sub TO_JSON {
   my %this = %{ shift() };
   delete $this{db_result};
@@ -29,6 +38,15 @@ sub TO_JSON {
 sub BUILD {
   my $self = shift;
   my @resources;
+
+  if($self->db_result->{derived_uniprot}){
+    my $values = _split_by_comma($self->db_result->{derived_uniprot});
+    if($values){
+      my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => sprintf('Search via %s', $_), url => "http://amigo.geneontology.org/amigo/gene_product/UniProtKB:$_", source => 'AmiGO', type => 'AmiGO')} @$values;
+      push @resources, \@arr;
+    }
+  }
+
   push @resources, [
     HGNC::Report::Gene::ExternalResource->new(
       id     => sprintf('Search via NCBI Gene ID %d', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
