@@ -156,6 +156,9 @@ around BUILDARGS => sub {
         when ('mgd_id'){
           $highlights{'MGD ID'} = $hl->{$uuid}->{$key};
         }
+        when ('omim_id'){
+          $highlights{'OMIM ID'} = $hl->{$uuid}->{$key};
+        }
         when ('refseq_accession'){
           $highlights{'RefSeq accession'} = $hl->{$uuid}->{$key};
         }
