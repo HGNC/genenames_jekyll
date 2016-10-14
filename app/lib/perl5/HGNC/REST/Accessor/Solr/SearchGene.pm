@@ -207,7 +207,8 @@ sub _facet_set {
 
 sub _build_solr_url {
   my $self = shift;
-  my $search_url = $self->server_config->{solrServerHost} . '/solr/symbols/quick_search?q=%s&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=locus_type&facet.field=locus_group&facet.mincount=1&start=%d&rows=%d';
+  
+  my $search_url = $self->server_config->{solrServerHost} . '/solr/symbols-beta/quick_search?q=%s&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=locus_type&facet.field=locus_group&facet.mincount=1&start=%d&rows=%d';
   $search_url = sprintf $search_url, $self->query, $self->start, $self->rows;
   if($self->filters){
     foreach my $filter (@{$self->filters}){

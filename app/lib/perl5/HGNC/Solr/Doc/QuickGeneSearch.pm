@@ -103,6 +103,9 @@ around BUILDARGS => sub {
         when ('name'){
           $highlights{'Gene name'} = $hl->{$uuid}->{$key};
         }
+        when ('omim_id'){
+          $highlights{'OMIM ID'} = $hl->{$uuid}->{$key};
+        }
         when ('prev_name'){
           $highlights{'Previous gene name'} = $hl->{$uuid}->{$key};
         }
