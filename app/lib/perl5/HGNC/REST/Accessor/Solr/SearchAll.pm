@@ -11,7 +11,22 @@ has facets => (
   trigger => \&_facet_set,
 );
 
+has query => (
+  isa => 'Maybe[Str]',
+  is  => 'rw',
+  required => 1,
+  trigger => \&_query_trigger,
+);
+
 with 'HGNC::Servable', 'HGNC::REST::Accessor::Solr';
+
+sub _query_trigger {
+  my ($self, $query) = @_;
+  foreach my $key (qw(family_name family_alias gene_alias_name gene_name gene_prev_name page_title)){
+    $query = _expand_query($query, $key);
+  }
+  $self->{query} = $query;
+}
 
 sub _build_url {
   return '/tools/search/#!/all';
@@ -224,12 +239,17 @@ sub _facet_set {
   $self->{facets} = $facets;
 }
 
-with 'HGNC::Servable';
-
 sub _build_solr_url {
   my $self = shift;
-  my $search_url = $self->server_config->{solrServerHost} . '/solr/all-beta/quick_search?q=%s&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=document_type&facet.field=locus_group&facet.field=locus_type&facet.mincount=1&start=%d&rows=%d';
-  $search_url = sprintf $search_url, $self->query, $self->start, $self->rows;
+  my $search_url = sprintf(
+    '%s:%d/solr/all%s/quick_search?q=%s&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=document_type&facet.field=locus_group&facet.field=locus_type&facet.mincount=1&start=%d&rows=%d',
+    $self->server_config->{solr}->{host},
+    $self->server_config->{solr}->{port},
+    $self->server_config->{solr}->{db_suffix},
+    $self->query,
+    $self->start,
+    $self->rows
+  );
   return $search_url;
 }
 

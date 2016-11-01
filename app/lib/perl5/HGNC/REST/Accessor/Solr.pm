@@ -123,6 +123,27 @@ sub TO_JSON {
   return { %this };
 }
 
+sub _expand_query {
+  my ($query, $key) = @_;
+  $query = lc $query;
+  $query =~ s/%22/"/g;
+  my @qs;
+  my $qr = qr/${key}:\s*(".+?")/;
+  if (my @vals = $query =~ m/$qr/g){
+      push @qs, @vals;
+  }
+  $qr = qr/${key}:\s*((?:[^"]).+?)(?:\s|\)|$)/;
+  if (my @vals = $query =~ m/$qr/g){
+      push @qs, @vals;
+  }
+
+  foreach my $val (@qs){
+    my $key_string = sprintf '%s_string', $key;
+    $query =~ s/${key}:${val}/($key:$val or $key_string:$val)/g;
+  }
+  return $query;
+}
+
 sub _build_num_found {
   my $self = shift;
   return $self->solr_result->{response}->{numFound};
