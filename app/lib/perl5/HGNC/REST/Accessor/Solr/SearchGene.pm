@@ -17,7 +17,22 @@ has filters => (
   required => 1,
 );
 
+has query => (
+  isa => 'Maybe[Str]',
+  is  => 'rw',
+  required => 1,
+  trigger => \&_query_trigger,
+);
+
 with 'HGNC::Servable', 'HGNC::REST::Accessor::Solr';
+
+sub _query_trigger {
+  my ($self, $query) = @_;
+  foreach my $key (qw(alias_name name prev_name)){
+    $query = _expand_query($query, $key);
+  }
+  $self->{query} = $query;
+}
 
 sub _build_url {
   return '/tools/search/#!/genes';
@@ -208,8 +223,15 @@ sub _facet_set {
 sub _build_solr_url {
   my $self = shift;
   
-  my $search_url = $self->server_config->{solrServerHost} . '/solr/symbols-beta/quick_search?q=%s&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=locus_type&facet.field=locus_group&facet.mincount=1&start=%d&rows=%d';
-  $search_url = sprintf $search_url, $self->query, $self->start, $self->rows;
+  my $search_url = sprintf(
+    '%s:%d/solr/symbols%s/quick_search?q=%s&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=locus_type&facet.field=locus_group&facet.mincount=1&start=%d&rows=%d',
+    $self->server_config->{solr}->{host},
+    $self->server_config->{solr}->{port},
+    $self->server_config->{solr}->{db_suffix},
+    $self->query,
+    $self->start,
+    $self->rows
+  );
   if($self->filters){
     foreach my $filter (@{$self->filters}){
       $search_url .= sprintf "&fq=%s:%s", $filter->{key}, $filter->{value};

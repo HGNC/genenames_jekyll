@@ -2,7 +2,11 @@ package HGNC::Servable::Config;
 
 $HGNC::Servable::Config = {
   'localhost.localdomain' => {
-    'solrServerHost' => 'http://ves-hx-d6.ebi.ac.uk:8080',
+    'solr' => {
+      'host' => 'http://ves-hx-d6.ebi.ac.uk',
+      'port' =>  8080,
+      'db_suffix' => '-dev'
+    },
     'db'             => {
       'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
@@ -11,7 +15,11 @@ $HGNC::Servable::Config = {
     }
   },
   'ves-hx-bd.ebi.ac.uk' => {
-    'solrServerHost' => 'http://ves-oy-d6.ebi.ac.uk:8080',
+    'solr' => {
+      'host' => 'http://ves-oy-d6.ebi.ac.uk',
+      'port' =>  8080,
+      'db_suffix' => '-beta'
+    },
     'db'             => {
       'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
@@ -20,7 +28,11 @@ $HGNC::Servable::Config = {
     }
   },
   'ves-hx-d5.ebi.ac.uk' => {
-    'solrServerHost' => 'http://ves-oy-d6.ebi.ac.uk:8080',
+    'solr' => {
+      'host' => 'http://ves-oy-d6.ebi.ac.uk',
+      'port' =>  8080,
+      'db_suffix' => '-beta'
+    },
     'db'             => {
       'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
@@ -29,7 +41,11 @@ $HGNC::Servable::Config = {
     }
   },
   'ves-hx-d4.ebi.ac.uk' => {
-    'solrServerHost' => 'http://ves-oy-d6.ebi.ac.uk:8080',
+    'solr' => {
+      'host' => 'http://ves-oy-d6.ebi.ac.uk',
+      'port' =>  8080,
+      'db_suffix' => '-beta'
+    },
     'db'             => {
       'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
@@ -38,7 +54,11 @@ $HGNC::Servable::Config = {
     }
   },
   'ves-oy-d4.ebi.ac.uk' => {
-    'solrServerHost' => 'http://ves-oy-d6.ebi.ac.uk:8080',
+    'solr' => {
+      'host' => 'http://ves-oy-d6.ebi.ac.uk',
+      'port' =>  8080,
+      'db_suffix' => '-beta'
+    },
     'db'             => {
       'host'   => 'fb1-mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
@@ -47,7 +67,11 @@ $HGNC::Servable::Config = {
     }
   },
   'ves-oy-d5.ebi.ac.uk' => {
-    'solrServerHost' => 'http://ves-oy-d6.ebi.ac.uk:8080',
+    'solr' => {
+      'host' => 'http://ves-oy-d6.ebi.ac.uk',
+      'port' =>  8080,
+      'db_suffix' => '-beta'
+    },
     'db'             => {
       'host'   => 'fb1-mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
@@ -56,7 +80,11 @@ $HGNC::Servable::Config = {
     }
   },
   'ves-pg-d4.ebi.ac.uk' => {
-    'solrServerHost' => 'http://ves-pg-d6.ebi.ac.uk:8080',
+    'solr' => {
+      'host' => 'http://ves-pg-d6.ebi.ac.uk',
+      'port' =>  8080,
+      'db_suffix' => '-beta'
+    },
     'db'             => {
       'host'   => 'pg-mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
@@ -65,7 +93,11 @@ $HGNC::Servable::Config = {
     }
   },
   'ves-pg-d5.ebi.ac.uk' => {
-    'solrServerHost' => 'http://ves-pg-d6.ebi.ac.uk:8080',
+    'solr' => {
+      'host' => 'http://ves-pg-d6.ebi.ac.uk',
+      'port' =>  8080,
+      'db_suffix' => '-beta'
+    },
     'db'             => {
       'host'   => 'pg-mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
