@@ -212,7 +212,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <li><a href="http://www.orpha.net/">Orphanet</a> - the portal for rare diseases and orphan drugs. Links go to a gene-based page with all associated rare diseases listed.</li>
     <li><a href="https://decipher.sanger.ac.uk/">Decipher</a> - a database of submicroscopic chromosomal imbalance. Links are to gene-level pages with associated mutations and syndromes listed.</li>
     <li><a href="http://www.sanger.ac.uk/genetics/CGP/cosmic/">COSMIC</a> - the catalogue of somatic mutations in cancer. Gene-level COSMIC reports list all curated references, clinical studies and samples with mutations in cancer.</li>
-    <li><a href="http://www.lrg-sequence.org/">LRG</a> - a link to the Locus Reference Genomic sequence for the gene. LRG sequences "provide a stable genomic DNA framewrok for reporting mutations with a permanent ID and a core content that never changes.</li>
+    <li><a href="http://www.lrg-sequence.org/">LRG</a> - a link to a Locus Reference Genomic (LRG) record that contains stable genomic and transcript reference sequences for reporting variants with clinical implications. LRGs are manually curated, have permanent identifiers and core content that never changes.</li>
     <li><a href="http://www.ncbi.nlm.nih.gov/gtr">Genetic Testing Registry</a> - the Genetic Testing Registry (GTR) provides a central location for voluntary submission of genetic test information by providers. The scope includes the test's purpose, methodology, validity, evidence of the test's usefulness, and laboratory contacts and credentials.</li>
   </ol>
 </div>
