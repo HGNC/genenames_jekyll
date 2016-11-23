@@ -58,8 +58,8 @@ around BUILDARGS => sub {
       value => $doc->{hgnc_id},
     },
     {
-      label => 'Locus group',
-      value => $doc->{locus_group}
+      label => 'Locus type',
+      value => ucfirst($doc->{locus_type})
     }
   ];
 

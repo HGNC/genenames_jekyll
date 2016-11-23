@@ -10,7 +10,7 @@ Thumbs.db
 
 # my ignore #
 #############
-.DS_Store
+.vscode
 README.txt
 cpan/bin
 cpan/lib
