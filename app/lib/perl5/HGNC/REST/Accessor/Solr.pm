@@ -123,17 +123,19 @@ sub TO_JSON {
   return { %this };
 }
 
-sub _expand_query {
+sub _expand_text_query {
   my ($query, $key) = @_;
   $query = lc $query;
   $query =~ s/%22/"/g;
   my @qs;
   my $qr = qr/${key}:\s*(".+?")/;
   if (my @vals = $query =~ m/$qr/g){
+      warn "EXPANDING type 1";
       push @qs, @vals;
   }
   $qr = qr/${key}:\s*((?:[^"]).+?)(?:\s|\)|$)/;
   if (my @vals = $query =~ m/$qr/g){
+      warn "EXPANDING type 2";
       push @qs, @vals;
   }
 
@@ -141,6 +143,13 @@ sub _expand_query {
     my $key_string = sprintf '%s_string', $key;
     $query =~ s/${key}:${val}/($key:$val or $key_string:$val)/g;
   }
+  return $query;
+}
+
+sub _expand_keyword_query {
+  my ($query) = @_;
+  $query = lc $query;
+  $query = sprintf '%s or "%s"', $query, $query;
   return $query;
 }
 
