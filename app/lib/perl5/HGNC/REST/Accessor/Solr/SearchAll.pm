@@ -23,8 +23,12 @@ with 'HGNC::Servable', 'HGNC::REST::Accessor::Solr';
 sub _query_trigger {
   my ($self, $query) = @_;
   foreach my $key (qw(family_name family_alias gene_alias_name gene_name gene_prev_name page_title)){
-    $query = _expand_query($query, $key);
+    $query = _expand_text_query($query, $key);
   }
+  if($query !~ m/[":]/){
+    $query = _expand_keyword_query($query);
+  }
+  warn sprintf "MY QUERY:%s", $query;
   $self->{query} = $query;
 }
 

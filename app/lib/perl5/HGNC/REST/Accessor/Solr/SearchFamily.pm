@@ -17,9 +17,15 @@ with 'HGNC::Servable', 'HGNC::REST::Accessor::Solr';
 
 sub _query_trigger {
   my ($self, $query) = @_;
+
   foreach my $key (qw(family_name family_alias gene_alias_name gene_name gene_prev_name)){
-    $query = _expand_query($query, $key);
+    $query = _expand_text_query($query, $key);
   }
+  
+  if($query !~ m/[":]/){
+    $query = _expand_keyword_query($query);
+  }
+  warn sprintf "MY QUERY:%s", $query;
   $self->{query} = $query;
 }
 
@@ -38,7 +44,6 @@ sub _build_method_list {
 
 sub _build_solr_url {
   my $self = shift;
-  warn $self->query;
   my $search_url = sprintf(
     '%s:%d/solr/families%s/quick_search?q=%s&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&start=%d&rows=%d&hl.fragsize=80&sort=score+desc,family_name_sort+asc',
     $self->server_config->{solr}->{host},
