@@ -18,6 +18,7 @@ with 'HGNC::REST::Accessor::Solr';
 
 sub _query_trigger {
   my ($self, $query) = @_;
+  return '' unless $query;
   foreach my $key (qw(page_title)){
     $query = _expand_text_query($query, $key);
   }

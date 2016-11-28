@@ -22,6 +22,7 @@ with 'HGNC::Servable', 'HGNC::REST::Accessor::Solr';
 
 sub _query_trigger {
   my ($self, $query) = @_;
+  return '' unless $query;
   foreach my $key (qw(family_name family_alias gene_alias_name gene_name gene_prev_name page_title)){
     $query = _expand_text_query($query, $key);
   }
