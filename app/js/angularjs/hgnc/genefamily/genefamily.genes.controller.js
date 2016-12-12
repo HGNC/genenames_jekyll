@@ -1,17 +1,15 @@
 angular.module('hgnc.genefamily')
        .controller('GenesInNodeCtrl', GenesInNodeCtrl);
 GenesInNodeCtrl.$inject = ['NgTableParams', '$exceptionHandler', '$log', 'genefamilyService', 'modal'];
+
 function GenesInNodeCtrl(NgTableParams, $exceptionHandler, $log, genefamilyService, modal){
-  var ctrl = this;
-  ctrl.tableParams = new NgTableParams({count: ctrl.genes.length}, {dataset: ctrl.genes, counts:[]});
   
-  ctrl.showTable = true;
+  var ctrl = this;
+  ctrl.$onChanges = function (changesObj) {
+    ctrl.tableParams = new NgTableParams({count: ctrl.genes.length}, {dataset: ctrl.genes, counts:[]});
+    ctrl.showTable = true;
 
-  ctrl.toggleTable = function (){
-    ctrl.showTable = ctrl.showTable ? false : true;
-  };
-
-  genefamilyService.getLocusTypeStats(ctrl.family)
+    genefamilyService.getLocusTypeStats(ctrl.family)
     .then(function(response){
       ctrl.stats = response.data;
       if (! ctrl.stats){
@@ -27,6 +25,13 @@ function GenesInNodeCtrl(NgTableParams, $exceptionHandler, $log, genefamilyServi
       ctrl.errorrror = error.statusText;
       $exceptionHandler(error);
     });
+  };
+  
+  ctrl.toggleTable = function (){
+    ctrl.showTable = ctrl.showTable ? false : true;
+  };
+
+  
 
   ctrl.showStats = function (){
     var html = '<table class="table table-condensed stats">';

@@ -5,10 +5,12 @@ function HAGCtrl($log, drawFamilyMap){
   var ctrl = this;
   ctrl.panelOpen = true;
 
-  drawFamilyMap('family-hag', {
-    titleColor: '#F1F4F7',
-    minWidth: '700'
-  }, ctrl.family);
+  ctrl.$onChanges = function (changesObj) {
+    drawFamilyMap('family-hag', {
+      titleColor: '#F1F4F7',
+      minWidth: '700'
+    }, ctrl.family);
+  };
 
   ctrl.togglePanel = function(){
     ctrl.panelOpen = ctrl.panelOpen ? false : true;

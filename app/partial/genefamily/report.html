@@ -58,10 +58,14 @@
       </ul>
     </div>
   </div>
-
-  <genes-in-node ng-if="vm.family.genes.length" data-genes="vm.family.genes" data-family="vm.family.familyID"></genes-in-node>
-
-  <genes-in-branch ng-if="vm.family.recursiveGeneCount" data-count="vm.family.recursiveGeneCount" data-family="vm.family.familyID"></genes-in-branch>
+  
+  <div ng-if="vm.family.genes.length">
+    <genes-in-node data-genes="vm.family.genes" data-family="vm.family.familyID"></genes-in-node>
+  </div>
+  
+  <div ng-if="vm.family.recursiveGeneCount">
+    <genes-in-branch data-count="vm.family.recursiveGeneCount" data-family="vm.family.familyID"></genes-in-branch>
+  </div>
   
   <div ng-if="vm.family.comments" class="row key-val-container">
     <div class="col-md-3 col-sm-4 key-label">Comments <a href="/help/genefamily/#core-fields" class="clickable" ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene family help'})"><i class="fa fa-question-circle"></i></a></div>

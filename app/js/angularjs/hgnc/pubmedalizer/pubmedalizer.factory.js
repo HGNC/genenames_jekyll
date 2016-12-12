@@ -2,9 +2,9 @@ angular
   .module('hgnc.pubmedalizer')
   .factory('europePMC', europePMC);
 
-europePMC.$inject = ['$q', '$http', '$exceptionHandler'];
+europePMC.$inject = ['$q', '$http', '$exceptionHandler', '$sce', '$log'];
 
-function europePMC ($q, $http, $exceptionHandler){
+function europePMC ($q, $http, $exceptionHandler, $sce, $log){
   return {
     getReference: getReference
   };
@@ -14,10 +14,11 @@ function europePMC ($q, $http, $exceptionHandler){
     var query = pmids.split(re)
                      .map(makePmidParam)
                      .join(' OR ');
-    var url = [
-      'http://www.ebi.ac.uk/europepmc/webservices/rest/search/query=',
+    var url = $sce.trustAsResourceUrl([
+      'http://www.ebi.ac.uk/europepmc/webservices/rest/search?query=',
       query,
-      '&resulttype=core&format=json&callback=JSON_CALLBACK'].join('');
+      '&resulttype=core&format=json'].join(''));
+    
     return $http.jsonp(url)
                 .then(getReferenceComplete)
                 .catch(getReferenceFailed);

@@ -75,44 +75,46 @@ function ResultCtrl($scope, $window, $log){
     8364:  '/img/species-8364-thumbnail.png'
   };
 
-  var resToKeep = {};
-  var i;
-  if(ctrl.resources){
-    for (i = 0; i < ctrl.resources.length; i++) {
-      if(ctrl.resources[i].filter){
-        resToKeep[ctrl.resources[i].name] = true;
+  ctrl.$onChanges = function (changesObj) {
+    var resToKeep = {};
+    var i;
+    if(ctrl.resources){
+      for (i = 0; i < ctrl.resources.length; i++) {
+        if(ctrl.resources[i].filter){
+          resToKeep[ctrl.resources[i].name] = true;
+        }
       }
     }
-  }
-  
-  var predictions = [];
-  for (i = 0; i < order.length; i++) {
-    var species = order[i].name;
-    if(ctrl.hcop.predictions[species]){
-      if( Object.keys(resToKeep).length){
-        var speciesPredictions = [];
-        while(ctrl.hcop.predictions[species].length){
-          var speciesPred = ctrl.hcop.predictions[species].shift();
-          var evids = [];
-          while(speciesPred.evidence.length){
-            var speciesPredRes = speciesPred.evidence.shift();
-            if(resToKeep[speciesPredRes.source]){
-              evids.push(speciesPredRes);
+    
+    var predictions = [];
+    for (i = 0; i < order.length; i++) {
+      var species = order[i].name;
+      if(ctrl.hcop.predictions[species]){
+        if( Object.keys(resToKeep).length){
+          var speciesPredictions = [];
+          while(ctrl.hcop.predictions[species].length){
+            var speciesPred = ctrl.hcop.predictions[species].shift();
+            var evids = [];
+            while(speciesPred.evidence.length){
+              var speciesPredRes = speciesPred.evidence.shift();
+              if(resToKeep[speciesPredRes.source]){
+                evids.push(speciesPredRes);
+              }
+            }
+            if(evids.length){
+              speciesPred.evidence = evids;
+              speciesPredictions.push(speciesPred);
             }
           }
-          if(evids.length){
-            speciesPred.evidence = evids;
-            speciesPredictions.push(speciesPred);
+          if(speciesPredictions.length){
+            ctrl.hcop.predictions[species] = speciesPredictions;
           }
         }
-        if(speciesPredictions.length){
-          ctrl.hcop.predictions[species] = speciesPredictions;
+        if(ctrl.hcop.predictions[species].length){
+          predictions.push(ctrl.hcop.predictions[species]);
         }
       }
-      if(ctrl.hcop.predictions[species].length){
-        predictions.push(ctrl.hcop.predictions[species]);
-      }
     }
-  }
-  ctrl.hcop.predictions = predictions;
+    ctrl.hcop.predictions = predictions;
+  };
 }
