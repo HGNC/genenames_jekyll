@@ -43,6 +43,5 @@ function GenefamilyReportCtrl(
         $exceptionHandler(error);
       });
   };
-
   vm.fetchFamily();
 }
