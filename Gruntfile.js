@@ -90,6 +90,28 @@ module.exports = function (grunt) {
         '.jekyll'
       ]
     },
+    babel: {
+      options: {
+        sourceMap: false,
+        presets: 'es2015',
+        plugins: [
+          ["babel-plugin-transform-es2015-modules-commonjs", {
+            strictMode: false
+          }]
+        ]
+      },
+      es6: {
+        files: [
+          {
+            expand: true,
+            src: [
+              '<%= yeoman.dev %>/js/angularjs/**/*.js'
+            ],
+            ext: '.js'
+          }
+        ]
+      }
+    },
     jekyll: {
       options: {
         config: '_config.yml,_config.build.yml',
@@ -484,6 +506,7 @@ module.exports = function (grunt) {
   grunt.registerTask('adm-dev', [], function(){
     grunt.loadNpmTasks('grunt-shell');
     grunt.loadNpmTasks('grunt-contrib-clean');
+    grunt.loadNpmTasks('grunt-babel');
     grunt.loadNpmTasks('grunt-jekyll');
     grunt.loadNpmTasks('grunt-concurrent');
     grunt.loadNpmTasks('grunt-contrib-copy');
@@ -494,6 +517,7 @@ module.exports = function (grunt) {
       'clean:admDev',
       'jekyll:dev',
       'copy:admDev',
+      'babel:es6',
       'shell:apacheUp'
     );
   });
@@ -554,4 +578,11 @@ module.exports = function (grunt) {
     'check',
     'adm-dev'
   ]);
+
+  grunt.registerTask('fish', [], function () {
+    grunt.loadNpmTasks('grunt-babel');
+    grunt.task.run(
+      'babel:es6'
+    );
+  });
 };
