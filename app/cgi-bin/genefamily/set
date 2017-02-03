@@ -10,13 +10,19 @@ use JSON qw( decode_json encode_json );
 use bytes;
 use HGNC::DB::Accessor::GeneFamily::Set;
 
+
 my $r = Apache2::RequestUtil->request;
 my $req = Apache2::Request->new($r);
 my $id = $req->param('id');
 
+if($id !~ m/^\d+$/){
+  $r->status(400);
+  return Apache2::Const::DONE;
+} 
+
 my $set = HGNC::DB::Accessor::GeneFamily::Set->new(id => $id)->set;
 
-if($set){
+if(%$set){
   my $json = JSON->new->allow_nonref;
   my $json_text = $json->encode($set);
   $r->content_type('application/json; charset=UTF-8');
@@ -24,6 +30,5 @@ if($set){
 }
 else{
   $r->status(204);
-  $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
   return Apache2::Const::DONE;
 }

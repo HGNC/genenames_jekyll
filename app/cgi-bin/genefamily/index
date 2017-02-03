@@ -13,7 +13,6 @@ use HGNC::DB::Accessor::GeneFamily::Index;
 my $r = Apache2::RequestUtil->request;
 my $index = HGNC::DB::Accessor::GeneFamily::Index->new;
 
-  
 if($index->all_genefam){
   my $json = JSON->new;
   my $json_text = $json->encode($index->all_genefam);
@@ -22,6 +21,5 @@ if($index->all_genefam){
 }
 else{
   $r->status(204);
-  $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
   return Apache2::Const::DONE;
 }

@@ -5765,10 +5765,25 @@
      |     …
      | })(Raphael.ninja());
     \*/
-    R.ninja = function () {
+    
+    /*R.ninja = function () {
         oldRaphael.was ? (g.win.Raphael = oldRaphael.is) : delete Raphael;
         return R;
+    };*/
+
+    R.ninja = function () {
+        if (oldRaphael.was) {
+            g.win.Raphael = oldRaphael.is;
+        } else {
+            // IE8 raises an error when deleting window property
+            window.Raphael = undefined;
+            try {
+                delete window.Raphael;
+            } catch(e) {}
+        }
+        return R;
     };
+
     /*\
      * Raphael.st
      [ property (object) ]

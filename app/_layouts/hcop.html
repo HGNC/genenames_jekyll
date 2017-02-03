@@ -1,22 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js"  ng-app="hgnc.hcop">
+<html lang="en" class="no-js">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>HCOP: Orthology Predictions Search | HUGO Gene Nomenclature Committee | HUGO Gene Nomenclature Committee</title>
 
     <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
-    <!-- build:css(app) /css/hcop-genenames.css -->
-    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/bootstrap/dist/css/bootstrap.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/font-awesome/css/font-awesome.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/css/jquery.cookiebar.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/css/genenames.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/firefox.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/hcop.css" />
-
-    <!-- endbuild -->
-    <!--link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css"-->
     
+    <link type="text/css" rel="stylesheet" media="all" href="/css/hcop-bf.css" />
+
   </head>
   <body>
     {% include ie-warning.html %}
@@ -32,49 +24,6 @@
     </div>
     <!-- /#page-inner, /#page -->
     <!--script src="http://www.google-analytics.com/ga.js" async="" type="text/javascript"></script-->
-    <!-- build:js(app) /js/hcop-genenames.js -->
-    <script type="text/javascript" src="/_bower_components/jquery/dist/jquery.js"></script>
-    <script type="text/javascript" src="/_bower_components/bootstrap/dist/js/bootstrap.js"></script>
-    <script type="text/javascript" src="/_bower_components/spin.js/spin.js"></script>
-    <script type="text/javascript" src="/_bower_components/superfish/dist/js/superfish.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular/angular.js"></script>
-    <script type="text/javascript" src="/_bower_components/ngQueue/ngQueue.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular-spinner/angular-spinner.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular-file-saver/dist/angular-file-saver.bundle.js"></script>
-    <script type="text/javascript" src="/_bower_components/modernizr/modernizr.js"></script>
-    <script type="text/javascript" src="/_bower_components/modernizr/feature-detects/file-api.js"></script>
-    <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.service.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.a-external-to-tab.directive.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.a-recog-self.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.a-recog-self.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.config.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.form.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.form.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.file-read.directive.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.result.factory.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.result.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.result.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.prediction.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.prediction.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.file-saver.factory.js"></script>
-
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.bulk-download.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.bulk-download.component.js"></script>
-    
-    <script type="text/javascript" src="/js/main.js"></script>
-    <!-- endbuild -->
+    <script type="text/javascript" src="/js/hcop-bf.js"></script>
   </body>
 </html>

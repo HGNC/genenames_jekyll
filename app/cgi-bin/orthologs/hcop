@@ -4,6 +4,7 @@ use Modern::Perl '2010';
 use Apache2::RequestUtil;
 use Apache2::Request;
 use JSON qw( decode_json encode_json );
+use Apache2::Const -compile => qw(HTTP_NO_CONTENT HTTP_BAD_REQUEST OK DONE);
 use HGNC::Report::HCOP::ValidateInput;
 use HGNC::DB::Accessor::HCOP::ReportByHuman;
 use HGNC::DB::Accessor::HCOP::ReciprocalReport;
@@ -16,6 +17,9 @@ my $input = HGNC::Report::HCOP::ValidateInput->new(request => $req);
 if($input->input_error){
   foreach my $reason (keys %{$input->input_error}){
     croak sprintf '%s: %s', $reason, $input->input_error->{$reason};
+
+    $r->status(400);
+    return Apache2::Const::DONE;
   }
 }
 
@@ -36,15 +40,23 @@ else {
   );
 }
 
-my $json = JSON->new;
-$json = $json->convert_blessed(1);
-my $json_text = '';
+
 if($report->error){
-  $json_text = $json->encode($report->error);
+  $r->status(400);
+  my $warning = sprintf '<span><strong>%s</strong>: %s</span>', $report->error->{error}, $report->error->{message};
+  $r->custom_response(Apache2::Const::HTTP_BAD_REQUEST, $warning);
+  return Apache2::Const::HTTP_BAD_REQUEST;
+}
+elsif(! defined $report->report ){
+  $r->status(204);
+  return Apache2::Const::DONE;
 }
 else {
-  $json_text = $json->encode($report->report);
+  my $json = JSON->new;
+  $json = $json->convert_blessed(1);
+  $r->status(200);
+  $r->content_type('application/json; charset=UTF-8');
+  my $json_text = $json->encode($report->report);
+  $r->print($json_text);
+  return Apache2::Const::DONE;
 }
-
-$r->content_type('application/json; charset=UTF-8');
-$r->print($json_text);

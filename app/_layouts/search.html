@@ -6,20 +6,13 @@
     <title>{{page.title}} | HUGO Gene Nomenclature Committee</title>
 
     <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
-    <!-- build:css(app) /css/search-genenames.css -->
-    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/bootstrap/dist/css/bootstrap.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/css/jquery.cookiebar.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/css/genenames.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/firefox.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/github-syntax-hl.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/toc.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/search.css" />
-    <!-- endbuild -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
-    
+    <link type="text/css" rel="stylesheet" media="all" href="/css/search-bf.css" />
+    <!--[if lt IE 9]>
+      <script src="/js/html5shiv.js"></script>
+    <![endif]-->
     
   </head>
-  <body ng-app="hgnc.search">
+  <body>
     {% include ie-warning.html %}
     <div class="page search">
       
@@ -32,45 +25,6 @@
     </div>
     <!-- /#page-inner, /#page -->
     <script src="http://www.google-analytics.com/ga.js" async="" type="text/javascript"></script>
-    <!-- build:js(app) /js/search-genenames.js -->
-    <script type="text/javascript" src="/_bower_components/jquery/dist/jquery.js"></script>
-    <script type="text/javascript" src="/_bower_components/superfish/dist/js/superfish.js"></script>
-    <script type="text/javascript" src="/_bower_components/spin.js/spin.js"></script>
-    <script type="text/javascript" src="/_bower_components/jquery-placeholder/jquery.placeholder.js"></script>
-    <script type="text/javascript" src="/_bower_components/jquery.customSelect/jquery.customSelect.js"></script>
-    <script type="text/javascript" src="/_bower_components/bootstrap/dist/js/bootstrap.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular/angular.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular-route/angular-route.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular-spinner/angular-spinner.js"></script>
-    <script type="text/javascript" src="/_bower_components/modernizr/modernizr.js"></script>
-    <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.to-trusted-html.filter.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/location/location.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/location/location.url-manip.service.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.config.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.not-found.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.page-facets.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.locus-group-facets.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.applied-facets.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.filter-control.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.paginator.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.paginator.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.items-per-page.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.items-per-page.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.results.factory.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search/search.results.component.js"></script>
-    <script type="text/javascript" src="/js/main.js"></script>
-    <!-- endbuild -->
-    
+    <script type="text/javascript" src="/js/search-bf.js"></script>
   </body>
 </html>

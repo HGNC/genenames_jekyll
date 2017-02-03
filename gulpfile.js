@@ -1,0 +1,182 @@
+var gulp          = require('gulp');
+var shell         = require('gulp-shell');
+var clean         = require('gulp-clean');
+var notify        = require('gulp-notify');
+var source        = require('vinyl-source-stream');
+var buffer        = require('vinyl-buffer');
+var glob          = require('glob');
+var _             = require('lodash');
+var browserify    = require('browserify');
+var browserifyCss = require('browserify-css');
+var babelify      = require('babelify');
+var ngAnnotate    = require('browserify-ngannotate');
+var rename        = require('gulp-rename');
+var templateCache = require('gulp-angular-templatecache');
+var uglify        = require('gulp-uglify');
+var merge         = require('merge-stream');
+var runSequence   = require('run-sequence');
+var gutil         = require('gulp-util');
+var child         = require('child_process');
+var path          = require('path');
+var fs           = require('fs-extra');
+
+
+// Where our files are located
+var viewFiles = "app/js/angularjs/**/*.html";
+
+var interceptErrors = function(error) {
+  var args = Array.prototype.slice.call(arguments);
+
+  // Send error to notification center with gulp-notify
+  notify.onError({
+    title: 'Compile Error',
+    message: '<%= error.message %>'
+  }).apply(this, args);
+
+  // Keep gulp from hanging on this task
+  this.emit('end');
+};
+
+gulp.task('apacheDown', shell.task([
+  'sudo /etc/init.d/httpd stop'
+]));
+
+gulp.task('apacheUp', shell.task([
+  'sudo /etc/init.d/httpd start'
+]));
+
+gulp.task('cleanBuildDev', function () {
+  return gulp.src('build_dev/*', {read: false})
+    .pipe(clean());
+});
+
+gulp.task('cleanDev', function () {
+  return gulp.src('dev/*', {read: false}).pipe(clean());
+});
+
+
+gulp.task('jekyllDev', function (cb) {
+  const jekyll = child.spawn('jekyll', ['build',
+    '--config',      '_config.yml,_config.build.yml',
+    '--source',      'app',
+    '--destination', 'dev'
+  ]);
+
+  const jekyllLogger = (buffer) => {
+    buffer.toString()
+      .split(/\n/)
+      .forEach((message) => gutil.log('Jekyll: ' + message));
+  };
+
+  jekyll.stdout.on('data', jekyllLogger);
+  jekyll.stderr.on('data', jekyllLogger);
+  jekyll.on('exit', function(code){
+    cb(code === 0 ? null : 'ERROR: Jekyll process exited with code: ' + code);
+  });
+});
+
+gulp.task('copyAdmDev', function() {
+  return gulp.src([
+//    'app/_bower_components/**/*',
+    'app/cpan/**/*',
+    'app/img/**/*',
+    'app/fonts/**/*',
+    'app/json/**/*',
+//    'app/css/**/*',
+//    'app/js/**/*',
+    'app/lib/**/*',
+    'app/cgi-bin/**/*',
+    'app/partial/**/*'
+  ], {base: 'app'})
+  .on('error', interceptErrors)
+  .pipe(gulp.dest('dev'));
+});
+
+gulp.task('jsCopyDev', function() {
+  return gulp.src([
+    'app/js/html5shiv.js'
+  ], {base: 'app'})
+  .on('error', interceptErrors)
+  .pipe(gulp.dest('dev'));
+});
+
+gulp.task('views', function() {
+  return gulp.src(viewFiles)
+      .pipe(templateCache({
+        standalone: true
+      }))
+      .on('error', interceptErrors)
+      .pipe(rename("app.templates.js"))
+      .pipe(gulp.dest('./app/js/angularjs/config/'));
+});
+
+
+gulp.task('browserify', ['views'], function(cb){
+  if(fs.existsSync('./dev/css')){
+    fs.removeSync('./dev/css');
+  }
+  fs.mkdirSync('./dev/css');
+  const jsRE = new RegExp('./app/js/angularjs/(.+\.js)');
+  const cssRE = new RegExp('app');
+  glob('./app/js/angularjs/*-bf.js', {}, function (err, files) {
+    _.forEach(files, function (file) {
+      gutil.log('Browserify: ' + file);
+      
+      let newFile = file.replace(jsRE, "$1");
+      browserify(file, {debug: true})
+        .transform(browserifyCss, {
+          autoInject: false,
+          rootDir: 'app',
+          processRelativeUrl: function(relativeUrl){
+            var stripQueryStringAndHashFromPath = function(url) {
+                return url.split('?')[0].split('#')[0];
+            };
+            var rootDir = path.resolve(process.cwd(), 'dev');
+            var relativePath = stripQueryStringAndHashFromPath(relativeUrl);
+            var queryStringAndHash = relativeUrl.substring(relativePath.length);
+            var prefix = '../node_modules/';
+            if (_.startsWith(relativePath, prefix)) {
+                var vendorPath = '/vendor/' + relativePath.substring(prefix.length);
+                var source = path.join(rootDir, relativePath);
+                var target = path.join(rootDir, vendorPath);
+                if(fs.existsSync(target)){
+                  return vendorPath + queryStringAndHash;
+                }
+                gutil.log('Copying file from ' + JSON.stringify(source) + ' to ' + JSON.stringify(target));
+                fs.copySync(source, target);
+ 
+                // Returns a new path string with original query string and hash fragments 
+                return vendorPath + queryStringAndHash;
+            }
+ 
+            return relativeUrl;
+          },
+          onFlush: function(options, done) {
+            let newCss = options.filename.replace(cssRE, "dev");
+            fs.appendFileSync(newCss, options.data);
+            // Do not embed CSS into a JavaScript bundle 
+            done(null);
+          }
+        })
+        .transform(babelify, {presets: [ ["es2015-ie"] ]})
+        .transform(ngAnnotate)
+        .bundle()
+        .on('error', interceptErrors)
+        .pipe(source(newFile))
+        .pipe(buffer())
+        .pipe(gulp.dest('./dev/js'));
+    });
+  });
+  cb();
+});  
+
+gulp.task('buildDev', function(){
+  runSequence(
+    'apacheDown',
+    'cleanDev',
+    'jekyllDev',
+    ['copyAdmDev', 'browserify'],
+    'jsCopyDev',
+    'apacheUp'
+  );
+});

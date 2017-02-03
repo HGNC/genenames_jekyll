@@ -90,6 +90,7 @@ module.exports = function (grunt) {
         '.jekyll'
       ]
     },
+
     babel: {
       options: {
         sourceMap: false,
@@ -554,7 +555,7 @@ module.exports = function (grunt) {
       'shell:apacheUp'
     );
   });
-
+/*
   grunt.registerTask('dev', [], function(){
     grunt.loadNpmTasks('grunt-contrib-clean');
     grunt.loadNpmTasks('grunt-jekyll');
@@ -573,7 +574,7 @@ module.exports = function (grunt) {
       'copy:dev'
     );
   });
-
+*/
   grunt.registerTask('default', [
     'check',
     'adm-dev'
@@ -584,5 +585,10 @@ module.exports = function (grunt) {
     grunt.task.run(
       'babel:es6'
     );
+  });
+
+  grunt.registerTask('iffy', [], function(){
+    grunt.loadNpmTasks("grunt-browserify");
+    grunt.task.run("browserify:dev");
   });
 };

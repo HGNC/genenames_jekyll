@@ -1,24 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js"  ng-app="hgnc.symbolReport" ng-controller="SymbolReportCtrl as vm">
+<html lang="en" class="no-js" ng-controller="SymbolReportCtrl as vm">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title ng-bind="vm.headTitle"></title>
 
     <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
-    <!-- build:css(app) /css/symbol-genenames.css -->
-    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/bootstrap/dist/css/bootstrap.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/font-awesome/css/font-awesome.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/css/jquery.cookiebar.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/css/genenames.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/firefox.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/github-syntax-hl.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/toc.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/symbol-report.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/hcop.css" />
-
-    <!-- endbuild -->
-    <!--link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css"-->
+    <link type="text/css" rel="stylesheet" media="all" href="/css/symbol-report-bf.css" />
   </head>
   <body>
     {% include ie-warning.html %}
@@ -55,11 +43,11 @@
         <uib-tabset ng-if="vm.data">
           <uib-tab>
             <uib-tab-heading>Report</uib-tab-heading>
-            <div class="tab-space" ng-include="'/partial/symbol-report/report.html'"></div>
+            <div class="tab-space" ng-include="'symbol-report/report.html'"></div>
           </uib-tab>
           <uib-tab ng-if="vm.data.hcop_symbol" select="vm.getHCOP(vm.data.hgnc_id)">
             <uib-tab-heading>Homolog predictions</uib-tab-heading>
-            <div class="tab-space" ng-include="'/partial/symbol-report/hcop.html'"></div>
+            <div class="tab-space" ng-include="'symbol-report/hcop.html'"></div>
           </uib-tab>
           <!--uib-tab>
             <uib-tab-heading>
@@ -74,7 +62,7 @@
                 </ul>
               </span>
             </uib-tab-heading>
-            <div class="tab-space" ng-include="'/partial/symbol-report/family.html'"></div>
+            <div class="tab-space" ng-include="'symbol-report/family.html'"></div>
           </uib-tab-->
         </uib-tabset>
       </div>
@@ -84,62 +72,6 @@
     </div>
     <!-- /#page-inner, /#page -->
     <!--script src="http://www.google-analytics.com/ga.js" async="" type="text/javascript"></script-->
-    <!-- build:js(app) /js/symbol-genenames.js -->
-    <script type="text/javascript" src="/_bower_components/jquery/dist/jquery.js"></script>
-    <script type="text/javascript" src="/_bower_components/bootstrap/dist/js/bootstrap.js"></script>
-    <script type="text/javascript" src="/_bower_components/spin.js/spin.js"></script>
-    <script type="text/javascript" src="/_bower_components/superfish/dist/js/superfish.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular/angular.js"></script>
-    <script type="text/javascript" src="/_bower_components/ngQueue/ngQueue.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular-spinner/angular-spinner.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular-file-saver/dist/angular-file-saver.bundle.js"></script>
-    <script type="text/javascript" src="/_bower_components/modernizr/modernizr.js"></script>
-    <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/pubmedalizer/pubmedalizer.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/pubmedalizer/pubmedalizer.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/pubmedalizer/pubmedalizer.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/pubmedalizer/pubmedalizer.factory.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.service.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.a-recog-self.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.a-recog-self.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.a-external-to-tab.directive.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.config.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.factory.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.hgnc-data-panel.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.hgnc-data-panel.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.ext-res-panel.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.gene-panel.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.nucleotide-panel.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.protein-panel.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.homolog-panel.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.specialist-panel.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.clinical-panel.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.other-res-panel.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.reference-panel.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.hgnc-curated.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.hgnc-curated.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.ext-res-panel-body.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/symbol-report/symbol-report.ext-res-panel-body.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.result.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.result.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.prediction.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/hcop/hcop.prediction.component.js"></script>
-    <script type="text/javascript" src="/js/main.js"></script>
-    <!-- endbuild -->
+    <script type="text/javascript" src="/js/symbol-report-bf.js"></script>
   </body>
 </html>

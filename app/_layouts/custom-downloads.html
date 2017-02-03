@@ -1,37 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js"  ng-app="hgnc.customDownloads" ng-controller="CustomDownloadsCtrl as vm">
+<html lang="en" class="no-js"  ng-controller="CustomDownloadsCtrl as vm">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page.title }} | HUGO Gene Nomenclature Committee</title>
 
     <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
-    <!-- build:css(app) /css/custom-downloads-genenames.css -->
-    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/bootstrap/dist/css/bootstrap.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/font-awesome/css/font-awesome.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/css/jquery.cookiebar.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/css/genenames.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/firefox.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/custom-downloads.css" />
-    <!-- endbuild -->
-    
-    <script type="text/ng-template" id="/filters/external-name">
-      <input type="text" name="{[{name}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by external name" />
-    </script>
-    <script type="text/ng-template" id="/filters/database-name">
-      <input type="text" name="{[{value}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by database name" />
-    </script>
-    <script type="text/ng-template" id="myModalContent.html">
-      <div class="modal-header">
-          <h3 class="modal-title" ng-bind="title"></h3>
-      </div>
-      <div class="modal-body">
-          <div ng-bind-html="content"></div>
-      </div>
-      <div class="modal-footer">
-          <button class="btn btn-primary" type="button" ng-click="ok()">Close</button>
-      </div>
-    </script>
+    <link type="text/css" rel="stylesheet" media="all" href="/css/custom-downloads-bf.css" />
+    <!--[if lt IE 9]>
+      <script src="/js/html5shiv.js"></script>
+    <![endif]-->
   </head>
   <body>
     {% include ie-warning.html %}
@@ -170,10 +148,10 @@
           <div class="col-xs-12">
             <table ng-table="vm.tableParams" class="table" show-filter="true">
               <tr ng-repeat="row in $data | orderBy : familyName" vstore="outerOdd=$odd" ng-class="{stripe: $odd}">
-                <td title="'External name'" data-th="External name" filter="{ name: '/filters/external-name' }">
+                <td title="'External name'" data-th="External name" filter="{ name: 'custom-downloads/filters/external-name.html' }">
                   <span ng-bind="row.name"></span>
                 </td>
-                <td title="'Database name'" data-th="Database name" filter="{ value: '/filters/database-name'}">
+                <td title="'Database name'" data-th="Database name" filter="{ value: 'custom-downloads/filters/database-name.html'}">
                   <span ng-bind="row.value"></span>
                 </td>
               </tr>
@@ -185,36 +163,6 @@
     </div>
     <!-- /#page-inner, /#page -->
     <script src="http://www.google-analytics.com/ga.js" async="" type="text/javascript"></script>
-    <!-- build:js(app) /js/custom-downloads-genenames.js -->
-    <script type="text/javascript" src="/_bower_components/jquery/dist/jquery.js"></script>
-    <script type="text/javascript" src="/_bower_components/superfish/dist/js/superfish.js"></script>
-    <script type="text/javascript" src="/_bower_components/jquery-placeholder/jquery.placeholder.js"></script>
-    <script type="text/javascript" src="/_bower_components/jquery.customSelect/jquery.customSelect.js"></script>
-    <script type="text/javascript" src="/_bower_components/bootstrap/dist/js/bootstrap.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular/angular.js"></script>
-    <script type="text/javascript" src="/_bower_components/ng-table/dist/ng-table.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
-    <script type="text/javascript" src="/_bower_components/modernizr/modernizr.js"></script>
-    <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
-    <script type="text/javascript" src="/js/angularjs/uib/modal/modal.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/uib/modal/modal.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/uib/modal/modal.service.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/help-modal/help-modal.service.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/custom-downloads/custom-downloads.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/custom-downloads/custom-downloads.config.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/custom-downloads/custom-downloads.constant.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/custom-downloads/custom-downloads.controller.js"></script>
-    <script type="text/javascript" src="/js/main.js"></script>
-    <!-- endbuild -->
+    <script type="text/javascript" src="/js/custom-downloads-bf.js"></script>
   </body>
 </html>

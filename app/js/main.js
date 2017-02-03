@@ -1,11 +1,8 @@
-/*global $:false */
+import $ from './jquery.cookiebar';
+
 $(document).ready(
   function(){
-    /*$('ul.sf-menu').superfish();
-    $('input, textarea').placeholder();
-    var $cs = $('.styled').customSelect();
-    */
-    var message = [
+    const message = [
       'This website uses cookies.',
       'By continuing to browse this site,',
       'you are agreeing to the use of our site cookies.'
@@ -19,9 +16,9 @@ $(document).ready(
       policyURL: 'http://www.ebi.ac.uk/about/terms-of-use'
     });
 
-    var $trigger = $('#toctitle a');
-    var $icon = $('#toctitle i');
-    var $panel = $('#toc-container .panel-body');
+    const $trigger = $('#toctitle a');
+    const $icon = $('#toctitle i');
+    const $panel = $('#toc-container .panel-body');
     $trigger.on('click', function() {
       $icon.toggleClass('fa-caret-square-o-up fa-caret-square-o-down');
       $panel.toggle();
