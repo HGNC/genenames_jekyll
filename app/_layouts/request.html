@@ -1,45 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js"  ng-app="hgnc.requestSymbol" ng-controller="RequestSymbolCtrl as vm">
+<html lang="en" class="no-js"  ng-controller="RequestSymbolCtrl as vm">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Gene symbol request | HUGO Gene Nomenclature Committee</title>
 
     <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
-    <!-- build:css(app) /css/request-genenames.css -->
-    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/bootstrap/dist/css/bootstrap.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/_bower_components/font-awesome/css/font-awesome.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/css/jquery.cookiebar.css">
-    <link type="text/css" rel="stylesheet" media="all" href="/css/genenames.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/firefox.css" />
-    <link type="text/css" rel="stylesheet" media="all" href="/css/email-form.css" />
-    <!-- endbuild -->
-    
-    
-    <script type="text/ng-template" id="success-modal.html">
-        <div class="modal-header">
-            <h3 class="modal-title">Thank you for your gene symbol request</h3>
-        </div>
-        <div class="modal-body">
-            <p>Your request has been forwarded to the HGNC and we will respond to you in due course using the email address <span ng-bind="email" class="text-primary"></span>.</p>
-            <p>If you have anything extra to add please email hgnc@genenames.org.</p>
-        </div>
-        <div class="modal-footer">
-            <button class="btn btn-primary" type="button" ng-click="ok()">OK</button>
-        </div>
-    </script>
-
-    <script type="text/ng-template" id="fail-modal.html">
-        <div class="modal-header">
-            <h3 class="modal-title">Request not submitted</h3>
-        </div>
-        <div class="modal-body">
-          <span class="text-danger" ng-bind="error"></span>
-        </div>
-        <div class="modal-footer">
-            <button class="btn btn-primary" type="button" ng-click="ok()">OK</button>
-        </div>
-    </script>
+    <link type="text/css" rel="stylesheet" media="all" href="/css/request-symbol-bf.css">
 
   </head>
   <body>
@@ -194,33 +161,6 @@
       <hgnc-footer></hgnc-footer>
       
     </div>
-    
-    
-    <!-- build:js(app) /js/request-genenames.js -->
-    <script type="text/javascript" src="/_bower_components/jquery/dist/jquery.js"></script>
-    <script type="text/javascript" src="/_bower_components/bootstrap/dist/js/bootstrap.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular/angular.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
-    <script type="text/javascript" src="/_bower_components/angular-no-captcha/src/angular-no-captcha.js"></script>
-    <script type="text/javascript" src="/_bower_components/modernizr/modernizr.js"></script>
-    <script type="text/javascript" src="/js/jquery.cookiebar.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/html/html.ng-anchor-link.directive.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/search-bar/search-bar.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/form-validate/form-validate.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/form-validate/form-validate.show-errors-config.provider.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/form-validate/form-validate.show-errors.directive.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/footer/footer.component.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/request-symbol/request-symbol.module.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/request-symbol/request-symbol.config.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/request-symbol/request-symbol.restful.factory.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/request-symbol/request-symbol.modal.controller.js"></script>
-    <script type="text/javascript" src="/js/angularjs/hgnc/request-symbol/request-symbol.controller.js"></script>
-    <script type="text/javascript" src="/js/main.js"></script>
-    <!-- endbuild -->
+    <script type="text/javascript" src="/js/request-symbol-bf.js"></script>
   </body>
 </html>

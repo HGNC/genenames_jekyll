@@ -1,0 +1,90 @@
+class RequestSymbolCtrl {
+  constructor($scope, $exceptionHandler, RequestSymbol, Modal){
+    'ngInject';
+
+    this._$scope = $scope;
+    this._$exceptionHandler = $exceptionHandler;
+    this._RequestSymbol = RequestSymbol;
+    this._Modal = Modal;
+
+    this.pubStatus = 'unpublished';
+    this.species = 'Human';
+  }
+
+  send(){
+    this._$scope.$broadcast('show-errors-check-validity');
+    if (this._$scope.requestForm.$valid && this._$scope.gRecaptchaResponse) {
+      this._RequestSymbol.submit({
+        familyName:  this.familyName,
+        firstName:   this.firstName,
+        email:       this.email,
+        affiliation: this.affiliation,
+        pubStatus:   this.pubStatus,
+        pubInfo:     this.pubInfo,
+        symbol:      this.symbol,
+        geneName:    this.geneName,
+        species:     this.species,
+        chrm:        this.chrm,
+        alias:       this.alias,
+        extGeneID:   this.extGeneID,
+        seqAccID:    this.seqAccID,
+        dnaSeq:      this.dnaSeq,
+        protSeq:     this.protSeq,
+        comments:    this.comments,
+        gRecaptchaResponse: this._$scope.gRecaptchaResponse
+      }).then((data) => {
+        this.data = data;
+        if (! this.data){
+          this.failModal('Unknown error. No status returned');
+        } else {
+          this.successModal();
+          this.resetForm();
+        }
+        
+      }).catch((error) => {
+        this._$exceptionHandler(error);
+        this.failModal(`${error.statusText}: ${error.data}`);
+      });
+    }
+  }
+
+  resetForm(){ 
+    $scope.$broadcast('show-errors-reset');
+    this._$scope.noCaptchaCtrl.reset();
+    this.familyName = '';
+    this.firstName = '';
+    this.email = '';
+    this.affiliation = '';
+    this.pubStatus = 'unpublished';
+    this.pubInfo = '';
+    this.symbol = '';
+    this.geneName = '';
+    this.species = 'Human';
+    this.chrm = '';
+    this.alias = '';
+    this.extGeneID = '';
+    this.seqAccID = '';
+    this.dnaSeq = '';
+    this.protSeq = '';
+    this.comments = '';
+    this.captchaError = false;
+  }
+
+  successModal() {
+    let content = `Your request has been forwarded to the HGNC and we will respond to you in due course using the email address ${this.email}.`;
+    content = `${content} If you have anything extra to add please email hgnc@genenames.org.`
+    this._Modal.open({
+      title: 'Thank you for your gene symbol request',
+      content: content
+    });
+  }
+
+  failModal(error) {
+    this._Modal.open({
+      title: 'Request not submitted',
+      content: error
+    });
+  }
+}
+
+export default RequestSymbolCtrl;

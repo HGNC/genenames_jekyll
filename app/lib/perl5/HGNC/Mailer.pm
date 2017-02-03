@@ -7,6 +7,8 @@ use FindBin;
 use Mail::Send;
 use Email::Valid;
 
+use Cwd 'cwd';
+
 
 # extends, roles, attributes, etc.
 has to => (
@@ -36,6 +38,7 @@ has message => (
 # methods
 sub send {
   my $self = shift;
+  warn cwd();
   local $ENV{PATH} = '';
   my %header  = (
     Subject => $self->subject,

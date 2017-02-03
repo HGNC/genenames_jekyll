@@ -1,3 +1,5 @@
+import jQuery from 'jquery';
+
 /*
  * Copyright (C) 2012 PrimeBox (info@primebox.co.uk)
  * 
@@ -214,4 +216,6 @@
 		}
 	};
 })(jQuery);
+
+export default jQuery;
 /* jshint ignore:end */

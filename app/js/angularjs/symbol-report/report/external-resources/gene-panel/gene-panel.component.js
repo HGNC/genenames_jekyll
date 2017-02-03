@@ -1,0 +1,12 @@
+import ExtResCtrl from './../external-resources.controller';
+
+const GenePanel = {
+  templateUrl: 'symbol-report/report/external-resources/gene-panel/gene-panel.html',
+  bindings: {
+    geneData: '<',
+    defaultClosed: '@'
+  },
+  controller: ExtResCtrl
+};
+
+export default GenePanel;

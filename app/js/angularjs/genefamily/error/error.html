@@ -1,0 +1,10 @@
+<div id="main" class="container" ng-cloak>
+  <h1 class="title" ng-bind="vm.title"></h1>
+  <dl>
+    <dt ng-bind="vm.error.status"></dt>
+    <dd><span ng-bind="vm.error.statusText"></span> when calling <span ng-bind="vm.error.config.url"></span>.</dd>
+  </dl>
+  <p>
+    If this error persists please email <a href="mailto:hgnc@genenames.org">hgnc@genenames.org</a> with the error displayed above.
+  </p>
+</div>
