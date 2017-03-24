@@ -1,4 +1,4 @@
-class FeedbackCtrl {
+export default  class FeedbackCtrl {
   constructor($scope, $exceptionHandler, Feedback, Modal){
     'ngInject';
 
@@ -6,6 +6,11 @@ class FeedbackCtrl {
     this._$exceptionHandler = $exceptionHandler;
     this._Feedback = Feedback;
     this._Modal = Modal;
+    this.name       = '';
+    this.email      = '';
+    this.message    = '';
+    this.newsletter = false;
+    this.captchaError = false;
   }
 
   send(){
@@ -31,10 +36,11 @@ class FeedbackCtrl {
         this.failModal(`${error.statusText}: ${error.data}`);
       });
 
-    }
-    else {
+    } else {
       if(! this._$scope.gRecaptchaResponse){
         this.captchaError = true;
+      } else {
+        this._$exceptionHandler('Invalid form!');
       }
     }
   }
@@ -63,5 +69,3 @@ class FeedbackCtrl {
     });
   }
 }
-
-export default FeedbackCtrl;

@@ -1,11 +1,11 @@
 export default class ExtResCtrl{
   constructor(HelpModal){
     'ngInject';
-
+    
     this._HelpModal = HelpModal;
     this.panelOpen = true;
     this.listOpen = {};
-
+    
   }
 
   openHelp(config){
@@ -21,6 +21,6 @@ export default class ExtResCtrl{
   }
 
   numKeys(object){
-    return num = Object.keys(object).length || 0;
+    return Object.keys(object).length || 0;
   }
 }

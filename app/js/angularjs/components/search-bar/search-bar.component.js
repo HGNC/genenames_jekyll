@@ -19,11 +19,9 @@ class SearchBarCtrl {
     ];
     this.selectedRowOption = {value: 'all', name: 'Search all'};
     
-
-    this.location = $location;
-    $scope.$watch( 'vm.location.url()', ( url ) => {
+    $scope.$watch( () => $location.absUrl(), ( url ) => {
       var patt = /\/tools\/search/;
-      if(patt.test($location.absUrl())){
+      if(patt.test(url)){
         switch($location.path()){
           case '/':
             this.selectedRowOption = {value: 'all', name: 'Search all'};
@@ -46,8 +44,11 @@ class SearchBarCtrl {
   }
 
   search(option, query) {
+    console.log(option);
+    console.log(query);
     switch(option.value){
       case 'all':
+        console.log('I am setting this._$window.location.href to /tools/search/#!/all?query='+query);
         this._$window.location.href = '/tools/search/#!/all?query='+query;
         break;
       case 'genes':

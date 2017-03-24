@@ -1,9 +1,10 @@
 import angular from 'angular';
 import 'angular-no-captcha';
+import 'angular-bootstrap-show-errors';
 
 // Mount on window for testing
 let feedbackModule = angular.module('hgnc.feedback', [
-  'noCAPTCHA'
+  'noCAPTCHA', 'ui.bootstrap.showErrors'
 ]);
 
 import feedbackConfig from './feedback.config';

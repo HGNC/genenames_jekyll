@@ -12,34 +12,24 @@ function NgAnchor($location, $anchorScroll, $log) {
   return({
     restrict: 'A',
     link: function ( scope, element, attributes ) {
-      // Whenever the attribute changes, we have to update our HREF state
-      // to incorporate the new ngAnchor value as the embedded fragment.
+      
       attributes.$observe( 'ngAnchor', configureHref );
-      // Whenever the the location changes, we want to update the HREF value
-      // of this link to incorporate the current URL plus the URL-fragment
-      // that we are watching in the ngAnchor attribute.
+      
       scope.$on( '$locationChangeSuccess', configureHref );
-      // I update the HREF attribute to incorporate both the current top-
-      // level fragment plus our in-page URL-fragment intent.
+      
       function configureHref() {
         let fragment = ( attributes.ngAnchor || '' );
-        // Strip off the leading # to make the string concatenation
-        // handle variable-state inputs (ie, ones that may or may not
-        // include the leading pound sign).
-        if ( fragment.charAt( 0 ) === '#' ) {
-            fragment = fragment.slice( 1 );
+        if(fragment === ''){
+          attributes.$set( 'href', '' );
+        } else if( fragment.charAt( 0 ) === '#' ) {
+          fragment = fragment.slice( 1 );
+          let routeValue = ( '#!' + $location.url().split( '#' ).shift() );
+          routeValue = routeValue.match(/#!$/) ? (routeValue+'/') : routeValue;
+          const fragmentValue = routeValue.match(/#!\//) ? ( '#' + fragment ) : ( '/#' + fragment );
+          attributes.$set( 'href', ( routeValue + fragmentValue ) );
+        } else {
+          attributes.$set( 'href',  fragment);
         }
-        // Since the anchor is really the fragment INSIDE the fragment,
-        // we have to build two levels of fragment.
-        let routeValue = ( '#!' + $location.url().split( '#' ).shift() );
-        routeValue = routeValue.match(/#!$/) ? (routeValue+'/') : routeValue;
-        
-        
-        const fragmentValue = routeValue.match(/#!\//) ? ( '#' + fragment ) : ( '/#' + fragment );
-        //var fragmentValue = ( '/#' + fragment );
-        
-        attributes.$set( 'href', ( routeValue + fragmentValue ) );
-        
       }
     }
     

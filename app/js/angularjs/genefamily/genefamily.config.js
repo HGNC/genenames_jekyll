@@ -1,3 +1,5 @@
+import Genefamily from './genefamily.service';
+
 function gfConfig($stateProvider, $urlRouterProvider){
     'ngInject';
     
@@ -28,9 +30,10 @@ function gfConfig($stateProvider, $urlRouterProvider){
         }
     };
     
-    $stateProvider.state(indexState);
-    $stateProvider.state(reportState);
-    $stateProvider.state(errorState)
+    $stateProvider
+        .state('root', indexState)
+        .state('report', reportState)
+        .state('error', errorState);
     $urlRouterProvider.otherwise('/');
 }
 

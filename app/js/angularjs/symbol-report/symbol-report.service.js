@@ -20,7 +20,9 @@ export default class SymbolReport {
                         }
                         return response.data;
                       })
-                      .catch((error) => this._$q.reject(error));
+                      .catch((error) => {
+                        this._$q.reject(error)
+                      });
   }
 
   getParam(){

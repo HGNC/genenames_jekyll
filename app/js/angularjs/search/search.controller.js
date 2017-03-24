@@ -1,5 +1,5 @@
 export default class SearchCtrl {
-  constructor($window, Search, Location){
+  constructor($window, $scope, Search, Location){
     'ngInject';
 
     this._$window = $window;
@@ -9,8 +9,13 @@ export default class SearchCtrl {
     this.params = Location.search();
     this.params.rows  = this.params.rows  || 10;
     this.params.start = this.params.start || 0;
-
-    this.getResult();
+    
+    $scope.$watch(() => Location.search(), () => {
+      this.params = Location.search();
+      this.params.rows  = this.params.rows  || 10;
+      this.params.start = this.params.start || 0;
+      this.getResult();
+    });
   }
 
   getResult(){

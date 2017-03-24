@@ -7,7 +7,7 @@ class IndexCtrl {
     this._NgTableParams = NgTableParams;
     this.message = undefined;
     $window.document.title = 'Gene family index | HUGO Gene Nomenclature Committee';
-    this.createTable();
+    this.$onInit = () => this.createTable();
   }
 
   createTable(){

@@ -4,6 +4,7 @@ import angular from 'angular';
 import appConfig  from './config/app.config';
 import './config/app.templates';
 import './components';
+import './services';
 import './search';
 
 require('./../../css/search-bf.css');
@@ -11,6 +12,7 @@ require('./../../css/search-bf.css');
 const requires = [
   'templates',
   'hgnc.components',
+  'hgnc.services',
   'hgnc.search'
 ];
 

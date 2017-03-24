@@ -48,8 +48,13 @@ class ResultCtrl {
       8364:  '/img/species-8364-thumbnail.png'
     };
 
-    this.$onChanges = function (changesObj) {
-      const resToKeep = {};
+    this.$onInit = () => {
+      this.predictions();
+    };
+  }
+
+  predictions(){
+    const resToKeep = {};
       let i;
       if(this.resources){
         for (i = 0; i < this.resources.length; i++) {
@@ -89,7 +94,6 @@ class ResultCtrl {
         }
       }
       this.hcop.predictions = predictions;
-    };
   }
 
   togglePanel(){
@@ -103,6 +107,7 @@ class ResultCtrl {
         query:   query,
         species: species 
       });
+      this.predictions();
     } else {
       const ttaxId = species === 0 ? 'all' : 9606;
       this._$window.location.href = [

@@ -22,36 +22,36 @@ class HGNCDataPanelCtrl{
       ['families',            'Gene families',        'gene_fam']
     ];
 
-    $scope.$watch( 'ctrl.hgncData', ( hgncData ) => {
+    this.$onInit = () => {
       this.hgncSections.forEach((item, index) => {
         const section = {
           label: item[1],
           helpURL: `/help/symbol-report/index.html#${item[2]}`
         };
-        if(hgncData[item[0]]){
+        if(this.hgncData[item[0]]){
 
           if(item[0] === 'prev_symbols'){
-            if(hgncData[item[0]].length > 4){
+            if(this.hgncData[item[0]].length > 4){
               this.altSymbolMultiCol['Previous symbols'] =  true;
             }
           }
           if(item[0] === 'alias_symbols'){
-            if(hgncData[item[0]].length > 4){
+            if(this.hgncData[item[0]].length > 4){
               this.altSymbolMultiCol['Alias symbols'] =  true;
             }
           }
 
-          if(hgncData[item[0]].constructor === Array){
-            section.values = hgncData[item[0]];
+          if(this.hgncData[item[0]].constructor === Array){
+            section.values = this.hgncData[item[0]];
           } else {
             section.values = [
-              hgncData[item[0]]
+              this.hgncData[item[0]]
             ];
           }
           this.data.push(section);
         }
       });
-    });
+    };
   }
 
   openHelp(config){

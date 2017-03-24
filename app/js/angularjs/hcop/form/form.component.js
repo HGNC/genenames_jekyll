@@ -2,10 +2,13 @@ import $ from 'jquery';
 import angular from 'angular';
 
 class HCOPFormCtrl {
-  constructor ($scope, $location, $log, $sce, $exceptionHandler,
+  constructor ($scope, $window, $location, $log, $sce, $exceptionHandler,
   $queueFactory, HCOP, Modernizr, HCOPFileSaver){
     'ngInject';
 
+    this._$scope = $scope;
+    this._$window = $window;
+    this._$location = $location;
     this._$exceptionHandler = $exceptionHandler;
     this._$sce = $sce;
     this._HCOPService = HCOP;
@@ -348,77 +351,85 @@ class HCOPFormCtrl {
     };
 
     this.queryTaxID = this.querySpecies[0];
-    //ctrl.queryType = {value: 'ensembl', name: 'Ensembl Gene ID(s)'};
+    
     this.queryType = this.queryTypesArchive[this.queryTaxID.value][0];
     this.selectedAllComparitors = true;
     this.selectedAllResources = true;
     this.outputType = 'html';
     this.queries = [];
     this.tTaxIDs = ['all'];
-    this.ingnoreQtypeDefaults = false;
+    this.ignoreQtypeDefaults = false;
 
     this.reportQueue = $queueFactory(6, true);
     this.symbolQueue = $queueFactory(6, true);
 
-    $scope.$watch('ctrl.queryTaxID', (newVal, oldVal) => {
-      if(newVal.value === 9606){
-        this.comparitors = this.querySpecies.slice();
-        this.comparitors.shift();
-      } else {
-        this.comparitors = [
-          this.querySpecies[0]
-        ];
-      }
-      this.specDependentRes();
-      if(! this.ingnoreQtypeDefaults){
-        this.queryType = this.queryTypesArchive[this.queryTaxID.value][0];
-        this.ingnoreQtypeDefaults = false;
-      }
-      this.queryTypes = this.queryTypesArchive[this.queryTaxID.value];
-    });
+    this.$onInit = () => {
+      this.querySpeciesSpecificOptions(this.queryTaxID);
+      this.parseURLQuery();
+    };
+  }
 
-    $scope.$watch('ctrl.comparitors', (newVal, oldVal) => {
-      this.specDependentRes();
-      this.tTaxIDs = [];
-      for (let i = 0; i < this.comparitors.length; i++) {
-        if(this.comparitors[i].filter){
-          this.tTaxIDs.push(this.comparitors[i].value);
-        }
-      }
-    }, true);
-
+  parseURLQuery(){
     if(
-      $location.search().q &&
-      $location.search().qtype &&
-      $location.search().qtax_id &&
-      $location.search().ttax_id &&
-      $location.search().submit
+      this._$location.search().q &&
+      this._$location.search().qtype &&
+      this._$location.search().qtax_id &&
+      this._$location.search().ttax_id &&
+      this._$location.search().submit
     ){
       let i;
       for (i = 0; i < this.querySpecies.length; i++) {
-        if(this.querySpecies[i].value === parseInt($location.search().qtax_id)){
+        if(this.querySpecies[i].value === parseInt(this._$location.search().qtax_id)){
           this.queryTaxID = this.querySpecies[i];
           break;
         }
       }
       
-      this.query = $location.search().q;
+      this.query = this._$location.search().q;
       this.splitQuery();
-      this.tTaxIDs = $location.search().ttax_id;
+      this.tTaxIDs = this._$location.search().ttax_id;
       if(this.tTaxIDs.constructor !== Array){
         this.tTaxIDs = [this.tTaxIDs];
       }
       
-      const qtypes = this.queryTypesArchive[$location.search().qtax_id];
+      const qtypes = this.queryTypesArchive[this._$location.search().qtax_id];
       
       for (i = 0; i < qtypes.length; i++) {
-        if(qtypes[i].value === $location.search().qtype){
+        if(qtypes[i].value === this._$location.search().qtype){
           this.queryType = qtypes[i];
           break;
         }
       }
       
       this.send();
+    }
+  }
+
+  querySpeciesSpecificOptions(querySpecies){
+    if(querySpecies.value === 9606){
+      this.comparitors = this.querySpecies.slice();
+      this.comparitors.shift();
+    } else {
+      this.comparitors = [
+        this.querySpecies[0]
+      ];
+    }
+    this.specDependentRes();
+    if(! this.ignoreQtypeDefaults){
+      this.queryType = this.queryTypesArchive[this.queryTaxID.value][0];
+      this.ignoreQtypeDefaults = false;
+    }
+    this.queryTypes = this.queryTypesArchive[this.queryTaxID.value];
+    this.comparitorSpeciesSpecificOptions();
+  }
+
+  comparitorSpeciesSpecificOptions(){
+    this.specDependentRes();
+    this.tTaxIDs = [];
+    for (let i = 0; i < this.comparitors.length; i++) {
+      if(this.comparitors[i].filter){
+        this.tTaxIDs.push(this.comparitors[i].value);
+      }
     }
   }
 
@@ -458,7 +469,6 @@ class HCOPFormCtrl {
                   .getMatchingSymbols(params)
                   .then((data) => {
                     for (let j = 0; j < data.length; j++) {
-                      //data[j]
                       ctrl.dataset[data[j]] = {index: counter, data: undefined};
                       counter++;
                       const qparams = {
@@ -468,18 +478,17 @@ class HCOPFormCtrl {
                         tTaxIDs: ctrl.tTaxIDs
                       };
                       ctrl.submitReportQueue(qparams);
-
                     }
                   })
                   .catch((error) => {
                     const err = ctrl._$sce.trustAsHtml(error.data.replace(/%25/g, '*'));
                     ctrl.dataset[query] = {data: {error: err}};
-                    
                   });
           }, {}, [params]);
         }
         else {
-          $log.info(`Ignore: ${this.queries[i]}`);
+          const err = this._$sce.trustAsHtml('Wildcards cannot be used if the query type is not a an approved symbol');
+          this.dataset[this.queries[i]] = {data: {error: err}};
         }
       } else {
         this.dataset[this.queries[i]] = {index: counter, data: undefined};
@@ -516,15 +525,15 @@ class HCOPFormCtrl {
         break;
       }
     }
-    this.ingnoreQtypeDefaults = true;
+    this.ignoreQtypeDefaults = true;
     this.splitQuery();
     this.tTaxIDs = [9606];
     this.send();
+    this.querySpeciesSpecificOptions(this.queryTaxID);
   }
 
   splitQuery(){
     this.queries = [];
-    
     if(this.query){
       $('input[type=\'file\']').val(null);
       let queryStr = this.query.replace(/^\s+|\s+$/gm,'');
@@ -592,6 +601,20 @@ class HCOPFormCtrl {
         this.resources[this.speciesResRules[queryTaxID][i]].disabled = false;
       }
     }
+  }
+
+  fileChanged(files){
+    const reader = new this._$window.FileReader();
+    reader.addEventListener('load', (event) => {
+      // The file's text will be printed here
+      let queryStr = event.target.result;
+      if(! queryStr) return;
+      queryStr = queryStr.replace(/^\s+|\s+$/gm,'');
+      this._$scope.$apply(() => {
+        this.queries = queryStr.replace( /,\s*|\s+/g, ' ' ).split( ' ' );
+      });
+    });
+    reader.readAsText(files[0]);
   }
 }
 

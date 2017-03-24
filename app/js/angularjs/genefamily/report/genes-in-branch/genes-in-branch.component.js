@@ -4,10 +4,12 @@ class GenesInBranchCtrl {
 
     this._Modal = Modal;
     this.showTable = false;
+    this._Genefamily = Genefamily;
+    
 
     this.$onChanges = (changesObj) => {
       if(changesObj.family.currentValue){
-        Genefamily.getGenesRecursively(changesObj.family.currentValue)
+        this._Genefamily.getGenesRecursively(changesObj.family.currentValue)
           .then((response) => {
             this.genesR = response.data;
             if (! this.genesR){
@@ -25,7 +27,7 @@ class GenesInBranchCtrl {
             $exceptionHandler(error);
           });
 
-        Genefamily.getRecursiveLocusTypeStats(changesObj.family.currentValue)
+        this._Genefamily.getRecursiveLocusTypeStats(changesObj.family.currentValue)
           .then((response) => {
             this.stats = response.data;
             if (! this.stats){

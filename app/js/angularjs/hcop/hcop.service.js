@@ -1,14 +1,14 @@
 export default class HCOP {
-  constructor($http, $q, $exceptionHandler){
+  constructor($http, $q){
     'ngInject';
 
     this._$http = $http;
     this._$q = $q;
-    this._$exceptionHandler = $exceptionHandler;
 
   }
 
   getResult(params){
+    
     const baseUrl = '/cgi-bin/orthologs/hcop';
     let query = params.query;
     query = query.replace(/[\*]/g, '%');
@@ -27,7 +27,7 @@ export default class HCOP {
     const url = `${baseUrl}?${urlParams.join('&')}`;
     return this._$http.get(url)
                 .then((response) => {
-                  if(response.status === 204){
+                  if(response.status === 204){  
                     response.data = `<span><strong>Not found</strong>: ${query}</span>`;
                     return this._$q.reject(response);
                   }
@@ -54,7 +54,6 @@ export default class HCOP {
       'taxID='+params.qTaxID
     ];
     var url = baseUrl + '?' + urlParams.join('&');
-
     return this._$http.get(url)
                 .then((response) => {
                   if(response.status === 204){

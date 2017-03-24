@@ -1,7 +1,7 @@
 import jQuery from 'jquery';
 
 class CustomDownloadsCtrl {
-  constructor($location, $window, $exceptionHandler, formFields, NgTableParams, Modal, HelpModal){
+  constructor($location, $window, formFields, NgTableParams, Modal, HelpModal){
     'ngInject';
 
     this._$location = $location;
@@ -9,12 +9,11 @@ class CustomDownloadsCtrl {
     this._formFields = formFields;
     this._Modal = Modal;
     this._HelpModal = HelpModal;
-    this._$exceptionHandler = $exceptionHandler;
 
 
     this.chromosomes = formFields.CHROMOSOMES.HUMAN;
     this.statuses = formFields.STATUSES;
-    this.orderBy = formFields.ORDER_BY;
+    this.order_by = formFields.ORDER_BY;
     this.hgncAttributes = formFields.ATTRIBUTES.HGNC;
     this.externalAttributes = formFields.ATTRIBUTES.EXTERNAL;
     this.attrLookUp = {};
@@ -54,7 +53,7 @@ class CustomDownloadsCtrl {
         const qurl = this._createURI(this.query);
         this._Modal.open({
           title: 'URL for your query',
-          templUrl: 'custom-downloads/query-url.html',
+          templUrl: 'components/modal/query-url.html',
           qurl: qurl
         });
       } else {
@@ -66,7 +65,7 @@ class CustomDownloadsCtrl {
   reset(){
     const uriParams = this._$location.search();
     const defaultParams = {
-      orderBy: this.orderBy[1],
+      order_by: this.order_by[1],
       output: this.output[0],
       attrs: {
         gd_hgnc_id: '1',
@@ -130,7 +129,7 @@ class CustomDownloadsCtrl {
     let key;
     const cols = [];
     for (key in this.query.attrs){
-      if(this.query.attrs.hasOwnProperty(key)) {
+      if(this.query.attrs.hasOwnProperty(key) && parseInt(this.query.attrs[key]) === 1 ) {
         cols.push('col='+key);
       }
     }
@@ -138,7 +137,7 @@ class CustomDownloadsCtrl {
 
     const statuses = [];
     for (key in this.query.status){
-      if(this.query.status.hasOwnProperty(key)) {
+      if(this.query.status.hasOwnProperty(key) && parseInt(this.query.status[key]) === 1 ) {
         statuses.push('status='+encodeURI(key));
       }
     }
@@ -148,7 +147,7 @@ class CustomDownloadsCtrl {
     
     const chrs = [];
     for (key in this.query.chrs){
-      if(this.query.chrs.hasOwnProperty(key)) {
+      if(this.query.chrs.hasOwnProperty(key) && parseInt(this.query.chrs[key]) === 1) {
         chrs.push('chr='+key);
       }
     }
@@ -164,8 +163,8 @@ class CustomDownloadsCtrl {
       rootPath = rootPath.concat('&limit=', this.query.limit);
     }
 
-    if(this.query.orderBy){
-      rootPath = rootPath.concat('&order_by=', this.query.orderBy.value);
+    if(this.query.order_by){
+      rootPath = rootPath.concat('&order_by=', this.query.order_by.value);
     }
 
     if(this.query.output){
@@ -243,9 +242,9 @@ class CustomDownloadsCtrl {
 
       //orderBy
       if(typeof params.order_by === 'string'){
-        for (i = 0; i < this.orderBy.length; i++) {
-          if(this.orderBy[i].value === params.order_by){
-            query.orderBy = this.orderBy[i];
+        for (i = 0; i < this.order_by.length; i++) {
+          if(this.order_by[i].value === params.order_by){
+            query.order_by = this.order_by[i];
             break;
           }
         }

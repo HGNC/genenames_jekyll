@@ -11,12 +11,6 @@ compMod.component('searchBar', SearchBar);
 import Footer from './footer/footer.component';
 compMod.component('hgncFooter', Footer);
 
-import showErrorsConfig from './form-validate/show-errors-config.provider';
-compMod.provider('showErrorsConfig', showErrorsConfig);
-
-import ShowErrors from './form-validate/show-errors.directive';
-compMod.directive('showErrors', ShowErrors);
-
 import ARecogSelf from './anchors/a-recog-self.component';
 compMod.component('aRecogSelf', ARecogSelf);
 
@@ -29,11 +23,14 @@ compMod.directive('ngAnchor', NgAnchor);
 import VStore from './variable-store.directive';
 compMod.directive('vstore', VStore);
 
-import FileRead from './file-read.directive';
-compMod.directive('readFile', FileRead);
+import ModalCtrl from './modal/modal.controller';
+compMod.controller('ModalCtrl', ModalCtrl);
 
 import Modal from './modal/modal.service';
 compMod.service('Modal', Modal);
+
+import HelpModalCtrl from './help-modal/help-modal.controller';
+compMod.controller('HelpModalCtrl', HelpModalCtrl);
 
 import HelpModal from './help-modal/help-modal.service';
 compMod.service('HelpModal', HelpModal);

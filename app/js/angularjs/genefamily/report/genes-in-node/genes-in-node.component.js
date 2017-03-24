@@ -3,13 +3,14 @@ class GenesInNodeCtrl {
     'ngInject';
 
     this._Modal = Modal;
+    this._Genefamily = Genefamily;
     this.showTable = false;
     
     this.$onChanges = (changesObj) => {
       this.tableParams = new NgTableParams({count: this.genes.length}, {dataset: this.genes, counts:[]});
       this.showTable = true;
 
-      Genefamily.getLocusTypeStats(this.family)
+      this._Genefamily.getLocusTypeStats(this.family)
         .then((response) => {
           this.stats = response.data;
           if (! this.stats){

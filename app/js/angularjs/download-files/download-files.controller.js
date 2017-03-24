@@ -1,18 +1,12 @@
 export default class DownloadFilesCtrl {
   constructor ($scope, $window, DownloadFiles, $exceptionHandler){
     'ngInject';
-
-    this.chr = 'all';
     this._DownloadFiles = DownloadFiles;
     this._$window = $window;
     this._$exceptionHandler = $exceptionHandler;
-
+    this._untouched = true;
+    this.chr = 'all';
     this.updateStats();
-
-    $scope.$watch(() => this.chr, (newChr) => {
-      this.updateStats();
-    });
-
   }
 
   _setChrDependentAttributes(chr){
@@ -33,9 +27,10 @@ export default class DownloadFilesCtrl {
     this._DownloadFiles.getReferenceStats(chr)
       .then((data) => {
         this.referenceStats = data;
-        if (! this.referenceStats) {
-          throw 'No results found!';
+        if (! this.referenceStats ||  ! this.referenceStats.total) {
+          throw new Error('No results found!');
         }
+
         for ( let i = 0; i < this.referenceStats.groups.length; i++){
           const groupFile = this.referenceStats.groups[i].group.replace(/ /g, '_');
           if(chr === 'all'){
@@ -54,8 +49,8 @@ export default class DownloadFilesCtrl {
         }
       })
       .catch((error) => {
-        this._$exceptionHandler(error);
-        this._$window.alert('Failed: ' + error);
+        this._$window.alert(`${error.name}: ${error.message}`);
+        throw error;
       });
   }
 
@@ -63,8 +58,8 @@ export default class DownloadFilesCtrl {
     this._DownloadFiles.getAltLociStats(chr)
       .then((data) => {
         this.altLociStats = data;
-        if (! this.altLociStats) {
-          throw 'No results found!';
+        if (! this.altLociStats || this.altLociStats.total === 0) {
+          throw new Error('No results found!');
         }
         for ( let i = 0; i < this.altLociStats.groups.length; i++){
           const groupFile = this.altLociStats.groups[i].group.replace(/ /g, '_');
@@ -84,12 +79,13 @@ export default class DownloadFilesCtrl {
         }
       })
       .catch((error) => {
-        this._$exceptionHandler(error);
-        this._$window.alert('Failed: ' + error);
+        this._$window.alert(`${error.name}: ${error.message}`);
+        throw error;
       });
   }
 
   updateStats(){
+    this._untouched = false;
     this._setChrDependentAttributes(this.chr);
     this._setReferenceStats(this.chr);
     this._setAltLociStats(this.chr);
