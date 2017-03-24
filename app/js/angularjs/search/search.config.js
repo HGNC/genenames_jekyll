@@ -1,32 +1,43 @@
-function config($routeProvider){
-  'ngInject';
+function config($stateProvider, $urlRouterProvider){
+    'ngInject';
+    
+    const indexState = {
+        name: 'index',
+        url: '/',
+        component: 'searchAll'
+    };
 
-  $routeProvider.
-    when('/', {
-      templateUrl: 'search/all.html',
-      controller: 'SearchCtrl',
-      controllerAs: 'vm'
-    }).
-    when('/all', {
-      templateUrl: 'search/all.html',
-      controller: 'SearchCtrl',
-      controllerAs: 'vm'
-    }).
-    when('/genes', {
-      templateUrl: 'search/genes.html',
-      controller: 'SearchCtrl',
-      controllerAs: 'vm'
-    }).
-    when('/site', {
-      templateUrl: 'search/site.html',
-      controller: 'SearchCtrl',
-      controllerAs: 'vm'
-    }).
-    when('/families', {
-      templateUrl: 'search/families.html',
-      controller: 'SearchCtrl',
-      controllerAs: 'vm'
-    });
+    const allState = {
+        name: 'all',
+        url: '/all',
+        component: 'searchAll'
+    };
+
+    const geneState = {
+        name: 'gene',
+        url: '/genes',
+        component: 'searchGene'
+    };
+
+    const familyState = {
+        name: 'family',
+        url: '/families',
+        component: 'searchFamily'
+    };
+
+    const siteState = {
+        name: 'site',
+        url: '/site',
+        component: 'searchSite'
+    };
+    
+    $stateProvider
+        .state('all',    allState)
+        .state('index',  indexState)
+        .state('gene',   geneState)
+        .state('family', familyState)
+        .state('site',   siteState);
+    $urlRouterProvider.otherwise('/');
 }
 
 export default config;

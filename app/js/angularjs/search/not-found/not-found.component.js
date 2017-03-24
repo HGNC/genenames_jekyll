@@ -1,5 +1,5 @@
 const NotFound = {
-  templateUrl: 'serach/not-found/not-found.html',
+  templateUrl: 'search/not-found/not-found.html',
   bindings: {
     searchType: '<',
     query: '<'

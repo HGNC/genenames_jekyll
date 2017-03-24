@@ -1,20 +1,25 @@
-import PfamDomDraw from './../../../../hgnc/pfam-dom-draw';
+import PfamDomDraw from './../../../../hgnc/pfam-dom-draw/pfam-dom-draw';
 
 class PfamDomDrawCtrl {
   constructor(){
     'ngInject';
 
     this.panelOpen = true;
+    this.pfamDomDraw = undefined;
     this.$onChanges = (changesObj) => {
-      const pfamDomDraw = new PfamDomDraw(
+      this.pfamDomDraw = PfamDomDrawCtrl._pfamDomDrawFactory(
         this.gene,
         this.uniprot,
         {
           spinnerColor: '#003366'
         }
       );
-      pfamDomDraw.pfam_doms();
+      this.pfamDomDraw.pfam_doms();
     };
+  }
+
+  static _pfamDomDrawFactory(gene, uniprot, options){
+    return new PfamDomDraw(gene, uniprot, options);
   }
 
   togglePanel(){

@@ -1,9 +1,11 @@
 import angular from 'angular';
 import 'angular-no-captcha';
+//import 'angular-ui-bootstrap';
+import 'angular-bootstrap-show-errors';
 
 // Mount on window for testing
 let requestModule = angular.module('hgnc.requestSymbol', [
-  'noCAPTCHA'
+  'noCAPTCHA', 'ui.bootstrap.showErrors'
 ]);
 
 import requestSymbolConfig from './request-symbol.config';

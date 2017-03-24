@@ -1,6 +1,6 @@
 import jQuery from 'jquery';
 import 'qTip';
-import IHAG from './iHAG';
+import IHAG from './../iHAG/iHAG';
 
 export default class GFMap {
   constructor(id, settings, familyID){
@@ -62,7 +62,6 @@ export default class GFMap {
   draw(){
     jQuery('<div>').attr({id: `${this.id}-setmap-spinner`}).css({margin: '0 auto', width: '10%'}).appendTo(jQuery(`div#${this.id}`));
     jQuery(`#${this.id}-setmap-spinner`).spinner({dashes: 120, innerRadius: 10, outerRadius: 15, color: this.settings.spinnerColor});
-
     const jqxhr = jQuery.getJSON( `/cgi-bin/genefamily/connections?id=${this.setID}`, (json) => {
       const iHAG = new IHAG(json, this.settings);
       const levels = iHAG.draw(json, this.settings);

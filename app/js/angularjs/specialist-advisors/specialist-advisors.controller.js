@@ -6,8 +6,10 @@ class SpecialistAdvisorsCtrl {
     this.message = undefined;
     this.data = undefined;
     this.spin = true;
+    this.service = SpecialistAdvisors;
 
-    SpecialistAdvisors.getAllAdvisors()
+    this.$onInit = () => {
+      this.service.getAllAdvisors()
       .then((response) => {
         this.data = response.data;
         this.spin = false;
@@ -18,20 +20,18 @@ class SpecialistAdvisorsCtrl {
             this.message = 'No advisors found';
           }
         } else {
-          const data = this.data;
-          for (var i = 0; i < data.length; i++) {
+          for (var i = 0; i < this.data.length; i++) {
             var advisorText = '';
-            for (var j = 0; j < data[i].advisors.length; j++) {
-              advisorText += data[i].advisors[j].name;
+            for (var j = 0; j < this.data[i].advisors.length; j++) {
+              advisorText += this.data[i].advisors[j].name;
               advisorText += ' ';
-              advisorText += data[i].advisors[j].address;
+              advisorText += this.data[i].advisors[j].address;
               advisorText += ' ';
             }
-            data[i].advisorText = advisorText;
+            this.data[i].advisorText = advisorText;
             
           }
-          
-          this.tableParams = new NgTableParams({count: 25}, {dataset: data});
+          this.tableParams = new NgTableParams({count: 25}, {dataset: this.data});
         }
       })
       .catch((error) => {
@@ -39,6 +39,7 @@ class SpecialistAdvisorsCtrl {
         this.error = error.statusText;
         $exceptionHandler(error);
       });
+    };
   }
 
 

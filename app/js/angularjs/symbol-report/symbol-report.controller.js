@@ -1,36 +1,37 @@
 export default class SymbolReportCtrl {
-  constructor($scope, $location, $window, $exceptionHandler, SymbolReport){
+  constructor($scope, $window, $exceptionHandler, SymbolReport){
     'ngInject';
 
     this._SymbolReport = SymbolReport;
     this._$window = $window;
+    this._$exceptionHandler = $exceptionHandler;
+    this._$scope = $scope
 
     this.headTitle = 'Gene symbol report | HUGO Gene Nomenclature Committee';
-    this.data = false;
-    this.spin = false;
+    this.data = undefined;
+    this.spin = true;
     this.hgncID = 0;
 
-    $scope.location = $location;
-    $scope.$watch( 'location.url()', ( url ) => {
-      try{    
-        const param = SymbolReport.getParam();
-        this.spin = true;
-        SymbolReport.getReport(param)
-                    .then((data) => {
-                      this.spin = false;
-                      this.data = data;
-                      if (! this.data){
-                        throw 'No results found!';
-                      }
-                      this.headTitle = this.data.symbol + ' gene symbol report | HUGO Gene Nomenclature Committee';
-                    })
-                    .catch((error) => {
-                      this.spin = false;
-                      $exceptionHandler(error);
-                      $window.alert('Failed: ' + error);
-                  });
+    this._$scope.$on('$locationChangeSuccess', (event) => {
+      this.data = undefined;
+      try{
+        const param = this._SymbolReport.getParam();
+        this._SymbolReport.getReport(param)
+          .then((data) => {
+            this.spin = false;
+            this.data = data;
+            if (! this.data){
+              throw 'No results found!';
+            }
+            this.headTitle = this.data.symbol + ' gene symbol report | HUGO Gene Nomenclature Committee';
+          })
+          .catch((error) => {
+            this.spin = false;
+            this._$exceptionHandler(error);
+            this._$window.alert('Failed: ' + error);
+          });
       } catch(e) {
-        $exceptionHandler(e);
+        this._$exceptionHandler(e);
       }
     });
   }

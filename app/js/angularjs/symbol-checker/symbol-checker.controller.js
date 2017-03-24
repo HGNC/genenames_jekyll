@@ -2,10 +2,11 @@ import angular from 'angular';
 
 export default class SymbolCheckerCtrl {
 
-  constructor($scope, Modernizr, $exceptionHandler,
+  constructor($scope, $window, Modernizr, $exceptionHandler,
     SymbolChecker, NgTableParams){
     'ngInject';
-
+    this._$scope = $scope;
+    this._$window = $window;
     this._SymbolChecker = SymbolChecker;
     this._$exceptionHandler = $exceptionHandler;
     this._NgTableParams = NgTableParams;
@@ -36,6 +37,19 @@ export default class SymbolCheckerCtrl {
         this.queries = queryStr.replace( /,\s*|\s+/g, ' ' ).split( ' ' );
       }
     }, true);
+  }
+
+  fileChanged(files){
+    const reader = new this._$window.FileReader();
+    reader.onload = (event) => {
+      // The file's text will be printed here
+      const queryStr = event.target.result;
+      if(! queryStr) return;
+      this._$scope.$apply(() => {
+        this.query = queryStr;
+      });
+    };
+    reader.readAsText(files[0]);
   }
 
   reset(){

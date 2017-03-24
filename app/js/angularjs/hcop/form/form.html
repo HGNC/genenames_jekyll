@@ -38,7 +38,7 @@
       <legend>
         Search for ortholog(s) between <i class="fa fa-question-circle clickable" popover-trigger="outsideClick" uib-popover-template="'q-species-help.html'" popover-placement="right"></i>
       </legend>
-      <select name="querySpecies" ng-model="ctrl.queryTaxID" ng-options="spec.name for spec in ctrl.querySpecies" class="form-control"></select>
+      <select name="querySpecies" ng-model="ctrl.queryTaxID" ng-options="spec.name for spec in ctrl.querySpecies" class="form-control" ng-change="ctrl.querySpeciesSpecificOptions(ctrl.queryTaxID)"></select>
     </field-set>
   </div>
   <div class="row">
@@ -50,7 +50,7 @@
         <div class="col-xs-6 col-sm-3 col-md-2 hcop-checkbox" ng-repeat="spec in ctrl.comparitors">
           <div class="checkbox-inline">
             <label>
-              <input type="checkbox" ng-model="spec['filter']" name="comparitorSpecies" ng-disabled="spec.disabled">
+              <input type="checkbox" ng-model="spec['filter']" name="comparitorSpecies" ng-disabled="spec.disabled" ng-change="ctrl.comparitorSpeciesSpecificOptions()">
               {{ spec.name }}
             </label>
           </div>
@@ -115,7 +115,7 @@
       </legend>
       <div class="row">
         <div class="col-xs-12" ng-if="ctrl.browser.supportsFileReading">
-          <input id="file-selector" class="form-control" type="file" read-file container="ctrl.queries" wipe="ctrl.query" name="upload">
+          <input id="file-selector" class="form-control" type="file" onchange="angular.element(this).scope().ctrl.fileChanged(this.files)">
         </div>
         <div class="col-xs-12" ng-if="! ctrl.browser.supportsFileReading">
           <p>Please update your browser to use this feature.</p>

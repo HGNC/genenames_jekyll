@@ -8,11 +8,9 @@ export default class HCOPFileSaver {
   }
 
   toText(data){
-
-    console.log(data);
-
     const time = Date.now();
     const orderedData = [];
+
     for (let query in data) {
       if( data.hasOwnProperty(query)) {
         orderedData[data[query].index] = data[query].data;
@@ -44,7 +42,6 @@ export default class HCOPFileSaver {
             //evidence
             evidence.push(orderedData[i].predictions[j][k].evidence[l].source);
           }
-          
           const line = [];
           line.push(orderedData[i].species_name);
           line.push(orderedData[i].predictions[j][k].species_name);

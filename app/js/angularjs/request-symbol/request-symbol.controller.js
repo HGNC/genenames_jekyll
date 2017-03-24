@@ -7,8 +7,23 @@ class RequestSymbolCtrl {
     this._RequestSymbol = RequestSymbol;
     this._Modal = Modal;
 
+    this.familyName = '';
+    this.firstName = '';
+    this.email = '';
+    this.affiliation = '';
     this.pubStatus = 'unpublished';
+    this.pubInfo = '';
+    this.symbol = '';
+    this.geneName = '';
     this.species = 'Human';
+    this.chrm = '';
+    this.alias = '';
+    this.extGeneID = '';
+    this.seqAccID = '';
+    this.dnaSeq = '';
+    this.protSeq = '';
+    this.comments = '';
+    this.captchaError = false;
   }
 
   send(){
@@ -45,11 +60,17 @@ class RequestSymbolCtrl {
         this._$exceptionHandler(error);
         this.failModal(`${error.statusText}: ${error.data}`);
       });
+    } else {
+      if(! this._$scope.gRecaptchaResponse){
+        this.captchaError = true;
+      } else {
+        this._$exceptionHandler('Invalid form!');
+      }
     }
   }
 
   resetForm(){ 
-    $scope.$broadcast('show-errors-reset');
+    this._$scope.$broadcast('show-errors-reset');
     this._$scope.noCaptchaCtrl.reset();
     this.familyName = '';
     this.firstName = '';

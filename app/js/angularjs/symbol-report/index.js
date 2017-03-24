@@ -22,9 +22,6 @@ angular.module('hgnc.symbolReport').controller('SymbolReportCtrl', SymbolReportC
 import HGNCDataPanel from './report/hgnc-data-panel/hgnc-data-panel.component';
 angular.module('hgnc.symbolReport').component('hgncDataPanel', HGNCDataPanel);
 
-/*import ExtResCtrl from './report/external-resources/external-resources.controller';
-angular.module('hgnc.symbolReport').controller('ExtResCtrl', ExtResCtrl);*/
-
 import ExtResPanel from './report/external-resources/external-resources-panel.component';
 angular.module('hgnc.symbolReport').component('extResPanelBody', ExtResPanel);
 
@@ -45,5 +42,14 @@ angular.module('hgnc.symbolReport').component('referencePanel', ReferencePanel);
 
 import SpecialistPanel from './report/external-resources/specialist-panel/specialist-panel.component';
 angular.module('hgnc.symbolReport').component('specialistPanel', SpecialistPanel);
+
+import HomologPanel from './report/external-resources/homolog-panel/homolog-panel.component';
+angular.module('hgnc.symbolReport').component('homologPanel', HomologPanel);
+
+import ClinicalPanel from './report/external-resources/clinical-panel/clinical-panel.component';
+angular.module('hgnc.symbolReport').component('clinicalPanel', ClinicalPanel);
+
+import HGNCCurated from './report/hgnc-curated/hgnc-curated.component';
+angular.module('hgnc.symbolReport').component('curated', HGNCCurated);
 
 export default symbolReportMod;

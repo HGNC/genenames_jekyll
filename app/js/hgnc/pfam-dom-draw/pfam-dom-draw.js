@@ -183,7 +183,7 @@ export default class PfamDomDraw {
         'cursor': 'pointer'
       });
       upText.node.id = `${this.uniprot}-text`;
-    jQuery(`#${this.uniprot}-text`).click(() => {
+      jQuery(`#${this.uniprot}-text`).click(() => {
         this._document.location.href=`http://www.uniprot.org/uniprot/${this.uniprot}`;
       });
     }
@@ -220,8 +220,8 @@ export default class PfamDomDraw {
         tot_len = length+20;
         jQuery(`div#${drawID} svg`).attr('width', tot_len);
         jQuery(`div#${drawID} svg`).attr('height', 48);
-        const marg = tot_len /2;
-        jQuery(`div#${drawID} svg`).css({left: '50%', 'margin-left': `-${marg}`});
+        const marg = (tot_len /2) * -1;
+        jQuery(`div#${drawID} svg`).css({left: '50%', 'margin-left': marg});
         jQuery(`#spinner${index}`).remove();
       });
 
@@ -250,10 +250,6 @@ export default class PfamDomDraw {
       jQuery('.pfamDomDrawContainer').each((index, container) => {
         this._draw_protein(index, container);
       });
-    }
-    else{
-      jQuery('#drawContainer').remove();
-      console.warn("Code does not support IE < 8");
     }
   }
 }

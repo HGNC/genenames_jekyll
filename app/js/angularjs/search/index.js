@@ -1,12 +1,14 @@
 import angular from 'angular';
-import 'angular-route';
+
+import 'angular-ui-router';
+
 import 'angular-spinner';
 import './../services';
 import './../filters';
 
 
 let searchModule = angular.module('hgnc.search', [
-  'ngRoute',
+  'ui.router',
   'angularSpinner',
   'hgnc.services',
   'hgnc.filters'
@@ -18,8 +20,22 @@ angular.module('hgnc.search').config(searchConfig);
 import Search from './search.service';
 angular.module('hgnc.search').service('Search', Search);
 
-import SearchCtrl from './search.controller';
-angular.module('hgnc.search').controller('SearchCtrl', SearchCtrl);
+//import SearchCtrl from './search.controller';
+//angular.module('hgnc.search').controller('SearchCtrl', SearchCtrl);
+
+import SearchAll from './search-all/all.component';
+angular.module('hgnc.search').component('searchAll', SearchAll);
+
+import SearchGene from './search-gene/gene.component';
+angular.module('hgnc.search').component('searchGene', SearchGene);
+
+import SearchSite from './search-site/site.component';
+angular.module('hgnc.search').component('searchSite', SearchSite);
+
+import SearchFamily from './search-family/family.component';
+angular.module('hgnc.search').component('searchFamily', SearchFamily);
+
+
 
 import AppliedFacets from './applied-facets/applied-facets.component';
 angular.module('hgnc.search').component('appliedFacets', AppliedFacets);

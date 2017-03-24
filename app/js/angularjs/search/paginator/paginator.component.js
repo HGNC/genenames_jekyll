@@ -9,15 +9,11 @@ class PaginatorCtrl {
   skipToPage(e){
     const code = (e.keyCode ? e.keyCode : e.which);
     if (code === 13) {
-      if (this.pageData.page === 0) {
-        this._$window.alert('You must provide a number between 1 and '+ this.pageData.total_pages);
-        return;
-      }
-      if (isNaN(this.pageData.page)) {
+      if (this.pageData.page <= 0) {
         this._$window.alert('You must provide a number between 1 and '+this.pageData.total_pages);
         return;
       }
-      if (this.pageData.page <= 0) {
+      if (isNaN(this.pageData.page)) {
         this._$window.alert('You must provide a number between 1 and '+this.pageData.total_pages);
         return;
       }

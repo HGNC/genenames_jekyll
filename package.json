@@ -28,6 +28,9 @@
     "superfish": "^1.7.9"
   },
   "devDependencies": {
+    "angular-bootstrap-show-errors": "^2.3.0",
+    "angular-mocks": "^1.6.1",
+    "angular-stub-changes": "^1.0.2",
     "autoprefixer-core": "^6.0.1",
     "babel-preset-es2015": "^6.18.0",
     "babel-preset-es2015-ie": "^6.6.2",
@@ -51,13 +54,21 @@
     "imagemin-jpegtran": "^4.1.0",
     "imagemin-optipng": "^4.2.0",
     "imagemin-pngquant": "^4.0.0",
+    "jasmine-core": "^2.5.2",
+    "karma": "^1.4.1",
+    "karma-browserify": "^5.1.1",
+    "karma-firefox-launcher": "^1.0.0",
+    "karma-jasmine": "^1.1.0",
+    "karma-ng-html2js-preprocessor": "^1.0.0",
+    "karma-spec-reporter": "0.0.26",
     "lodash": "^4.17.4",
     "marked": "^0.3.6",
     "merge-stream": "^1.0.1",
     "path": "^0.12.7",
     "run-sequence": "^1.2.2",
     "vinyl-buffer": "^1.0.0",
-    "vinyl-source-stream": "^1.1.0"
+    "vinyl-source-stream": "^1.1.0",
+    "watchify": "^3.9.0"
   },
   "browser": {
     "modernizr": "./app/js/modernizr.js",
@@ -67,7 +78,8 @@
     "qTip": "./node_modules/qTip/jquery.qtip.js",
     "ng-table-export": "./node_modules/ng-table-export/ng-table-export.js",
     "raphael": "./node_modules/raphael-browserify/raphael.js",
-    "ngQueue": "./node_modules/ngQueue/ngQueue.js"
+    "ngQueue": "./node_modules/ngQueue/ngQueue.js",
+    "angular-bootstrap-show-errors": "./node_modules/angular-bootstrap-show-errors/src/showErrors.js"
   },
   "browserify-shim": {
     "modernizr": "Modernizr",

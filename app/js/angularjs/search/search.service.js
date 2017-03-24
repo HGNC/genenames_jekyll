@@ -39,7 +39,6 @@ export default class Search {
 
   getResults(url){
     url = url || this.createURL();
-
     const getSearchResultsComplete = (response) => {
       for (let i = 0; i < response.data.documents.length; i++) {
         let j;

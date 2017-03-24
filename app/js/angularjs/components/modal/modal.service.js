@@ -1,25 +1,3 @@
-class ModalCtrl {
-  constructor($uibModalInstance, args){
-    'ngInject';
-
-    for (let key of Object.keys(args)){
-      this[key] = args[key];
-    }
-
-    this._$uibModalInstance = $uibModalInstance;
-
-  }
-
-  ok(){
-    this._$uibModalInstance.close();
-  }
-
-  cancel(){
-    this._$uibModalInstance.dismiss();
-  }
-}
-
-
 export default class Modal {
   constructor($uibModal){
     'ngInject';
@@ -31,10 +9,10 @@ export default class Modal {
     const templUrl = settings.templUrl || 'components/modal/default-modal.html';
     const size = settings.size || '';
 
-    let modalInstance = this._$uibModal.open({
+    this.modalInstance = this._$uibModal.open({
       animation: false,
       templateUrl: templUrl,
-      controller: ModalCtrl,
+      controller: 'ModalCtrl',
       controllerAs: 'modal',
       size: size,
       resolve: {

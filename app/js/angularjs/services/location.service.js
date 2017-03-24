@@ -2,12 +2,12 @@ import angular from 'angular';
 
 export default class Location {
   
-  constructor($location, $rootScope, $route){
+  constructor($location, $rootScope, $urlService){
     'ngInject';
 
     this._$location = $location;
     this._$rootScope = $rootScope;
-    this._$route = $route;
+    this._$urlService = $urlService;
   }
 
   search(){
@@ -17,9 +17,9 @@ export default class Location {
   changeURLParam(param, val, reload) {
     var original = this._$location.search;
     if (reload === false) {
-        var lastRoute = this._$route.current;
+        var lastRoute = this._$urlService.url();
         var un = this._$rootScope.$on('$locationChangeSuccess', () => {
-          this._$route.current = lastRoute;
+          this._$urlService.url(lastRoute)
           un();
         });
     }

@@ -35,7 +35,7 @@
             
             <div class="form-group" ng-if="vm.browser.supportsFileReading">
               <label for="symbols-file-field" class="control-label"><span class="text-primary">or</span> upload a file</label>
-              <input id="symbols-file-field" class="form-control" type="file" read-file container="vm.queries" wipe="vm.query" name="upload">
+              <input id="symbols-file-field" class="form-control" type="file" onchange="angular.element(this).scope().vm.fileChanged(this.files)">
             </div>
             <div class="form-group">
               <label for="case" class="control-label">Search case</label>

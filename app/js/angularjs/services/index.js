@@ -1,6 +1,7 @@
 import angular from 'angular';
+import 'angular-ui-router';
 
-let servModule = angular.module('hgnc.services', []);
+let servModule = angular.module('hgnc.services', ['ui.router']);
 
 import Location from './location.service';
 angular.module('hgnc.services').service('Location', Location);

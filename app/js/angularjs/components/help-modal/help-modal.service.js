@@ -1,55 +1,55 @@
 import jQuery from 'jquery';
 
-class HelpModalCtrl {
-  constructor($sce, $uibModalInstance, args){
+class HelpModal {
+  constructor($uibModal, $exceptionHandler, $http, $q, $sce){
     'ngInject';
 
-    this.content = $sce.trustAsHtml(args.content[0].outerHTML);
-    this.title   = args.title;
-    this._$uibModalInstance = $uibModalInstance;
-
-  }
-
-  ok(){
-    this._$uibModalInstance.close();
-  }
-
-  cancel(){
-    this._$uibModalInstance.dismiss();
-  }
-}
-
-export default class HelpModal {
-  constructor($uibModal, $exceptionHandler){
-    'ngInject';
-
+    this._$q = $q;
+    this._$sce = $sce;
+    this._$http = $http;
     this._$uibModal = $uibModal;
     this._$exceptionHandler = $exceptionHandler;
+    this.modalInstance = {};
+  }
+
+  _getHelp(url){
+    const urlAry = url.split('#', 2);
+    return this._$http({
+      url: urlAry[0],
+      method: 'GET',
+      headers : {
+       'Content-Type': 'text/html'
+      },
+    }).then((res) => {
+      const div = jQuery(res.data).find(`div#${urlAry[1]}`);
+      return div[0].outerHTML;
+    }).catch((err) => this._$q.reject(err));
+  }
+
+  _openModal(title, data){
+    this.modalInstance = this._$uibModal.open({
+      animation: false,
+      templateUrl: 'components/help-modal/help-modal.html',
+      controller: 'HelpModalCtrl',
+      controllerAs: 'helpModal',
+      resolve: {
+        args: {
+          title: title,
+          content: data
+        }
+      }
+    });
   }
 
   open(settings){
     const url = settings.event.currentTarget.href;
-    const urlAry = url.split('#', 2);
-    const n = jQuery('<div></div>');
-    console.log(n);
-    const myURL = `${urlAry[0]} #${urlAry[1]}`;
-    n.load(myURL, ( response, status, xhr ) => {
-      if ( status === 'error' ) {
-        this._$exceptionHandler('Sorry but there was an error');
-      } else if(status === 'success') {
-        let modalInstance = this._$uibModal.open({
-          animation: false,
-          templateUrl: 'components/help-modal/help-modal.html',
-          controller: HelpModalCtrl,
-          controllerAs: 'helpModal',
-          resolve: {
-            args: {
-              content: n,
-              title: settings.title
-            }
-          }
-        });
-      }
-    });
+
+    return this._getHelp(url)
+      .then((data) => this._openModal(settings.title, data))
+      .catch((error) => {
+        this._$exceptionHandler(error);
+      });
   }
 }
+
+export default HelpModal;
