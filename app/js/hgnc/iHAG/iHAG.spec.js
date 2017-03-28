@@ -86,20 +86,46 @@ describe('IHAG', () => {
       expect(iHAG.paper.canvas.outerHTML).toBe(mock.completeCanvas);
     });
   });
-
-  describe('Raphael.fn.redrawPath()', () => {
+  describe('Raphael.fn', () => {
+    let connection, rectA, rectB, settings;
     
-  });
+    beforeEach(() => {
+      spyOn(iHAG.paper, 'createPath').and.callThrough();
+      spyOn(iHAG.paper, 'path').and.callThrough();
+      iHAG.draw();
+      rectA = iHAG.paper.getById(`rec${iHAG.data[0][0].id}`);
+      rectB = iHAG.paper.getById(`rec${iHAG.data[1][0].id}`);
+      settings = {lineColor: '#000'};
+      connection = iHAG.paper.connection(rectA, rectB, settings);      
+    });
 
-  describe('Raphael.fn.connection()', () => {
-    
-  });
+    describe('Raphael.fn.createPath()', () => {
+      it('should exist', () => expect(iHAG.paper.createPath).toBeDefined());
+      it('should create a path', () => expect(iHAG.paper.createPath(rectA, rectB)).toBe('M,156.000,82.600,C,203.000,82.600,203.000,82.600,250.000,82.600'));
+    });
 
-  describe('Raphael.fn.reconnection()', () => {
-    
-  });
+    describe('Raphael.fn.connection()', () => {
+      it('should exist', () => expect(iHAG.paper.connection).toBeDefined());
+      it('should call createPath()', () => expect(iHAG.paper.createPath).toHaveBeenCalled());
+      it('should call path()', () => expect(iHAG.paper.path).toHaveBeenCalled());
 
-  describe('Raphael.fn.createPath()', () => {
-    
+    });
+
+    describe('Raphael.fn.reconnection()', () => {
+      beforeEach(() => {
+        iHAG.paper.reconnection(connection, '#000');
+      });
+      it('should exist', () => expect(iHAG.paper.reconnection).toBeDefined());
+      it('should call createPath()', () => expect(iHAG.paper.createPath).toHaveBeenCalled());
+    });
+
+    describe('Raphael.fn.redrawPath()', () => {
+      beforeEach(() => {
+        spyOn(iHAG.paper, 'reconnection').and.callThrough();
+        iHAG.paper.redrawPath('rec654', connection, '#444');
+      });
+      it('should exist', () => expect(iHAG.paper.redrawPath).toBeDefined());
+      it('should call reconnection', () => expect(iHAG.paper.reconnection).toBeDefined());
+    });
   });
 });

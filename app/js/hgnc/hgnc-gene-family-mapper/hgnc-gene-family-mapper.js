@@ -1,11 +1,13 @@
 import jQuery from 'jquery';
+import 'jquery.raphael.spinner';
 import 'qTip';
 import IHAG from './../iHAG/iHAG';
 
 export default class GFMap {
   constructor(id, settings, familyID){
+    this._jQuery = jQuery;
     this.id = id;
-    this.setID = familyID ? familyID : jQuery(`div#${id}`).attr('data-gf-id');
+    this.setID = familyID ? familyID : this._jQuery(`div#${id}`).attr('data-gf-id');
     this.settings = {
       titleColor             : '#003366',
       titleText              : 'Gene family hierarchy map',
@@ -39,7 +41,7 @@ export default class GFMap {
       if(this.settings.hasOwnProperty(key)) this.settings[key] = settings[key];
     }
     
-    jQuery.fn.qtip.styles.hgnc = {
+    this._jQuery.fn.qtip.styles.hgnc = {
       'font-size': '100%',
       padding: 5,
       width: 'auto',
@@ -60,13 +62,13 @@ export default class GFMap {
   }
 
   draw(){
-    jQuery('<div>').attr({id: `${this.id}-setmap-spinner`}).css({margin: '0 auto', width: '10%'}).appendTo(jQuery(`div#${this.id}`));
-    jQuery(`#${this.id}-setmap-spinner`).spinner({dashes: 120, innerRadius: 10, outerRadius: 15, color: this.settings.spinnerColor});
-    const jqxhr = jQuery.getJSON( `/cgi-bin/genefamily/connections?id=${this.setID}`, (json) => {
+    this._jQuery('<div>').attr({id: `${this.id}-setmap-spinner`}).css({margin: '0 auto', width: '10%'}).appendTo(this._jQuery(`div#${this.id}`));
+    this._jQuery(`#${this.id}-setmap-spinner`).spinner({dashes: 120, innerRadius: 10, outerRadius: 15, color: this.settings.spinnerColor});
+    const jqxhr = this._jQuery.getJSON( `/cgi-bin/genefamily/connections?id=${this.setID}`, (json) => {
       const iHAG = new IHAG(json, this.settings);
       const levels = iHAG.draw(json, this.settings);
-      jQuery.each(levels, (levelNum, level) => {
-        jQuery.each(level, (famNum, fam) => {
+      this._jQuery.each(levels, (levelNum, level) => {
+        this._jQuery.each(level, (famNum, fam) => {
           let content = '<div style="margin-top:5px"><a href="/data/genefamily/#!/set/';
           content    += `${fam.id}" style="color:#003366;">View family</a></div>`;
           const qTipSettings = {
@@ -94,10 +96,10 @@ export default class GFMap {
               }
             }
           };
-          jQuery(`#text${fam.id}` ).qtip(qTipSettings);
+          this._jQuery(`#text${fam.id}` ).qtip(qTipSettings);
         });
       });
-      jQuery(`div#${this.id}-setmap-spinner`).remove();
+      this._jQuery(`div#${this.id}-setmap-spinner`).remove();
     });  
   }
 }
