@@ -141,7 +141,7 @@ export default class IHAG {
         this.reconnection(lines[i], color);
       }
     };
-
+    
     this.paper = Raphael(this.settings.containerID);
     this.paper.canvas.style.backgroundColor = this.settings.paperColor;
     this.paper.text(this.settings.titlePosX, this.settings.titlePosY, this.settings.titleText).attr({

@@ -20,8 +20,7 @@ module.exports = function(config) {
       {pattern: 'app/img/**/*.svg', watched: false, included: false, served: true},
       {pattern: 'app/img/**/*.png', watched: false, included: false, served: true},
       'node_modules/jquery/dist/jquery.js',
-      //'app/js/**/*.spec.js'
-      'app/js/hgnc/iHAG/**/*.spec.js'
+      'app/js/**/*.spec.js'
     ],
 
     proxies: {
