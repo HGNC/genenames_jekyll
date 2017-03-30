@@ -1,5 +1,4 @@
 var gulp          = require('gulp');
-var shell         = require('gulp-shell');
 var clean         = require('gulp-clean');
 var notify        = require('gulp-notify');
 var source        = require('vinyl-source-stream');
@@ -18,18 +17,33 @@ var runSequence   = require('run-sequence');
 var gutil         = require('gulp-util');
 var child         = require('child_process');
 var path          = require('path');
-var fs           = require('fs-extra');
+var fs            = require('fs-extra');
+var karma         = require('karma');
+var exec          = require('child_process').exec;
 
+function CaughtError (msg) {
+  Error.call(this);
+  // By default, V8 limits the stack trace size to 10 frames.
+  Error.stackTraceLimit = 0;
+  // Customizing stack traces
+  Error.prepareStackTrace = function (err, stack) {
+    return gutil.colors.black.bgYellow.bold(msg);
+  };
+  Error.captureStackTrace(this, arguments.callee);
+  this.message = msg;
+  this.name = 'CaughtError';
+};
+
+CaughtError.prototype.__proto__ = Error.prototype;
 
 // Where our files are located
 var viewFiles = "app/js/angularjs/**/*.html";
 
 var interceptErrors = function(error) {
   var args = Array.prototype.slice.call(arguments);
-
   // Send error to notification center with gulp-notify
   notify.onError({
-    title: 'Compile Error',
+    title: 'Error',
     message: '<%= error.message %>'
   }).apply(this, args);
 
@@ -37,13 +51,22 @@ var interceptErrors = function(error) {
   this.emit('end');
 };
 
-gulp.task('apacheDown', shell.task([
-  'sudo /etc/init.d/httpd stop'
-]));
 
-gulp.task('apacheUp', shell.task([
-  'sudo /etc/init.d/httpd start'
-]));
+gulp.task('apacheDown', function (cb) {
+  exec('sudo /etc/init.d/httpd stop', function (err, stdout, stderr) {
+    if(stdout) console.log(stdout);
+    if(err) return cb(err);
+    cb();
+  });
+});
+
+gulp.task('apacheUp', function (cb) {
+  exec('sudo /etc/init.d/httpd start', function (err, stdout, stderr) {
+    if(stdout) console.log(stdout);
+    if(err) return cb(err);
+    cb();
+  });
+});
 
 gulp.task('cleanBuildDev', function () {
   return gulp.src('build_dev/*', {read: false})
@@ -168,13 +191,25 @@ gulp.task('browserify', ['views'], function(cb){
     });
   });
   cb();
-});  
+});
+
+gulp.task('jsTest', function(cb){
+  exec('xvfb-run karma start', function(err, stdout){
+    gutil.log(stdout);
+    if (err) {
+      cb(new CaughtError('See error(s) above ↑'));
+    } else {
+      cb();
+    }
+  });
+});
 
 gulp.task('buildDev', function(){
   runSequence(
     'apacheDown',
     'cleanDev',
     'jekyllDev',
+    'jsTest',
     ['copyAdmDev', 'browserify'],
     'jsCopyDev',
     'apacheUp'

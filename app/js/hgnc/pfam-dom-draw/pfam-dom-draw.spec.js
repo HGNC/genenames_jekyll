@@ -88,7 +88,7 @@ describe('PfamDomDraw', () => {
     it('should set svg dimentions', () => {
       expect(jQuery('div#draw0 svg').attr('width')).toBe('776');
       expect(jQuery('div#draw0 svg').attr('height')).toBe('48');
-      expect(jQuery('div#draw0 svg').css('left')).toBe('281px');
+      expect(jQuery('div#draw0 svg').css('left')).toBe('273px');
       expect(jQuery('div#draw0 svg').css('margin-left')).toBe('-388px');
     });
     it('should remove the spinner', () => expect(jQuery.fn.remove).toHaveBeenCalled());

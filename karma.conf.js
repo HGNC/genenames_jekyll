@@ -70,20 +70,21 @@ module.exports = function(config) {
     // available browser launchers: https://npmjs.org/browse/keyword/karma-launcher
     browsers: ['Firefox'],
 
+/*
     // enable / disable watching file and executing tests whenever any file changes
     autoWatch: true,
     // Continuous Integration mode
     // if true, Karma captures browsers, runs the tests and exits
     singleRun: false,
-
-/*  // Settings for gulp testing
+*/
+    // Settings for gulp testing
     // =========================
     // enable / disable watching file and executing tests whenever any file changes
     autoWatch: false,
     // Continuous Integration mode
     // if true, Karma captures browsers, runs the tests and exits
     singleRun: true,
-*/
+    browserNoActivityTimeout: 100000,
     // Concurrency level
     // how many browser should be started simultaneous
     concurrency: Infinity

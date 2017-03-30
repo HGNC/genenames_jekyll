@@ -20,7 +20,7 @@ if($id){
 elsif($symbol){
   $report = HGNC::DB::Accessor::Gene::ReportBySymbol->new(symbol => $symbol)->report;
 }
-else{
+else {
   die;
 }
 
