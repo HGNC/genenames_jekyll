@@ -21,7 +21,7 @@
     "malihu-custom-scrollbar-plugin": "git+https://github.com/hgnc/malihu-custom-scrollbar-plugin#3.x",
     "ng-table": "git+https://github.com/hgnc/ng-table#master",
     "ng-table-export": "git+https://github.com/hgnc/ng-table-export#master",
-    "ngQueue": "github:hgnc/ngQueue",
+    "ngQueue": "git+https://github.com/hgnc/ngQueue",
     "normalize.css": "^5.0.0",
     "qTip": "git+https://github.com/hgnc/qTip",
     "raphael-browserify": "^2.1.0",
