@@ -80,10 +80,8 @@ sub _build_sql {
     $sql =~ s/family\.id/group_concat(family.id SEPARATOR '|') AS id/g;
     $sql =~ s/family\.name/group_concat(family.name SEPARATOR '|') AS name/g;
 
-    $sql .= q{
-      left outer join gene_has_family on pub_hgnc.gd_hgnc_id = gene_has_family.hgnc_id
-      left outer join family_new family on gene_has_family.family_id = family.id
-    };
+    $sql .= q{ left outer join gene_has_family on pub_hgnc.gd_hgnc_id = gene_has_family.hgnc_id};
+    $sql .= q{ left outer join family_new family on gene_has_family.family_id = family.id};
 
     my $where_used = 0;
     my $use_and = 0;
@@ -93,11 +91,11 @@ sub _build_sql {
       my @chr_sql;
       foreach my $chr (@{$self->chrs}) {
         given($chr){
-          when ([1..2])    { push @chr_sql, qq(REGEXP '^$chr([^0-9|\$])'); }
           when (m/^XandY/) { push @chr_sql, "LIKE 'X%Y%'"; }
           when (m/^mito/)  { push @chr_sql, q(= 'mitochondria'); }
           when (m/^res/)   { push @chr_sql, q(= 'reserved'); }
           when (m/(X|Y)/i) { push @chr_sql, "LIKE '%$1\%'"; }
+          when ([1..2])    { push @chr_sql, qq(REGEXP '^$chr([^0-9|\$])'); }
           when ([3..22])   { push @chr_sql, "LIKE '$chr\%'";}
         }
       }

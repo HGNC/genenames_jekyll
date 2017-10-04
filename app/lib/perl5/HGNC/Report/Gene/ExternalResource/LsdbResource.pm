@@ -6,11 +6,6 @@ use namespace::autoclean;
 
 extends 'HGNC::Report::Gene::ExternalResource';
 
-has url => (
-  is => 'ro',
-  isa => 'Str'
-);
-
 has db_name => (
   is => 'ro',
   isa => 'Str',

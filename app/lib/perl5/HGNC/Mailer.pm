@@ -38,7 +38,6 @@ has message => (
 # methods
 sub send {
   my $self = shift;
-  warn cwd();
   local $ENV{PATH} = '';
   my %header  = (
     Subject => $self->subject,
@@ -47,7 +46,6 @@ sub send {
   my $msg     = new Mail::Send(%header);
   my $fh      = $msg->open;
   my $message = sprintf "From: %s\n\n%s", $self->from, $self->message;
-  
   print $fh $message;
   $fh->close or die "Couldn't send message:\n".$self->message."\n\nERROR:\n$!";
   return 1;

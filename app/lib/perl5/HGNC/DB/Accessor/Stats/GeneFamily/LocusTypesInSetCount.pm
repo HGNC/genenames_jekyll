@@ -36,6 +36,7 @@ sub _build_sql {
 
 sub _build_locus_type_counts {
   my $self = shift;
+
   my $sth = $self->db_connection->dbh->prepare($self->sql);
     $sth->execute($self->id);
     my $total = 0;

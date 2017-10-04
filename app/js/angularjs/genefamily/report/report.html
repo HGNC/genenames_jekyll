@@ -52,7 +52,7 @@
       <genes-in-node data-genes="vm.family.genes" data-family="vm.family.familyID"></genes-in-node>
     </div>
     
-    <div ng-if="vm.family.recursiveGeneCount">
+    <div ng-if="vm.family.recursiveGeneCount !== '0'">
       <genes-in-branch data-count="vm.family.recursiveGeneCount" data-family="vm.family.familyID"></genes-in-branch>
     </div>
     

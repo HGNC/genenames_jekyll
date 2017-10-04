@@ -246,7 +246,7 @@ sub _create_evidence {
     zfin       => 'http://zfin.org/cgi-bin/webdriver?MIval=aa-orthoviewdetailed.apg&abbrev=tbr1&userid=GUEST&OID=%s',
     inparanoid => 'http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=%s&idtype=proteinid&all_or_selection=selection&specieslist=%s&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection',
     treefam    => 'http://www.treefam.org/family/%s#tabview=tab1',
-    hgnc       => 'http://www.genenames.org/data/hgnc_data.php?hgnc_id=%s',
+    hgnc       => '/data/gene-symbol-report/#!/hgnc_id/%s',
     orthomcl   => 'http://orthomcl.org/orthomcl/showRecord.do?name=SequenceRecordClasses.SequenceRecordClass&full_id=%s|%s',
     phylomedb  => 'http://phylomedb.org/?q=search_tree&seqid=%s',
     eggnog     => 'http://eggnogdb.embl.de/#/app/results?target_nogs=%s',
@@ -359,6 +359,7 @@ around BUILDARGS => sub {
   my $orig  = shift;
   my $class = shift;
   my %params = @_;
+  return $class->$orig() unless $params{suffix};
   my $prediction = $params{db_result};
   my $tax_lookup = _taxon_lookup();
   my $suffix = $params{suffix} eq 'a' ? 'b' : 'a';
@@ -416,10 +417,10 @@ around BUILDARGS => sub {
   $obj_values{evidence} = _create_evidence($tax_lookup, $prediction, $query_suffix);
   
   if($prediction->{"ensembl_$suffix"}){
-    $obj_values{reciprocal} = sprintf 'http://www.genenames.org/cgi-bin/hcop?species_a=%s&species_b=%s&column=ensembl&query=%s&ortholog=all&Search=Search', $prediction->{"taxon_$suffix"}, $prediction->{"taxon_$query_suffix"}, $prediction->{"ensembl_$suffix"} 
+    $obj_values{reciprocal} = sprintf '/tools/hcop/#!/?qtax_id=%s&ttax_id=%s&qtype=ensembl&q=%s&submit=submit', $prediction->{"taxon_$suffix"}, $prediction->{"taxon_$query_suffix"}, $prediction->{"ensembl_$suffix"} 
   }
   elsif($prediction->{"entrez_$suffix"}){
-   $obj_values{reciprocal} = sprintf 'http://www.genenames.org/cgi-bin/hcop?species_a=%s&species_b=%s&column=egene&query=%s&ortholog=all&Search=Search', $prediction->{"taxon_$suffix"}, $prediction->{"taxon_$query_suffix"}, $prediction->{"entrez_$suffix"}  
+   $obj_values{reciprocal} = sprintf '/tools/hcop/#!/?qtax_id=%s&ttax_id=%s&qtype=egene&q=%s&submit=submit', $prediction->{"taxon_$suffix"}, $prediction->{"taxon_$query_suffix"}, $prediction->{"entrez_$suffix"}  
   }
 
   foreach my $key (keys %obj_values){

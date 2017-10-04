@@ -11,16 +11,29 @@ my $req = Apache2::Request->new($r);
 my $suffix = $req->param( 'suffix' );
 my $query = $req->param( 'q' );
 my $tax_id = $req->param( 'taxID' );
-my $accessor = HGNC::DB::Accessor::HCOP::Symbols->new(
-  suffix   => $suffix,
-  query    => $query,
-  taxon_id => $tax_id
-);
+my $accessor;
+eval {
+  $accessor = HGNC::DB::Accessor::HCOP::Symbols->new(
+    suffix   => $suffix,
+    query    => $query,
+    taxon_id => $tax_id
+  );
+};
+if($@){
+  if($@->message =~ m/^Attribute \(.+\) does not pass the type constraint/){
+    $r->status(Apache2::Const::HTTP_BAD_REQUEST);
+    return Apache2::Const::DONE;
+  }
+  else {
+    $r->status(Apache2::Const::HTTP_INTERNAL_SERVER_ERROR);
+    return Apache2::Const::DONE;
+  }
+}
 
 
 
 if($accessor->error){
-  if($accessor->error->{error} eq 'NOT FOUND'){
+  if($accessor->error->{warn} eq 'NOT FOUND'){
     $r->status(Apache2::Const::HTTP_NO_CONTENT);
     return Apache2::Const::DONE;  
   }

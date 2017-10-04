@@ -14,7 +14,7 @@ has id => (
 
 has report => (
   is => 'ro',
-  isa => 'HGNC::Report::Gene',
+  isa => 'Maybe[HGNC::Report::Gene]',
   lazy => 1,
   builder => '_build_report'
 );

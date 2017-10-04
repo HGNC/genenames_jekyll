@@ -63,7 +63,7 @@ sub BUILD {
       source => 'Link only',
       type   => 'GENATLAS'
     )
-  ] unless $self->db_result->{locus_type} =~ m/RNA/;
+  ] unless not defined $self->db_result->{locus_type} && $self->db_result->{locus_type} =~ m/RNA/;
 
   push @resources, [
     HGNC::Report::Gene::ExternalResource->new(
@@ -72,7 +72,7 @@ sub BUILD {
       source => 'Link only',
       type   => 'GeneCards'
     )
-  ];
+  ] if $self->db_result->{hgnc_id};
 
   push @resources, [
     HGNC::Report::Gene::ExternalResource->new(
@@ -81,7 +81,7 @@ sub BUILD {
       source => 'Link only',
       type   => 'GOPubmed'
     )
-  ] unless $self->db_result->{locus_type} =~ m/RNA/;
+  ] unless not defined $self->db_result->{locus_type} && $self->db_result->{locus_type} =~ m/RNA/;
 
   push @resources, [
     HGNC::Report::Gene::ExternalResource->new(
@@ -90,7 +90,7 @@ sub BUILD {
       source => 'Link only',
       type   => 'H-InvDB'
     )
-  ];
+  ] if $self->db_result->{symbol};
 
   push @resources, [
     HGNC::Report::Gene::ExternalResource->new(

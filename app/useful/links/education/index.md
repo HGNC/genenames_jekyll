@@ -10,7 +10,7 @@ published:  true
 
 <p>We have created this page to provide easy access to public engagement of science and related information on the Web. Typical questions you might wish to ask using this site include:</p>
 <p>What is DNA, a gene, a chromosome? How are proteins made? How are genes inherited?<br />Go to:&nbsp;<a href="/useful/links/education/genetics-for-beginners">Genetics for Beginners</a></p>
-<p>Where can I find out what gene causes a specific disorder? Where can I find a support group?<br />Go to: <a href="http://www.genenames.org/useful/genetic-disorders">Genetic Disorders</a></p>
+<p>Where can I find out what gene causes a specific disorder? Where can I find a support group?<br />Go to: <a href="/useful/links/education/genetic-disorders">Genetic Disorders</a></p>
 <p>Is GM food safe to eat? How are embryonic stem cells being used in research? Should everyone have their genome sequenced?<br />Go to: <a href="/useful/links/education/science-in-the-news">Science in the News</a></p>
 <p>Where can I find interactive science centres and exhibitions?<br />Go to:&nbsp;<a href="/useful/links/education/exhibitions">Exhibitions</a></p>
 <p>How can I contact a scientist to ask them a question?<br /> Go to:&nbsp;<a href="/useful/links/education/ask-a-question">Ask a Question</a></p>

@@ -19,7 +19,10 @@ var child         = require('child_process');
 var path          = require('path');
 var fs            = require('fs-extra');
 var karma         = require('karma');
-var exec          = require('child_process').exec;
+
+var exec          = require('gulp-exec');
+
+var debug         = require('gulp-debug');
 
 function CaughtError (msg) {
   Error.call(this);
@@ -53,7 +56,7 @@ var interceptErrors = function(error) {
 
 
 gulp.task('apacheDown', function (cb) {
-  exec('sudo /etc/init.d/httpd stop', function (err, stdout, stderr) {
+  child.exec('sudo /etc/init.d/httpd stop', function (err, stdout, stderr) {
     if(stdout) console.log(stdout);
     if(err) return cb(err);
     cb();
@@ -61,7 +64,7 @@ gulp.task('apacheDown', function (cb) {
 });
 
 gulp.task('apacheUp', function (cb) {
-  exec('sudo /etc/init.d/httpd start', function (err, stdout, stderr) {
+  child.exec('sudo /etc/init.d/httpd start', function (err, stdout, stderr) {
     if(stdout) console.log(stdout);
     if(err) return cb(err);
     cb();
@@ -100,13 +103,10 @@ gulp.task('jekyllDev', function (cb) {
 
 gulp.task('copyAdmDev', function() {
   return gulp.src([
-//    'app/_bower_components/**/*',
     'app/cpan/**/*',
     'app/img/**/*',
     'app/fonts/**/*',
     'app/json/**/*',
-//    'app/css/**/*',
-//    'app/js/**/*',
     'app/lib/**/*',
     'app/cgi-bin/**/*',
     'app/partial/**/*'
@@ -194,22 +194,48 @@ gulp.task('browserify', ['views'], function(cb){
 });
 
 gulp.task('jsTest', function(cb){
-  exec('xvfb-run karma start', function(err, stdout){
-    gutil.log(stdout);
-    if (err) {
-      cb(new CaughtError('See error(s) above ↑'));
+  child.exec('xvfb-run karma start', function(err, stdout){
+    
+    var karmaRE = new RegExp('TOTAL:\\s\\d+\\sFAILED');
+    var karmaMatch = karmaRE.exec(stdout);
+    var xvfbRE = new RegExp('/usr/bin/xvfb-run:.+No\\ssuch\\sprocess');
+    var xvfbMatch = xvfbRE.exec(err);
+    if (err && ! xvfbMatch) {  
+      gutil.log(err);
+      cb(new CaughtError('ERROR with xvfb process ↑'));
     } else {
-      cb();
+      if (karmaMatch){
+        gutil.log(stdout);
+        cb(new CaughtError('See error(s) above ↑'));
+      } else {
+        cb();
+      }
     }
   });
 });
+
+gulp.task('wc', function() {
+  var options = {
+    continueOnError: false, // default = false, true means don't emit error event 
+    pipeStdout: false, // default = false, true means stdout is written to file.contents
+  };
+  var reportOptions = {
+  	err: true, // default = true, false means don't write err 
+  	stderr: true, // default = true, false means don't write stderr 
+  	stdout: true // default = true, false means don't write stdout 
+  }
+  return gulp.src(['app/lib/perl5/**/*.t'], {base: 'app'})
+    .pipe(exec('prove <%= file.path %>', options))
+    .on('error', interceptErrors);
+});
+
+//['jekyllDev', 'jsTest'],
 
 gulp.task('buildDev', function(){
   runSequence(
     'apacheDown',
     'cleanDev',
-    'jekyllDev',
-    'jsTest',
+    ['jekyllDev', 'jsTest'],
     ['copyAdmDev', 'browserify'],
     'jsCopyDev',
     'apacheUp'

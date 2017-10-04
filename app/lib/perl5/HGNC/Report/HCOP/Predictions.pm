@@ -6,11 +6,6 @@ use HGNC::Report::HCOP::Prediction;
 
 use namespace::autoclean;
 
-has db_results => (
-  is  => 'ro',
-  isa => 'Maybe[ArrayRef]'
-);
-
 has s_cerevisiae => (
   is  => 'ro',
   isa => 'Maybe[ArrayRef]'
@@ -103,7 +98,6 @@ has xenopus => (
 
 sub TO_JSON {
   my %this = %{ shift() };
-  delete $this{db_results};
   return { %this };
 }
 
@@ -111,6 +105,11 @@ around BUILDARGS => sub {
   my $orig  = shift;
   my $class = shift;
   my %params = @_;
+
+  return $class->$orig() unless $params{suffix} && $params{db_results};
+  
+
+
   my %obj_values = (
     s_cerevisiae => [],
     c_elegans    => [],

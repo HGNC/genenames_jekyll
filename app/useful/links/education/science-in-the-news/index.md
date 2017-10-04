@@ -17,4 +17,4 @@ published:  true
 <p><a href="http://news.sciencemag.org/">Science Magazine</a>&nbsp;- Daily News</p>
 <p><a href="http://www.wellcome.ac.uk/News/index.htm">Wellcome Trust</a>&nbsp;- News and Features</p>
 <p>&nbsp;</p>
-<p>Return to&nbsp;<a href="http://www.genenames.org/useful/PES">Education Resources</a></p>
+<p>Return to&nbsp;<a href="/useful/links/education">Education Resources</a></p>

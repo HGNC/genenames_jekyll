@@ -2,6 +2,7 @@ package HGNC::DB::Accessor::GeneFamily::Genes::GenesInSet;
 
 use Modern::Perl '2010';
 use Moose;
+use Sort::Naturally qw(ncmp);
 use namespace::autoclean;
 
 has id => (
@@ -62,26 +63,52 @@ sub _build_genes {
       familyID       => $row->{familyID},
       customSort     => $row->{customSort}
     );
+    if($obj{customSort} eq $obj{approvedSymbol}){
+      $obj{highlight} = \1;
+    }
     $obj{chromosome}    = $row->{chromosome}    if $row->{chromosome};
     $obj{ncbiGeneID}    = $row->{ncbiGeneID}    if $row->{ncbiGeneID};
     $obj{ensemblGeneID} = $row->{ensemblGeneID} if $row->{ensemblGeneID};
     $obj{vegaGeneID}    = $row->{vegaGeneID}    if $row->{vegaGeneID};
     if($row->{previousSymbols}){
-      my @prevs = split m/,[ ]?/, $row->{previousSymbols};
-      $obj{previousSymbols} = \@prevs;
+      my @symbols = split m/,[ ]?/, $row->{previousSymbols};
+      my @prevs;
+      foreach my $prev (@symbols){
+        my $prev_data = {
+          symbol => $prev
+        };
+        $prev_data->{highlight} = \1 if $prev eq $obj{customSort};
+        push @prevs, $prev_data;
+      }
+      $obj{previousSymbols} = \@prevs if scalar @prevs;
+
     }
     if($row->{synonyms}){
-      my @prevs = split m/,[ ]?/, $row->{synonyms};
-      $obj{synonyms} = \@prevs;
+      my @symbols = split m/,[ ]?/, $row->{synonyms};
+      my @syns;
+      foreach my $syn (@symbols){
+        my $syn_data = {
+          symbol => $syn
+        };
+        $syn_data->{highlight} = \1 if $syn eq $obj{customSort};
+        push @syns, $syn_data;
+      }
+      $obj{synonyms} = \@syns if scalar @syns;
     }
     if($row->{commonRootSymbol}){
-      my @prevs = split m/,[ ]?/, $row->{commonRootSymbol};
-      $obj{commonRootSymbol} = \@prevs;
+      my @symbols = split m/,[ ]?/, $row->{commonRootSymbol};
+      $obj{commonRootSymbol} = \@symbols;
     }
     push @objs, \%obj;
   }
   $sth->finish;
-  return \@objs;
+
+
+  if(scalar @objs){
+    my @genes = sort { ncmp($a->{customSort}, $b->{customSort})} @objs;
+    return \@genes;
+  }
+  return undef;
 }
 
 __PACKAGE__->meta->make_immutable;

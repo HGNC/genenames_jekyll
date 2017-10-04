@@ -13,13 +13,15 @@ my $name = $req->param('name') ? $req->param('name') : 'unknown';
 my $email = $req->param('email') || '';
 my $newsletter = $req->param('newsletter') ? 'yes' : 'no';
 my $feedback = $req->param('message');
+my $is_test = $req->param('test');
 
 my $form = HGNC::CaptchaForm::Feedback->new(
   recaptcha => $recaptcha,
   name => $name,
   email => $email,
   newsletter => $newsletter,
-  feedback => $feedback
+  feedback => $feedback,
+  is_test => $is_test
 );
 if($form->has_errors){
   my $errors = join "\n", @{$form->errors};

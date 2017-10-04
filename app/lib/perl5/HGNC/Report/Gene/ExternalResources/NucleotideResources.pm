@@ -39,8 +39,6 @@ sub BUILD {
 
   my @resources;
   
-
-
   if(my $values = _split_by_comma($self->db_result->{"curated_insdc"})){
     my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, source => 'HGNC', type => 'INSDC', links => [
       {

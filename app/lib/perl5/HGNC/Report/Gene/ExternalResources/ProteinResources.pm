@@ -3,7 +3,6 @@ package HGNC::Report::Gene::ExternalResources::ProteinResources;
 use Modern::Perl '2010';
 use Moose;
 use HGNC::Report::Gene::ExternalResource;
-use HGNC::Report::Gene::ExternalResource::EnzymeResource;
 use namespace::autoclean;
 
 has db_result => (

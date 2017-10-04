@@ -4,6 +4,7 @@ use Modern::Perl '2010';
 use Moose;
 use namespace::autoclean;
 
+
 has genes => (
   is => 'ro',
   isa => 'HashRef',
@@ -39,7 +40,7 @@ sub _build_genes {
   my $sth = $self->db_connection->dbh->prepare($self->sql);
   $sth->execute;
   my $data = {};
-  while(my $row = $sth->fetchrow_hashref){  
+  while(my $row = $sth->fetchrow_hashref){
     my $symbol_key = $row->{gd_app_sym};
     $symbol_key =~ s/~withdrawn//;
     $symbol_key = uc $symbol_key if $self->case eq 'insensitive';

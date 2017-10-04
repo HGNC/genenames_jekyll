@@ -2,11 +2,22 @@ package HGNC::REST::Accessor::Solr;
 
 use Modern::Perl '2010'; #strict warnings and 5.10 features are switched on
 use Moose::Role;
-use LWP::Simple qw(get head);
+use LWP::UserAgent;
 use JSON qw( decode_json encode_json );
 use namespace::autoclean;
 
-requires '_build_url', '_build_solr_url', '_build_method_list';
+requires '_build_url', '_build_solr_url';
+
+has _user_agent => (
+  isa => 'LWP::UserAgent',
+  is => 'ro',
+  lazy => 1,
+  default  => sub{
+    my $ua = LWP::UserAgent->new;
+    #$ua->proxy(['http', 'https'], 'http://www-proxy.ebi.ac.uk:3128/');
+    return $ua;
+  },
+);
 
 has documents => (
   isa => 'Maybe[ArrayRef]',
@@ -84,7 +95,7 @@ has url => (
   isa     => 'Str',
   is      => 'rw',
   lazy    => 1,
-  builder => '_build_url'
+  builder => '_build_url',
 );
 
 has solr_url => (
@@ -120,7 +131,22 @@ sub TO_JSON {
   my %this = %{ $self };
   delete $this{server_config};
   delete $this{solr_result};
+  delete $this{_user_agent};
   return { %this };
+}
+
+sub _build_method_list {
+  my $self = shift;
+  my $class = ref $self;
+  my $meta = $class->meta;
+  my @attrs;
+  for my $att ( $meta->get_all_attributes ) {
+    next if $att->name eq '_user_agent';
+    next if $att->name eq 'server_config';
+    next if $att->name eq 'solr_result';
+    push @attrs, $att->name;
+  }
+  return \@attrs;
 }
 
 sub _expand_text_query {
@@ -128,21 +154,23 @@ sub _expand_text_query {
   $query = lc $query;
   $query =~ s/%22/"/g;
   my @qs;
-  my $qr = qr/${key}:\s*(".+?")/;
+  my $qr = qr/\b${key}:\s*(".+?")/;
   if (my @vals = $query =~ m/$qr/g){
-      warn "EXPANDING type 1";
+      #type 1
       push @qs, @vals;
   }
-  $qr = qr/${key}:\s*((?:[^"]).+?)(?:\s|\)|$)/;
+
+  $qr = qr/\b${key}:\s*((?:[^"]).+?)(?:\s|\)|$)/;
   if (my @vals = $query =~ m/$qr/g){
-      warn "EXPANDING type 2";
+      #type 2
       push @qs, @vals;
   }
 
   foreach my $val (@qs){
     my $key_string = sprintf '%s_string', $key;
-    $query =~ s/${key}:${val}/($key:$val or $key_string:$val)/g;
+    $query =~ s/\b${key}:${val}/($key:$val or $key_string:$val)/g;
   }
+  
   return $query;
 }
 
@@ -197,20 +225,28 @@ sub _build_rows_in_page {
 
 sub _build_solr_result {
   my $self = shift;
-  my $result = get $self->solr_url;
-  die "Could not get " . $self->solr_url unless defined $result;
-  $result =~ tr/[\x01-\x7f]//cd;  # delete any byte with hi-bit set
+  my $url = $self->solr_url;
+  $url =~ s/[ ]/%20/g;
+  my $response = $self->_user_agent->get($url);
   my $json = JSON->new;
-  my $solr = $json->decode( $result );
-  return $solr;
+  my $result;
+  if ($response->is_success) {
+    eval{
+      my $solr =  $response->content;
+      $solr =~ tr/[\x01-\x7f]//cd;
+      $result = $json->decode( $solr );
+    };
+    if($@){
+      die "Could not get " . $url;
+    }
+  }
+  $result ? return $result : die "Could not get " . $url;
 }
 
 sub roundup {
   my ($n) = @_;
   return(($n == int($n)) ? $n : int($n + 1))
 }
-
-
 
 no Moose::Role; 
 

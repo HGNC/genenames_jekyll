@@ -49,7 +49,6 @@ export default class DownloadFilesCtrl {
         }
       })
       .catch((error) => {
-        this._$window.alert(`${error.name}: ${error.message}`);
         throw error;
       });
   }
@@ -79,7 +78,6 @@ export default class DownloadFilesCtrl {
         }
       })
       .catch((error) => {
-        this._$window.alert(`${error.name}: ${error.message}`);
         throw error;
       });
   }

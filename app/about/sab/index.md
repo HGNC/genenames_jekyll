@@ -24,4 +24,4 @@ published:  true
 <li><a href="http://www.ndm.ox.ac.uk/principal-investigators/researcher/mark-mccarthy">Mark McCarthy</a>&nbsp; (2014-2015)<br />Wellcome Trust Centre for Human Genetics, Oxford, UK</li>
 </ul>
 <p>&nbsp;</p>
-<p>The SAB supercedes the HGNC's International Advisory Committee (IAC) which was first set up by invitation in October 1999; more information about the IAC can be found <a href="http://www.genenames.org/about/IAC-hot-topics">here</a></p>
+<p>The SAB supercedes the HGNC's International Advisory Committee (IAC) which was first set up by invitation in October 1999; more information about the IAC can be found <a href="/about/sab/iac/">here</a></p>

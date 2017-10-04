@@ -8,7 +8,7 @@ editor:     Kristian Gray
 published:  true
 ---
 <p>
-  The <a href="http://www.genenames.org/biomart/">HGNC BioMart</a> application allows users to create customised data tables without the need for any programming knowledge by interacting with a form to filter the data and select the columns/attributes they want within the table. This page details how to interact with the BioMart Mart form and provides definitions of the filters and attributes.
+  The <a href="http://biomart.genenames.org">HGNC BioMart</a> application allows users to create customised data tables without the need for any programming knowledge by interacting with a form to filter the data and select the columns/attributes they want within the table. This page details how to interact with the BioMart Mart form and provides definitions of the filters and attributes.
 </p>
 
 <h2>BioMart overview &amp; project</h2>
@@ -41,13 +41,13 @@ published:  true
  <div id="FILTER-hgnc_gene__approved_symbol_1010_text">
   <dl>
    <dt><a name="FILTER-hgnc_gene__approved_symbol_1010_text"></a>Approved symbol</dt>
-   <dd><span>The official gene symbol that has been approved by the HGNC and is publicly available. Symbols are approved based on specific&nbsp;</span><a href="http://www.genenames.org/guidelines">HGNC nomenclature guidelines</a><span>. In the HTML results page this ID links to the HGNC Symbol Report for that gene.</span></dd>
+   <dd><span>The official gene symbol that has been approved by the HGNC and is publicly available. Symbols are approved based on specific&nbsp;</span><a href="/about/guidelines/">HGNC nomenclature guidelines</a><span>. In the HTML results page this ID links to the HGNC Symbol Report for that gene.</span></dd>
   </dl>
  </div>
  <div id="FILTER-hgnc_gene__approved_name_1010">
   <dl>
    <dt><a name="FILTER-hgnc_gene__approved_name_1010"></a>Approved name</dt>
-   <dd><span>The official gene name that has been approved by the HGNC and is publicly available. Names are approved based on specific&nbsp;</span><a href="http://www.genenames.org/guidelines">HGNC nomenclature guidelines</a><span>.</span></dd>
+   <dd><span>The official gene name that has been approved by the HGNC and is publicly available. Names are approved based on specific&nbsp;</span><a href="/about/guidelines/">HGNC nomenclature guidelines</a><span>.</span></dd>
   </dl>
  </div>
  <div id="FILTER-hgnc_gene__hgnc_alias_symbol__alias_symbol_108_text">
@@ -95,7 +95,7 @@ published:  true
  <div id="FILTER-hgnc_gene__locus_group_1010">
   <dl>
    <dt><a name="FILTER-hgnc_gene__locus_group_1010"></a>Locus group</dt>
-   <dd>Groups&nbsp;<a href="http://www.genenames.org/help/download#gd_locus_type">locus types</a>&nbsp;together into related sets. Below is a list of groups and the locus types within the group:
+   <dd>Groups&nbsp;<a href="/help/symbol-report#locus_type">locus types</a>&nbsp;together into related sets. Below is a list of groups and the locus types within the group:
    <ul>
     <li><em>protein-coding gene</em>&nbsp;- contains the "gene with protein product" locus type</li>
     <li><em>non-coding RNA</em>&nbsp;- contains the following locus types:
@@ -268,13 +268,13 @@ published:  true
  <div id="ATTRIB-hgnc_gene__approved_symbol_1010">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__approved_symbol_1010"></a>Approved symbol</dt>
-   <dd>The official gene symbol that has been approved by the HGNC and is publicly available. Symbols are approved based on specific <a href="http://www.genenames.org/guidelines">HGNC nomenclature guidelines</a>.</dd>
+   <dd>The official gene symbol that has been approved by the HGNC and is publicly available. Symbols are approved based on specific <a href="/about/guidelines">HGNC nomenclature guidelines</a>.</dd>
   </dl>
  </div>
  <div id="ATTRIB-hgnc_gene__approved_name_1010">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__approved_name_1010"></a>Approved name</dt>
-   <dd><span>The official gene name that has been approved by the HGNC and is publicly available. Names are approved based on specific&nbsp;</span><a href="http://www.genenames.org/guidelines">HGNC nomenclature guidelines</a><span>.</span></dd>
+   <dd><span>The official gene name that has been approved by the HGNC and is publicly available. Names are approved based on specific&nbsp;</span><a href="/about/guidelines">HGNC nomenclature guidelines</a><span>.</span></dd>
   </dl>
  </div>
  <div id="ATTRIB-hgnc_gene__hgnc_alias_name__alias_name_107">
@@ -316,7 +316,7 @@ published:  true
  <div id="ATTRIB-hgnc_gene__locus_group_1010">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__locus_group_1010"></a>Locus group</dt>
-   <dd>Groups&nbsp;<a href="http://www.genenames.org/help/download#gd_locus_type">locus types</a>&nbsp;together into related sets. Below is a list of groups and the locus types within the group:
+   <dd>Groups&nbsp;<a href="/help/symbol-report#locus_type">locus types</a>&nbsp;together into related sets. Below is a list of groups and the locus types within the group:
    <ul>
     <li><em>protein-coding gene</em>&nbsp;- contains the "gene with protein product" locus type</li>
     <li><em>non-coding RNA</em>&nbsp;- contains the following locus types:
@@ -724,13 +724,13 @@ published:  true
  <div id="ATTRIB-family__gene__symbol_104">
   <dl>
    <dt><a name="ATTRIB-family__gene__symbol_104"></a>Approved symbol</dt>
-   <dd><span>The official gene symbol that has been approved by the HGNC and is publicly available. Symbols are approved based on specific&nbsp;</span><a href="http://www.genenames.org/guidelines">HGNC nomenclature guidelines</a><span>. In the HTML results page this ID links to the HGNC Symbol Report for that gene.</span></dd>
+   <dd><span>The official gene symbol that has been approved by the HGNC and is publicly available. Symbols are approved based on specific&nbsp;</span><a href="/about/guidelines">HGNC nomenclature guidelines</a><span>. In the HTML results page this ID links to the HGNC Symbol Report for that gene.</span></dd>
   </dl>
  </div>
  <div id="ATTRIB-family__gene__name_104">
   <dl>
    <dt><a name="ATTRIB-family__gene__name_104"></a>Approved name</dt>
-   <dd><span>The official gene name that has been approved by the HGNC and is publicly available. Names are approved based on specific&nbsp;</span><a href="http://www.genenames.org/guidelines">HGNC nomenclature guidelines</a><span>.</span></dd>
+   <dd><span>The official gene name that has been approved by the HGNC and is publicly available. Names are approved based on specific&nbsp;</span><a href="/about/guidelines">HGNC nomenclature guidelines</a><span>.</span></dd>
   </dl>
  </div>
  <div id="ATTRIB-family__gene__status_104">
@@ -748,7 +748,7 @@ published:  true
  <div id="ATTRIB-family__gene__locus_group_104">
   <dl>
    <dt><a name="ATTRIB-family__gene__locus_group_104"></a>Locus group</dt>
-   <dd>Groups&nbsp;<a href="http://www.genenames.org/help/download#gd_locus_type">locus types</a>&nbsp;together into related sets. Below is a list of groups and the locus types within the group:
+   <dd>Groups&nbsp;<a href="/help/symbol-report#locus_type">locus types</a>&nbsp;together into related sets. Below is a list of groups and the locus types within the group:
    <ul>
     <li><em>protein-coding gene</em>&nbsp;- contains the "gene with protein product" locus type</li>
     <li><em>non-coding RNA</em>&nbsp;- contains the following locus types:

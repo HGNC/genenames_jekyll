@@ -5,7 +5,7 @@ import IHAG from './iHAG.js';
 describe('IHAG', () => {
   let iHAG, mock;
   beforeEach(() => {
-    jQuery(document.body).append('<div id="family-hag"></div>');
+    jQuery(document.body).append('<div id="family-hag" style="width: 970px"></div>');
     mock = new MockIHAG();
     iHAG = new IHAG(mock.data, mock.userSettings);
   });
@@ -101,7 +101,7 @@ describe('IHAG', () => {
 
     describe('Raphael.fn.createPath()', () => {
       it('should exist', () => expect(iHAG.paper.createPath).toBeDefined());
-      it('should create a path', () => expect(iHAG.paper.createPath(rectA, rectB)).toBe('M,156.000,82.600,C,203.000,82.600,203.000,82.600,250.000,82.600'));
+      it('should create a path', () => expect(iHAG.paper.createPath(rectA, rectB)).toBe('M,155.000,82.100,C,202.000,82.100,202.000,82.100,249.000,82.100'));
     });
 
     describe('Raphael.fn.connection()', () => {

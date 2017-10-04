@@ -5,6 +5,8 @@ use Moose;
 use HGNC::Solr::Doc::QuickAllSearch;
 use namespace::autoclean;
 
+use Data::Dumper;
+
 has facets => (
   isa => 'Maybe[HashRef]',
   is => 'rw',
@@ -18,7 +20,7 @@ has query => (
   trigger => \&_query_trigger,
 );
 
-with 'HGNC::Servable', 'HGNC::REST::Accessor::Solr';
+with 'HGNC::REST::Accessor::Solr';
 
 sub _query_trigger {
   my ($self, $query) = @_;
@@ -29,21 +31,12 @@ sub _query_trigger {
   if($query !~ m/[":]/){
     $query = _expand_keyword_query($query);
   }
-  warn sprintf "MY QUERY:%s", $query;
+  
   $self->{query} = $query;
 }
 
 sub _build_url {
   return '/tools/search/#!/all';
-}
-
-sub _build_method_list {
-  my $meta = __PACKAGE__->meta;
-  my @attrs;
-  for my $att ( $meta->get_all_attributes ) {
-    push @attrs, $att->name;
-  }
-  return \@attrs;
 }
 
 sub _facet_set {
@@ -260,11 +253,15 @@ sub _build_solr_url {
 
 sub BUILD {
   my $self = shift;
+  
+  
   $self->facets($self->solr_result->{facet_counts}->{facet_fields});
+  
   my @docs;
-  foreach my $doc (@{$self->solr_result->{response}->{docs}}){
+  foreach my $doc (@{$self->solr_result->{response}->{docs}}){    
     push @docs, HGNC::Solr::Doc::QuickAllSearch->new($doc, $self->solr_result->{highlighting} );
   }
+  
   $self->documents(\@docs);
 }
 

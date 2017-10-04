@@ -28,7 +28,8 @@ sub TO_JSON {
 sub BUILD {
   my $self = shift;
   my @resources;
-  my @other_ids = split m/,\s?/, $self->db_result->{other_ids}, -1;
+  my @other_ids;
+  @other_ids = split m/,\s?/, $self->db_result->{other_ids}, -1 if $self->db_result->{other_ids};
   push @resources, [
     HGNC::Report::Gene::ExternalResource->new(
       id     => $other_ids[0],

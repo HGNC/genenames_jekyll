@@ -66,7 +66,7 @@ published:  true
 <h3>2010</h3>
 <ul>
 <li><a href="http://www.intlpag.org/2010">Plant and Animal Genome XVIII Conference</a>&nbsp;(San Diego, USA) 9-13 January</li>
-<li><a href="http://www.humanvariomeproject.org/meetings/paris/">3rd Human Variome Project Meeting</a>&nbsp;(Paris, France) 10-14 May&nbsp;&nbsp;<a href="http://www.genenames.org/sites/genenames.org/files/documents/hvp.pdf">Presentation PDF</a></li>
+<li><a href="http://www.humanvariomeproject.org/meetings/paris/">3rd Human Variome Project Meeting</a>&nbsp;(Paris, France) 10-14 May&nbsp;&nbsp;<a href="/files/3rd_Human_Variome_Project_Meeting.pdf">Presentation PDF</a></li>
 <li><a href="http://www.hgm2010.org/">14th Human Genome Meeting (HGM2010)</a>&nbsp;(Montpellier, France) 18-21 May</li>
 <li><a href="http://www.isag.us/conferences_past.asp">International Society for Animal Genetics (ISAG2010) Meeting</a>&nbsp;(Edinburgh, UK) 26-30 July</li>
 <li><a href="https://registration.hinxton.wellcome.ac.uk/display_info.asp?id=190">10th Cold Spring Harbor Laboratory/Wellcome Trust Conference on Genome Informatics</a>&nbsp;(Hinxton, UK) 15-19 September</li>
@@ -130,7 +130,7 @@ published:  true
 <h3>2005</h3>
 <ul>
 <li><a href="http://hgm2005.hgu.mrc.ac.uk/">HGM2005 HUGO Human Genome Meeting</a>&nbsp;(Kyoto, Japan) 18-21 April</li>
-<li><a href="http://www.genenames.org/activities/humot/transcriptome.html">Orthologous Transcriptome Nomenclature Meeting</a>&nbsp;(Kyoto, Japan) April 22</li>
+<li><a href="/about/meetings/orthologous-transcriptome-meeting/">Orthologous Transcriptome Nomenclature Meeting</a>&nbsp;(Kyoto, Japan) April 22</li>
 <li><a href="http://conferences.yapceurope.org/ye2005/">YAPC::Europe</a>&nbsp;(Braga, Portugal) 31 August-2 September</li>
 <li>Gene Ontology (GO) Users Meeting (Bergen, Norway) 14-15 September</li>
 <li>KIR meeting (Cambridge, UK) 15-17 September</li>

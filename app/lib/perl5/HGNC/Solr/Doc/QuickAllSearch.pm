@@ -2,7 +2,7 @@ package HGNC::Solr::Doc::QuickAllSearch;
 
 use Modern::Perl '2010'; #strict warnings and 5.10 features are switched on
 use Moose;
-
+use HGNC::Exception::IncompleteParameters;
 use namespace::autoclean;
 
 has display => (
@@ -41,13 +41,28 @@ around BUILDARGS => sub {
   my $orig  = shift;
   my $class = shift;
   my ($doc, $hl) = @_;
+
+  unless (exists $doc->{uuid}){
+    my $msg = 'Parameters missing: $doc';
+    HGNC::Exception::IncompleteParameters->throw({
+      message => $msg,
+    });
+  }
+
+  unless (defined $hl){
+    my $msg = 'Parameters missing: $hl';
+    HGNC::Exception::IncompleteParameters->throw({
+      message => $msg,
+    });
+  }
+
   my %args;
   my $uuid = $doc->{uuid};
   $args{type} = $doc->{document_type};
   if ($doc->{document_type} eq 'gene'){
     $args{gene_symbol} = $doc->{gene_symbol}->[0];
     $args{gene_name} = $doc->{gene_name}->[0];
-    $args{url} = sprintf 'http://www.genenames.org/cgi-bin/gene_symbol_report?hgnc_id=%s', $doc->{hgnc_id}->[0];
+    $args{url} = sprintf '/data/gene-symbol-report/#!/hgnc_id/%s', $doc->{hgnc_id}->[0];
     $args{display} = [
       {
         label => 'Page type',
@@ -65,7 +80,7 @@ around BUILDARGS => sub {
   }
   elsif($doc->{document_type} eq 'family'){
     $args{title} = $doc->{family_name}->[0];
-    $args{url} = sprintf 'http://www.genenames.org/cgi-bin/genefamilies/set/%d', $doc->{family_id}->[0];
+    $args{url} = sprintf '/data/genefamily/#!/set/%d', $doc->{family_id}->[0];
     $args{display} = [
       {
         label => 'Page type',

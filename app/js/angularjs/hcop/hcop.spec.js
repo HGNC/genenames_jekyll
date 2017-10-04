@@ -142,7 +142,7 @@ describe('HCOP', () => {
             locus_type_source: 'VGNC',
             mod_id: 'VGNC:14003',
             ncbi_gene_id: '463781',
-            reciprocal: 'http://www.genenames.org/cgi-bin/hcop?species_a=9598&species_b=9606&column=ensembl&query=ENSPTRG00000019769&ortholog=all&Search=Search',
+            reciprocal: '/tools/hcop/#!/?q=ENSPTRG00000019769&qtype=ensembl&qtax_id=9598&ttax_id=9606&submit=submit',
             species_name: 'Chimp',
             tax_id: '9598'
           },{
@@ -161,7 +161,7 @@ describe('HCOP', () => {
             locus_type_source: 'VGNC',
             mod_id: 'VGNC:12161',
             ncbi_gene_id: '460182',
-            reciprocal: 'http://www.genenames.org/cgi-bin/hcop?species_a=9598&species_b=9606&column=ensembl&query=ENSPTRG00000014635&ortholog=all&Search=Search',
+            reciprocal: '/tools/hcop/#!/?q=ENSPTRG00000014635&qtype=ensembl&qtax_id=9598&ttax_id=9606&submit=submit',
             species_name: 'Chimp',
             tax_id: '9598'
           }]],
@@ -210,7 +210,7 @@ describe('HCOP', () => {
             '"locus_type_source":"VGNC",',
             '"mod_id":"VGNC:14003",',
             '"ncbi_gene_id":"463781",',
-            '"reciprocal":"http://www.genenames.org/cgi-bin/hcop?species_a=9598&species_b=9606&column=ensembl&query=ENSPTRG00000019769&ortholog=all&Search=Search",',
+            '"reciprocal":"/tools/hcop/#!/?q=ENSPTRG00000019769&qtype=ensembl&qtax_id=9598&ttax_id=9606&submit=submit",',
             '"species_name":"Chimp","tax_id":"9598"',
           '},{',
             '"chrom_location":"3",',
@@ -228,7 +228,7 @@ describe('HCOP', () => {
             '"locus_type_source":"VGNC",',
             '"mod_id":"VGNC:12161",',
             '"ncbi_gene_id":"460182",',
-            '"reciprocal":"http://www.genenames.org/cgi-bin/hcop?species_a=9598&species_b=9606&column=ensembl&query=ENSPTRG00000014635&ortholog=all&Search=Search",',
+            '"reciprocal":"/tools/hcop/#!/?q=ENSPTRG00000014635&qtype=ensembl&qtax_id=9598&ttax_id=9606&submit=submit",',
             '"species_name":"Chimp",',
             '"tax_id":"9598"',
           '}]],',
@@ -1289,7 +1289,7 @@ describe('HCOP', () => {
               locus_type_source: "VGNC",
               mod_id: "VGNC:14003",
               ncbi_gene_id: "463781",
-              reciprocal: "http://www.genenames.org/cgi-bin/hcop?species_a=9598&species_b=9606&column=ensembl&query=ENSPTRG00000019769&ortholog=all&Search=Search",
+              reciprocal: "/tools/hcop/#!/?q=ENSPTRG00000019769&qtype=ensembl&qtax_id=9598&ttax_id=9606&submit=submit",
               species_name: "Chimp",
               tax_id: "9598"
             }]}
@@ -1313,7 +1313,7 @@ describe('HCOP', () => {
               locus_type_source: "VGNC",
               mod_id: "VGNC:14003",
               ncbi_gene_id: "463781",
-              reciprocal: "http://www.genenames.org/cgi-bin/hcop?species_a=9598&species_b=9606&column=ensembl&query=ENSPTRG00000019769&ortholog=all&Search=Search",
+              reciprocal: "/tools/hcop/#!/?q=ENSPTRG00000019769&qtype=ensembl&qtax_id=9598&ttax_id=9606&submit=submit",
               species_name: "Chimp",
               tax_id: "9598"
             }]]);

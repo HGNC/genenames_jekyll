@@ -130,7 +130,7 @@ published:  true
 <li><a href="http://www.ensembl.org/info/genome/compara/index.html">EnsemblCompara</a></li>
 <li><a href="http://www.h-invitational.jp/evola/search.html">Evola</a>&nbsp;Evolutionary annotation database</li>
 <li><a href="http://www.dyogen.ens.fr/genomicus-62.02/cgi-bin/search.pl">Genomicus</a>&nbsp;Genomes in evolution</li>
-<li><a href="http://www.genenames.org/cgi-bin/hcop">HCOP</a>&nbsp;HGNC Comparison of Orthology Predictions</li>
+<li><a href="/tools/hcop">HCOP</a>&nbsp;HGNC Comparison of Orthology Predictions</li>
 <li><a href="http://www.ncbi.nlm.nih.gov/homologene">HomoloGene</a></li>
 <li><a href="http://inparanoid51.sbc.su.se/cgi-bin/index.cgi">Inparanoid</a>&nbsp;eukaryotic ortholog groups</li>
 <li><a href="http://groups.csail.mit.edu/cb/mna/isobase/">IsoBase</a>&nbsp;A Database of Functionally Related Orthologs</li>
