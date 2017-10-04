@@ -9,7 +9,7 @@
     "angular-route": "^1.6.1",
     "angular-spinner": "^0.8.1",
     "angular-ui-bootstrap": "^2.4.0",
-    "angular-ui-router": "^1.0.0-rc.1",
+    "@uirouter/angularjs": "^1.0.7",
     "bootstrap": "^3.3.7",
     "font-awesome": "^4.7.0",
     "fontawesome": "^4.7.0",
