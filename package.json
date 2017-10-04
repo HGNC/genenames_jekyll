@@ -23,7 +23,7 @@
     "ng-table-export": "git+https://github.com/hgnc/ng-table-export#master",
     "ngQueue": "github:hgnc/ngQueue",
     "normalize.css": "^5.0.0",
-    "qTip": "github:hgnc/qTip",
+    "qTip": "git+https://github.com/hgnc/qTip",
     "raphael-browserify": "^2.1.0",
     "superfish": "^1.7.9"
   },
