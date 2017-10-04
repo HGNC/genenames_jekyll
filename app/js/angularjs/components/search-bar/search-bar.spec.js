@@ -119,40 +119,32 @@ describe('Search bar component', () => {
     beforeEach(angular.mock.inject((_$rootScope_, _$compile_) => {
       scope = _$rootScope_.$new();
       compile = _$compile_;
+      $('.container').css({width: '970px'});
       element = compile(angular.element('<search-bar></search-bar>'))(scope);
     }));
 
     it('should become a search bar', () => {
       scope.$digest();
-      const template = ['<search-bar class="ng-scope ng-isolate-scope">',
-                          '<div class="input-group">',
-                            '<div class="input-group-btn styled-select">',
-                              '<select class="ng-pristine ng-untouched ng-valid ng-not-empty"',
-                                      'name="search_type"',
-                                      'ng-options="option.name for option in vm.rowOptions track by option.value"',
-                                      'ng-model="vm.selectedRowOption"',
-                                      'ng-change="vm.updateRows(vm.selectedRowOption)">',
-                                '<option selected="selected" value="all" label="Search all">Search all</option>',
-                                '<option value="genes" label="Gene reports">Gene reports</option>',
-                                '<option value="families" label="Family reports">Family reports</option>',
-                                '<option value="site" label="Other pages">Other pages</option>',
-                              '</select>',
-                            '</div>',
-                            '<input class="form-control ng-pristine ng-untouched ng-valid ng-empty"',
-                                  'name="query"',
-                                  'ng-model="vm.query"',
-                                  'placeholder="Search symbols, keywords or IDs"',
-                                  'ng-keypress="vm.keypressSearch($event, vm.selectedRowOption, vm.query)"',
-                                  'type="text">',
-                            '<div class="input-group-btn search">',
-                              '<button class="btn btn-default"',
-                                      'name="submit"',
-                                      'ng-click="vm.search(vm.selectedRowOption, vm.query)">',
-                                '<span class="glyphicon glyphicon-search" aria-hidden="true"></span>',
-                              '</button>',
-                            '</div>',
-                          '</div>',
-                        '</search-bar>'].join('');
+      const template = [
+        '<search-barclass="ng-scopeng-isolate-scope">',
+          '<div class="input-group">',
+            '<div class="input-group-btn styled-select">',
+              '<select name="search_type" ng-options="option.name for option in vm.rowOptions track by option.value" ng-model="vm.selectedRowOption" ng-change="vm.updateRows(vm.selectedRowOption)" class="ng-pristine ng-untouched ng-valid ng-not-empty">',
+                '<option label="Search all" value="all" selected="selected">Search all</option>',
+                '<option label="Gene reports" value="genes">Gene reports</option>',
+                '<option label="Family reports" value="families">Family reports</option>',
+                '<option label="Other pages"value="site">Other pages</option>',
+              '</select>',
+            '</div>',
+            '<input class="form-control ng-pristine ng-untouched ng-valid ng-empty" name="query" ng-model="vm.query" placeholder="Search symbols, keywords or IDs" ng-keypress="vm.keypressSearch($event, vm.selectedRowOption, vm.query)" type="text">',
+            '<div class="input-group-btn search">',
+              '<button class="btn btn-default" name="submit" ng-click="vm.search(vm.selectedRowOption, vm.query)">',
+                '<span class="glyphicon glyphicon-search" aria-hidden="true"></span>',
+              '</button>',
+            '</div>',
+          '</div>',
+        '</search-bar>'
+      ].join('');
       const exp = template.replace(/\s+/g, '');
       const obs = element[0].outerHTML.replace(/\s+/g, '');
       expect(obs).toEqual(exp);

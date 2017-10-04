@@ -24,9 +24,20 @@ has _error => (
   isa => 'Maybe[Str]'
 );
 
+has _user_agent => (
+  isa => 'LWP::UserAgent',
+  is => 'ro',
+  lazy => 1,
+  default  => sub{
+    my $ua = LWP::UserAgent->new;
+    $ua->proxy(['http', 'https'], 'http://www-proxy.ebi.ac.uk:3128/');
+    return $ua;
+  },
+);
+
 sub _build_domains {
   my $self = shift;
-  my $ua = LWP::UserAgent->new;
+  my $ua = $self->_user_agent;
   my $response = $ua->get('http://pfam.xfam.org/protein/'.$self->up_acc.'/graphic');
   if ($response->is_success) {
     if($response->header( 'Content-Type' ) ne 'application/json'){

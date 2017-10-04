@@ -24,7 +24,7 @@ has query => (
   trigger => \&_query_trigger,
 );
 
-with 'HGNC::Servable', 'HGNC::REST::Accessor::Solr';
+with 'HGNC::REST::Accessor::Solr';
 
 sub _query_trigger {
   my ($self, $query) = @_;
@@ -35,21 +35,11 @@ sub _query_trigger {
   if($query !~ m/[":]/){
     $query = _expand_keyword_query($query);
   }
-  warn sprintf "MY QUERY:%s", $query;
   $self->{query} = $query;
 }
 
 sub _build_url {
   return '/tools/search/#!/genes';
-}
-
-sub _build_method_list {
-  my $meta = __PACKAGE__->meta;
-  my @attrs;
-  for my $att ( $meta->get_all_attributes ) {
-    push @attrs, $att->name;
-  }
-  return \@attrs;
 }
 
 sub _facet_set {

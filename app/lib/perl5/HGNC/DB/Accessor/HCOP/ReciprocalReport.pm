@@ -3,7 +3,7 @@ package HGNC::DB::Accessor::HCOP::ReciprocalReport;
 use Modern::Perl '2010';
 use Moose;
 use HGNC::Report::HCOP;
-use HGNC::Report::Error;
+use HGNC::Report::Warning;
 use namespace::autoclean;
 
 has query_type => (
@@ -40,7 +40,7 @@ has report => (
 
 has error => (
   is => 'rw',
-  isa => 'Maybe[HGNC::Report::Error]'
+  isa => 'Maybe[HGNC::Report::Warning]'
 );
 
 with 'HGNC::DB::Accessor';
@@ -50,7 +50,7 @@ sub _build_report {
   my $sth = $self->db_connection->dbh->prepare($self->sql);
   $sth->execute;
   my @data = @{$sth->fetchall_arrayref({})};
-  if(scalar @data){
+  if(scalar keys %{$data[0]}){
     my $report = HGNC::Report::HCOP->new(
       db_results => \@data,
       suffix => 'b'
@@ -59,8 +59,8 @@ sub _build_report {
   }
   else {
     my $message = sprintf 'Cannot find %s', $self->query_value;
-    $self->error(HGNC::Report::Error->new(
-        error => 'NOT FOUND',
+    $self->error(HGNC::Report::Warning->new(
+        warn => 'NOT FOUND',
         message => $message
     ));
     return undef;
@@ -95,7 +95,6 @@ sub _build_sql {
   my $species_limit = !$target_taxon
                         ? "AND taxon_b = '$query_taxon'"
                         : "AND taxon_b = '$query_taxon' AND taxon_a = '9606'";
-
   $sql .= "WHERE " . $dbcol . "_b $compare $species_limit";
   $sql .= " ORDER BY symbol_b, sort_order, symbol_a ASC";
     

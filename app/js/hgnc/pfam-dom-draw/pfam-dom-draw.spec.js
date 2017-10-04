@@ -10,7 +10,7 @@ describe('PfamDomDraw', () => {
   
   beforeEach(() => {
     pfamDomDraw = new PfamDomDraw('MAP3K1', 'Q13233', {spinnerColor: '#003366'});
-    jQuery(document.body).append('<div class="pfamDomDrawContainer"></div>');
+    jQuery(document.body).append('<div class="pfamDomDrawContainer" style="width: 970px"></div>');
   });
   
   it('should exist', () => expect(pfamDomDraw).toBeDefined());
@@ -88,7 +88,7 @@ describe('PfamDomDraw', () => {
     it('should set svg dimentions', () => {
       expect(jQuery('div#draw0 svg').attr('width')).toBe('776');
       expect(jQuery('div#draw0 svg').attr('height')).toBe('48');
-      expect(jQuery('div#draw0 svg').css('left')).toBe('273px');
+      expect(jQuery('div#draw0 svg').css('left')).toBe('477px');
       expect(jQuery('div#draw0 svg').css('margin-left')).toBe('-388px');
     });
     it('should remove the spinner', () => expect(jQuery.fn.remove).toHaveBeenCalled());

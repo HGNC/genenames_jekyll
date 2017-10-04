@@ -2,26 +2,15 @@ package HGNC::CaptchaForm::Feedback;
 
 use Modern::Perl '2010';
 use Moose;
-use LWP::UserAgent;
-use JSON;
-use Carp qw(croak);
 use HGNC::Mailer;
+use Email::Valid;
 use namespace::autoclean;
-
-
-has errors => (
-  isa       => 'Maybe[ArrayRef]',
-  is        => 'rw',
-  predicate => 'has_errors',
-  default   => undef
-);
 
 has email => (
   isa => 'Maybe[Str]',
   is => 'ro',
   required => 1,
   trigger => \&_test_email,
-  default  => undef
 );
 
 has newsletter => (
@@ -34,7 +23,6 @@ has feedback => (
   isa     => 'Maybe[Str]',
   is      => 'ro',  
   required => 1,
-  default => '',
   trigger => \&_test_feedback,
 );
 
@@ -44,45 +32,13 @@ has name => (
   default  => ''
 );
 
-has recaptcha => (
-  isa      => 'Maybe[Str]',
-  is       => 'ro',
-  trigger  => \&_test_recaptcha,
-  default  => '',
-  required => 1
+has is_test => (
+  isa      => 'Maybe[Bool]',
+  is => 'ro',
+  default => 0
 );
 
-sub _add_error {
-  my ($self, $key, $message) = @_;
-  my $err = sprintf('%s. %s', $key, $message);
-  if($self->has_errors){
-    push @{$self->{errors}}, $err;
-  }
-  else{
-    my @errors = ($err);
-    $self->errors(\@errors);
-  }
-}
-
-sub _test_recaptcha {
-  my ($self, $recap_response) = @_;
-  if($recap_response){
-    my $secret_key = '***REMOVED_SECRET***';
-    my $url = 'https://www.google.com/recaptcha/api/siteverify';
-    my $ua = LWP::UserAgent->new;
-    $ua->proxy(['http', 'https'], 'http://www-proxy.ebi.ac.uk:3128/');
-    my $response = $ua->post($url, [ secret => $secret_key, response => $recap_response ]);
-    croak "Error: ", $response->status_line unless $response->is_success;
-    my $content = $response->content;
-    my $google_recap = JSON->new->utf8->decode($content);
-    unless($google_recap->{success}){
-      $self->_add_error('Recaptcha', 'Invalid recaptcha response');
-    }
-  }
-  else {
-    $self->_add_error('Recaptcha', 'Not provided');
-  }
-}
+with 'HGNC::CaptchaForm';
 
 sub _test_email {
   my ($self, $email) = @_;
@@ -101,16 +57,15 @@ sub _test_feedback {
   $self->_add_error('Feedback', 'Not provided') unless $feedback =~ m/(.*\w.*)/s;
 }
 
-
-
 sub BUILD {
   my $self = shift;
-  unless($self->has_errors){
+  unless($self->errors || $self->is_test){
     my $message = sprintf "Submitter: %s\nNewsletter: %s\n\nFeedback:\n%s",
                           $self->name,
                           $self->newsletter,
                           $self->feedback;
     my $subject = sprintf 'Feedback from %s', $self->email;
+    
     HGNC::Mailer->new(
       to      => 'hgnc@genenames.org',
       #to      => 'kris@ebi.ac.uk',
@@ -118,6 +73,16 @@ sub BUILD {
       subject => $subject,
       message => $message
     )->send;
+  }
+  if ($self->is_test){
+    my @errors = grep {! m/^Recaptcha/} @{$self->errors};
+    if(scalar @errors){
+      $self->{errors} = \@errors;
+    }
+    else {
+      $self->{errors} = undef;
+      $self->clear_errors;
+    }
   }
 }
 

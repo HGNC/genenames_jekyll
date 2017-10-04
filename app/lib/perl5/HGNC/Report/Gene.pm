@@ -179,7 +179,7 @@ sub BUILD {
   
 
 
-  if($self->db_result->{locus_type} !~ m/RNA|pseudogene/){
+  if($self->db_result->{locus_type} && $self->db_result->{locus_type} !~ m/RNA|pseudogene/){
     $self->{hcop_symbol} = $self->db_result->{symbol};
   }
 

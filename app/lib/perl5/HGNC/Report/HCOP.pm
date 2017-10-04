@@ -3,6 +3,7 @@ package HGNC::Report::HCOP;
 use Modern::Perl '2010';
 use Moose;
 use HGNC::Report::HCOP::Predictions;
+use HGNC::Exception::IncompleteParameters;
 
 use namespace::autoclean;
 
@@ -112,6 +113,17 @@ around BUILDARGS => sub {
   my $orig  = shift;
   my $class = shift;
   my %params = @_;
+  
+  my @errors;
+  push @errors, 'db_results' unless $params{db_results}->[0];
+  push @errors, 'suffix' unless $params{suffix};
+  if(scalar @errors){
+    my $msg = sprintf 'Parameters missing: %s', join ', ', @errors;
+    HGNC::Exception::IncompleteParameters->throw({
+      message => $msg,
+    });
+  }
+  
   my $first_row = $params{db_results}->[0];
   my $suffix = $params{suffix};
   my %tax_id_2_species = (

@@ -51,12 +51,12 @@ has clinical => (
 
 has specialists => (
   is => 'ro',
-  isa => 'Maybe[HGNC::Report::Gene::ExternalResources::SpecialistResources]',
+  isa => 'Maybe[ArrayRef]',
 );
 
 has others => (
   is => 'ro',
-  isa => 'Maybe[HGNC::Report::Gene::ExternalResources::OtherResources]',
+  isa => 'Maybe[ArrayRef]',
 );
 
 sub TO_JSON {
@@ -67,6 +67,7 @@ sub TO_JSON {
 
 sub BUILD {
   my $self = shift;
+
   $self->{genes} = HGNC::Report::Gene::ExternalResources::GeneResources->new(
     db_result => $self->db_result
   )->resources;
@@ -89,7 +90,7 @@ sub BUILD {
 
   $self->{references} = HGNC::Report::Gene::ExternalResources::ReferenceResources->new(
     db_result => $self->db_result
-  );
+  )->pubmed_ids;
 
   $self->{specialists} = HGNC::Report::Gene::ExternalResources::SpecialistResources->new(
     db_result => $self->db_result

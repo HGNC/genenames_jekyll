@@ -1,6 +1,6 @@
 ---
 layout:     default-no-toc
-title:      Multi-symbol checker index
+title:      Multi-symbol checker help
 date:       2016-06-14
 mod_date:   Tuesday, June 14, 2016
 author:     Kristian Gray

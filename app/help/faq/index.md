@@ -25,7 +25,7 @@ published:  true
 <p>Authors are requested to cite:</p>
 <p>Gray KA, Yates B, Seal RL, Wright MW, Bruford EA.&nbsp;<strong>genenames.org: the HGNC resources in 2015.&nbsp;</strong>Nucleic Acids Res.&nbsp;2015 Jan;43(Database issue):D1079-85.&nbsp;doi: 10.1093/nar/gku1071. PMID:<a href="http://www.ncbi.nlm.nih.gov/pubmed/25361968">25361968</a></p>
 <p>To cite data within the database use the following format:</p>
-<p>HGNC Database, HUGO Gene Nomenclature Committee (HGNC), European Molecular Biology Laboratory, European Bioinformatics Institute (EMBL-EBI), Wellcome Genome Campus, Hinxton, Cambridge CB10 1SD, United Kingdom <a href="http://www.genenames.org/">www.genenames.org</a>.<br />Please include the month and year you retrieved the data cited.</p>
+<p>HGNC Database, HUGO Gene Nomenclature Committee (HGNC), European Molecular Biology Laboratory, European Bioinformatics Institute (EMBL-EBI), Wellcome Genome Campus, Hinxton, Cambridge CB10 1SD, United Kingdom <a href="/">www.genenames.org</a>.<br />Please include the month and year you retrieved the data cited.</p>
 <h3>Are there nomenclature committees for other species?</h3>
 <p>Yes, we interact with other nomenclature committees and databases on a regular basis, particularly the&nbsp;<a href="http://www.informatics.jax.org/">Mouse Gene Nomenclature Committee</a>&nbsp;(MGNC). &nbsp;Please see the following links:</p>
 <ul>

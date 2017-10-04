@@ -1,6 +1,6 @@
 ---
 layout:     default
-title:      Search help
+title:      Statistics & downloads help
 date:       2016-07-21
 mod_date:   Thursday, July 21, 2016
 author:     Kristian Gray

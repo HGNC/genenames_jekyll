@@ -2,7 +2,8 @@ package HGNC::Report::Gene::ExternalResources::HomologResources;
 
 use Modern::Perl '2010';
 use Moose;
-use HGNC::DB::Connection;
+use HGNC::DB::Accessor::Homologs::RodentById;
+use HGNC::DB::Accessor::Homologs::VgncHomologsByHgncId;
 use HGNC::Report::Gene::ExternalResource::HomologResource;
 use namespace::autoclean;
 use Sort::Naturally;
@@ -35,43 +36,35 @@ sub BUILD {
     $self->db_result->{"derived_mgd_ids"} ||
     $self->db_result->{"derived_rgd_ids"}
   ){
-    my $db_con = HGNC::DB::Connection->new(db => 'g4public');
-    my $homologs_query = qq(
-      SELECT rms_sym
-      FROM rat_mus_symbol
-      WHERE rms_id = ?
-    );
-
-    my $homsth = $db_con->dbh->prepare($homologs_query);
+    
     my (@mgds, @rgds, @vgnc);
     if($self->db_result->{curated_mgd_ids}){
       my @cur_mgd_ids = split m/,\s?/, $self->db_result->{curated_mgd_ids};
       foreach my $mgd_id (@cur_mgd_ids){
-        $homsth->execute($mgd_id);
-        my @hom_data = @{$homsth->fetchall_arrayref({})};
-        if(scalar @hom_data){
-          push @mgds, {
+        
+        my $homolog = HGNC::DB::Accessor::Homologs::RodentById->new('id' => $mgd_id);
+        if($homolog->symbol){
+          push @mgds, HGNC::Report::Gene::ExternalResource::HomologResource->new(
             species => 'Mus musculus',
             id      => $mgd_id,
             url     => "http://www.informatics.jax.org/marker/$mgd_id",
-            symbol  => $hom_data[0]->{rms_sym},
+            symbol  => $homolog->symbol,
             type    => 'MGD',
             source  => 'HGNC'
-          };
+          );
         }
       }
     }
     elsif($self->db_result->{derived_mgd_ids}){
       my @der_mgd_ids = split m/,\s?/, $self->db_result->{derived_mgd_ids};
       foreach my $mgd_id (@der_mgd_ids){
-        $homsth->execute($mgd_id);
-        my @hom_data = @{$homsth->fetchall_arrayref({})};
-        if(scalar @hom_data){
+        my $homolog = HGNC::DB::Accessor::Homologs::RodentById->new('id' => $mgd_id);
+        if($homolog->symbol){
           push @mgds, HGNC::Report::Gene::ExternalResource::HomologResource->new(
             species => 'Mus musculus',
             id     => $mgd_id,
             url    => "http://www.informatics.jax.org/marker/$mgd_id",
-            symbol => $hom_data[0]->{rms_sym},
+            symbol => $homolog->symbol,
             type   => 'MGD', 
             source => 'MGD'
           );
@@ -86,14 +79,13 @@ sub BUILD {
     if($self->db_result->{derived_rgd_ids}){
       my @der_rgd_ids = split m/,\s?/, $self->db_result->{derived_rgd_ids};
       foreach my $rgd_id (@der_rgd_ids){
-        $homsth->execute($rgd_id);
-        my @hom_data = @{$homsth->fetchall_arrayref({})};
-        if(scalar @hom_data){
+        my $homolog = HGNC::DB::Accessor::Homologs::RodentById->new('id' => $rgd_id);
+        if($homolog->symbol){
           push @rgds, HGNC::Report::Gene::ExternalResource::HomologResource->new(
             species => 'Rattus norvegicus',
             id     => $rgd_id,
             url    => "http://rgd.mcw.edu/rgdweb/report/gene/main.html?id=$rgd_id",
-            symbol => $hom_data[0]->{rms_sym},
+            symbol => $homolog->symbol,
             type   => 'RGD',
             source => 'RGD'
           );
@@ -105,43 +97,32 @@ sub BUILD {
       push @species, \@s;
     }
     
-
-    my $vgnc_con = HGNC::DB::Connection->new(db => 'vgnc_public');
-    my $vgnc_query = qq(
-      select g.assigned_id, g.assigned_symbol, REPLACE(s.ensembl_species_name, '_', ' ') as species
-      from genefam_orthologs o, genefam g, species s
-      where o.db_id_a = ?
-      and o.genefam_id_b = g.genefam_id
-      and g.taxon_id = s.taxon_id
-    );
-    my $vgncsth = $vgnc_con->dbh->prepare($vgnc_query);
+    my $homologs = HGNC::DB::Accessor::Homologs::VgncHomologsByHgncId->new('hgnc_id' => sprintf('HGNC:%d', $self->db_result->{hgnc_id}));
     
-    $vgncsth->execute(sprintf('HGNC:%d', $self->db_result->{hgnc_id}));
-    my @vgnc_data = @{$vgncsth->fetchall_arrayref({})};
-    
-    my %species;
-    foreach my $orth (@vgnc_data){
-      my $species = ucfirst $orth->{species};
-      $species{$species} = [] unless($species{$species});
-      my $u = sprintf 'http://vertebrate.genenames.org/data/gene-symbol-report/#/vgnc_id/%s', $orth->{assigned_id};
-      push @{$species{$species}}, HGNC::Report::Gene::ExternalResource::HomologResource->new(
-        species => $species,
-        id      => $orth->{assigned_id},
-        url     => $u,
-        symbol  => $orth->{assigned_symbol},
-        type    => 'VGNC',
-        source  => 'VGNC'
-      );
+    if($homologs->homologs){
+      my %species;
+      foreach my $orth (@{$homologs->homologs}){
+        my $species = ucfirst $orth->species;
+        $species{$species} = [] unless($species{$species});
+        my $u = sprintf 'http://vertebrate.genenames.org/data/gene-symbol-report/#/vgnc_id/%s', $orth->vgnc_id;
+        push @{$species{$species}}, HGNC::Report::Gene::ExternalResource::HomologResource->new(
+          species => $species,
+          id      => $orth->vgnc_id,
+          url     => $u,
+          symbol  => $orth->symbol,
+          type    => 'VGNC',
+          source  => 'VGNC'
+        );
+      }
+      foreach my $sp (keys %species){
+        my @s = sort { ncmp($a->{symbol}, $b->{symbol})} @{$species{$sp}};
+        push @species, \@s;
+      }
     }
-    foreach my $sp (keys %species){
-      my @s = sort { ncmp($a->{symbol}, $b->{symbol})} @{$species{$sp}};
-      push @species, \@s;
-    }
-    
 
     my @species = sort { ncmp($a->[0]->{species}, $b->[0]->{species})} @species;
 
-    $self->{species} = \@species  if scalar @species;
+    $self->{species} = \@species if scalar @species;
   }
 }
 

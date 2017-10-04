@@ -2,28 +2,14 @@ package HGNC::CaptchaForm::RequestSymbol;
 
 use Modern::Perl '2010';
 use Moose;
-use Apache2::RequestUtil;
-use Apache2::Request;
-use Apache2::Const -compile => qw(HTTP_BAD_REQUEST OK DONE);
-use LWP::UserAgent;
-use JSON;
-use Carp qw(croak);
-
+use Email::Valid;
 use HGNC::Mailer;
 
-has errors => (
-  isa       => 'Maybe[ArrayRef]',
-  is        => 'rw',
-  lazy      => 1,
-  predicate => 'has_errors',
-  init_arg  => undef,
-  default   => undef
-);
+use namespace::autoclean;
 
 has family_name => (
   isa      => 'Maybe[Str]',
   is       => 'rw',
-  init_arg => undef,
   default  => '',
   lazy     => 1
 );
@@ -31,7 +17,6 @@ has family_name => (
 has first_name => (
   isa      => 'Maybe[Str]',
   is       => 'rw',
-  init_arg => undef,
   default  => '',
   lazy     => 1
 );
@@ -41,7 +26,6 @@ has email => (
   is => 'rw',
   lazy => 1,
   trigger => \&_test_email,
-  init_arg => undef,
   default  => ''
 );
 
@@ -49,7 +33,6 @@ has affiliation => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
-  init_arg => undef,
   default  => ''
 );
 
@@ -57,7 +40,6 @@ has pub_status => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
-  init_arg => undef,
   default  => ''
 );
 
@@ -65,7 +47,6 @@ has pub_info => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
-  init_arg => undef,
   default  => ''
 );
 
@@ -73,7 +54,6 @@ has symbol => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
-  init_arg => undef,
   trigger => \&_test_symbol,
   default  => ''
 );
@@ -82,7 +62,6 @@ has gene_name => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
-  init_arg => undef,
   default  => ''
 );
 
@@ -90,7 +69,6 @@ has species => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
-  init_arg => undef,
   default  => ''
 );
 
@@ -98,7 +76,6 @@ has chrm => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
-  init_arg => undef,
   default  => ''
 );
 
@@ -106,15 +83,6 @@ has alias => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
-  init_arg => undef,
-  default  => ''
-);
-
-has  => (
-  isa => 'Maybe[Str]',
-  is => 'rw',
-  lazy => 1,
-  init_arg => undef,
   default  => ''
 );
 
@@ -122,7 +90,6 @@ has ext_gene_id => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
-  init_arg => undef,
   default  => ''
 );
 
@@ -130,7 +97,6 @@ has seq_acc_id => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
-  init_arg => undef,
   default  => ''
 );
 
@@ -138,7 +104,6 @@ has dna_seq => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
-  init_arg => undef,
   default  => ''
 );
 
@@ -146,7 +111,6 @@ has prot_seq => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
-  init_arg => undef,
   default  => ''
 );
 
@@ -154,50 +118,16 @@ has comments => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
-  init_arg => undef,
   default  => ''
 );
 
-has recaptcha => (
-  isa      => 'Maybe[Str]',
-  is       => 'rw',
-  init_arg => undef,
-  trigger  => \&_test_recaptcha,
-  default  => '',
-  lazy     => 1
+has is_test => (
+  isa      => 'Maybe[Bool]',
+  is => 'ro',
+  default => 0
 );
 
-sub _add_error {
-  my ($self, $key, $message) = @_;
-  my $err = sprintf('%s. %s', $key, $message);
-  if($self->has_errors){
-    push @{$self->{errors}}, $err;
-  }
-  else{
-    my @errors = ($err);
-    $self->errors(\@errors);
-  }
-}
-
-sub _test_recaptcha {
-  my ($self, $recap_response) = @_;
-  if($recap_response){
-    my $secret_key = '***REMOVED_SECRET***';
-    my $url = 'https://www.google.com/recaptcha/api/siteverify';
-    my $ua = LWP::UserAgent->new;
-    $ua->proxy(['http', 'https'], 'http://www-proxy.ebi.ac.uk:3128/');
-    my $response = $ua->post($url, [ secret => $secret_key, response => $recap_response ]);
-    croak "Error: ", $response->status_line unless $response->is_success;
-    my $content = $response->content;
-    my $google_recap = JSON->new->utf8->decode($content);
-    unless($google_recap->{success}){
-      $self->_add_error('Recaptcha', 'Invalid recaptcha response');
-    }
-  }
-  else {
-    $self->_add_error('Recaptcha', 'Not provided');
-  }
-}
+with 'HGNC::CaptchaForm';
 
 sub _test_email {
   my ($self, $email) = @_;
@@ -216,11 +146,9 @@ sub _test_symbol {
   $self->_add_error('Proposed gene symbol', 'Not provided') unless $symbol =~ m/(.*\w.*)/s;
 }
 
-
-
 sub BUILD {
   my $self = shift;
-  unless($self->has_errors) {
+  unless($self->errors || $self->is_test) {
     my $message_template = join("\n",
       q(First name: %s),
       q(Surname: %s),
@@ -258,12 +186,22 @@ sub BUILD {
                           $self->comments;
     my $subject = sprintf 'Gene symbol request: %s', $self->symbol;
     HGNC::Mailer->new(
-      #to      => 'hgnc@genenames.org',
-      to      => 'kris@ebi.ac.uk',
+      to      => 'hgnc@genenames.org',
+      #to      => 'kris@ebi.ac.uk',
       from    => $self->email,
       subject => $subject,
       message => $message
     )->send;
+  }
+  if ($self->is_test){
+    my @errors = grep {! m/^Recaptcha/} @{$self->errors};
+    if(scalar @errors){
+      $self->{errors} = \@errors;
+    }
+    else {
+      $self->{errors} = undef;
+      $self->clear_errors;
+    }
   }
 }
 

@@ -95,21 +95,21 @@ sub BUILD {
     url => sprintf('http://www.genetests.org/by-gene/?gene=%s', $self->db_result->{symbol}),
     source => 'Link only',
     type => 'Gene Tests'
-  )];
+  )] if $self->db_result->{symbol};
 
   push @resources, [HGNC::Report::Gene::ExternalResource->new(
     id => sprintf('Search via %s', $self->db_result->{symbol}),
     url => sprintf('https://decipher.sanger.ac.uk/search?q=%s', $self->db_result->{symbol}),
     source => 'Link only',
     type => 'DECIPHER'
-  )];
+  )] if $self->db_result->{symbol};
 
   push @resources, [HGNC::Report::Gene::ExternalResource->new(
     id => sprintf('Search via %s', $self->db_result->{symbol}),
     url => sprintf('https://clinicalgenome.org/clingen-tools-and-work-products/?data_input=%s', $self->db_result->{symbol}),
     source => 'Link only',
     type => 'ClinGen'
-  )];
+  )] if $self->db_result->{symbol};
 
   if(my $eg_id = $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}){
     push @resources, [HGNC::Report::Gene::ExternalResource->new(
@@ -132,7 +132,8 @@ sub BUILD {
     )];
   }
   
-  my @other_ids = split m/,\s?/, $self->db_result->{other_ids}, -1;
+  my @other_ids;
+  @other_ids = split m/,\s?/, $self->db_result->{other_ids}, -1 if $self->db_result->{other_ids};
 
   if($other_ids[11]){
     push @resources, [HGNC::Report::Gene::ExternalResource->new(

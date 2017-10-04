@@ -2,7 +2,7 @@ package HGNC::Solr::Doc::QuickGeneSearch;
 
 use Modern::Perl '2010'; #strict warnings and 5.10 features are switched on
 use Moose;
-
+use HGNC::Exception::IncompleteParameters;
 use namespace::autoclean;
 
 has display => (
@@ -42,12 +42,27 @@ around BUILDARGS => sub {
   my $orig  = shift;
   my $class = shift;
   my ($doc, $hl) = @_;
+
+  unless (exists $doc->{uuid}){
+    my $msg = 'Parameters missing: $doc';
+    HGNC::Exception::IncompleteParameters->throw({
+      message => $msg,
+    });
+  }
+
+  unless (defined $hl){
+    my $msg = 'Parameters missing: $hl';
+    HGNC::Exception::IncompleteParameters->throw({
+      message => $msg,
+    });
+  }
+
   my %args;
   my $uuid = $doc->{uuid};
   
   $args{gene_symbol} = $doc->{symbol};
   $args{gene_name} = $doc->{name};
-  $args{url} = sprintf 'http://www.genenames.org/cgi-bin/gene_symbol_report?hgnc_id=%s', $doc->{hgnc_id};
+  $args{url} = sprintf '/data/gene-symbol-report/#!/hgnc_id/%s', $doc->{hgnc_id};
   $args{display} = [
     {
       label => 'Page type',

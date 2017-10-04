@@ -1,11 +1,11 @@
-package HGNC::Report::Error;
+package HGNC::Report::Warning;
 
 use Modern::Perl '2010';
 use Moose;
 
 use namespace::autoclean;
 
-has error => (
+has warn => (
   is  => 'ro',
   isa => 'Str',
   required => 1

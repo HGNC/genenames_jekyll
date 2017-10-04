@@ -40,9 +40,18 @@ describe('SymbolReport', () => {
         requestHandler = $httpBackend.whenGET(`/cgi-bin/gene/symbol-report?${param}`);
         requestHandler.respond(200, {
           external_resources: {
-            references: {
-              pubmed_ids: [{id: 1}, {id: 2}]
-            }
+            references: [
+              {
+                source: "HGNC",
+                type: "PubMed",
+                id: "2284096"
+              },
+              {
+                source: "HGNC",
+                type: "PubMed",
+                id: "1565476"
+              }
+            ]
           }
         });
         spyOn(Service._$http, 'get').and.callThrough();
@@ -57,7 +66,7 @@ describe('SymbolReport', () => {
           expect(res).toEqual({
             external_resources: {
               references: {
-                pubmed_ids: '1,2'
+                pubmed_ids: '2284096,1565476'
               }
             }
           });

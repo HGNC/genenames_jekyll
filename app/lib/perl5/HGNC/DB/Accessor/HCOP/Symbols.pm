@@ -4,12 +4,12 @@ use Modern::Perl '2010';
 use Moose;
 use Sort::Naturally;
 use Carp qw(croak);
-use HGNC::Report::Error;
+use HGNC::Report::Warning;
 use namespace::autoclean;
 
 has error => (
   is => 'rw',
-  isa => 'Maybe[HGNC::Report::Error]'
+  isa => 'Maybe[HGNC::Report::Warning]'
 );
 
 has suffix => (
@@ -57,7 +57,7 @@ sub _build_symbols {
   my $sth = $self->db_connection->dbh->prepare($self->sql);
   $sth->execute($self->query, $self->taxon_id);
   my @data = @{$sth->fetchall_arrayref({})};
-  if(scalar @data){
+  if(scalar keys %{$data[0]}){
     my @report;
     foreach my $row (@data){
       push @report, $row->{symbol};
@@ -68,8 +68,8 @@ sub _build_symbols {
   }
   else{
     my $message = sprintf 'Cannot find %s for %d', $self->query, $self->taxon_id;
-    $self->error(HGNC::Report::Error->new(
-        error => 'NOT FOUND',
+    $self->error(HGNC::Report::Warning->new(
+        warn => 'NOT FOUND',
         message => $message
     ));
     $sth->finish;

@@ -44,11 +44,8 @@ class SearchBarCtrl {
   }
 
   search(option, query) {
-    console.log(option);
-    console.log(query);
     switch(option.value){
       case 'all':
-        console.log('I am setting this._$window.location.href to /tools/search/#!/all?query='+query);
         this._$window.location.href = '/tools/search/#!/all?query='+query;
         break;
       case 'genes':

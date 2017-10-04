@@ -13,10 +13,12 @@ export default class SymbolReport {
                       .then((response) => {
                         if(response.data.external_resources.references){
                           var pubmedIDs = [];
-                          for (var i=0; i<response.data.external_resources.references.pubmed_ids.length; i++){
-                            pubmedIDs.push(response.data.external_resources.references.pubmed_ids[i].id);
+                          for (var i=0; i<response.data.external_resources.references.length; i++){
+                            pubmedIDs.push(response.data.external_resources.references[i].id);
                           }
-                          response.data.external_resources.references.pubmed_ids = pubmedIDs.join();
+                          response.data.external_resources.references = {
+                            pubmed_ids: pubmedIDs.join()
+                          };
                         }
                         return response.data;
                       })
@@ -39,6 +41,7 @@ export default class SymbolReport {
   }
 
   getHCOP(hgncID){
+    hgncID = hgncID.replace('HGNC:', '');
     const url = `/cgi-bin/orthologs/hcop?q_type=hgnc&q=${hgncID}&q_tax_id=9606&t_tax_id=all`;
     return this._$http.get(url)
                       .then((response) => response.data)
