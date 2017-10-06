@@ -8,7 +8,6 @@ var _             = require('lodash');
 var browserify    = require('browserify');
 var browserifyCss = require('browserify-css');
 var babelify      = require('babelify');
-var ngAnnotate    = require('browserify-ngannotate');
 var rename        = require('gulp-rename');
 var templateCache = require('gulp-angular-templatecache');
 var uglify        = require('gulp-uglify');
@@ -181,8 +180,10 @@ gulp.task('browserify', ['views'], function(cb){
             done(null);
           }
         })
-        .transform(babelify, {presets: [ ["es2015-ie"] ]})
-        .transform(ngAnnotate)
+        .transform(babelify, {
+          presets: [ "env" ],
+          plugins: ["angularjs-annotate"]
+        })
         .bundle()
         .on('error', interceptErrors)
         .pipe(source(newFile))
