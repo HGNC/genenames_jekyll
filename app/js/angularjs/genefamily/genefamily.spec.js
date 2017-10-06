@@ -1,6 +1,6 @@
 import angular from 'angular';
 import 'angular-mocks';
-import 'angular-ui-router';
+import '@uirouter/angularjs';
 import 'angular-ui-bootstrap';
 import StubChanges from 'angular-stub-changes';
 import './../config/app.templates';

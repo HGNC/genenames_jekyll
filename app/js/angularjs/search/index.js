@@ -1,6 +1,6 @@
 import angular from 'angular';
 
-import 'angular-ui-router';
+import '@uirouter/angularjs';
 
 import 'angular-spinner';
 import './../services';

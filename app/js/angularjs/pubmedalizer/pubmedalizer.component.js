@@ -18,16 +18,18 @@ class PubmedalizerCtrl {
   }
 
   getReferences(){
-    this._EuropePMC
-      .getReference(this.pubmedIds)
-      .then((data) => {
-        this.data = data;
-        for(let i=0; i<this.data.length; i++){
-          this.data[i].showLess = true;
-        }
-        this.loading = false;
-      })
-      .catch((error) => {console.log(error)});  
+    if(this.pubmedIds){
+      this._EuropePMC
+        .getReference(this.pubmedIds)
+        .then((data) => {
+          this.data = data;
+          for(let i=0; i<this.data.length; i++){
+            this.data[i].showLess = true;
+          }
+          this.loading = false;
+        })
+        .catch((error) => console.log(error));
+    }
   }
 
   toggleView(refObj){

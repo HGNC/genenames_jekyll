@@ -21,37 +21,37 @@ class HGNCDataPanelCtrl{
       ['chromosome_location', 'Chromosomal location', 'chromosome_location'],
       ['families',            'Gene families',        'gene_fam']
     ];
+  }
 
-    this.$onInit = () => {
-      this.hgncSections.forEach((item, index) => {
-        const section = {
-          label: item[1],
-          helpURL: `/help/symbol-report/index.html#${item[2]}`
-        };
-        if(this.hgncData[item[0]]){
+  $onInit() {
+    this.hgncSections.forEach((item, index) => {
+      const section = {
+        label: item[1],
+        helpURL: `/help/symbol-report/index.html#${item[2]}`
+      };
+      if(this.hgncData && this.hgncData[item[0]]){
 
-          if(item[0] === 'prev_symbols'){
-            if(this.hgncData[item[0]].length > 4){
-              this.altSymbolMultiCol['Previous symbols'] =  true;
-            }
+        if(item[0] === 'prev_symbols'){
+          if(this.hgncData[item[0]].length > 4){
+            this.altSymbolMultiCol['Previous symbols'] =  true;
           }
-          if(item[0] === 'alias_symbols'){
-            if(this.hgncData[item[0]].length > 4){
-              this.altSymbolMultiCol['Alias symbols'] =  true;
-            }
-          }
-
-          if(this.hgncData[item[0]].constructor === Array){
-            section.values = this.hgncData[item[0]];
-          } else {
-            section.values = [
-              this.hgncData[item[0]]
-            ];
-          }
-          this.data.push(section);
         }
-      });
-    };
+        if(item[0] === 'alias_symbols'){
+          if(this.hgncData[item[0]].length > 4){
+            this.altSymbolMultiCol['Alias symbols'] =  true;
+          }
+        }
+
+        if(this.hgncData[item[0]].constructor === Array){
+          section.values = this.hgncData[item[0]];
+        } else {
+          section.values = [
+            this.hgncData[item[0]]
+          ];
+        }
+        this.data.push(section);
+      }
+    });
   }
 
   openHelp(config){
