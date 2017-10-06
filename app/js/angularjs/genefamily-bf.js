@@ -19,6 +19,4 @@ window.app = angular.module('hgnc', requires);
 
 angular.module('hgnc').config(appConfig);
 
-angular.bootstrap(document, ['hgnc'], {
-  strictDi: true
-});
+angular.bootstrap(document, ['hgnc'], {});

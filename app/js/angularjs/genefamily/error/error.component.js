@@ -1,23 +1,24 @@
-class ErrorCtrl {
+class GFErrorCtrl {
   constructor($window, $stateParams, $state){
     'ngInject';
-    
-
-    this.$onInit = () => {
-      const thisState = this.$transition$.to();
-      this.error = thisState.data.error;
-    }
 
     $window.document.title = 'Gene family index | HUGO Gene Nomenclature Committee';
-    this.title = 'Gene family error'
+    this.title = 'Gene family error';
+  }
+  
+  $onInit(){
+    if(this.$transition$){
+      const thisState = this.$transition$.to();
+      this.error = thisState.data.error;  
+    }
   }
 }
 
-let Error = {
+let GFError = {
   templateUrl: 'genefamily/error/error.html',
-  controller: ErrorCtrl,
-  controllerAs: 'vm',
   bindings: { $transition$: '<' },
+  controller: GFErrorCtrl,
+  controllerAs: 'vm'
 };
 
-export default Error;
+export default GFError;

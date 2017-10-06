@@ -1,5 +1,5 @@
 import angular from 'angular';
-import 'angular-ui-router';
+import '@uirouter/angularjs';
 
 let servModule = angular.module('hgnc.services', ['ui.router']);
 

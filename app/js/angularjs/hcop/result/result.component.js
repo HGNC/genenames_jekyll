@@ -47,10 +47,10 @@ class ResultCtrl {
       28377: '/img/species-28377-thumbnail.png',
       8364:  '/img/species-8364-thumbnail.png'
     };
+  }
 
-    this.$onInit = () => {
-      this.predictions();
-    };
+  $onInit(){
+    this.predictions();
   }
 
   predictions(){
@@ -67,7 +67,7 @@ class ResultCtrl {
       const predictions = [];
       for (i = 0; i < this.order.length; i++) {
         const species = this.order[i].name;
-        if(this.hcop.predictions[species]){
+        if(this.hcop && this.hcop.predictions[species]){
           if( Object.keys(resToKeep).length){
             const speciesPredictions = [];
             while(this.hcop.predictions[species].length){
@@ -93,7 +93,7 @@ class ResultCtrl {
           }
         }
       }
-      this.hcop.predictions = predictions;
+      if(this.hcop) this.hcop.predictions = predictions;
   }
 
   togglePanel(){
