@@ -236,7 +236,7 @@ gulp.task('buildDev', function(){
   runSequence(
     'apacheDown',
     'cleanDev',
-    ['jekyllDev', 'jsTest'],
+    'jekyllDev',
     ['copyAdmDev', 'browserify'],
     'jsCopyDev',
     'apacheUp'
