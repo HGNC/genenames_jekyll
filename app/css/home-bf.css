@@ -43,12 +43,6 @@ div#cookie-bar {
   margin-top: 0;
 }
 
-.jumbotron .tag-line {
-  text-align: center;
-  margin-bottom: 12px;
-  font-size: 16px;
-}
-
 .jumbotron .logo {
   width: 100%;
 }
@@ -74,18 +68,9 @@ div#cookie-bar {
   margin: auto;
 }
 
-.jumbotron .help-container {
-  display: table-cell;
-  vertical-align: middle;
-  width: 16px;
-}
-
 .jumbotron a.help {
   color: #7f9ed3;
-  display: block;
   position: relative;
-  width: 16px;
-  padding-left: 5px;
 }
 
 .jumbotron a.help:hover {
@@ -104,7 +89,16 @@ div#cookie-bar {
 
 .input-group .form-control:not(:first-child):not(:last-child) {
   border-radius: 4px;
-  margin-right: -38px;
+  margin-right: -66px;
+  z-index: 0;
+}
+
+.input-group-addon.help {
+  padding: 0;
+  width: 28px;
+  border: none;
+  border-radius: 0 !important;
+  background-color: transparent;
 }
 
 .jumbotron .search-bar .styled-select{
@@ -158,99 +152,13 @@ div#cookie-bar {
   border-left: none;
 }
 
-.jumbotron .search-bar .help-container {
-  float: right;
-}
-
 .jumbotron>.container {
   padding-top: 15px;
   padding-bottom: 25px;
 }
 
-@media (min-width: 667px){
-  .jumbotron .hgnc-logo-block {
-    width: 280px;
-  }
 
-  .jumbotron .larger-screens .tag-line {
-    font-size: 20px;
-    margin-top: 12px;
-    margin-bottom: 12px;
-  }
 
-  .jumbotron div.search-bar {
-    width: 100%;
-    margin: 0;
-    margin-top: 2px;
-  }
-
-  .jumbotron .search-bar .input-group {
-    display: table;
-    width: 100%;
-  }
-
-  .jumbotron .search-bar .styled-select,
-  .jumbotron .search-bar .styled-select select {
-    width: 135px;
-    height: 50px;
-    font-size: 16px;
-    border-radius: 6px 0 0 6px;
-  }
-
-  .jumbotron div.search-bar div.input-group>input.form-control {
-    border-radius: 1px;
-    width: 100%;
-    height: 52px;
-    font-size: 16px;
-  }
-  
-  .jumbotron div.search-bar .input-group>div.input-group-btn {
-    width: 68px;
-  }
-
-  .jumbotron div.search-bar .input-group>div.input-group-btn>button.btn {
-    border-radius: 0 6px 6px 0;
-    height: 52px;
-    width: 52px;
-    font-size: 16px;
-  }
-
-  .jumbotron div.search-bar .help-container {
-    margin-top: -35px;
-  }
-}
-
-@media (min-width: 768px){
-  .jumbotron>.container {
-    padding-top: 25px;
-    padding-bottom: 25px;
-  }
-
-  .jumbotron .larger-screens {
-    display: table;
-    width: 100%;
-  }
-
-  .jumbotron .logo {
-    display: table-cell;
-  }
-
-  .jumbotron .larger-screens .tag-line {
-    width: 100%;
-    float: none;
-    display: table-cell;
-    vertical-align: middle;
-    font-size: 24px;
-    text-align: justify;
-  }
-}
-
-@media (min-width: 992px){
-  .jumbotron div.search-bar {
-    width: 800px;
-    margin: auto;
-  }
-}
 /* HOME */
 
 .home h2 {
@@ -348,7 +256,143 @@ div#cookie-bar {
   text-align: center;
 }
 
+html, body, div.page {
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+.jumbotron>.container {
+  height: 100%;
+  position: relative;
+}
+
+.jumbotron {
+  height: 100%;
+  /*min-height: 100%;*/
+}
+
+.larger-screens {
+  position: absolute;
+  top: 50%;
+  box-sizing: border-box;
+  -ms-transform: translate(-10px, -50%); /* IE 9 */
+  transform: translate(-10px, -50%);
+  
+}
+
+.page>.container {
+  background-color: #fff;
+}
+
+.jumbotron .tag-line {
+  color: #EBC741;
+  margin: 0 auto 0 auto;
+  text-align: center;
+  display: none;
+}
+
+@media (min-width: 667px){
+
+  .jumbotron .tag-line {
+    width: 100%;
+    font-size: 24px;
+    display: block;
+  }
+
+  .input-group-btn:last-child > .btn,
+  .input-group-btn:last-child > .btn-group {
+    margin-left: 0;
+  }
+
+  .search .btn .glyphicon {
+    font-size: 1.6em;
+  }
+
+  .jumbotron .fa-question-circle {
+    font-size: 2.333em;
+  }
+
+  .jumbotron .hgnc-logo-block {
+    width: 280px;
+  }
+
+  .jumbotron div.search-bar {
+    width: 100%;
+    margin: 0;
+    margin-top: 2px;
+  }
+
+  .jumbotron .search-bar .input-group {
+    display: table;
+    width: 100%;
+  }
+
+  .jumbotron .search-bar .styled-select,
+  .jumbotron .search-bar .styled-select select {
+    width: 135px;
+    height: 50px;
+    font-size: 16px;
+    border-radius: 6px 0 0 6px;
+  }
+
+  .jumbotron div.search-bar div.input-group>input.form-control {
+    border-radius: 0;
+    width: 100%;
+    height: 53px;
+    font-size: 16px;
+    border-left: none;
+    border-right: none;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    -webkit-transition: none;
+    -o-transition: none;
+    transition: none;
+  }
+  
+  .jumbotron div.search-bar .input-group>div.input-group-btn {
+    width: 52px;
+  }
+
+  .jumbotron div.search-bar .input-group>div.input-group-btn>button.btn {
+    border-radius: 0 6px 6px 0;
+    height: 53px;
+    width: 52px;
+    font-size: 16px;
+  }
+
+  .input-group-addon.help {
+    width: 38px;
+    border-bottom: 1px solid #ccc;
+    border-top: 1px solid #ccc;
+    border-left: none;
+    border-right: none;
+    background-color: #fff;
+  }
+
+}
+
 @media (min-width: 768px){
+  .jumbotron>.container {
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+
+  .jumbotron .larger-screens {
+    display: table;
+    width: 100%;
+  }
+
+  .jumbotron .logo {
+    display: table-cell;
+  }
+  
+  .jumbotron .tag-line {
+    font-size: 28px;
+  }
+
   .home .services-block {
     padding-top: 20px;
   }
@@ -367,6 +411,11 @@ div#cookie-bar {
 }
 
 @media (min-width: 992px){
+  .jumbotron div.search-bar {
+    width: 800px;
+    margin: auto;
+  }
+
   .home .services-block a {
     margin: 12px auto 16px;
   }
@@ -374,40 +423,10 @@ div#cookie-bar {
   .home .stats-link .locus-group-fixed-width {
     width: 180px;
   }
-}
-
-@media (min-width: 1200px){
-  .home .services-block a {
-    margin: 14px auto 28px;
+  
+  .jumbotron .tag-line {
+    font-size: 32px;
   }
-}
-
-
-/* EXPERIMENTAL */
-html, body, div.page {
-  height: 100%;
-  background-color: #fff;
-}
-
-.jumbotron>.container {
-  height: 100%;
-  position: relative;
-}
-
-.jumbotron {
-  height: 100%;
-  /*min-height: 100%;*/
-}
-
-.larger-screens {
-  position: absolute;
-  top: 50%;
-  -ms-transform: translateY(-50%); /* IE 9 */
-  transform: translateY(-50%);
-}
-
-.page>.container {
-  background-color: #fff;
 }
 
 @media (min-width: 1024px) and (min-height: 768px){
@@ -432,7 +451,14 @@ html, body, div.page {
   .home .larger-screens {
     position: absolute;
     top: 50%;
-    -ms-transform: translateY(-50%); /* IE 9 */
+    box-sizing: border-box;
+    -ms-transform: translateY(-100%); /* IE 9 */
     transform: translateY(-100%);
+  }
+}
+
+@media (min-width: 1200px){
+  .home .services-block a {
+    margin: 14px auto 28px;
   }
 }

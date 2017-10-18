@@ -12,6 +12,11 @@
          ng-model="vm.query"
          placeholder="Search symbols, keywords or IDs"
          ng-keypress="vm.keypressSearch($event, vm.selectedRowOption, vm.query)">
+  <div class="input-group-addon help">       
+    <a class="help" title="Help" href="/help/search">
+      <i class="fa fa-question-circle fa-lg"></i>
+    </a>
+  </div>
   <div class="input-group-btn search">
     <button class="btn btn-default"
             name="submit"
