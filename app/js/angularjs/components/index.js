@@ -35,4 +35,11 @@ compMod.controller('HelpModalCtrl', HelpModalCtrl);
 import HelpModal from './help-modal/help-modal.service';
 compMod.service('HelpModal', HelpModal);
 
+import GetDBLastUpdated from './db-last-updated/db-last-updated.service';
+compMod.service('GetDBLastUpdated', GetDBLastUpdated);
+
+import DBLastUpdated from './db-last-updated/db-last-updated.component';
+compMod.component('dbLastUpdated', DBLastUpdated);
+
+
 export default compMod;

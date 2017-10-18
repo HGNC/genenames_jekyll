@@ -319,7 +319,8 @@ html, body, div.page {
     width: 280px;
   }
 
-  .jumbotron div.search-bar {
+  .jumbotron div.search-bar,
+  .jumbotron div.updated {
     width: 100%;
     margin: 0;
     margin-top: 2px;
@@ -411,7 +412,8 @@ html, body, div.page {
 }
 
 @media (min-width: 992px){
-  .jumbotron div.search-bar {
+  .jumbotron div.search-bar,
+  .jumbotron div.updated {
     width: 800px;
     margin: auto;
   }
