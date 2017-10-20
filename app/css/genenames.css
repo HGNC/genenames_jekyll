@@ -432,8 +432,14 @@ a.footerlogoshref:hover {
 }
 
 .footer-logo-block {
-  width: 252px
+  width: 290px;
+  margin-bottom: 10px;
 }
+
+.footerlogoshref.tgmi img {
+  height: 32px;
+}
+
 
 .footerlogoshref.nhgri img {
   margin-left: 50px;
@@ -452,53 +458,6 @@ a.footerlogoshref:hover {
   margin-top: 4px;
   width: 298px;
   margin-bottom: 60px; 
-}
-
-@media (min-width: 410px) {
-  footer .link-container {
-    width: 392px;
-  }
-
-  .footer-social-media-block {
-    padding-left: 10px;
-    padding-top: 10px;
-  }
-
-  .footer-links-block {
-    float: left;
-    margin-top: 4px;
-    margin-bottom: 0;
-  }
-  
-  .footer-middle {
-    padding-bottom: 10px;
-  }
-}
-
-@media (min-width: 500px) {
-  .footer-logo-block {
-    width: 430px;
-  }
-
-  .footerlogoshref.nhgri img {
-    margin-left: 10px;
-  }
-
-  .footerlogoshref img {
-    margin-bottom: 0;
-  }
-}
-
-@media (min-width: 992px){
-  .copyright-block {
-    display: inline-block;
-    padding: 23px 0 0 0;
-    margin: 0;
-  }
-
-  .footer-logo-block {
-    float: right;
-  }
 }
 
 .tw-header {
@@ -693,6 +652,62 @@ span.copyright {
   margin-right: 5px;
 }
 
+@media (max-width: 360px){
+  .footerlogoshref.nhgri img {
+    margin-left: 45px;
+  }
+
+  .ebi-logo {
+    display: block;
+    margin: auto;
+    width: 165px;
+  }
+
+  .tgmi-logo {
+    display: block;
+    margin: auto;
+    width: 162px;
+  }
+}
+
+@media (max-width: 450px){
+  .copyright-block {
+    width: 190px;
+    padding-top: 10px;
+  }
+  span.copyright {
+    display: block;
+    margin: auto;
+    width: 158px;
+  }
+}
+
+@media (min-width: 360px) {
+  .footer-logo-block {
+    width: 330px;
+  }
+}
+
+@media (min-width: 451px) {
+  .copyright-block {
+    width: 356px;
+  }
+}
+
+@media (min-width: 590px) {
+  .footer-logo-block {
+    width: 542px;
+  }
+
+  .footerlogoshref.nhgri img {
+    margin-left: 10px;
+  }
+
+  .footerlogoshref img {
+    margin-bottom: 0;
+  }
+}
+
 @media (max-width: 767px){
   footer h3 {
     cursor: pointer;
@@ -718,13 +733,14 @@ span.copyright {
   }
 }
 
-
-@media (max-width: 330px){
+@media (min-width: 992px){
   .copyright-block {
-    width: 163px;
-    padding-top: 10px;
+    display: inline-block;
+    padding: 23px 0 0 0;
+    margin: 0;
   }
-  span.copyright {
-    display: block;
+
+  .footer-logo-block {
+    float: right;
   }
-} 
+}
