@@ -33,38 +33,32 @@
                  ng-click="$event.preventDefault();openHelp({event: $event, title: 'Symbols'})"
                  ng-bind="'&#8225;'"></a>                
             </h1>
-            <span class="bracket locus-group" ng-bind="vm.data.locus_type"></span>
+            <span class="bracket name" ng-bind="vm.data.name"></span>
             <div class="other-ident">
-              <span class="name" ng-bind="vm.data.name"></span>
+              <span class="locus-type"><span class="locus-type-label">Locus type:</span>&nbsp;<span ng-bind="vm.data.locus_type"></span></span>
               <span class="id" ng-bind="vm.data.hgnc_id"></span>
             </div>
           </div>
         </div>
-        <uib-tabset ng-if="vm.data">
-          <uib-tab>
-            <uib-tab-heading>Report</uib-tab-heading>
-            <div class="tab-space" ng-include="'symbol-report/report.html'"></div>
-          </uib-tab>
-          <uib-tab ng-if="vm.data.hcop_symbol" select="vm.getHCOP(vm.data.hgnc_id)">
-            <uib-tab-heading>Homolog predictions</uib-tab-heading>
-            <div class="tab-space" ng-include="'symbol-report/hcop.html'"></div>
-          </uib-tab>
-          <!--uib-tab>
-            <uib-tab-heading>
-              <span uib-dropdown on-toggle="toggled(open)">
-                <a href id="simple-dropdown" uib-dropdown-toggle>
-                  Gene families <i class="fa fa-caret-down"></i>
-                </a>
-                <ul uib-dropdown-menu aria-labelledby="simple-dropdown">
-                  <li ng-repeat="family in vm.data.families">
-                    <a href>{[{ family.name }]}</a>
-                  </li>
-                </ul>
-              </span>
-            </uib-tab-heading>
-            <div class="tab-space" ng-include="'symbol-report/family.html'"></div>
-          </uib-tab-->
-        </uib-tabset>
+
+        <ul class="nav nav-tabs nav-tabs-responsive" ng-if="vm.data">
+          <li role="presentation" class="active">
+            <a href="#report" id="report-tab" role="tab" data-toggle="tab" aria-controls="report" aria-expanded="true">
+              <span class="text">Report</span>
+            </a>
+          </li>
+          <li role="presentation" class="next" ng-if="vm.data.hcop_symbol">
+            <a href="#hcop" id="hcop-tab" role="tab" data-toggle="tab" aria-controls="hcop" ng-click="vm.getHCOP(vm.data.hgnc_id)">
+              <span class="text">HCOP homology predictions</span>
+            </a>
+          </li>
+        </ul>
+
+        <div id="myTabContent" class="tab-content">
+          <div role="tabpanel" class="tab-pane fade in active" id="report" aria-labelledby="report-tab" ng-include="'symbol-report/report.html'"></div>
+          <div role="tabpanel" class="tab-pane fade" id="hcop" aria-labelledby="hcop-tab" ng-include="'symbol-report/hcop.html'"></div>
+        </div>
+
       </div>
       
       <hgnc-footer></hgnc-footer>

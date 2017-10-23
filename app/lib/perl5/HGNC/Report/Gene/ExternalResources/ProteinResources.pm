@@ -53,10 +53,6 @@ sub BUILD {
         {
           type => 'Reactome',
           url  => sprintf('http://www.reactome.org/content/query?q=%s', $value),
-        },
-        {
-          type => 'QuickGo',
-          url  => sprintf('http://www.ebi.ac.uk/QuickGO/GProtein?ac=%s', $value),
         }
       ]);
     }

@@ -42,8 +42,10 @@ sub BUILD {
   if($self->db_result->{derived_uniprot}){
     my $values = _split_by_comma($self->db_result->{derived_uniprot});
     if($values){
-      my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => sprintf('Search via %s', $_), url => "http://amigo.geneontology.org/amigo/gene_product/UniProtKB:$_", source => 'AmiGO', type => 'AmiGO')} @$values;
-      push @resources, \@arr;
+      my @amigo = map {HGNC::Report::Gene::ExternalResource->new(id => sprintf('Search via %s', $_), url => "http://amigo.geneontology.org/amigo/gene_product/UniProtKB:$_", source => 'AmiGO', type => 'AmiGO')} @$values;
+      push @resources, \@amigo;
+      my @quickGO = map {HGNC::Report::Gene::ExternalResource->new(id => sprintf('Search via %s', $_), url => "http://www.ebi.ac.uk/QuickGO/GProtein?ac=$_", source => 'QuickGO', type => 'QuickGO')} @$values;
+      push @resources, \@quickGO;
     }
   }
 

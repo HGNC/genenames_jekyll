@@ -24,6 +24,7 @@ class HGNCDataPanelCtrl{
   }
 
   $onInit() {
+
     this.hgncSections.forEach((item, index) => {
       const section = {
         label: item[1],
