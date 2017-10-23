@@ -5,7 +5,7 @@ export default class SymbolReportCtrl {
     this._SymbolReport = SymbolReport;
     this._$window = $window;
     this._$exceptionHandler = $exceptionHandler;
-    this._$scope = $scope
+    this._$scope = $scope;
 
     this.headTitle = 'Gene symbol report | HUGO Gene Nomenclature Committee';
     this.data = undefined;
@@ -34,6 +34,38 @@ export default class SymbolReportCtrl {
         this._$exceptionHandler(e);
       }
     });
+
+
+    (function($) {
+      
+        'use strict';
+      
+        $(document).on('show.bs.tab', '.nav-tabs-responsive [data-toggle="tab"]', function(e) {
+          var $target = $(e.target);
+          var $tabs = $target.closest('.nav-tabs-responsive');
+          var $current = $target.closest('li');
+          var $parent = $current.closest('li.dropdown');
+          $current = $parent.length > 0 ? $parent : $current;
+          var $next = $current.next();
+          var $prev = $current.prev();
+          var updateDropdownMenu = function($el, position){
+            $el
+              .find('.dropdown-menu')
+              .removeClass('pull-xs-left pull-xs-center pull-xs-right')
+              .addClass( 'pull-xs-' + position );
+          };
+      
+          $tabs.find('>li').removeClass('next prev');
+          $prev.addClass('prev');
+          $next.addClass('next');
+          
+          updateDropdownMenu( $prev, 'left' );
+          updateDropdownMenu( $current, 'center' );
+          updateDropdownMenu( $next, 'right' );
+        });
+      
+      })(jQuery);
+
   }
 
   getHCOP(hgncID){

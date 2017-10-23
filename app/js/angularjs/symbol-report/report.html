@@ -10,7 +10,9 @@
   </div>
 </script>
 
-<hgnc-data-panel hgnc-data="vm.data"></hgnc-data-panel>
+<div ng-if="vm.data">
+  <hgnc-data-panel hgnc-data="vm.data"></hgnc-data-panel>
+</div>
 
 <div ng-if="vm.data.status !== 'Entry Withdrawn'">
   <gene-panel gene-data="vm.data.external_resources.genes"></gene-panel>
