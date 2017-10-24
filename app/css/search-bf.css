@@ -250,7 +250,50 @@ a:hover {
 }
 
 .search-result .highlight {
+  color: #cc0000;
+  font-weight: bold;
+}
+
+.label {
+  padding: .1em .4em .2em;
+  font-size: 90%;
+}
+
+.label-gene {
+  background-color: #EF981B;
+}
+
+.label-family {
+  background-color: #003366;
+}
+
+span[class*="glyphicon-one-fine"] {
+  margin-bottom: -.5em;
+  margin-top: -1.5em;
+  overflow: hidden;
+  overflow: hidden;
+}
+
+.glyphicon-one-fine-orange-dot:before {
+  content:"\25cf";
+  font-size: 3em;
   color: #EF981B;
+}
+
+.glyphicon-one-fine-blue-dot:before {
+  content:"\25cf";
+  font-size: 3em;
+  color: #003366;
+}
+
+.glyphicon-one-fine-grey-dot:before {
+  content:"\25cf";
+  font-size: 3em;
+  color: #777;
+}
+
+.type-key {
+  display: none;
 }
 
 @media (min-width: 540px){
