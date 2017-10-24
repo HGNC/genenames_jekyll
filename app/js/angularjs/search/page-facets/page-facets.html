@@ -1,16 +1,17 @@
-<span class="settings-header">Page type</span>
+<span class="settings-header">Filter by type</span>
 <ul class="list-unstyled page-type-facets">
   <li ng-repeat="facet in $ctrl.facets.category_set" ng-switch on="facet.name">
     <a ng-switch-when="Gene" href="/tools/search/#!/genes?query={{ $ctrl.query }}&rows={{ $ctrl.rows }}&start={{ $ctrl.start }}">
-      Gene reports
+      <span class="glyphicon glyphicon-one-fine-orange-dot"></span> Gene
       <span class="facet-count" style="float: right;" ng-bind="facet.count"></span>
     </a>
     <a ng-switch-when="Family" href="/tools/search/#!/families?query={{ $ctrl.query }}&rows={{ $ctrl.rows }}&start={{ $ctrl.start }}">
-      Family reports
+      <span class="glyphicon glyphicon-one-fine-blue-dot"></span> Family
       <span class="facet-count" style="float: right;" ng-bind="facet.count"></span>
     </a>
     <a ng-switch-when="Site" href="/tools/search/#!/site?query={{ $ctrl.query }}&rows={{ $ctrl.rows }}&start={{ $ctrl.start }}">
-      Other pages
+      <span class="glyphicon glyphicon-one-fine-grey-dot"></span>
+      Other
       <span class="facet-count" style="float: right;" ng-bind="facet.count"></span>
     </a>
   </li>
