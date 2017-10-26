@@ -296,6 +296,10 @@ span[class*="glyphicon-one-fine"] {
   display: none;
 }
 
+.facets a {
+  overflow: none;
+}
+
 @media (min-width: 540px){
   .search-result dd {
     float: left;
