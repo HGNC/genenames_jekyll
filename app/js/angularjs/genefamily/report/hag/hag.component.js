@@ -1,11 +1,14 @@
 import GFMap from './../../../../hgnc/hgnc-gene-family-mapper/hgnc-gene-family-mapper';
 
 class HAGCtrl {
-  constructor(){
+  constructor(HelpModal){
     'ngInject';
-
+    
+    this._HelpModal = HelpModal;
     this.panelOpen = true;
     this.gfMap = undefined;
+
+    this.$onChanges = HAGCtrl._gfMapFactory;
 
     this.$onChanges = (changesObj) => {
       this.gfMap = HAGCtrl._gfMapFactory(
@@ -16,7 +19,6 @@ class HAGCtrl {
         },
         this.family
       );
-      this.gfMap.draw();
     };
   }
 
@@ -24,9 +26,13 @@ class HAGCtrl {
     return new GFMap(tag, options, family);
   }
 
+  openHelp(config){
+    this._HelpModal.open(config);
+  }
+
   togglePanel(){
     this.panelOpen = this.panelOpen ? false : true;
-  };
+  }
 
 }
 

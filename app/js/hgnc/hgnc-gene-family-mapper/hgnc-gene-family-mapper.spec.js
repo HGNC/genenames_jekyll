@@ -29,24 +29,24 @@ describe('GFMap', () => {
       }
     });
 
-    it('should have qTip within jQuery', () => expect(gfMap._jQuery.fn.qtip).toBeDefined());
 
-    it('should have the correct qtip settings', () => expect(gfMap._jQuery.fn.qtip.styles.hgnc).toEqual(mock.qtipSettings));
   });
 
-  describe('.draw()', () => {
-    
-    beforeEach(() => {
-      spyOn(gfMap._jQuery, 'getJSON').and.returnValue(mock.data);
-      spyOn(gfMap._jQuery.fn, 'spinner').and.callThrough();
-      gfMap.draw();
+  describe('._draw()', () => {
+
+    it('should exist', () => expect(gfMap._draw).toBeDefined());
+
+    it("should call spinner", function() {
+      spyOn(jQuery.fn, 'spinner').and.callThrough();
+      gfMap = new GFMap('family-hag', mock.userSettings, 654);
+      expect(jQuery.fn.spinner).toHaveBeenCalled();
     });
 
-    it('should exist', () => expect(gfMap.draw).toBeDefined());
-
-    it('should add a spinner', () => expect(gfMap._jQuery.fn.spinner).toHaveBeenCalled());
-
-    it('should call getJSON', () => expect(gfMap._jQuery.getJSON).toHaveBeenCalled());
+    it("should call getJSON", function() {
+      spyOn(jQuery, 'getJSON').and.callThrough();
+      gfMap = new GFMap('family-hag', mock.userSettings, 654);
+      expect(jQuery.getJSON).toHaveBeenCalled();
+    });
 
     it('should create the map', () => expect(gfMap._jQuery('svg').length).toBeTruthy());
 
