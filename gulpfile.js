@@ -230,9 +230,18 @@ gulp.task('wc', function() {
     .on('error', interceptErrors);
 });
 
-//['jekyllDev', 'jsTest'],
-
 gulp.task('buildDev', function(){
+  runSequence(
+    'apacheDown',
+    'cleanDev',
+    'jekyllDev',
+    ['copyAdmDev', 'browserify'],
+    'jsCopyDev',
+    'apacheUp'
+  );
+});
+
+gulp.task('build', function(){
   runSequence(
     'apacheDown',
     'cleanDev',

@@ -3,6 +3,7 @@
       <a role="button" ng-click="ctrl.togglePanel();" class="title" tooltip-placement="top" uib-tooltip="Toggle open/close map">
         <i class="fa ng-scope fa-caret-square-o-up" ng-class="{'fa-caret-square-o-up': ctrl.panelOpen, 'fa-caret-square-o-down': !ctrl.panelOpen}"></i>
         Gene family hierarchy map
+        <a href="/help/genefamily/#hag" class="clickable" ng-click="$event.preventDefault();ctrl.openHelp({event: $event, title: 'Gene family help'})"><i class="fa fa-question-circle"></i></a>
       </a>
   </div>
   <div class="panel-body" ng-show="ctrl.panelOpen">

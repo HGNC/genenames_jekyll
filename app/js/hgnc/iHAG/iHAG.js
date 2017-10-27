@@ -40,11 +40,11 @@ export default class IHAG {
     }
 
     function tco(f) {// Flattens out recursion methods to save stack memory
-      var value;
-      var active = false;
-      var accumulated = [];
       return function accumulator() {
+        const accumulated = [];
         accumulated.push(arguments);
+        let value;
+        let active = false;
         if (!active) {
           active = true;
           while (accumulated.length) {
@@ -57,57 +57,59 @@ export default class IHAG {
     }
 
     Raphael.fn.createPath = function (obj1, obj2) {
-      var bb1 = obj1.getBBox(),
-          bb2 = obj2.getBBox(),
-          p = [{x: bb1.x + bb1.width / 2, y: bb1.y - 1},
-          {x: bb1.x + bb1.width / 2, y: bb1.y + bb1.height + 1},
-          {x: bb1.x - 1, y: bb1.y + bb1.height / 2},
-          {x: bb1.x + bb1.width + 1, y: bb1.y + bb1.height / 2},
-          {x: bb2.x + bb2.width / 2, y: bb2.y - 1},
-          {x: bb2.x + bb2.width / 2, y: bb2.y + bb2.height + 1},
-          {x: bb2.x - 1, y: bb2.y + bb2.height / 2},
-          {x: bb2.x + bb2.width + 1, y: bb2.y + bb2.height / 2}],
-          d = {}, dis = [];
-      for (var i = 0; i < 4; i++) {
-        for (var j = 4; j < 8; j++) {
-          var dx = Math.abs(p[i].x - p[j].x),
-            dy = Math.abs(p[i].y - p[j].y);
+      const bb1 = obj1.getBBox(),
+            bb2 = obj2.getBBox(),
+            p = [{x: bb1.x + bb1.width / 2, y: bb1.y - 1},
+            {x: bb1.x + bb1.width / 2, y: bb1.y + bb1.height + 1},
+            {x: bb1.x - 1, y: bb1.y + bb1.height / 2},
+            {x: bb1.x + bb1.width + 1, y: bb1.y + bb1.height / 2},
+            {x: bb2.x + bb2.width / 2, y: bb2.y - 1},
+            {x: bb2.x + bb2.width / 2, y: bb2.y + bb2.height + 1},
+            {x: bb2.x - 1, y: bb2.y + bb2.height / 2},
+            {x: bb2.x + bb2.width + 1, y: bb2.y + bb2.height / 2}],
+            d = {}, dis = [];
+      for (let i = 0; i < 4; i++) {
+        for (let j = 4; j < 8; j++) {
+          const dx = Math.abs(p[i].x - p[j].x),
+                dy = Math.abs(p[i].y - p[j].y);
           if ((i == j - 4) || (((i != 3 && j != 6) || p[i].x < p[j].x) && ((i != 2 && j != 7) || p[i].x > p[j].x) && ((i != 0 && j != 5) || p[i].y > p[j].y) && ((i != 1 && j != 4) || p[i].y < p[j].y))) {
             dis.push(dx + dy);
             d[dis[dis.length - 1]] = [i, j];
           }
         }
       }
-      if (dis.length == 0) {
-        var res = [0, 4];
+
+      let res;
+      if (dis.length === 0) {
+        res = [0, 4];
       } else {
         res = d[Math.min.apply(Math, dis)];
       }
-      var x1 = p[res[0]].x,
-          y1 = p[res[0]].y,
-          x4 = p[res[1]].x,
-          y4 = p[res[1]].y;
-      dx = Math.max(Math.abs(x1 - x4) / 2, 10);
-      dy = Math.max(Math.abs(y1 - y4) / 2, 10);
-      var x2 = [x1, x1, x1 - dx, x1 + dx][res[0]].toFixed(3),
-          y2 = [y1 - dy, y1 + dy, y1, y1][res[0]].toFixed(3),
-          x3 = [0, 0, 0, 0, x4, x4, x4 - dx, x4 + dx][res[1]].toFixed(3),
-          y3 = [0, 0, 0, 0, y1 + dy, y1 - dy, y4, y4][res[1]].toFixed(3);
-      var path = ["M", x1.toFixed(3), y1.toFixed(3), "C", x2, y2, x3, y3, x4.toFixed(3), y4.toFixed(3)].join(",");
+      const x1 = p[res[0]].x,
+            y1 = p[res[0]].y,
+            x4 = p[res[1]].x,
+            y4 = p[res[1]].y;
+      const dx = Math.max(Math.abs(x1 - x4) / 2, 10),
+            dy = Math.max(Math.abs(y1 - y4) / 2, 10);
+      const x2 = [x1, x1, x1 - dx, x1 + dx][res[0]].toFixed(3),
+            y2 = [y1 - dy, y1 + dy, y1, y1][res[0]].toFixed(3),
+            x3 = [0, 0, 0, 0, x4, x4, x4 - dx, x4 + dx][res[1]].toFixed(3),
+            y3 = [0, 0, 0, 0, y1 + dy, y1 - dy, y4, y4][res[1]].toFixed(3);
+      const path = ["M", x1.toFixed(3), y1.toFixed(3), "C", x2, y2, x3, y3, x4.toFixed(3), y4.toFixed(3)].join(",");
       return path;
     };
 
     Raphael.fn.reconnection = function (connection, color) {
-      var obj1 = connection.from,
+      const obj1 = connection.from,
           obj2 = connection.to;
       //Below is the Math for the path
-      var path = this.createPath(obj1, obj2);
+      const path = this.createPath(obj1, obj2);
       connection.line.attr({path: path, stroke: color, fill: "none"});
     };
 
     Raphael.fn.connection = function (obj1, obj2, settings) {
       //Below is the Math for the path
-      var path = this.createPath(obj1, obj2);
+      const path = this.createPath(obj1, obj2);
       return {
         line: this.path(path).attr({stroke: settings.lineColor, fill: "none"}).toBack(),
         from: obj1,
@@ -116,8 +118,8 @@ export default class IHAG {
     };
 
     Raphael.fn.redrawPath = function (id, connections, color){
-      var lines = [];
-      var fromPath = tco(function(id, connections, lines){
+      let lines = [];
+      const fromPath = tco(function(id, connections, lines){
         for(var i = 0; i < connections.length; ++i){
           if(id == connections[i].from.id){
             lines.push(connections[i]);
@@ -127,7 +129,7 @@ export default class IHAG {
         return lines;
       });
       lines = fromPath(id, connections, lines);
-      var toPath = tco(function(id, connections, lines){
+      const toPath = tco(function(id, connections, lines){
         for(var i = 0; i < connections.length; ++i){
           if(id == connections[i].to.id){
             lines.push(connections[i]);
@@ -137,7 +139,7 @@ export default class IHAG {
         return lines;
       });
       lines = toPath(id, connections, lines);
-      for (var i = lines.length; i--;) {
+      for (let i = lines.length; i--;) {
         this.reconnection(lines[i], color);
       }
     };
@@ -152,7 +154,7 @@ export default class IHAG {
       "fill": this.settings.titleColor
     });
 
-
+    this.draw();
   }
 
   _wrapString(string, wrap){
@@ -201,35 +203,35 @@ export default class IHAG {
       totalastX = 0,
       totalY = 0;
     
-    const self = this;
+    const iHag = this;
 
     const mouseDown = function () {
       // this = element;
       // Original coords for main element
       this.paper.forEach(function(el){
         if(el.type == 'rect'){
-          const fillColor = el.id == `rec${self.settings.targetSubjectID}` ? self.settings.subjectRectStrokeColor : self.settings.defaultRectStrokeColor;
+          const fillColor = el.id == `rec${iHag.settings.targetSubjectID}` ? iHag.settings.subjectRectStrokeColor : iHag.settings.defaultRectStrokeColor;
           el.attr({"stroke": fillColor});
         }
       });
       let id = this.id;
       id = id.replace(/[a-z]+/i, "rec");
-      self.settings.selectedID = id;
+      iHag.settings.selectedID = id;
       this.ox = this.attr("x");
       this.oy = this.attr("y");
-      const opacity = id == `rec${self.settings.targetSubjectID}` ? self.settings.subjectActiveOpacity : self.settings.defaultActiveOpacity;
+      const opacity = id == `rec${iHag.settings.targetSubjectID}` ? iHag.settings.subjectActiveOpacity : iHag.settings.defaultActiveOpacity;
       // Original coords for pair element
       this.pair.ox = this.pair.attr("x");
       this.pair.oy = this.pair.attr("y");
       if (this.type == "text"){
         this.pair.animate({"fill-opacity": opacity}, 500);
-        this.pair.animate({"stroke": self.settings.highlightColor}, 500);
+        this.pair.animate({"stroke": iHag.settings.highlightColor}, 500);
       }
       else if(this.type == "rect"){
         this.animate({"fill-opacity": opacity}, 500);
-        this.animate({"stroke": self.settings.highlightColor}, 500);
+        this.animate({"stroke": iHag.settings.highlightColor}, 500);
       }
-      this.paper.redrawPath(id, connections, self.settings.highlightColor);
+      this.paper.redrawPath(id, connections, iHag.settings.highlightColor);
     };
 
     const mouseDrag = function (dx, dy) {
@@ -243,15 +245,15 @@ export default class IHAG {
       // Move paired element
       att = {x: this.pair.ox + dx, y: this.pair.oy + dy};
       this.pair.attr(att);
-      this.paper.redrawPath(id, connections, self.settings.highlightColor);
+      this.paper.redrawPath(id, connections, iHag.settings.highlightColor);
       this.paper.safari();
     };
 
     const mouseUp = function () {
-      var id = this.id;
+      let id = this.id;
       id = id.replace(/[a-z]+/i,"rec");
-      const opacity = id == `rec${self.settings.targetSubjectID}` ? self.settings.subjectNormOpacity : self.settings.defaultNormOpacity;
-      const stroke  = id == `rec${self.settings.targetSubjectID}` ? self.settings.subjectRectStrokeColor : self.settings.defaultRectStrokeColor;
+      const opacity = id == `rec${iHag.settings.targetSubjectID}` ? iHag.settings.subjectNormOpacity : iHag.settings.defaultNormOpacity;
+      const stroke  = id == `rec${iHag.settings.targetSubjectID}` ? iHag.settings.subjectRectStrokeColor : iHag.settings.defaultRectStrokeColor;
       if (this.type == "text"){
         this.pair.animate({"fill-opacity": opacity}, 500);
         this.pair.animate({"stroke": stroke}, 500);
@@ -260,7 +262,7 @@ export default class IHAG {
         this.animate({"fill-opacity": opacity}, 500);
         this.animate({"stroke": stroke}, 500);
       }
-      this.paper.redrawPath(id, connections, self.settings.lineColor);
+      this.paper.redrawPath(id, connections, iHag.settings.lineColor);
       this.paper.safari();
     };
 
@@ -302,8 +304,8 @@ export default class IHAG {
           lastY = el.getBBox().y2;
         }
         if( totalY < el.getBBox().y2 ){
-          totalY = el.getBBox().y2
-        };
+          totalY = el.getBBox().y2;
+        }
         if( totalastX < el.getBBox().x2 ){
           totalastX = el.getBBox().x2;
         }
@@ -326,7 +328,7 @@ export default class IHAG {
         // Associate the elements
         rec.pair = el;
         el.pair = rec;
-        level.push({"id": family.id, 'rec': rec, 'text': el});
+        level.push({'id': family.id, 'rec': rec, 'text': el});
       });
       levels.push(level);
     });
@@ -353,6 +355,7 @@ export default class IHAG {
         });
       });
     });
-    return levels;
+    this.levels = levels;
+    this.connections = connections;
   }
 }

@@ -848,6 +848,7 @@ describe('Genefamily', () => {
         angular.module('hgnc.genefamily').component('hagMap', Hag);
       });
       beforeEach(angular.mock.module('templates'));
+      beforeEach(angular.mock.module('hgnc.components'));
       beforeEach(angular.mock.module('hgnc.genefamily'));
 
       describe('controller', () => {
@@ -874,10 +875,8 @@ describe('Genefamily', () => {
           it('should have .panelOpen set to true', () => expect(ctrl.panelOpen).toBe(true));
           it('should have .gfMap as undefined', () => expect(ctrl.gfMap).not.toBeDefined());
           it('should have .family set to 154', () => expect(ctrl.family).toBe(154));
-          it('should call .gfMap.draw when .onChanges activated', () => {
-            spyOn(ctrl.constructor, '_gfMapFactory').and.returnValue({
-              draw: () => 'OK'
-            });
+          it('should call new GFMap when .onChanges activated', () => {
+            spyOn(ctrl.constructor, '_gfMapFactory');
             ctrl.$onChanges(changes);
             expect(ctrl.constructor._gfMapFactory).toHaveBeenCalled();
           });
@@ -912,8 +911,6 @@ describe('Genefamily', () => {
         }));
         beforeEach(() => {
           ctrl = $componentController('hagMap');
-          spy = jasmine.createSpy('draw');
-          spyOn(ctrl.constructor, '_gfMapFactory').and.returnValue({draw: spy});
           scope.id = '2';
           element = compile(angular.element('<hag-map data-family="id"></hag-map>'))(scope);
           scope.$digest();
@@ -924,9 +921,6 @@ describe('Genefamily', () => {
           expect(element.children()[0]).toBeDefined();
         });
 
-        it('should attept to draw the HAG', () => {
-          expect(spy).toHaveBeenCalled();
-        });
       });
 
     });

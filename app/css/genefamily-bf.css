@@ -6,6 +6,7 @@
 @import "/css/firefox.css";
 @import "/css/github-syntax-hl.css";
 @import "/css/toc.css";
+@import "/css/switch.css";
 
 .gf-report.alert.alert-danger {
   margin-top: 20px;

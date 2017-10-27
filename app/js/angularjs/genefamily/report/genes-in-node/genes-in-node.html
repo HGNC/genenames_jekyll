@@ -1,8 +1,10 @@
 <h2>
+  <a ng-if="ctrl.tableParams" ng-click="ctrl.toggleTable()" class="clickable" href="" tooltip-placement="top" uib-tooltip="Toggle open/close table">
+    <i class="fa" ng-class="ctrl.showTable ? 'fa-caret-square-o-up' : 'fa-caret-square-o-down'" aria-hidden="true"></i>
+  </a>
   Genes contained within the family:
   <span ng-bind="ctrl.genes.length"></span>
   <a ng-if="ctrl.stats" ng-click="ctrl.showStats()"  class="clickable" href="" tooltip-placement="top" uib-tooltip="Locus type counts within the family"><i class="fa fa-pie-chart" aria-hidden="true"></i></a>
-  <a ng-if="ctrl.tableParams" ng-click="ctrl.toggleTable()" class="clickable" href="" tooltip-placement="top" uib-tooltip="Toggle open/close table"><i class="fa" ng-class="ctrl.showTable ? 'fa-minus-square' : 'fa-plus-square'" aria-hidden="true"></i></a>
   <a ng-click="csv.generate($event, 'family-' + ctrl.family + '.csv', ctrl.tableParams)" class="clickable" href="" tooltip-placement="top" uib-tooltip="Download table as comma delimited file"><i class="fa fa-download" aria-hidden="true" ng-show="ctrl.showTable"></i></a>
 </h2>
 <table ng-table="ctrl.tableParams" class="table table-bordered table-condensed" export-csv='csv' ng-show="ctrl.showTable">
