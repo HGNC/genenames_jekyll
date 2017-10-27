@@ -268,6 +268,7 @@ gulp.task('build-dist', function(){
     'jekyllDev',
     ['copyAdmDev', 'browserify'],
     'jsCopyDev',
+    'cleanDist',
     'dev2dist',
     'apacheUp'
   );
