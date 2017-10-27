@@ -79,6 +79,9 @@ gulp.task('cleanDev', function () {
   return gulp.src('dev/*', {read: false}).pipe(clean());
 });
 
+gulp.task('cleanDist', function () {
+  return gulp.src('dist/*', {read: false}).pipe(clean());
+});
 
 gulp.task('jekyllDev', function (cb) {
   const jekyll = child.spawn('jekyll', ['build',
@@ -98,6 +101,12 @@ gulp.task('jekyllDev', function (cb) {
   jekyll.on('exit', function(code){
     cb(code === 0 ? null : 'ERROR: Jekyll process exited with code: ' + code);
   });
+});
+
+gulp.task('dev2dist', function(){
+  return gulp.src(['dev/**/*'], {base: 'dev'})
+             .on('error', interceptErrors)
+             .pipe(gulp.dest('dist'));
 });
 
 gulp.task('copyAdmDev', function() {
@@ -230,7 +239,7 @@ gulp.task('wc', function() {
     .on('error', interceptErrors);
 });
 
-gulp.task('buildDev', function(){
+gulp.task('build-dev-no-test', function(){
   runSequence(
     'apacheDown',
     'cleanDev',
@@ -241,7 +250,7 @@ gulp.task('buildDev', function(){
   );
 });
 
-gulp.task('build', function(){
+gulp.task('build-dev', function(){
   runSequence(
     'apacheDown',
     'cleanDev',
@@ -251,3 +260,16 @@ gulp.task('build', function(){
     'apacheUp'
   );
 });
+
+gulp.task('build-dist', function(){
+  runSequence(
+    'apacheDown',
+    'cleanDev',
+    'jekyllDev',
+    ['copyAdmDev', 'browserify'],
+    'jsCopyDev',
+    'dev2dist',
+    'apacheUp'
+  );
+});
+
