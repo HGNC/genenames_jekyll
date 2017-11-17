@@ -129,7 +129,7 @@ a:hover {
 .facets .page-type-facets > li > a
 {
   font-weight: bold;
-  overflow: auto;
+  overflow: hidden;
   margin-top: 4px;
 }
 
@@ -138,7 +138,7 @@ a:hover {
 }
 
 .facets .type-facets > li > a{
-  overflow: auto;
+  overflow: hidden;
   padding-left: 12px;
 }
 
