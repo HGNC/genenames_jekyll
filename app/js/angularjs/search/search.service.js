@@ -1,8 +1,8 @@
 export default class Search {
-  constructor($location, $http, $q, $exceptionHandler){
+  constructor(Location, $http, $q, $exceptionHandler){
     'ngInject';
 
-    this._$location = $location;
+    this._Location = Location;
     this._$http = $http;
     this._$q = $q;
     this._$exceptionHandler = $exceptionHandler;
@@ -16,10 +16,10 @@ export default class Search {
       '/site': '/cgi-bin/search/site'
     };
 
-    let searchURL = ajaxURL[this._$location.path()] || ajaxURL['/all'];
+    let searchURL = ajaxURL[this._Location.path()] || ajaxURL['/all'];
 
     const params = [];
-    const paramObjs = this._$location.search();
+    const paramObjs = this._Location.search();
 
     for (let param in paramObjs){
       if( typeof paramObjs[param] === 'string'){
@@ -72,8 +72,10 @@ export default class Search {
       if (response.data.facets) {
         data.facets = response.data.facets;
       }
+      let facet = '';
       if (response.data.filters) {
         data.filters = response.data.filters;
+        facet = data.filters[0].key + '%3A%22' + data.filters[0].value + '%22';
       }
       
       data.pageData = {
@@ -86,6 +88,7 @@ export default class Search {
         previous_page: response.data.previous_page,
         url: response.data.url,
         start_row: response.data.start_row,
+        filter: facet
       };
       response.data = data;
       return response.data;
