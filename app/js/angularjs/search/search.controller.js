@@ -7,11 +7,8 @@ export default class SearchCtrl {
     this._Location = Location;
     this.spin = false;
     this.params = Location.search();
-    this.params.rows  = this.params.rows  || 10;
-    this.params.start = this.params.start || 0;
-    
-    $scope.$watch(() => Location.search(), () => {
-      this.params = Location.search();
+
+    $scope.$watch(() => this.params = Location.search(), () => {
       this.params.rows  = this.params.rows  || 10;
       this.params.start = this.params.start || 0;
       this.getResult();
@@ -20,8 +17,9 @@ export default class SearchCtrl {
 
   getResult(){
     this.spin = true;
+    
     this._Search.getResults()
-      .then((data) => {
+      .then((data) => {    
         this.data = data;
         this.spin = false;
       })
