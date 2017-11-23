@@ -110,6 +110,21 @@ div.tab-content {
   color: #628f4d;
 }
 
+tag.placeholder {
+  margin-bottom: 10px;
+  display: block;
+}
+
+tag.placeholder .label-default {
+  background-color: #7f9ed3;
+  color: #fde9b2;
+}
+
+tag.ambiguous .label-default {
+  background-color: #7f9ed3;
+  color: #fde9b2;
+}
+
 
 .hgnc-table {
   padding: 0;
@@ -158,7 +173,8 @@ div.tab-content {
   .page-title .gene-symbol,
   .page-title .name,
   .page-title .other-ident .locus-type,
-  .page-title .other-ident .id {
+  .page-title .other-ident .id,
+  .page-title tag {
     display: inline-block;
   }
 
@@ -167,7 +183,7 @@ div.tab-content {
     float: right;
   }
   .page-title .name {
-    margin-left: 5px;
+    margin-left: -5px;
   }
 
   .hgnc-table .section {
