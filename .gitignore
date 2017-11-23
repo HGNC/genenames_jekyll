@@ -10,6 +10,7 @@ Thumbs.db
 
 # my ignore #
 #############
+app/js/angularjs/config/app.config.js
 build_dev
 build_dist
 _site
