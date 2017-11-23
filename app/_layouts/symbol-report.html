@@ -19,23 +19,21 @@
         <div class="row title-bar" ng-if="vm.data">
           <div class="page-title col-sm-12">
             <h1 class="gene-symbol">
-              <span ng-bind="vm.data.symbol"></span>
-              <a href="/help/symbol-report/index.html#symbols"
-                 class="placeholder clickable"
-                 ng-if="vm.data.placeholder === '1'"
-                 title="placeholder symbol"
-                 ng-click="$event.preventDefault();openHelp({event: $event, title: 'Symbols'})"
-                 ng-bind="'&#8224;'"></a>
-              <a href="/help/symbol-report/index.html#symbols"
-                 class="ambiguous clickable"
-                 ng-if="vm.data.ambiguous === '1'"
-                 title="ambiguous locus type"
-                 ng-click="$event.preventDefault();openHelp({event: $event, title: 'Symbols'})"
-                 ng-bind="'&#8225;'"></a>                
+              <span ng-bind="vm.data.symbol"></span>              
             </h1>
             <span class="bracket name" ng-bind="vm.data.name"></span>
+            <tag label="'Placeholder symbol'"
+                 tooltip-text="'If you have functional data about this gene or its product(s) please contact us.'"
+                 ng-if="vm.data.placeholder === 1"
+                class="placeholder"></tag>
             <div class="other-ident">
-              <span class="locus-type"><span class="locus-type-label">Locus type:</span>&nbsp;<span ng-bind="vm.data.locus_type"></span></span>
+              <span class="locus-type">
+                <span class="locus-type-label">Locus type:</span>&nbsp;<span ng-bind="vm.data.locus_type"></span>
+                <tag label="'Ambiguous locus type'"
+                     tooltip-text="'Protein coding status of the gene is uncertain.'"
+                     ng-if="vm.data.ambiguous === '1'"
+                     class="ambiguous"></tag>
+              </span>
               <span class="id" ng-bind="vm.data.hgnc_id"></span>
             </div>
           </div>

@@ -52,4 +52,7 @@ angular.module('hgnc.symbolReport').component('clinicalPanel', ClinicalPanel);
 import HGNCCurated from './report/hgnc-curated/hgnc-curated.component';
 angular.module('hgnc.symbolReport').component('curated', HGNCCurated);
 
+import HGNCTag from './report/hgnc-tag/hgnc-tag.component';
+angular.module('hgnc.symbolReport').component('tag', HGNCTag);
+
 export default symbolReportMod;
