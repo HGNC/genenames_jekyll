@@ -48,11 +48,11 @@ categories: newsletters
 </p>
 <h2>Publications</h2>
 <p>
-Loughner CL, Bruford EA, McAndrews MS, Delp EE, Swamynathan S, Swamynathan SK. <strong>Organization, evolution and functions of the human and mouse Ly6/uPAR family genes.</strong> Hum Genomics 2016 Apr 21; 10(1):10. PMID:<a href="http://www.ncbi.nlm.nih.gov/pubmed/27098205">27098205</a> PMCID:<a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4839075/">PMC4839075</a>
+Loughner CL, Bruford EA, McAndrews MS, Delp EE, Swamynathan S, Swamynathan SK. <strong>Organization, evolution and functions of the human and mouse Ly6/uPAR family genes.</strong> Hum Genomics 2016 Apr 21; 10(1):10. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/27098205">27098205</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4839075/">PMC4839075</a>
 </p>
 <p>
-Gray KA , Seal RL , Tweedie S , Wright MW , Bruford EA. <strong>A review of the new HGNC gene family resource.</strong> Hum Genomics. 2016 Feb 3;10(1):6. PMID:<a href="http://www.ncbi.nlm.nih.gov/pubmed/26842383">26842383</a> PMCID:<a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4739092/">PMC4739092</a>
+Gray KA , Seal RL , Tweedie S , Wright MW , Bruford EA. <strong>A review of the new HGNC gene family resource.</strong> Hum Genomics. 2016 Feb 3;10(1):6. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/26842383">26842383</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4739092/">PMC4739092</a>
 </p>
 <p>
-Dong H, Nebert DW, Bruford EA, Thompson DC, Joenje H, Vasiliou V. <strong>Update of the human and mouse Fanconi anemia genes.</strong> Hum Genomics 2015 Nov 24; 9(1):32. PMID:<a href="http://www.ncbi.nlm.nih.gov/pubmed/26596371">26596371</a> PMCID:<a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4657327/">PMC4657327</a>
+Dong H, Nebert DW, Bruford EA, Thompson DC, Joenje H, Vasiliou V. <strong>Update of the human and mouse Fanconi anemia genes.</strong> Hum Genomics 2015 Nov 24; 9(1):32. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/26596371">26596371</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4657327/">PMC4657327</a>
 </p>

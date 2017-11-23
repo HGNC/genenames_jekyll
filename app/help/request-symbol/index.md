@@ -12,17 +12,17 @@ published:  true
 <h2>Contact details</h2>
 <p>You are required to enter at least an email address and proposed gene symbol so that we can contact you to discuss this.</p>
 <h2>Publication status</h2>
-<p>All pre-publication information that is not already in the public domain is treated in confidence. Please indicate the status of your gene from the&nbsp;<strong>Published/In Press/Submitted/In Preparation/Unpublished</strong>&nbsp;drop down menu, this also helps us to determine the urgency of the request, and list any&nbsp;<a href="http://www.ncbi.nlm.nih.gov/sites/entrez?db=pubmed"><strong>PMID</strong></a>&nbsp;references that relate to your gene of interest.</p>
+<p>All pre-publication information that is not already in the public domain is treated in confidence. Please indicate the status of your gene from the&nbsp;<strong>Published/In Press/Submitted/In Preparation/Unpublished</strong>&nbsp;drop down menu, this also helps us to determine the urgency of the request, and list any&nbsp;<a href="https://www.ncbi.nlm.nih.gov/sites/entrez?db=pubmed"><strong>PMID</strong></a>&nbsp;references that relate to your gene of interest.</p>
 <h2>Proposed Gene Symbol</h2>
 <ol>
-<li>Search&nbsp;<a href="/tools/search/">HGNC</a>,&nbsp;<a href="http://www.informatics.jax.org/">MGD</a>,&nbsp;<a href="http://www.ncbi.nlm.nih.gov/gene">Entrez Gene</a>,&nbsp;<a href="http://www.ensembl.org/Homo_sapiens/index.html">Ensembl,</a>&nbsp;<a href="http://vega.sanger.ac.uk/index.html">VEGA</a>&nbsp;and&nbsp;<a href="http://www.omim.org/">OMIM</a>&nbsp;to ensure gene/phenotype is not already there.</li>
+<li>Search&nbsp;<a href="/tools/search/">HGNC</a>,&nbsp;<a href="http://www.informatics.jax.org/">MGD</a>,&nbsp;<a href="https://www.ncbi.nlm.nih.gov/gene">Entrez Gene</a>,&nbsp;<a href="https://www.ensembl.org/Homo_sapiens/index.html">Ensembl,</a>&nbsp;<a href="http://vega.sanger.ac.uk/index.html">VEGA</a>&nbsp;and&nbsp;<a href="http://www.omim.org/">OMIM</a>&nbsp;to ensure gene/phenotype is not already there.</li>
 <li>Formulate possible combinations of letters for the gene symbol. This should be an acronym or abbreviation of the gene name, and begin with the same letter as the gene name. It should be composed of Latin letters and Arabic numbers, with no punctuation. Consult&nbsp;<a href="/about/guidelines">Guidelines for Human Gene Nomenclature</a>.</li>
 <li>Check&nbsp;<a href="/tools/search">HGNC</a>&nbsp;and&nbsp;<a href="http://www.informatics.jax.org/">MGD</a>&nbsp;to see which combinations are available.</li>
-<li>Check proposed symbol is not in common use elsewhere for a gene in any species, or widely used in publications or any other contexts. Searches of&nbsp;<a href="http://www.ncbi.nlm.nih.gov/gquery/gquery.fcgi">Entrez</a>should help to identify such problems.</li>
+<li>Check proposed symbol is not in common use elsewhere for a gene in any species, or widely used in publications or any other contexts. Searches of&nbsp;<a href="https://www.ncbi.nlm.nih.gov/gquery/gquery.fcgi">Entrez</a>should help to identify such problems.</li>
 <li><a href="/contact/request">Request a symbol</a>&nbsp;to propose a symbol to HGNC for approval.</li>
 </ol>
 <p>Please supply us with background information to enable us to decide if the proposed symbol is appropriate.</p>
-<p><strong>Other symbols and names used</strong>&nbsp;are other identifiers by which this gene is known (if any). Along with the&nbsp;<strong><a href="http://www.ncbi.nlm.nih.gov/gene">Entrez Gene ID</a></strong>&nbsp;and/or&nbsp;<strong><a href="http://www.ensembl.org/Homo_sapiens/index.html">Ensembl ID</a></strong>&nbsp;and&nbsp;<strong>public GenBank assession IDs</strong>&nbsp;these are very important in helping us trace as much information as possible about the gene in question.</p>
+<p><strong>Other symbols and names used</strong>&nbsp;are other identifiers by which this gene is known (if any). Along with the&nbsp;<strong><a href="https://www.ncbi.nlm.nih.gov/gene">Entrez Gene ID</a></strong>&nbsp;and/or&nbsp;<strong><a href="https://www.ensembl.org/Homo_sapiens/index.html">Ensembl ID</a></strong>&nbsp;and&nbsp;<strong>public GenBank assession IDs</strong>&nbsp;these are very important in helping us trace as much information as possible about the gene in question.</p>
 <h2>Sequences</h2>
 <p>Please copy and past your cDNA and/or protein sequences in the boxes provided (fasta format is preferable). If your sequence(s) do not fit in the boxes provided please send them as an email attachment to&nbsp;<a href="mailto:hgnc@genenames.org">hgnc@genenames.org</a>.</p>
 <h2>Additional Information</h2>
@@ -33,7 +33,7 @@ published:  true
 <ol>
 <li>Release&nbsp;<strong>all data</strong></li>
 <li>Release&nbsp;<strong>gene symbol and name, along with other data</strong>&nbsp;e.g. PubMed ID, Genbank ID (please specify)</li>
-<li>Release&nbsp;<strong>gene symbol and name, and submitter's family name to</strong>&nbsp;<a href="http://www.ncbi.nlm.nih.gov/sites/entrez?db=gene">Entrez Gene</a>.&nbsp; The submitter's family name will be added to a private field in Entrez Gene that is only visible to NCBI database staff.&nbsp; This will be used&nbsp; to match the gene symbol to the correct data on publication</li>
+<li>Release&nbsp;<strong>gene symbol and name, and submitter's family name to</strong>&nbsp;<a href="https://www.ncbi.nlm.nih.gov/sites/entrez?db=gene">Entrez Gene</a>.&nbsp; The submitter's family name will be added to a private field in Entrez Gene that is only visible to NCBI database staff.&nbsp; This will be used&nbsp; to match the gene symbol to the correct data on publication</li>
 <li>Release&nbsp;<strong>gene symbol and name only</strong>, all other details remain confidential</li>
 <li><strong>Do not release gene symbol or name</strong>&nbsp;until publication, or six months after the date of agreement, whichever is sooner</li>
 </ol>

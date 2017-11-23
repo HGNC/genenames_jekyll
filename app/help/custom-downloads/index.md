@@ -275,7 +275,7 @@ published:  true
     <a name="gd_pub_eg_id"></a>NCBI Gene ID <small>(int)</small>
   </h3>
   <div>
-    <p><a href="http://www.ncbi.nlm.nih.gov/gene">Gene</a> at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. In the HTML results page this ID links to the NCBI Gene page for that gene.</p>
+    <p><a href="https://www.ncbi.nlm.nih.gov/gene">Gene</a> at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. In the HTML results page this ID links to the NCBI Gene page for that gene.</p>
   </div>
 </div>
 
@@ -368,7 +368,7 @@ published:  true
     <a name="gd_pubmed_ids"></a>Pubmed IDs <small>(text)</small>
   </h3>
   <div>
-    <p>Identifier that links to published articles relevant to the entry in the NCBI's <a href="http://www.ncbi.nlm.nih.gov/pubmed">PubMed database</a>. This field may contains multiple values as a comma delimited list.</p>
+    <p>Identifier that links to published articles relevant to the entry in the NCBI's <a href="https://www.ncbi.nlm.nih.gov/pubmed">PubMed database</a>. This field may contains multiple values as a comma delimited list.</p>
   </div>
 </div>
 
@@ -452,7 +452,7 @@ published:  true
     <a name="md_prot_id"></a>UniProt ID <small>(varchar(50))</small>
   </h3>
   <div>
-    <p>The UniProt identifier, provided by the <a href="http://www.ebi.ac.uk/">EBI</a>. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases. In the HTML results page this ID links to the <a href="http://www.ebi.uniprot.org/index.shtml">UniProt</a> page for that entry. This field may contains multiple values as a comma delimited list.</p>
+    <p>The UniProt identifier, provided by the <a href="https://www.ebi.ac.uk/">EBI</a>. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases. In the HTML results page this ID links to the <a href="http://www.uniprot.org">UniProt</a> page for that entry. This field may contains multiple values as a comma delimited list.</p>
   </div>
 </div>
 
@@ -461,7 +461,7 @@ published:  true
     <a name="md_ensembl_id"></a>Ensembl Gene ID <small>(varchar(50))</small>
   </h3>
   <div>
-    <p>The Ensembl ID is derived from the current build of the <a href="http://www.ensembl.org/">Ensembl</a> database and provided by the Ensembl team.</p>
+    <p>The Ensembl ID is derived from the current build of the <a href="https://www.ensembl.org/">Ensembl</a> database and provided by the Ensembl team.</p>
   </div>
 </div>
 

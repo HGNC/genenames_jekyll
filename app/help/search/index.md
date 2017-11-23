@@ -45,16 +45,16 @@ published:  true
 <dl class="group-spaced">
  
  <dt>ccds_id</dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ccds_id:CCDS5863">CCDS5863</a></dd>
+ <dd><a href="https://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ccds_id:CCDS5863">CCDS5863</a></dd>
  
  <dt>ena</dt>
- <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="http://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="http://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ena:M95712">M95712</a></dd>
+ <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="https://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="https://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ena:M95712">M95712</a></dd>
  
  <dt>ensembl_gene_id</dt>
- <dd><a href="http://www.ensembl.org">Ensembl</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ensembl_gene_id:ENSG00000157764">ENSG00000157764</a></dd>
+ <dd><a href="https://www.ensembl.org">Ensembl</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ensembl_gene_id:ENSG00000157764">ENSG00000157764</a></dd>
  
  <dt>entrez_id</dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/gene">Entrez gene</a> ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=entrez_id:673">673</a></dd>
+ <dd><a href="https://www.ncbi.nlm.nih.gov/gene">Entrez gene</a> ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=entrez_id:673">673</a></dd>
  
  <dt>family_alias</dt>
  <dd><span>Other names used to refer to this</span> family as seen within the gene family reports under the "<a href="/help/genefamily/#also_known_as" target="_blank">Also known as</a>" field e.g. <a href="/tools/search/#!/all?query=family_alias:LPAAT">LPAAT</a></dd>
@@ -105,7 +105,7 @@ published:  true
  <dd>The URL of the indexed static web page (i.e text within news or help pages) e.g. <a href="/tools/search/#!/all?query=page_url:hgnc-newsletter-winter-2012-2013">hgnc-newsletter-winter-2012-2013</a></dd>
  
  <dt>refseq_accession</dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/refseq">RefSeq</a> nucleotide accession. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=refseq_accession:NM_033360">NM_033360</a></dd>
+ <dd><a href="https://www.ncbi.nlm.nih.gov/refseq">RefSeq</a> nucleotide accession. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=refseq_accession:NM_033360">NM_033360</a></dd>
  
  <dt>rgd_id</dt>
  <dd><a href="http://rgd.mcw.edu/">Rat genome database</a> gene ID. Found within the "<a href="/help/symbol-report/#homologs" target="_blank">Homologs</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=rgd_id:%22RGD:2981%22">RGD:2981</a></dd>
@@ -142,16 +142,16 @@ published:  true
  <dd><span>Other symbols used to refer to this gene</span>as seen in the "<a href="/help/symbol-report/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/genes?query=alias_symbol:BRAF1">BRAF1</a></dd>
  
  <dt>ccds_id</dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=ccds_id:CCDS5863">CCDS5863</a></dd>
+ <dd><a href="https://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=ccds_id:CCDS5863">CCDS5863</a></dd>
  
  <dt>ena</dt>
- <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="http://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="http://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=ena:M95712">M95712</a></dd>
+ <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="https://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="https://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=ena:M95712">M95712</a></dd>
  
  <dt>ensembl_gene_id</dt>
- <dd><a href="http://www.ensembl.org">Ensembl</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=ensembl_gene_id:ENSG00000157764">ENSG00000157764</a></dd>
+ <dd><a href="https://www.ensembl.org">Ensembl</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=ensembl_gene_id:ENSG00000157764">ENSG00000157764</a></dd>
  
  <dt>entrez_id</dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/gene">Entrez gene</a> ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=entrez_id:673">673</a></dd>
+ <dd><a href="https://www.ncbi.nlm.nih.gov/gene">Entrez gene</a> ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=entrez_id:673">673</a></dd>
  
  <dt>hgnc_id</dt>
  <dd><a href="/help/symbol-report/#hgnc_id" target="_blank">HGNC ID</a>. A unique ID created by the HGNC for every approved symbol e.g. <a href="/tools/search/#!/genes?query=hgnc_id:1097">1097</a></dd>
@@ -175,7 +175,7 @@ published:  true
  <dd><span>Symbols previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report/#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=prev_symbol:RN5S49">RN5S49</a></dd>
  
  <dt>refseq_accession</dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/refseq">RefSeq</a> nucleotide accession. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=refseq_accession:NM_033360">NM_033360</a></dd>
+ <dd><a href="https://www.ncbi.nlm.nih.gov/refseq">RefSeq</a> nucleotide accession. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=refseq_accession:NM_033360">NM_033360</a></dd>
  
  <dt>rgd_id</dt>
  <dd><a href="http://rgd.mcw.edu/">Rat genome database</a> gene ID. Found within the "<a href="/help/symbol-report/#homologs" target="_blank">Homologs</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=rgd_id:%22RGD:2981%22">RGD:2981</a></dd>

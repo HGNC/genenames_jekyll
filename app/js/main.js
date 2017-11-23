@@ -13,7 +13,7 @@ $(document).ready(
       message: message,
       policyButton: true,
       policyText: 'Privacy Policy',
-      policyURL: 'http://www.ebi.ac.uk/about/terms-of-use'
+      policyURL: 'https://www.ebi.ac.uk/about/terms-of-use'
     });
 
     const $trigger = $('#toctitle a');

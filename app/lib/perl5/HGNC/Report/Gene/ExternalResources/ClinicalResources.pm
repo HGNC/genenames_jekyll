@@ -114,19 +114,19 @@ sub BUILD {
   if(my $eg_id = $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}){
     push @resources, [HGNC::Report::Gene::ExternalResource->new(
       id => sprintf('Search via NCBI Gene ID %d', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
-      url => sprintf('http://www.ncbi.nlm.nih.gov/gtr/genes/%s/', $eg_id),
+      url => sprintf('https://www.ncbi.nlm.nih.gov/gtr/genes/%s/', $eg_id),
       source => 'Link only',
       type => 'Genetic Testing Registry'
     )];
     push @resources, [HGNC::Report::Gene::ExternalResource->new(
       id => sprintf('Search via NCBI Gene ID %d', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
-      url => sprintf('http://www.ncbi.nlm.nih.gov/clinvar?LinkName=gene_clinvar&from_uid=%d', $eg_id),
+      url => sprintf('https://www.ncbi.nlm.nih.gov/clinvar?LinkName=gene_clinvar&from_uid=%d', $eg_id),
       source => 'Link only',
       type => 'ClinVar'
     )];
     push @resources, [HGNC::Report::Gene::ExternalResource->new(
       id => sprintf('Search via NCBI Gene ID %d', $self->db_result->{curated_ncbi_gene} || $self->db_result->{derived_ncbi_gene}),
-      url => sprintf('http://www.ncbi.nlm.nih.gov/dbvar?LinkName=gene_dbvar&from_uid=%d', $eg_id),
+      url => sprintf('https://www.ncbi.nlm.nih.gov/dbvar?LinkName=gene_dbvar&from_uid=%d', $eg_id),
       source => 'Link only',
       type => 'dbVar'
     )];

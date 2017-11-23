@@ -160,12 +160,12 @@ published:  true
 <li><a href="http://atlasgeneticsoncology.org/">Atlas of Genetics and Cytogenetics in Oncology and Haematology</a>&nbsp; links to many journals</li>
 <li><a href="http://www.biomedcentral.com/browse/journals/">BioMed Central journals</a></li>
 <li><a href="http://www.bids.ac.uk/">BIDS</a>&nbsp;Bath Information and Data Services provides a bibliographic service and access to the ingentaJournals full text service, both directly and also through links from database search results.</li>
-<li><a href="http://www.ebi.ac.uk/citexplore/">CiteXplore</a>&nbsp;combines literature searches with text mining tools for biology</li>
+<li><a href="https://www.ebi.ac.uk/citexplore/">CiteXplore</a>&nbsp;combines literature searches with text mining tools for biology</li>
 <li><a href="http://europepmc.org/">Europe PubMed Central</a>&nbsp;a unique, free, information resource for biomedical and health researchers</li>
 <li><a href="http://hum-molgen.org/journals/">hum-molgen</a>&nbsp;current issues of biomedical journals</li>
 <li><a href="http://www.nature.com/reviews">Nature Reviews</a></li>
 <li><a href="http://ovidsp.ovid.com/">OvidSP</a>&nbsp;database selection</li>
-<li><a href="http://www.ncbi.nlm.nih.gov/pubmed">PubMed</a>&nbsp;a service of the National Library of Medicine, includes over 14 million citations for biomedical articles back to the 1950's.</li>
-<li><a href="http://www.ncbi.nlm.nih.gov/pmc/">PubMed Central</a>&nbsp;a free full-text archive of biomedical and life sciences journal literature at the U.S. National Institutes of Health's National Library of Medicine (NIH/NLM)</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/pubmed">PubMed</a>&nbsp;a service of the National Library of Medicine, includes over 14 million citations for biomedical articles back to the 1950's.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/pmc/">PubMed Central</a>&nbsp;a free full-text archive of biomedical and life sciences journal literature at the U.S. National Institutes of Health's National Library of Medicine (NIH/NLM)</li>
 <li><a href="http://www.sciencedirect.com/">ScienceDirect</a>&nbsp;the world's largest electronic collection of science, technology and medicine full text and bibliographic information.</li>
 </ul>

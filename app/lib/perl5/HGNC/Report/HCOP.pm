@@ -185,8 +185,8 @@ around BUILDARGS => sub {
   if($obj_values{gene_symbol_source}){
     my %source_to_url = (
       'HGNC'    => '/data/gene-symbol-report/#!/hgnc_id/%s',
-      'Ensembl' => 'http://www.ensembl.org/id/%s',
-      'NCBI'    => 'http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=%d',
+      'Ensembl' => 'https://www.ensembl.org/id/%s',
+      'NCBI'    => 'https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=%d',
       'RGD'     => 'http://rgd.mcw.edu/tools/genes/genes_view.cgi?id=%s',
       'ZFIN'    => 'http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID=%s',
       'CGNC'    => 'http://birdgenenames.org/cgnc/GeneReport?id=%s',

@@ -20,10 +20,10 @@ published:  true
 <h3>Where can I find the Nomenclature Guidelines?</h3>
 <p>The current guidelines can be accessed&nbsp;<a href="/about/guidelines">here</a>.</p>
 <h3>Do I have to use the approved symbols?</h3>
-<p>We try to encourage as many researchers as possible to contribute towards development of nomenclature systems in the hope that they will then be more likely to use them. We do realise that not everyone will consistently use approved symbols; but if they are at least mentioned in a publication, it will ensure that the symbol can be used as a search term. This then gives a reference point to facilitate data retrieval in a number of databases including&nbsp;<a href="http://www.ncbi.nlm.nih.gov/sites/entrez?db=pubmed">PubMed</a>,&nbsp;<a href="http://www.ncbi.nlm.nih.gov/Entrez/">GenBank</a>,&nbsp;<a href="http://www.omim.org/">OMIM,</a>&nbsp;<a href="http://www.ncbi.nlm.nih.gov/gene">Entrez Gene</a>and&nbsp;<a href="http://www.informatics.jax.org/">MGI</a>. &nbsp;Some&nbsp;<a href="/useful/links/journals">journals</a>&nbsp;do have editorial policies that require the use of HGNC-approved symbols.</p>
+<p>We try to encourage as many researchers as possible to contribute towards development of nomenclature systems in the hope that they will then be more likely to use them. We do realise that not everyone will consistently use approved symbols; but if they are at least mentioned in a publication, it will ensure that the symbol can be used as a search term. This then gives a reference point to facilitate data retrieval in a number of databases including&nbsp;<a href="https://www.ncbi.nlm.nih.gov/sites/entrez?db=pubmed">PubMed</a>,&nbsp;<a href="https://www.ncbi.nlm.nih.gov/Entrez/">GenBank</a>,&nbsp;<a href="http://www.omim.org/">OMIM,</a>&nbsp;<a href="https://www.ncbi.nlm.nih.gov/gene">Entrez Gene</a>and&nbsp;<a href="http://www.informatics.jax.org/">MGI</a>. &nbsp;Some&nbsp;<a href="/useful/links/journals">journals</a>&nbsp;do have editorial policies that require the use of HGNC-approved symbols.</p>
 <h3>How should I cite HGNC nomenclature resources?</h3>
 <p>Authors are requested to cite:</p>
-<p>Gray KA, Yates B, Seal RL, Wright MW, Bruford EA.&nbsp;<strong>genenames.org: the HGNC resources in 2015.&nbsp;</strong>Nucleic Acids Res.&nbsp;2015 Jan;43(Database issue):D1079-85.&nbsp;doi: 10.1093/nar/gku1071. PMID:<a href="http://www.ncbi.nlm.nih.gov/pubmed/25361968">25361968</a></p>
+<p>Gray KA, Yates B, Seal RL, Wright MW, Bruford EA.&nbsp;<strong>genenames.org: the HGNC resources in 2015.&nbsp;</strong>Nucleic Acids Res.&nbsp;2015 Jan;43(Database issue):D1079-85.&nbsp;doi: 10.1093/nar/gku1071. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/25361968">25361968</a></p>
 <p>To cite data within the database use the following format:</p>
 <p>HGNC Database, HUGO Gene Nomenclature Committee (HGNC), European Molecular Biology Laboratory, European Bioinformatics Institute (EMBL-EBI), Wellcome Genome Campus, Hinxton, Cambridge CB10 1SD, United Kingdom <a href="/">www.genenames.org</a>.<br />Please include the month and year you retrieved the data cited.</p>
 <h3>Are there nomenclature committees for other species?</h3>
@@ -59,9 +59,9 @@ published:  true
 <p>This is a symbol by which a gene has been alternatively known in the literature or databases, or which groups it into a known gene family.&nbsp;Synonyms are usually recorded along with the approved symbols as part of the gene entry to facilitate database searching. The following databases all contain both approved symbols and synonyms:</p>
 <ul>
 <li><a href="/tools/search">HGNC Database</a></li>
-<li><a href="http://www.ensembl.org/Homo_sapiens/Info/Index">Ensembl</a></li>
-<li><a href="http://www.ncbi.nlm.nih.gov/gene">Entrez Gene</a></li>
-<li><a href="http://www.genecards.org/">GeneCards</a></li>
+<li><a href="https://www.ensembl.org/Homo_sapiens/Info/Index">Ensembl</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/gene">Entrez Gene</a></li>
+<li><a href="https://www.genecards.org/">GeneCards</a></li>
 <li>Online Mendelian Inheritance in Man&nbsp;<a href="http://www.omim.org/">(OMIM)</a></li>
 </ul>
 <h3>What does the status "Withdrawn" mean?</h3>

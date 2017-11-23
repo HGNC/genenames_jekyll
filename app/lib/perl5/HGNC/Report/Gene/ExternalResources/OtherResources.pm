@@ -44,7 +44,7 @@ sub BUILD {
     if($values){
       my @amigo = map {HGNC::Report::Gene::ExternalResource->new(id => sprintf('Search via %s', $_), url => "http://amigo.geneontology.org/amigo/gene_product/UniProtKB:$_", source => 'AmiGO', type => 'AmiGO')} @$values;
       push @resources, \@amigo;
-      my @quickGO = map {HGNC::Report::Gene::ExternalResource->new(id => sprintf('Search via %s', $_), url => "http://www.ebi.ac.uk/QuickGO/GProtein?ac=$_", source => 'QuickGO', type => 'QuickGO')} @$values;
+      my @quickGO = map {HGNC::Report::Gene::ExternalResource->new(id => sprintf('Search via %s', $_), url => "https://www.ebi.ac.uk/QuickGO/GProtein?ac=$_", source => 'QuickGO', type => 'QuickGO')} @$values;
       push @resources, \@quickGO;
     }
   }
