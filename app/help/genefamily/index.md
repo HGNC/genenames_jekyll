@@ -73,7 +73,7 @@ published:  true
   <dd>Links to resources that will provide extra information about the current family.</dd>
 
   <dt><a name="publications" id="publications"></a>Publications</dt>
-  <dd>References pertinent to the gene family. The user can choose to view these references at either <a href="http://www.ncbi.nlm.nih.gov/pubmed/">PubMed</a> or <a href="http://europepmc.org">European PubMed Central</a>. This section does not aim to list all possible published papers on the set but provides links to papers that first described the gene family in question or papers that are particularly relevant to the nomenclature of the genes.</dd>
+  <dd>References pertinent to the gene family. The user can choose to view these references at either <a href="https://www.ncbi.nlm.nih.gov/pubmed/">PubMed</a> or <a href="http://europepmc.org">European PubMed Central</a>. This section does not aim to list all possible published papers on the set but provides links to papers that first described the gene family in question or papers that are particularly relevant to the nomenclature of the genes.</dd>
 
   <dt><a name="downloads" id="downloads"></a>Downloads</dt>
   <dd>Download gene family data in a csv text format.</dd>

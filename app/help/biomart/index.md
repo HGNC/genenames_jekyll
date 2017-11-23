@@ -457,7 +457,7 @@ published:  true
  <div id="ATTRIB-hgnc_gene__ncbi_gene__gene_id_1026">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__ncbi_gene__gene_id_1026"></a>NCBI gene ID</dt>
-   <dd>The NCBI gene ID associated with the HGNC gene symbol.&nbsp;<a href="http://www.ncbi.nlm.nih.gov/sites/entrez?db=gene">NCBI gene</a><span>&nbsp;at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites.</span></dd>
+   <dd>The NCBI gene ID associated with the HGNC gene symbol.&nbsp;<a href="https://www.ncbi.nlm.nih.gov/sites/entrez?db=gene">NCBI gene</a><span>&nbsp;at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites.</span></dd>
   </dl>
  </div>
  <div id="ATTRIB-hgnc_gene__ucsc__ucsc_gene_id_1035">
@@ -478,7 +478,7 @@ published:  true
  <div id="ATTRIB-hgnc_gene__ccds__ccds_accession_101">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__ccds__ccds_accession_101"></a>CCDS accession</dt>
-   <dd><span>The&nbsp;</span><a href="http://www.ncbi.nlm.nih.gov/CCDS/CcdsBrowse.cgi">Consensus CDS (CCDS) project</a><span>&nbsp;is a collaborative effort to identify a core set of human and mouse protein coding regions that are consistently annotated and of high quality. The long term goal is to support convergence towards a standard set of gene annotations.</span></dd>
+   <dd><span>The&nbsp;</span><a href="https://www.ncbi.nlm.nih.gov/CCDS/CcdsBrowse.cgi">Consensus CDS (CCDS) project</a><span>&nbsp;is a collaborative effort to identify a core set of human and mouse protein coding regions that are consistently annotated and of high quality. The long term goal is to support convergence towards a standard set of gene annotations.</span></dd>
   </dl>
  </div>
  <div id="ATTRIB-hgnc_gene__ena__ena_accession_103">
@@ -490,7 +490,7 @@ published:  true
  <div id="ATTRIB-hgnc_gene__refseq__refseq_accession_1031">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__refseq__refseq_accession_1031"></a>RefSeq accession</dt>
-   <dd>The Reference Sequence (<a href="http://www.ncbi.nlm.nih.gov/refseq/">RefSeq</a>) identifier displayed within the HGNC gene symbol report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses.</dd>
+   <dd>The Reference Sequence (<a href="https://www.ncbi.nlm.nih.gov/refseq/">RefSeq</a>) identifier displayed within the HGNC gene symbol report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses.</dd>
   </dl>
  </div>
  </dd>
@@ -499,7 +499,7 @@ published:  true
  <div id="ATTRIB-hgnc_gene__uniprot__uniprot_accession_1036">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__uniprot__uniprot_accession_1036"></a>UniProt accession</dt>
-   <dd><span>The <a href="http://www.ebi.uniprot.org/index.shtml">UniProt</a>&nbsp;identifier for a protein product of the gene</span><span>. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases.</span></dd>
+   <dd><span>The <a href="http://www.uniprot.org/">UniProt</a>&nbsp;identifier for a protein product of the gene</span><span>. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases.</span></dd>
   </dl>
  </div>
  <div id="ATTRIB-hgnc_gene__enzyme__enzyme_id_105">
@@ -553,7 +553,7 @@ published:  true
  <div id="ATTRIB-hgnc_gene__pubmed__pubmed_id_1030">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__pubmed__pubmed_id_1030"></a>PubMed ID</dt>
-   <dd><span>Identifier that links to published articles relevant to the gene in the NCBI's&nbsp;</span><a href="http://www.ncbi.nlm.nih.gov/pubmed">PubMed database</a><span>.</span></dd>
+   <dd><span>Identifier that links to published articles relevant to the gene in the NCBI's&nbsp;</span><a href="https://www.ncbi.nlm.nih.gov/pubmed">PubMed database</a><span>.</span></dd>
   </dl>
  </div>
  </dd>
@@ -867,7 +867,7 @@ published:  true
  <div>
   <dl>
    <dt><a name=""></a>NCBI gene ID</dt>
-   <dd>The NCBI gene ID associated with the HGNC gene symbol.&nbsp;<a href="http://www.ncbi.nlm.nih.gov/sites/entrez?db=gene">NCBI gene</a>&nbsp;at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites.</dd>
+   <dd>The NCBI gene ID associated with the HGNC gene symbol.&nbsp;<a href="https://www.ncbi.nlm.nih.gov/sites/entrez?db=gene">NCBI gene</a>&nbsp;at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites.</dd>
   </dl>
  </div>
  <div>
@@ -879,7 +879,7 @@ published:  true
  <div>
   <dl>
    <dt><a name=""></a>UniProt accession</dt>
-   <dd>The&nbsp;<a href="http://www.ebi.uniprot.org/index.shtml">UniProt</a>&nbsp;identifier for a protein product of the gene. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases.</dd>
+   <dd>The&nbsp;<a href="http://www.uniprot.org">UniProt</a>&nbsp;identifier for a protein product of the gene. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases.</dd>
   </dl>
  </div>
  <div>

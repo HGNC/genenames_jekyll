@@ -14,7 +14,7 @@ published:  true
 <ol>
   <li>Release <strong>all data</strong></li>
   <li>Release <strong>gene symbol and name, along with other data</strong> e.g. PubMed ID, Genbank ID (please specify)</li>
-  <li>Release <strong>gene symbol and name, and submitter's family name to <a href="http://www.ncbi.nlm.nih.gov/gene">NCBI Gene</a></strong>. The submitter's family name will be added to a private field in NCBI Gene that is only visible to NCBI database staff. This will be used to match the gene symbol to the correct data on publication</li>
+  <li>Release <strong>gene symbol and name, and submitter's family name to <a href="https://www.ncbi.nlm.nih.gov/gene">NCBI Gene</a></strong>. The submitter's family name will be added to a private field in NCBI Gene that is only visible to NCBI database staff. This will be used to match the gene symbol to the correct data on publication</li>
   <li>Release <strong>gene symbol and name only</strong>, all other details remain confidential</li>
   <li><strong>Do not release gene symbol or name</strong> until publication, or six months after the date of agreement, whichever is sooner.</li>
 </ol>

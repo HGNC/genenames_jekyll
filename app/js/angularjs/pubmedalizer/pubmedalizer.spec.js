@@ -38,7 +38,7 @@ describe('Pubmedalizer', () => {
       beforeEach(() => {
         pmids = '1565476, 2284096',
         requestHandler = $httpBackend.whenJSONP(
-          'http://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:1565476 OR ext_id:2284096&resulttype=core&format=json&callback=JSON_CALLBACK'
+          'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:1565476 OR ext_id:2284096&resulttype=core&format=json&callback=JSON_CALLBACK'
         );
         fakeJSONP = {
           resultList: {

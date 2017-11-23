@@ -12,7 +12,7 @@ published:  true
 <p><a href="http://www.geneticalliance.org/">Genetic Alliance</a>&nbsp;-&nbsp;Improves health through the authentic engagement of communities and individuals.</p>
 <p><a href="http://www.cafamily.org.uk/">Contact a Family</a>&nbsp;- Includes contacts and a database of rare disorders (UK site).</p>
 <p><a href="http://www.hhmi.org/genetictrail/">Blazing a Genetic Trail</a>&nbsp;- Information on genes that cause genetic disease and current research.</p>
-<p><a href="http://www.ncbi.nlm.nih.gov/books/?term=genes+and+disease">Genes and Disease</a>&nbsp;- Find out how genes contribute to human disease.</p>
+<p><a href="https://www.ncbi.nlm.nih.gov/books/?term=genes+and+disease">Genes and Disease</a>&nbsp;- Find out how genes contribute to human disease.</p>
 <p><a href="http://www.kumc.edu/gec/support/index.html">Genetic and Rare Conditions&nbsp;Site</a>&nbsp;- Information on genetic conditions and support groups.</p>
 <p><a href="http://ghr.nlm.nih.gov/">Genetics Home Reference</a>&nbsp;- Your guide to understanding genetic conditions, from the U.S. National Library of Medicine</p>
 <p><a href="http://www.nlm.nih.gov/medlineplus/mplusdictionary.html">Medical Dictionary</a>&nbsp;-&nbsp;A service of the U.S. National Library of Medicine</p>

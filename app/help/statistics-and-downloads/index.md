@@ -8,7 +8,7 @@ editor:     Kristian Gray
 published:  true
 ---
 <h2>Statistics &amp; files</h2>
-<p>The <a href="/download/statistics-and-files">Statistics &amp; downloads</a> page contains tables with breakdown statistics by locus group and locus type of the number of approved symbol reports we have within the database. The tables also contain icons shown below, which enable users to download the data in text (tsv) or JSON format, or link to our <a href="/download/custom">custom download</a> application for the chosen dataset. Genes annotated on alternative loci included in the <a href="http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/">GRC</a> Reference Assembly are shown separately in the second table.</p>
+<p>The <a href="/download/statistics-and-files">Statistics &amp; downloads</a> page contains tables with breakdown statistics by locus group and locus type of the number of approved symbol reports we have within the database. The tables also contain icons shown below, which enable users to download the data in text (tsv) or JSON format, or link to our <a href="/download/custom">custom download</a> application for the chosen dataset. Genes annotated on alternative loci included in the <a href="https://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/">GRC</a> Reference Assembly are shown separately in the second table.</p>
 <p>The icons are as follows:</p>
 <ul>
  <li><img src="/img/txt_file_coquette_easyicon_net_32.png" width="32" height="32" alt="image" style="border: 0px;">&nbsp;Tab delimited text file. Multple valued fields are double quoted and delimited by | within the quotes. The format of the file should be easily viewable within a spreadsheet application such as excel.</li>
@@ -75,10 +75,10 @@ published:  true
   <dd>Date the entry was last modified.</dd>
 
   <dt>entrez_id</dt>
-  <dd><a href="http://www.ncbi.nlm.nih.gov/gene">NCBI gene</a> ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="https://www.ncbi.nlm.nih.gov/gene">NCBI gene</a> ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
 
   <dt>ensembl_gene_id</dt>
-  <dd><a href="http://www.ensembl.org/">Ensembl</a> gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="https://www.ensembl.org/">Ensembl</a> gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
 
   <dt>vega_id</dt>
   <dd><a href="http://vega.sanger.ac.uk/">Vega</a> gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
@@ -87,19 +87,19 @@ published:  true
   <dd><a href="http://genome.cse.ucsc.edu/">UCSC</a> gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
 
   <dt>ena</dt>
-  <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="http://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="http://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>) accession number(s). Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="https://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="https://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>) accession number(s). Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
 
   <dt>refseq_accession</dt>
-  <dd><a href="http://www.ncbi.nlm.nih.gov/refseq">RefSeq</a> nucleotide accession(s). Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="https://www.ncbi.nlm.nih.gov/refseq">RefSeq</a> nucleotide accession(s). Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
 
   <dt>ccds_id</dt>
-  <dd><a href="http://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="https://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
 
   <dt>uniprot_ids</dt>
   <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="/help/symbol-report#protein" target="_blank">Protein resource</a>" section of the gene symbol report.</dd>
 
   <dt>pubmed_id</dt>
-  <dd><a href="http://www.ncbi.nlm.nih.gov/pubmed">Pubmed</a> and <a href="http://europepmc.org/">Europe Pubmed Central</a> PMID(s).</dd>
+  <dd><a href="https://www.ncbi.nlm.nih.gov/pubmed">Pubmed</a> and <a href="http://europepmc.org/">Europe Pubmed Central</a> PMID(s).</dd>
 
   <dt>mgd_id</dt>
   <dd><a href="http://www.informatics.jax.org/">Mouse genome informatics</a> database ID. Found within the "<a href="/help/symbol-report#homologs" target="_blank">Homologs</a>" section of the gene symbol report.</dd>

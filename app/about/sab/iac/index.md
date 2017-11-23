@@ -26,7 +26,7 @@ published:  true
  MRC Human Genetics Unit, Edinburgh, UK</li>
  <li><a href="http://www.isb-sib.ch/aboutsib/organisation/group-leaders.html#ABairoch">Amos Bairoch</a> <img src="/sites/genenames.org/files/images/lightblueball9.png" alt="light blue ball icon" width="10" height="10" style="border: 0px none; border: 0px;"><br>
  Swiss Institute of Bioinformatics, Geneva, Switzerland</li>
- <li><a href="http://www.ncbi.nlm.nih.gov/">Deanna Church</a> <img src="/sites/genenames.org/files/images/lightblueball9.png" alt="light blue ball icon" width="10" height="10" style="border: 0px none; border: 0px;"><br>
+ <li><a href="https://www.ncbi.nlm.nih.gov/">Deanna Church</a> <img src="/sites/genenames.org/files/images/lightblueball9.png" alt="light blue ball icon" width="10" height="10" style="border: 0px none; border: 0px;"><br>
  National Center for Biotechnology Information, Bethesda, USA</li>
  <li><a href="http://www.sanger.ac.uk/research/faculty/thubbard/">Tim Hubbard</a> <img src="/sites/genenames.org/files/images/lightblueball9.png" alt="light blue ball icon" width="10" height="10" style="border: 0px none; border: 0px;"><br>
  Wellcome Trust Sanger Institute, Hinxton, UK</li>

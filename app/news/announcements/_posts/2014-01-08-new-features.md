@@ -43,10 +43,10 @@ Introducing a new solr search, a REST web service a root symbol word cloud and m
 | Feedback Form            | Feedback Form            | http://www.genenames.org/cgi-bin/hgnc_feedback.pl                                                                   | http://www.genenames.org/cgi-bin/feedback                     |
 | Gene Symbol Request Form | Gene symbol request form | http://www.genenames.org/cgi-bin/hgnc_request.pl                                                                    | http://www.genenames.org/cgi-bin/request                      |
 | Quick Gene Search        | Gene Search              | http://www.genenames.org/cgi-bin/quick_search.pl                                                                    | http://www.genenames.org/cgi-bin/search                       |
-| Gene Symbol Report       | Symbol Report            | http://www.genenames.org/data/hgnc_data.php?hgnc_id=# or http://www.genenames.org/data/gene-symbol-report?hgnc_id=# | http://www.genenames.org/cgi-bin/gene_symbol_report?hgnc_id=# |
+| Gene Symbol Report       | Symbol Report            | http://www.genenames.org/data/hgnc_data.php?hgnc_id=# or https://www.genenames.org/data/gene-symbol-report?hgnc_id=# | https://www.genenames.org/cgi-bin/gene_symbol_report?hgnc_id=# |
 |=====
 {: class="zebra" }
 
 ### Update to displaying genes annotated on alternate reference loci
 
-  We are making a slight change to the way genes annotated on alternate reference loci are displayed within Symbol Reports. The Chromosomal Location field will now display the location plus the term "alternate reference locus" instead of the assembly unit name. For a full description of how we name genes on alternate loci, please see our recent publication "Vive la difference: naming structural variants in the human reference genome." PMCID: [PMC3648363](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3648363/).
+  We are making a slight change to the way genes annotated on alternate reference loci are displayed within Symbol Reports. The Chromosomal Location field will now display the location plus the term "alternate reference locus" instead of the assembly unit name. For a full description of how we name genes on alternate loci, please see our recent publication "Vive la difference: naming structural variants in the human reference genome." PMCID: [PMC3648363](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3648363/).

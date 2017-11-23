@@ -53,11 +53,11 @@ sub _build_expected_results {
               },
               {
                 source => "HomoloGene",
-                url    => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url    => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Gallus_gallus;g1=ENSGALG00000012865;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Gallus_gallus;g1=ENSGALG00000012865;gene=ENSG00000157764"
               },
               {
                 source => "OMA",
@@ -112,7 +112,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=13616&ttax_id=9606&qtype=ensembl&q=ENSMODG00000013637&submit=submit",
             locus_type_source  => "NCBI",
             ensembl_id         => "ENSMODG00000013637",
-            gene_symbol_link   => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100024057",
+            gene_symbol_link   => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100024057",
             gene_symbol_source => "NCBI",
             locus_type         => "protein_coding",
             gene_name_source   => "NCBI",
@@ -133,7 +133,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Monodelphis_domestica;g1=ENSMODG00000013637;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Monodelphis_domestica;g1=ENSMODG00000013637;gene=ENSG00000157764"
               },
               {
                 source => "Treefam",
@@ -162,7 +162,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=13616&ttax_id=9606&qtype=ensembl&q=ENSMODG00000006307&submit=submit",
             locus_type_source  => "NCBI",
             ensembl_id         => "ENSMODG00000006307",
-            gene_symbol_link   => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100015410",
+            gene_symbol_link   => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100015410",
             gene_symbol_source => "NCBI",
             locus_type         => "protein_coding",
             gene_name_source   => "NCBI",
@@ -193,7 +193,7 @@ sub _build_expected_results {
               },
               {
                 source => "HomoloGene",
-                url    => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url    => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               },
               {
                 source => "OrthoMCL",
@@ -205,7 +205,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Rattus_norvegicus;g1=ENSRNOG00000010957;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Rattus_norvegicus;g1=ENSRNOG00000010957;gene=ENSG00000157764"
               },
               {
                 source => "Treefam",
@@ -289,7 +289,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=28377&ttax_id=9606&qtype=ensembl&q=ENSACAG00000011178&submit=submit",
             locus_type_source  => "Ensembl",
             ensembl_id         => "ENSACAG00000011178",
-            gene_symbol_link   => "http://www.ensembl.org/id/ENSACAG00000011178",
+            gene_symbol_link   => "https://www.ensembl.org/id/ENSACAG00000011178",
             gene_symbol_source => "Ensembl",
             locus_type         => "protein_coding",
             tax_id             => "28377",
@@ -314,7 +314,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Anolis_carolinensis;g1=ENSACAG00000011178;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Anolis_carolinensis;g1=ENSACAG00000011178;gene=ENSG00000157764"
               },
               {
                 source => "Panther",
@@ -330,7 +330,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=28377&ttax_id=9606&qtype=ensembl&q=ENSACAG00000013194&submit=submit",
             locus_type_source  => "NCBI",
             ensembl_id         => "ENSACAG00000013194",
-            gene_symbol_link   => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100557613",
+            gene_symbol_link   => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100557613",
             gene_symbol_source => "NCBI",
             locus_type         => "protein_coding",
             gene_name_source   => "NCBI",
@@ -354,7 +354,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=9796&ttax_id=9606&qtype=ensembl&q=ENSECAG00000002746&submit=submit",
             locus_type_source  => "NCBI",
             ensembl_id         => "ENSECAG00000002746",
-            gene_symbol_link   => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100065760",
+            gene_symbol_link   => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100065760",
             gene_symbol_source => "NCBI",
             locus_type         => "protein_coding",
             gene_name_source   => "NCBI",
@@ -375,7 +375,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Equus_caballus;g1=ENSECAG00000002746;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Equus_caballus;g1=ENSECAG00000002746;gene=ENSG00000157764"
               },
               {
                 source => "OMA",
@@ -400,7 +400,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=9796&ttax_id=9606&qtype=ensembl&q=ENSECAG00000005116&submit=submit",
             locus_type_source  => "NCBI",
             ensembl_id         => "ENSECAG00000005116",
-            gene_symbol_link   => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100050968",
+            gene_symbol_link   => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100050968",
             gene_symbol_source => "NCBI",
             locus_type         => "protein_coding",
             gene_name_source   => "NCBI",
@@ -422,7 +422,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=9796&ttax_id=9606&qtype=ensembl&q=ENSECAG00000011807&submit=submit",
             locus_type_source  => "NCBI",
             ensembl_id         => "ENSECAG00000011807",
-            gene_symbol_link   => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100051110",
+            gene_symbol_link   => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100051110",
             gene_symbol_source => "NCBI",
             locus_type         => "protein_coding",
             gene_name_source   => "NCBI",
@@ -455,7 +455,7 @@ sub _build_expected_results {
             evidence           => [
               {
                 source => "HomoloGene",
-                url    => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url    => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               },
               {
                 source => "Treefam",
@@ -463,7 +463,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Pan_troglodytes;g1=ENSPTRG00000019769;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Pan_troglodytes;g1=ENSPTRG00000019769;gene=ENSG00000157764"
               },
               {
                 source => "Panther",
@@ -527,7 +527,7 @@ sub _build_expected_results {
               },
               {
                 source => "HomoloGene",
-                url    => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url    => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               },
               {
                 source => "OMA",
@@ -539,7 +539,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Danio_rerio;g1=ENSDARG00000017661;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Danio_rerio;g1=ENSDARG00000017661;gene=ENSG00000157764"
               },
               {
                 source => "Panther",
@@ -648,12 +648,12 @@ sub _build_expected_results {
           {
             species_name     => "Cow",
             reciprocal       => "/tools/hcop/#!/?qtax_id=9913&ttax_id=9606&qtype=ensembl&q=ENSBTAG00000021761&submit=submit",
-            gene_symbol_link => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=536051",
+            gene_symbol_link => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=536051",
             locus_type       => "protein_coding",
             evidence         => [
               {
                 source => "HomoloGene",
-                url    => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url    => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               },
               {
                 source => "EggNOG",
@@ -669,7 +669,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Bos_taurus;g1=ENSBTAG00000021761;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Bos_taurus;g1=ENSBTAG00000021761;gene=ENSG00000157764"
               },
               {
                 source => "OMA",
@@ -700,7 +700,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=9258&ttax_id=9606&qtype=ensembl&q=ENSOANG00000013389&submit=submit",
             locus_type_source  => "NCBI",
             ensembl_id         => "ENSOANG00000013389",
-            gene_symbol_link   => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100086380",
+            gene_symbol_link   => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100086380",
             gene_symbol_source => "NCBI",
             locus_type         => "protein_coding",
             gene_name_source   => "NCBI",
@@ -721,7 +721,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Ornithorhynchus_anatinus;g1=ENSOANG00000013389;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Ornithorhynchus_anatinus;g1=ENSOANG00000013389;gene=ENSG00000157764"
               },
               {
                 source => "OMA",
@@ -748,7 +748,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=9615&ttax_id=9606&qtype=ensembl&q=ENSCAFG00000003907&submit=submit",
             locus_type_source  => "NCBI",
             ensembl_id         => "ENSCAFG00000003907",
-            gene_symbol_link   => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=475526",
+            gene_symbol_link   => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=475526",
             gene_symbol_source => "NCBI",
             locus_type         => "protein_coding",
             gene_name_source   => "NCBI",
@@ -761,7 +761,7 @@ sub _build_expected_results {
               },
               {
                 source => "HomoloGene",
-                url    => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url    => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               },
               {
                 source => "Treefam",
@@ -769,7 +769,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Canis_familiaris;g1=ENSCAFG00000003907;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Canis_familiaris;g1=ENSCAFG00000003907;gene=ENSG00000157764"
               },
               {
                 source => "OrthoMCL",
@@ -802,7 +802,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=9615&ttax_id=9606&qtype=ensembl&q=ENSCAFG00000015115&submit=submit",
             locus_type_source  => "NCBI",
             ensembl_id         => "ENSCAFG00000015115",
-            gene_symbol_link   => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=491857",
+            gene_symbol_link   => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=491857",
             gene_symbol_source => "NCBI",
             locus_type         => "protein_coding",
             gene_name_source   => "NCBI",
@@ -824,7 +824,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=9615&ttax_id=9606&qtype=ensembl&q=ENSCAFG00000004951&submit=submit",
             locus_type_source  => "NCBI",
             ensembl_id         => "ENSCAFG00000004951",
-            gene_symbol_link   => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=484648",
+            gene_symbol_link   => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=484648",
             gene_symbol_source => "NCBI",
             locus_type         => "protein_coding",
             gene_name_source   => "NCBI",
@@ -855,7 +855,7 @@ sub _build_expected_results {
               },
               {
                 source => "HomoloGene",
-                url    => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url    => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               },
               {
                 source => "OMA",
@@ -867,7 +867,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Xenopus tropicalis;g1=ENSXETG00000004845;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Xenopus tropicalis;g1=ENSXETG00000004845;gene=ENSG00000157764"
               },
               {
                 source => "OrthoDB",
@@ -892,7 +892,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=8364&ttax_id=9606&qtype=ensembl&q=ENSXETG00000022936&submit=submit",
             locus_type_source  => "Ensembl",
             ensembl_id         => "ENSXETG00000022936",
-            gene_symbol_link   => "http://www.ensembl.org/id/ENSXETG00000022936",
+            gene_symbol_link   => "https://www.ensembl.org/id/ENSXETG00000022936",
             gene_symbol_source => "Ensembl",
             locus_type         => "protein_coding",
             tax_id             => "8364",
@@ -913,7 +913,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=8364&ttax_id=9606&qtype=ensembl&q=ENSXETG00000020163&submit=submit",
             locus_type_source  => "Ensembl",
             ensembl_id         => "ENSXETG00000020163",
-            gene_symbol_link   => "http://www.ensembl.org/id/ENSXETG00000020163",
+            gene_symbol_link   => "https://www.ensembl.org/id/ENSXETG00000020163",
             gene_symbol_source => "Ensembl",
             locus_type         => "protein_coding",
             tax_id             => "8364",
@@ -943,7 +943,7 @@ sub _build_expected_results {
               },
               {
                 source => "HomoloGene",
-                url    => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url    => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               },
               {
                 source => "Panther",
@@ -963,7 +963,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Mus_musculus;g1=ENSMUSG00000002413;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Mus_musculus;g1=ENSMUSG00000002413;gene=ENSG00000157764"
               },
               {
                 source => "OrthoDB",
@@ -1043,7 +1043,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=6239&ttax_id=9606&qtype=ensembl&q=WBGene00003030&submit=submit",
             locus_type_source  => "NCBI",
             ensembl_id         => "WBGene00003030",
-            gene_symbol_link   => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=177436",
+            gene_symbol_link   => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=177436",
             gene_symbol_source => "NCBI",
             locus_type         => "protein_coding",
             gene_name_source   => "NCBI",
@@ -1052,7 +1052,7 @@ sub _build_expected_results {
             evidence           => [
               {
                 source => "HomoloGene",
-                url    => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url    => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               },
               {
                 source => "OMA",
@@ -1060,7 +1060,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Caenorhabditis_elegans;g1=WBGene00003030;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Caenorhabditis_elegans;g1=WBGene00003030;gene=ENSG00000157764"
               },
               {
                 source => "Treefam",
@@ -1087,7 +1087,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=9823&ttax_id=9606&qtype=ensembl&q=ENSSSCG00000016494&submit=submit",
             locus_type_source  => "NCBI",
             ensembl_id         => "ENSSSCG00000016494",
-            gene_symbol_link   => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100514612",
+            gene_symbol_link   => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=100514612",
             gene_symbol_source => "NCBI",
             locus_type         => "protein_coding",
             gene_name_source   => "NCBI",
@@ -1100,7 +1100,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Sus_scrofa;g1=ENSSSCG00000016494;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Sus_scrofa;g1=ENSSSCG00000016494;gene=ENSG00000157764"
               },
               {
                 source => "Treefam",
@@ -1131,7 +1131,7 @@ sub _build_expected_results {
             reciprocal         => "/tools/hcop/#!/?qtax_id=9544&ttax_id=9606&qtype=ensembl&q=ENSMMUG00000042793&submit=submit",
             locus_type_source  => "NCBI",
             ensembl_id         => "ENSMMUG00000042793",
-            gene_symbol_link   => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=693554",
+            gene_symbol_link   => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=693554",
             gene_symbol_source => "NCBI",
             locus_type         => "protein_coding",
             gene_name_source   => "NCBI",
@@ -1140,11 +1140,11 @@ sub _build_expected_results {
             evidence           => [
               {
                 source => "HomoloGene",
-                url    => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url    => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Macaca_mulatta;g1=ENSMMUG00000042793;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Macaca_mulatta;g1=ENSMMUG00000042793;gene=ENSG00000157764"
               }
             ],
             class        => "Gene",
@@ -1157,7 +1157,7 @@ sub _build_expected_results {
           {
             species_name     => "Drosophila",
             reciprocal       => "/tools/hcop/#!/?qtax_id=7227&ttax_id=9606&qtype=ensembl&q=FBgn0003079&submit=submit",
-            gene_symbol_link => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=31221",
+            gene_symbol_link => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=31221",
             locus_type       => "protein_coding",
             evidence         => [
               {
@@ -1166,11 +1166,11 @@ sub _build_expected_results {
               },
               {
                 source => "HomoloGene",
-                url    => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url    => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Drosophila_melanogaster;g1=FBgn0003079;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Drosophila_melanogaster;g1=FBgn0003079;gene=ENSG00000157764"
               },
               {
                 source => "Panther",
@@ -1197,7 +1197,7 @@ sub _build_expected_results {
           {
             species_name     => "Drosophila",
             reciprocal       => "/tools/hcop/#!/?qtax_id=7227&ttax_id=9606&qtype=ensembl&q=FBgn0041203&submit=submit",
-            gene_symbol_link => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=32207",
+            gene_symbol_link => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=32207",
             locus_type       => "protein_coding",
             evidence         => [
               {
@@ -1253,7 +1253,7 @@ sub _build_expected_results {
             evidence           => [
               {
                 source => "HomoloGene",
-                url    => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url    => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               },
               {
                 source => "Treefam",
@@ -1261,7 +1261,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Homo_sapiens/multicontigview?s1=Pan_troglodytes;g1=ENSPTRG00000019769;gene=ENSG00000157764"
+                url    => "https://www.ensembl.org/Homo_sapiens/multicontigview?s1=Pan_troglodytes;g1=ENSPTRG00000019769;gene=ENSG00000157764"
               },
               {
                 source => "Panther",
@@ -1344,7 +1344,7 @@ sub _build_expected_results {
               },
               {
                 source => "HomoloGene",
-                url    => "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url    => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               },
               {
                 source => "Panther",
@@ -1364,7 +1364,7 @@ sub _build_expected_results {
               },
               {
                 source => "Ensembl",
-                url    => "http://www.ensembl.org/Mus_musculus/multicontigview?s1=Homo_sapiens;g1=ENSG00000157764;gene=ENSMUSG00000002413"
+                url    => "https://www.ensembl.org/Mus_musculus/multicontigview?s1=Homo_sapiens;g1=ENSG00000157764;gene=ENSMUSG00000002413"
               },
               {
                 source => "OrthoDB",

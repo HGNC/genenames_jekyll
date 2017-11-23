@@ -129,7 +129,7 @@ describe('HCOP', () => {
             ensembl_id: 'ENSPTRG00000019769',
             evidence: [{
               source: 'HomoloGene',
-              url: 'http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197'
+              url: 'https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197'
             },{
               source: 'Treefam',
               url: 'http://www.treefam.org/family/ENSPTRP00000033866#tabview=tab1'
@@ -151,7 +151,7 @@ describe('HCOP', () => {
             ensembl_id: 'ENSPTRG00000014635',
             evidence: [{
               source: 'HomoloGene',
-              url: 'http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197'
+              url: 'https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197'
             }],
             gene_name: 'Raf-1 proto-oncogene, serine/threonine kinase',
             gene_name_source: 'VGNC',
@@ -197,7 +197,7 @@ describe('HCOP', () => {
             '"ensembl_id":"ENSPTRG00000019769",',
             '"evidence":[{',
               '"source":"HomoloGene",',
-              '"url":"http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"',
+              '"url":"https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"',
             '},{',
               '"source":"Treefam",',
               '"url":"http://www.treefam.org/family/ENSPTRP00000033866#tabview=tab1"',
@@ -218,7 +218,7 @@ describe('HCOP', () => {
             '"ensembl_id":"ENSPTRG00000014635",',
             '"evidence":[{',
               '"source":"HomoloGene",',
-              '"url":"http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"',
+              '"url":"https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"',
             '}],',
             '"gene_name":"Raf-1 proto-oncogene, serine/threonine kinase",',
             '"gene_name_source":"VGNC",',
@@ -1279,7 +1279,7 @@ describe('HCOP', () => {
               ensembl_id: "ENSPTRG00000019769",
               evidence: [{
                 source: "HomoloGene",
-                url: "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url: "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               }],
               gene_name: "B-Raf proto-oncogene, serine/threonine kinase",
               gene_name_source: "VGNC",
@@ -1303,7 +1303,7 @@ describe('HCOP', () => {
               ensembl_id: "ENSPTRG00000019769",
               evidence: [{
                 source: "HomoloGene",
-                url: "http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
+                url: "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=3197"
               }],
               gene_name: "B-Raf proto-oncogene, serine/threonine kinase",
               gene_name_source: "VGNC",

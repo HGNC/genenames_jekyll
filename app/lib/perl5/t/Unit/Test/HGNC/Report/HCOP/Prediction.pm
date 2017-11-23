@@ -168,8 +168,8 @@ sub test_TO_JSON {
     'class' =>  'test',
     'ensembl_id' => 'ENSG00000000000123',
     'evidence' => [
-      {source => 'Ensembl', url => 'http://www.ensembl.org/Pan_troglodytes/multicontigview?s1=Homo_sapiens;g1=1;gene=1'},
-      {source => 'HomoloGene', url => 'http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=1'},
+      {source => 'Ensembl', url => 'https://www.ensembl.org/Pan_troglodytes/multicontigview?s1=Homo_sapiens;g1=1;gene=1'},
+      {source => 'HomoloGene', url => 'https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=1'},
       {source => 'OMA', url => 'http://omabrowser.org/cgi-bin/gateway.pl?f=DisplayGroup&p1=1'},
       {source => 'OrthoDB', url => 'http://cegg.unige.ch/orthodb7/results?searchtext=1&level=Metazoa&tree=Arth&swaptree=Meta'},
       {source => 'Panther', url => 'http://www.pantherdb.org/genes/gene.do?acc=1'},
@@ -321,8 +321,8 @@ sub test__create_evidence {
     'a'
   );
    cmp_deeply $evidence, [
-      {source => 'Ensembl', url => 'http://www.ensembl.org/Pan_troglodytes/multicontigview?s1=Homo_sapiens;g1=1;gene=1'},
-      {source => 'HomoloGene', url => 'http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=1'},
+      {source => 'Ensembl', url => 'https://www.ensembl.org/Pan_troglodytes/multicontigview?s1=Homo_sapiens;g1=1;gene=1'},
+      {source => 'HomoloGene', url => 'https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=1'},
       {source => 'OMA', url => 'http://omabrowser.org/cgi-bin/gateway.pl?f=DisplayGroup&p1=1'},
       {source => 'OrthoDB', url => 'http://cegg.unige.ch/orthodb7/results?searchtext=1&level=Metazoa&tree=Arth&swaptree=Meta'},
       {source => 'Panther', url => 'http://www.pantherdb.org/genes/gene.do?acc=1'},

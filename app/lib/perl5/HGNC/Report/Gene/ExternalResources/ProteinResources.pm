@@ -44,11 +44,11 @@ sub BUILD {
       push @arr, HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://www.uniprot.org/uniprot/$value", source => 'UniProt', type => 'UniProt/Swiss-Prot', links => [
         {
           type => 'InterPro',
-          url  => sprintf('http://www.ebi.ac.uk/interpro/ISearch?query=%s', $value),
+          url  => sprintf('https://www.ebi.ac.uk/interpro/ISearch?query=%s', $value),
         },
         {
           type => 'PDBe',
-          url  => sprintf('http://www.ebi.ac.uk/pdbe/searchResults.html?display=both&term=%s', $value),
+          url  => sprintf('https://www.ebi.ac.uk/pdbe/searchResults.html?display=both&term=%s', $value),
         },
         {
           type => 'Reactome',
@@ -97,11 +97,11 @@ sub BUILD {
           },
           {
             type => 'IntEnz',
-            url  => sprintf('http://www.ebi.ac.uk/intenz/query?cmd=SearchEC&ec=%s', $ec),
+            url  => sprintf('https://www.ebi.ac.uk/intenz/query?cmd=SearchEC&ec=%s', $ec),
           },
           {
             type => 'IUBMB Enzyme Nomenclature',
-            url  => 'http://www.ebi.ac.uk/intenz/query?cmd=SearchEC&ec=$url',
+            url  => 'https://www.ebi.ac.uk/intenz/query?cmd=SearchEC&ec=$url',
           }
         ]);
       }

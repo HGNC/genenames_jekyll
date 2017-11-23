@@ -31,26 +31,26 @@ sub BUILD {
   my @resources;
   
   if(my $value = $self->db_result->{"curated_ensembl_gene"} ){
-    push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://www.ensembl.org/Homo_sapiens/Gene/Summary?g=$value", source => 'HGNC', type => 'Ensembl', links => [
+    push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=$value", source => 'HGNC', type => 'Ensembl', links => [
       {
         type => 'Ensembl region in detail',
-        url  => sprintf('http://www.ensembl.org/Homo_sapiens/Location/View?db=core;g=%s', $value),
+        url  => sprintf('https://www.ensembl.org/Homo_sapiens/Location/View?db=core;g=%s', $value),
       },
       {
         type => 'Ensembl gene sequence',
-        url  => sprintf('http://www.ensembl.org/Homo_sapiens/Gene/Sequence?g=%s', $value),
+        url  => sprintf('https://www.ensembl.org/Homo_sapiens/Gene/Sequence?g=%s', $value),
       }
     ])];
   }
   elsif($value = $self->db_result->{"derived_ensembl_gene"} ){
-    push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url=> "http://www.ensembl.org/Homo_sapiens/Gene/Summary?g=$value", source => 'Ensembl', type => 'Ensembl', links => [
+    push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url=> "https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=$value", source => 'Ensembl', type => 'Ensembl', links => [
       {
         type => 'Ensembl region in detail',
-        url  => sprintf('http://www.ensembl.org/Homo_sapiens/Location/View?db=core;g=%s', $value),
+        url  => sprintf('https://www.ensembl.org/Homo_sapiens/Location/View?db=core;g=%s', $value),
       },
       {
         type => 'Ensembl gene sequence',
-        url  => sprintf('http://www.ensembl.org/Homo_sapiens/Gene/Sequence?g=%s', $value),
+        url  => sprintf('https://www.ensembl.org/Homo_sapiens/Gene/Sequence?g=%s', $value),
       }
     ])];
   }

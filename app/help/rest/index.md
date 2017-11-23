@@ -464,28 +464,28 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt id="ccds_id"><strong>ccds_id</strong></dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a>&nbsp;ID. This field may be found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="https://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a>&nbsp;ID. This field may be found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/ccds_id/CCDS5863">http://rest.genenames.org/search/ccds_id/CCDS5863</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="ena"><strong>ena</strong></dt>
- <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="http://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="http://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="https://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="https://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/ena/M95712">http://rest.genenames.org/search/ena/M95712</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="ensembl_gene_id"><strong>ensembl_gene_id</strong></dt>
- <dd><a href="http://www.ensembl.org/">Ensembl</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
- <dd><a href="http://rest.genenames.org/search/ensembl_gene_id/ENSG00000157764">http://rest.genenames.org/search/ensembl_gene_id/ENSG00000157764</a></dd>
+ <dd><a href="https://www.ensembl.org/">Ensembl</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="https://rest.genenames.org/search/ensembl_gene_id/ENSG00000157764">https://rest.genenames.org/search/ensembl_gene_id/ENSG00000157764</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="entrez_id"><strong>entrez_id</strong></dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/gene">Entrez gene</a>&nbsp;ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
- <dd><a href="http://rest.genenames.org/search/entrez_id/673">http://rest.genenames.org/search/entrez_id/673</a></dd>
+ <dd><a href="https://www.ncbi.nlm.nih.gov/gene">Entrez gene</a>&nbsp;ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="https://rest.genenames.org/search/entrez_id/673">https://rest.genenames.org/search/entrez_id/673</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="hgnc_id"><strong>hgnc_id</strong></dt>
  <dd><a href="/help/symbol-report" target="_blank">HGNC ID</a>. <span>A unique ID created by the HGNC for every approved symbol</span>.</dd>
- <dd><a href="http://rest.genenames.org/search/hgnc_id/1097">http://rest.genenames.org/search/hgnc_id/1097</a></dd>
+ <dd><a href="https://rest.genenames.org/search/hgnc_id/1097">https://rest.genenames.org/search/hgnc_id/1097</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="locus_group"><strong>locus_group</strong></dt>
@@ -519,8 +519,8 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt id="refseq_accession"><strong>refseq_accession</strong></dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/refseq">RefSeq</a>&nbsp;nucleotide accession. This field may be found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
- <dd><a href="http://rest.genenames.org/search/refseq_accession/NM_033360">http://rest.genenames.org/search/refseq_accession/NM_033360</a></dd>
+ <dd><a href="https://www.ncbi.nlm.nih.gov/refseq">RefSeq</a>&nbsp;nucleotide accession. This field may be found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="https://rest.genenames.org/search/refseq_accession/NM_033360">https://rest.genenames.org/search/refseq_accession/NM_033360</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="rgd_id"><strong>rgd_id</strong></dt>
@@ -574,7 +574,7 @@ published:  true
  <dd></dd>
  <dt><strong>ccds_id&nbsp;<strong>&nbsp;(string array)</strong></strong></dt>
  <dd>See <a href="#ccds_id">ccds_id</a> within the searchable fields for the definition</dd>
- <dd>http://www.ncbi.nlm.nih.gov/CCDS/CcdsBrowse.cgi?REQUEST=CCDS&amp;DATA=&lt;CCDS ID&gt;</dd>
+ <dd>https://www.ncbi.nlm.nih.gov/CCDS/CcdsBrowse.cgi?REQUEST=CCDS&amp;DATA=&lt;CCDS ID&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>cd (string)</strong></dt>
@@ -605,17 +605,17 @@ published:  true
  <dd></dd>
  <dt><strong>ena (string array)</strong></dt>
  <dd>See <a href="#ena">ena</a> within the searchable fields for the definition</dd>
- <dd>http://www.ebi.ac.uk/ena/data/view/&lt;ENA ACCESSION&gt;</dd>
+ <dd>https://www.ebi.ac.uk/ena/data/view/&lt;ENA ACCESSION&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>ensembl_gene_id (string)</strong></dt>
  <dd>See <a href="#ensembl_gene_id">ensembl_gene_id</a> within the searchable fields for the definition</dd>
- <dd>http://www.ensembl.org/Homo_sapiens/Gene/Summary?g=&lt;ENSEMBL GENE ID&gt;</dd>
+ <dd>https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=&lt;ENSEMBL GENE ID&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>entrez_id (string)</strong></dt>
  <dd>See <a href="#entrez_id">entrez_id</a> within the searchable fields for the definition</dd>
- <dd>http://www.ncbi.nlm.nih.gov/gene/&lt;ID&gt;</dd>
+ <dd>https://www.ncbi.nlm.nih.gov/gene/&lt;ID&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>enzyme_id (string array)</strong></dt>
@@ -738,13 +738,13 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt><strong>pubmed_id (long array)</strong></dt>
- <dd><a href="http://www.ncbi.nlm.nih.gov/pubmed">Pubmed</a> and <a href="http://europepmc.org">Europe Pubmed Central</a> PMIDs</dd>
- <dd>http://www.ncbi.nlm.nih.gov/pubmed/&lt;PMID&gt; and&nbsp;http://europepmc.org/search/?page=1&amp;query=&lt;PMID&gt;</dd>
+ <dd><a href="https://www.ncbi.nlm.nih.gov/pubmed">Pubmed</a> and <a href="http://europepmc.org">Europe Pubmed Central</a> PMIDs</dd>
+ <dd>https://www.ncbi.nlm.nih.gov/pubmed/&lt;PMID&gt; and&nbsp;https://europepmc.org/search/?page=1&amp;query=&lt;PMID&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>refseq_accession (string array)</strong></dt>
  <dd>See <a href="#refseq_accession">refseq_accession</a> within the searchable fields for the definition</dd>
- <dd>http://www.ncbi.nlm.nih.gov/nuccore/&lt;REFSEQ ACCESSION&gt;</dd>
+ <dd>https://www.ncbi.nlm.nih.gov/nuccore/&lt;REFSEQ ACCESSION&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>rgd_id (string array)</strong></dt>

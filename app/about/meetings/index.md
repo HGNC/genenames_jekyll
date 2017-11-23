@@ -33,14 +33,14 @@ published:  true
 <ul>
 <li><a href="http://www.hgm2014-geneva.org/">HGM 2014</a>&nbsp;(Geneva, Switzerland) 27-30 April 2014</li>
 <li><a href="http://www.oscon.com/oscon2014/">OSCON (Open Source Convention) 2014</a>&nbsp;(Portland, Oregon, USA) 20-24 July 2014</li>
-<li><a href="http://www.ebi.ac.uk/~streeter/livestock_meeting_2014.html">Livestock Genomics Meeting 2014</a>&nbsp;(Cambridge, UK) 18-20 September 2014</li>
+<li><a href="https://www.ebi.ac.uk/~streeter/livestock_meeting_2014.html">Livestock Genomics Meeting 2014</a>&nbsp;(Cambridge, UK) 18-20 September 2014</li>
 <li><a href="https://registration.hinxton.wellcome.ac.uk/display_info.asp?id=406">Genome Informatics 2014</a>&nbsp;(Cambridge, UK) 21-24 September 2014</li>
 <li><a href="https://registration.hinxton.wellcome.ac.uk/display_info.asp?id=437">Computational RNA Biology</a>&nbsp;(Hinxton, UK) 11-13 November 2014</li>
 </ul>
 <h3>2013</h3>
 <ul>
 <li><a href="http://www.intlpag.org/2013/">Plant and Animal Genome XXI Conference</a>&nbsp;(San Diego, USA) 12-16 January 2013</li>
-<li><a href="http://www.ebi.ac.uk/biocuration2013/">6th International Biocuration Conference</a>&nbsp;(Cambridge, UK) 7-10 April 2013</li>
+<li><a href="https://www.ebi.ac.uk/biocuration2013/">6th International Biocuration Conference</a>&nbsp;(Cambridge, UK) 7-10 April 2013</li>
 <li><a href="http://www.hgm2013-icg.org/">HGM 2013 and 21st International Congress of Genetics</a>&nbsp;(Singapore) 13-18 April 2013</li>
 <li><a href="http://www.rnasociety.org/Conferences/rna-2013-the-18th-annual-meeting-of-the-rna-society/">RNA 2013, 18th Annual Meeting of the RNA Society</a>&nbsp;(Davos, Switzerland) 11-16 June 2013</li>
 </ul>
@@ -49,7 +49,7 @@ published:  true
 <li><a href="http://www.hgm2012.org/">HGM 2012</a>&nbsp;(Sydney, Australia) 11-14 March</li>
 <li><a href="http://www.iuphar.org/nciuphar.html">NC-IUPHAR Meeting</a>&nbsp;(Paris, France) 13-15 April</li>
 <li><a href="https://registration.hinxton.wellcome.ac.uk/display_info.asp?id=296">Genome Informatics 2012</a>&nbsp;(Cambridge, UK) 6-9 September</li>
-<li><a href="http://www.ebi.ac.uk/~laura/livestock_meeting_2012.html">Livestock Genomics Meeting 2012</a>&nbsp;(Hinxton, UK) 9-11 September</li>
+<li><a href="https://www.ebi.ac.uk/~laura/livestock_meeting_2012.html">Livestock Genomics Meeting 2012</a>&nbsp;(Hinxton, UK) 9-11 September</li>
 <li>RNAcentral Consortium Meeting (Cambridge, UK) 25-26 October 2012<a href="http://www.ashg.org/2012meeting/">&nbsp;</a></li>
 <li><a href="http://www.ashg.org/2012meeting/">ASHG&nbsp;62nd Annual Meeting (ASHG2012)</a>&nbsp;(San Francisco, USA) 6-10 November 2012</li>
 </ul>
@@ -77,7 +77,7 @@ published:  true
 <h3>2009</h3>
 <ul>
 <li><a href="http://www.girinst.org/conference/index.html">2nd International Conference and Workshop - Genomic Impact of Eukaryotic Transposable Elements</a>&nbsp;(Pacific Grove, USA) 6-10 February</li>
-<li><a href="http://www.ebi.ac.uk/Rebholz-srv/SESL/sesl.html">Semantic Enrichment of the Scientific Literature (SESL 2009) Workshop</a>&nbsp;(Hinxton, UK) 31 March</li>
+<li><a href="https://www.ebi.ac.uk/Rebholz-srv/SESL/sesl.html">Semantic Enrichment of the Scientific Literature (SESL 2009) Workshop</a>&nbsp;(Hinxton, UK) 31 March</li>
 <li><a href="http://projects.eml.org/sdbv/events/BiocurationMeeting/index.html">3rd International Biocuration Conference</a>&nbsp;(Berlin, Germany) 16-19 April</li>
 <li><a href="http://www.iuphar.org/nciuphar.html">NC-IUPHAR Meeting</a>&nbsp;(Paris, France) 24-26 April</li>
 <li><a href="http://www.union.wisc.edu/rna/index.html">RNA2009, 14th Annual Meeting of the RNA Society</a>&nbsp;(Madison, USA) 26-30 May</li>
@@ -115,7 +115,7 @@ published:  true
 <h3>2006</h3>
 <ul>
 <li><a href="http://www.iuphar.org/nciuphar.html">NC-IUPHAR</a>&nbsp;Meeting (Paris, France) 21-23 April</li>
-<li><a href="http://www.ebi.ac.uk/Information/events/eprotein/">eProtein Scientific Meeting</a>&nbsp;(Hinxton, UK) 24 April</li>
+<li><a href="https://www.ebi.ac.uk/Information/events/eprotein/">eProtein Scientific Meeting</a>&nbsp;(Hinxton, UK) 24 April</li>
 <li>Joint HGNC/HGVS Meeting (Helsinki, Finland) 31 May</li>
 <li><a href="http://www.hugo-international.org/events_humangenomemtn.php">HGM2006 HUGO Human Genome Meeting</a>&nbsp;(Helsinki, Finland) 31 May-3 June</li>
 <li><a href="http://www.humanvariomeproject.org/">The Human Variome Project Meeting</a>&nbsp;(Melbourne, Australia) 20-23 June</li>
@@ -167,7 +167,7 @@ published:  true
 <li><a href="http://conferences.oreillynet.com/biocon2002/">O'Reilly Bioinformatics Technology Conference</a>&nbsp;(Tucson, Arizona, USA) 28-31 January</li>
 <li><a href="http://www.sanger.ac.uk/Info/workshops/haw/">The Human Annotation Workshop</a>&nbsp;(Wellcome Trust Genome Campus, Hinxton, UK) 1-3 March</li>
 <li><a href="http://www.genetics.org.uk/">Genetics Society/British Society for Developmental Biology Spring Meeting</a>&nbsp;(York, UK) 20-23 March</li>
-<li><a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC2447338/">An Ontologies Workshop. From Genotype to Phenotype: Linking Bioinformatics and Medical Informatics Ontologies</a>&nbsp;(Manchester, UK)&nbsp; 23-24 March</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2447338/">An Ontologies Workshop. From Genotype to Phenotype: Linking Bioinformatics and Medical Informatics Ontologies</a>&nbsp;(Manchester, UK)&nbsp; 23-24 March</li>
 <li><a href="http://hgm2002.hgu.mrc.ac.uk/">HGM2002</a>&nbsp;(Shanghai, China) 14-17 April&nbsp; with&nbsp;<a href="http://hgm2002.hgu.mrc.ac.uk/Competition/">HGNC Poster Prizes</a></li>
 <li><a href="http://www.sanger.ac.uk/Info/workshops/hawk2/">HAWK2</a>&nbsp;Human Annotation Workshop (Hinxton, UK) 2-4 September</li>
 <li><a href="http://www.yapc.org/Europe/2002/index.html">YAPC</a>&nbsp;The_Science_of_Perl (Munich, Germany) 18-20 September</li>
@@ -186,7 +186,7 @@ published:  true
 <li>HGM2000 (Vancouver, Canada) 9-12 April</li>
 <li>Genes, Protein &amp; Computers VI Conference (Chester, UK) 26-28 April</li>
 <li>Genome Based Gene Structure Determination (Hinxton, UK) 1-2 June</li>
-<li><a href="http://www.ncbi.nlm.nih.gov/pubmed/11221649?dopt=Abstract">18th International Congress of Biochemistry and Molecular Biology</a>(Birmingham, UK) 16-20 July</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/pubmed/11221649?dopt=Abstract">18th International Congress of Biochemistry and Molecular Biology</a>(Birmingham, UK) 16-20 July</li>
 <li>ASHG2000 (Philadelphia, USA)&nbsp; 3-7 October</li>
 <li><a href="http://www.vjf.cnrs.fr/transcriptome/workshop/wframe_e.html">IMAGE Consortium Invitational 2000</a>&nbsp; (Paris) 10 November</li>
 <li><a href="http://www.geneontology.org/">Gene Ontology</a>&nbsp;(Cold Spring Harbor Laboratory)&nbsp; 10-12 December</li>

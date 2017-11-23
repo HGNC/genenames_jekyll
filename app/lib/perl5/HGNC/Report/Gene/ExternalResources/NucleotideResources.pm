@@ -43,11 +43,11 @@ sub BUILD {
     my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, source => 'HGNC', type => 'INSDC', links => [
       {
         type => 'ENA',
-        url  => sprintf('http://www.ebi.ac.uk/ena/data/view/%s', $_),
+        url  => sprintf('https://www.ebi.ac.uk/ena/data/view/%s', $_),
       },
       {
         type => 'GenBank',
-        url  => sprintf('http://www.ncbi.nlm.nih.gov/nuccore/%s', $_),
+        url  => sprintf('https://www.ncbi.nlm.nih.gov/nuccore/%s', $_),
       },
       {
         type => 'DDBJ',
@@ -59,20 +59,20 @@ sub BUILD {
   }
 
   if(my $values = _split_by_comma($self->db_result->{"curated_refseq"})){
-    my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, url => "http://www.ncbi.nlm.nih.gov/nuccore?term=$_", source => 'HGNC', type => 'RefSeq', links => [
+    my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, url => "https://www.ncbi.nlm.nih.gov/nuccore?term=$_", source => 'HGNC', type => 'RefSeq', links => [
       {
         type => 'NCBI sequence viewer',
-        url  => sprintf('http://www.ncbi.nlm.nih.gov/projects/sviewer/?id=%s', $_),
+        url  => sprintf('https://www.ncbi.nlm.nih.gov/projects/sviewer/?id=%s', $_),
       }
     ])} @$values;
     #$self->{refseq} = \@arr;
     push @resources, \@arr;
   }
   elsif($values = _split_by_comma($self->db_result->{"derived_refseq"})){
-    my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, url => "http://www.ncbi.nlm.nih.gov/nuccore?term=$_", source => 'NCBI', type => 'RefSeq', links => [
+    my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, url => "https://www.ncbi.nlm.nih.gov/nuccore?term=$_", source => 'NCBI', type => 'RefSeq', links => [
       {
         type => 'NCBI sequence viewer',
-        url  => sprintf('http://www.ncbi.nlm.nih.gov/projects/sviewer/?id=%s', $_),
+        url  => sprintf('https://www.ncbi.nlm.nih.gov/projects/sviewer/?id=%s', $_),
       }
     ])} @$values;
     #$self->{refseq} = \@arr;
@@ -80,7 +80,7 @@ sub BUILD {
   }
 
   if(my $values = _split_by_comma($self->db_result->{"curated_ccds"})){
-    my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, url => "http://www.ncbi.nlm.nih.gov/nuccore?term=$_", source => 'HGNC', type => 'CCDS')} @$values;
+    my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, url => "https://www.ncbi.nlm.nih.gov/nuccore?term=$_", source => 'HGNC', type => 'CCDS')} @$values;
     #$self->{ccds} = \@arr;
     push @resources, \@arr;
   }
