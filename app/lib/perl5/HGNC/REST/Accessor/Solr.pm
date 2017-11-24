@@ -177,7 +177,9 @@ sub _expand_text_query {
 sub _expand_keyword_query {
   my ($query) = @_;
   $query = lc $query;
-  $query = sprintf '%s or "%s"', $query, $query;
+  if($query !~ m/[*?~]/){
+    $query = sprintf '%s or "%s"', $query, $query;
+  }
   return $query;
 }
 
