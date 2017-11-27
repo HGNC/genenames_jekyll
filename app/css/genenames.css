@@ -82,6 +82,10 @@
   font-style:normal
 }
 
+.query-group {
+  display: table;
+}
+
 .search-bar input {
   border-left: none;
   border-right: none;
@@ -93,6 +97,7 @@
 }
 
 .input-group-addon.help {
+  padding: 6px 5px;
   border: none;
   background-color: #fff;
   border-top: 1px solid #ccc;
@@ -191,7 +196,7 @@ div#cookie-bar {
 
 .navbar-genenames .navbar-collapse.collapse.in .navbar-form .form-control {
   border-radius: 4px 0 0 4px;
-  width: 240px;
+  width: 215px;
   border-left: 1px solid #ccc; 
 }
 
@@ -755,6 +760,11 @@ span.copyright {
 @media (min-width: 768px){
   footer .ng-hide:not(.ng-hide-animate) {
     display: block!important;
+  }
+
+  .input-group .form-control:first-child {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
   }
 }
 
