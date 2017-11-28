@@ -85,6 +85,12 @@ sub BUILD {
     push @resources, \@arr;
   }
 
+  if(my $values = _split_by_comma($self->db_result->{"derived_rna_central_id"})){
+    my @arr = map {HGNC::Report::Gene::ExternalResource->new(id => $_, url => "http://rnacentral.org/rna/$_/9606", source => 'RNAcentral', type => 'RNAcentral')} @$values;
+    #$self->{ccds} = \@arr;
+    push @resources, \@arr;
+  }
+
   $self->{resources} = \@resources if scalar @resources;
 }
 
