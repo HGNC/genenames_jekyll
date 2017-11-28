@@ -60,7 +60,9 @@ sub _build_sql {
               md_ucsc_id as derived_ucsc_gene,
               gd_mgd_id as curated_mgd_ids,
               md_mgd_id as derived_mgd_ids,
-              md_rgd_id as derived_rgd_ids
+              md_rgd_id as derived_rgd_ids,
+              md_lncipedia as derived_lncipedia_gene,
+              md_rna_central_ids as derived_rna_central_id
       from pub_hgnc
       left outer join (
         gene_has_family inner join family_new on gene_has_family.family_id = family_new.id

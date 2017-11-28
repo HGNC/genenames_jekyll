@@ -160,6 +160,17 @@ sub BUILD {
     )
   ] if $other_ids[17];
 
+  if ($self->db_result->{derived_lncipedia_gene}){
+    push @resources, [
+      HGNC::Report::Gene::ExternalResource->new(
+        id     => $self->db_result->{derived_lncipedia_gene},
+        url    => sprintf('http://lncipedia.org/db/gene/%s', $self->db_result->{derived_lncipedia_gene}),
+        source => 'LNCipedia',
+        type   => 'LNCipedia'
+      )
+    ];
+  }
+  
   $self->{resources} = \@resources if scalar @resources;
 }
 
