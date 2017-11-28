@@ -82,6 +82,17 @@
   font-style:normal
 }
 
+.form-control {
+  border-radius: 0;
+  border: none;
+}
+
+input[type=text] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
 .query-group {
   display: table;
 }
@@ -96,13 +107,24 @@
   transition: none;
 }
 
+.search-bar .btn {
+  font-size: 16px;
+  border: none;
+}
+
+.search-bar .query-group {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
 .input-group-addon.help {
   padding: 6px 5px;
   border: none;
   background-color: #fff;
-  border-top: 1px solid #ccc;
-  border-bottom: 1px solid #ccc;
-  border-radius: none;
+  /*border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;*/
+  border-radius: 0;
 }
 
 dl.group-spaced dt {
@@ -179,6 +201,7 @@ div#cookie-bar {
   border-color: #ccc;
   border-left: none;
   padding: 4px 10px 4px 10px;
+  border-radius: 0;
 }
 
 .navbar-genenames .navbar-form .search button:hover {
@@ -195,9 +218,8 @@ div#cookie-bar {
 }
 
 .navbar-genenames .navbar-collapse.collapse.in .navbar-form .form-control {
-  border-radius: 4px 0 0 4px;
+  border-radius: 0;
   width: 215px;
-  border-left: 1px solid #ccc; 
 }
 
 .navbar-genenames .navbar-form .styled-select
@@ -217,7 +239,7 @@ div#cookie-bar {
 .navbar-genenames .navbar-collapse.collapse.in .navbar-form .styled-select{
   border-radius: 4px;
   display: block;
-  width: 275px;
+  width: 278px;
   margin-bottom: 5px;
 }
 
@@ -712,6 +734,25 @@ span.copyright {
   }
 }
 
+@media (max-width: 767px){
+  footer h3 {
+    cursor: pointer;
+    border-top: 1px solid #ebedee;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  footer h3::after {
+    content: '+';
+    float: right;
+    cursor: pointer;
+  }
+
+  .embed-pdf {
+    display: none;
+  }
+}
+
 @media (min-width: 360px) {
   .footer-logo-block {
     width: 330px;
@@ -738,22 +779,10 @@ span.copyright {
   }
 }
 
-@media (max-width: 767px){
-  footer h3 {
-    cursor: pointer;
-    border-top: 1px solid #ebedee;
-    padding-top: 5px;
-    padding-bottom: 5px;
-  }
-
-  footer h3::after {
-    content: '+';
-    float: right;
-    cursor: pointer;
-  }
-
-  .embed-pdf {
-    display: none;
+@media (min-width: 667px) {
+  .search-bar .query-group {
+    border: 1px solid #ccc;
+    border-radius: 4px;
   }
 }
 
@@ -766,6 +795,13 @@ span.copyright {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
   }
+
+  .search-bar .query-group {
+    border: 1px solid #ccc;
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+  }
+
 }
 
 @media (min-width: 992px){
