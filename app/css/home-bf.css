@@ -92,7 +92,7 @@ div#cookie-bar {
 }
 
 .input-group .form-control:not(:first-child):not(:last-child) {
-  border-radius: 4px;
+  border-radius: 0;
   margin-right: -66px;
   z-index: 0;
 }
@@ -138,7 +138,7 @@ div#cookie-bar {
 }
 
 .jumbotron .search-bar input {
-  border-radius: 4px 0 0 4px;
+  /*border-radius: 4px 0 0 4px;*/
 }
 
 .input-group-btn.search {
@@ -146,15 +146,15 @@ div#cookie-bar {
 }
 
 .jumbotron .search-bar .search button.btn {
-  border-radius: 0 4px 4px 0;
+  /*border-radius: 0 4px 4px 0;*/
   color: #003366;
   background: #ecd894;
   background: -moz-linear-gradient(top, #ecd894 0%, #fab700 100%);
   background: -webkit-linear-gradient(top, #ecd894 0%,#fab700 100%);
   background: linear-gradient(to bottom, #ecd894 0%,#fab700 100%);
   filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ecd894', endColorstr='#fab700',GradientType=0 );
-  border-color: #ccc;
-  border-left: none;
+  border: none;
+  border-radius: 0;
 }
 
 .jumbotron>.container {
@@ -311,14 +311,19 @@ html, body, div.page {
     border-radius: 0
   }
 
+  .jumbotron .search-bar .query-group {
+    border: none;
+    border-radius: 0;
+  }
+
   .jumbotron .search-bar .search button.btn {
     width: 100%;
   }
 
   .input-group {
-    border: 1px solid #ccc;
-    border-radius: 6px;
     overflow: hidden;
+    border: 1px solid #ccc;
+    border-radius: 4px;
   }
 
   .query-group {
@@ -332,13 +337,7 @@ html, body, div.page {
     height: 100%;
     border: none;
   }
-/*
-  .query-group input,
-  .input-group .form-control:first-child {
-    border-top: 1px solid #ccc;
-    border-bottom: 1px solid #ccc;
-  }
-*/
+
   .input-group .form-control:first-child {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
@@ -378,7 +377,6 @@ html, body, div.page {
     width: 135px;
     height: 50px;
     font-size: 16px;
-    /*border-radius: 6px 0 0 6px;*/
   }
 
   .jumbotron div.search-bar div.input-group>input.form-control {
@@ -400,7 +398,6 @@ html, body, div.page {
   }
 
   .jumbotron div.search-bar .input-group>div.input-group-btn>button.btn {
-    /*border-radius: 0 6px 6px 0;*/
     height: 53px;
     width: 52px;
     font-size: 16px;
