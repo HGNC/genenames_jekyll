@@ -6,6 +6,7 @@ import './config/app.templates';
 import './components';
 import './services';
 import './search';
+import './../main';
 
 require('./../../css/search-bf.css');
 

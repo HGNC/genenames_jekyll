@@ -5,6 +5,7 @@ import appConfig  from './config/app.config';
 import './config/app.templates';
 import './components';
 import './symbol-checker';
+import './../main';
 
 require('./../../css/symbol-checker-bf.css');
 

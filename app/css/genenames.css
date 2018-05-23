@@ -815,3 +815,5 @@ span.copyright {
     float: right;
   }
 }
+
+@import "/css/gdprconsent.min.css";

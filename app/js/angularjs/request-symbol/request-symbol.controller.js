@@ -23,12 +23,14 @@ class RequestSymbolCtrl {
     this.dnaSeq = '';
     this.protSeq = '';
     this.comments = '';
+    this.consent = false;
     this.captchaError = false;
   }
 
   send(){
     this._$scope.$broadcast('show-errors-check-validity');
     if (this._$scope.requestForm.$valid && this._$scope.gRecaptchaResponse) {
+      let consent = this.consent ? '19-May-2018' : 'None';
       this._RequestSymbol.submit({
         familyName:  this.familyName,
         firstName:   this.firstName,
@@ -46,6 +48,7 @@ class RequestSymbolCtrl {
         dnaSeq:      this.dnaSeq,
         protSeq:     this.protSeq,
         comments:    this.comments,
+        consent:     consent,
         gRecaptchaResponse: this._$scope.gRecaptchaResponse
       }).then((data) => {
         this.data = data;
@@ -88,6 +91,7 @@ class RequestSymbolCtrl {
     this.dnaSeq = '';
     this.protSeq = '';
     this.comments = '';
+    this.consent = false;
     this.captchaError = false;
   }
 

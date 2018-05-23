@@ -8,6 +8,7 @@ import './config/app.templates';
 import './components';
 import './feedback';
 
+
 require('./../../css/feedback-bf.css');
 
 const requires = [

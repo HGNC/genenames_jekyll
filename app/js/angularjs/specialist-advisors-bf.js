@@ -5,6 +5,7 @@ import appConfig  from './config/app.config';
 import './config/app.templates';
 import './components';
 import './specialist-advisors';
+import './../main';
 
 require('./../../css/specialist-advisors-bf.css');
 

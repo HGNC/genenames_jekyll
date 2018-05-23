@@ -43,6 +43,12 @@ has pub_status => (
   default  => ''
 );
 
+has consent => (
+  isa => 'Maybe[Str]',
+  is => 'ro',
+  default  => 'None'
+);
+
 has pub_info => (
   isa => 'Maybe[Str]',
   is => 'rw',
@@ -152,6 +158,7 @@ sub BUILD {
     my $message_template = join("\n",
       q(First name: %s),
       q(Surname: %s),
+      q(Consent: %s),
       q(Email: %s),
       q(Affiliation: %s),
       q(Species: %s),
@@ -170,6 +177,7 @@ sub BUILD {
     my $message = sprintf $message_template,
                           $self->first_name,
                           $self->family_name,
+                          $self->consent,
                           $self->email,
                           $self->affiliation,
                           $self->species,

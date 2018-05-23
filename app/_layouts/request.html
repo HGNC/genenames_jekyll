@@ -141,6 +141,18 @@
             </p>
           </div>
 
+          <div class="form-group" show-errors='{showSuccess: true}'>
+            <div class="checkbox">
+              <label class="control-label" for="consent">
+                <input id="consent" type="checkbox" ng-model="vm.consent" name="consent" class="form-control" required>
+                <sup style="color: red;">*</sup>Please read our <a href="/about/privacy/requests-feedback">Privacy notice</a> and tick the check box to give consent for us to use you personal data outlined in the privacy policy.
+              </label>
+            </div>
+            <p class="help-block error" ng-if="feedbackForm.consent.$error.required">
+              You must give your consent for using your personal details as described in our privacy policy in order to submit this form.
+            </p>
+          </div>
+
           <div class="form-group">
             <no-captcha
               g-recaptcha-response="gRecaptchaResponse"

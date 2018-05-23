@@ -11,6 +11,7 @@ my $req = Apache2::Request->new($r);
 my $recaptcha = $req->param('gRecaptchaResponse') || '';
 my $name = $req->param('name') ? $req->param('name') : 'unknown';
 my $email = $req->param('email') || '';
+my $consent = $req->param('consent') || 'None';
 my $newsletter = $req->param('newsletter') ? 'yes' : 'no';
 my $feedback = $req->param('message');
 my $is_test = $req->param('test');
@@ -20,9 +21,11 @@ my $form = HGNC::CaptchaForm::Feedback->new(
   name => $name,
   email => $email,
   newsletter => $newsletter,
+  consent => $consent,
   feedback => $feedback,
   is_test => $is_test
 );
+
 if($form->has_errors){
   my $errors = join "\n", @{$form->errors};
   $r->status(400);

@@ -19,6 +19,12 @@ has newsletter => (
   default  => 'no'
 );
 
+has consent => (
+  isa => 'Maybe[Str]',
+  is => 'ro',
+  default  => 'None'
+);
+
 has feedback => (
   isa     => 'Maybe[Str]',
   is      => 'ro',  
@@ -60,15 +66,15 @@ sub _test_feedback {
 sub BUILD {
   my $self = shift;
   unless($self->errors || $self->is_test){
-    my $message = sprintf "Submitter: %s\nNewsletter: %s\n\nFeedback:\n%s",
+    my $message = sprintf "Submitter: %s\nNewsletter: %s\nConsent: %s\n\nFeedback:\n%s",
                           $self->name,
                           $self->newsletter,
+                          $self->consent,
                           $self->feedback;
     my $subject = sprintf 'Feedback from %s', $self->email;
-    
+    warn "sending email";
     HGNC::Mailer->new(
       to      => 'hgnc@genenames.org',
-      #to      => 'kris@ebi.ac.uk',
       from    => $self->email,
       subject => $subject,
       message => $message
