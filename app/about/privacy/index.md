@@ -13,18 +13,22 @@ This Privacy Notice explains what personal data is collected by the specific EMB
 ## 1. Who controls your personal data and how to contact us?
 
 The data controller's contact details are:
+
 ```
 Rolf Apweiler and Ewan Birney, EMBL-EBI Directors
 Email: data-controller@ebi.ac.uk
 EMBL-EBI, Wellcome Genome Campus, CB10 1SD Hinxton, Cambridgeshire, UK.
 ```
+
 The EMBL Data Protection Officer's contact details are:
+
 ```
 EMBL Data Protection Officer
 Tel: +49 6221 387-0
 Email: dpo@embl.org
 EMBL Heidelberg, Meyerhofstraße 1, 69117 Heidelberg, Germany
 ```
+
 ## 2. What is our lawful basis for processing your personal data?
 
 Processing your personal data is necessary for our legitimate interest of delivering a service that provides broader societal benefits.
