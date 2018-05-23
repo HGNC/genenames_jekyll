@@ -1,5 +1,5 @@
 ---
-layout:     default-no-toc
+layout:     privacy
 title:      Privacy notice
 date:       2018-05-23
 mod_date:   Wednesday, May 23, 2018
