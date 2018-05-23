@@ -13,7 +13,7 @@ window.addEventListener("load", function(){
       "expiryDays": 365,
     },
     "content": {
-      "href": "/privacy-notice",
+      "href": "/about/privacy",
       "tcsURL": "https://www.ebi.ac.uk/about/terms-of-use"
     },
     "palette": {

@@ -817,3 +817,7 @@ span.copyright {
 }
 
 @import "/css/gdprconsent.min.css";
+
+.gc-death-shroud, .gc-window {
+  z-index: 9999;
+}
