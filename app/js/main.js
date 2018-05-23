@@ -1,27 +1,33 @@
 import $ from './jquery.cookiebar';
+import './gdprconsent.min';
 
-$(document).ready(
-  function(){
-    const message = [
-      'This website uses cookies.',
-      'By continuing to browse this site,',
-      'you are agreeing to the use of our site cookies.'
-    ].join(' ');
-    $.cookieBar({
-      fixed: false,
-      bottom: false,
-      message: message,
-      policyButton: true,
-      policyText: 'Privacy Policy',
-      policyURL: 'https://www.ebi.ac.uk/about/terms-of-use'
-    });
-
-    const $trigger = $('#toctitle a');
-    const $icon = $('#toctitle i');
-    const $panel = $('#toc-container .panel-body');
-    $trigger.on('click', function() {
-      $icon.toggleClass('fa-caret-square-o-up fa-caret-square-o-down');
-      $panel.toggle();
-    });
-  }
-);
+var GDPR_VERSION = '19-May-2018';
+window.addEventListener("load", function(){
+  window.gdprconsent.initialise({
+    container: document.getElementsByTagName("body"),   //Change this to the element you wish
+    "GDPR_VERSION": GDPR_VERSION,
+    "tcs": true,
+    "cookie": {
+      "domain": ".genenames.org",
+      "path": "/",
+      "expiryDays": 365,
+    },
+    "content": {
+      "href": "/privacy-notice",
+      "tcsURL": "https://www.ebi.ac.uk/about/terms-of-use"
+    },
+    "palette": {
+      "popup": {
+        "background":"#F1F4F7",
+        "text": "#003366"
+      },
+      "button": {
+        "background": "transparent",
+        "border": "#003366",
+        "text": "#003366"
+      }
+    },
+    "type": "info",
+    "position": "bottom"
+  });
+});

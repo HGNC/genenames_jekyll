@@ -9,19 +9,21 @@ export default  class FeedbackCtrl {
     this.name       = '';
     this.email      = '';
     this.message    = '';
+    this.consent    = false;
     this.newsletter = false;
     this.captchaError = false;
   }
 
   send(){
     this._$scope.$broadcast('show-errors-check-validity');
-
     if (this._$scope.feedbackForm.$valid && this._$scope.gRecaptchaResponse) {
+      let consent = this.consent ? '19-May-2018' : 'None';
       this._Feedback.submit({
         name:               this.name,
         email:              this.email,
         message:            this.message,
         newsletter:         this.newsletter,
+        consent:            consent,
         gRecaptchaResponse: this._$scope.gRecaptchaResponse
       }).then((data) => {
         this.data = data;
@@ -33,6 +35,7 @@ export default  class FeedbackCtrl {
         }
       }).catch((error) => {
         this._$exceptionHandler(error);
+        console.log(error);
         this.failModal(`${error.statusText}: ${error.data}`);
       });
 
@@ -51,6 +54,7 @@ export default  class FeedbackCtrl {
     this.name       = '';
     this.email      = '';
     this.message    = '';
+    this.consent    = false;
     this.newsletter = false;
     this.captchaError = false;
   }

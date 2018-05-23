@@ -5,6 +5,7 @@ import appConfig  from './config/app.config';
 import './config/app.templates';
 import './components';
 import './download-files';
+import './../main';
 
 require('./../../css/download-files-bf.css');
 

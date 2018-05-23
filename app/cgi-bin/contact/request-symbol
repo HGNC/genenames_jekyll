@@ -25,6 +25,7 @@ my $seq_acc_id  = $req->param('seqAccID') || '';
 my $dna_seq     = $req->param('dnaSeq') || '';
 my $prot_seq    = $req->param('protSeq') || '';
 my $comments    = $req->param('comments') || '';
+my $consent     = $req->param('consent') || 'None';
 my $is_test     = $req->param('test') || 0;
 my $form = HGNC::CaptchaForm::RequestSymbol->new(
   recaptcha   => $recaptcha,
@@ -44,6 +45,7 @@ my $form = HGNC::CaptchaForm::RequestSymbol->new(
   dna_seq     => $dna_seq,
   prot_seq    => $prot_seq,
   comments    => $comments,
+  consent     => $consent,
   is_test     => $is_test
 );
 
