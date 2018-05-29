@@ -16,7 +16,7 @@
         <h1 class="title">Feedback</h1>
         <p>The HGNC always welcome users' feedback to help us improve the services we provide. If you have any comments or suggestions please let us know using the form below. If you choose to leave the name field blank your comments will be regarded as being anonymous. Please state clearly if you would like to receive a reply, and if so include a valid email address.</p>
         <hr/>
-        <form name="feedbackForm" class="form" novalidate>
+        <form name="feedbackForm" class="form feedback-form" novalidate>
           <div class="form-group">
             <label for="name-field" class="control-label">Name</label>
             <input name="name" type="text" class="form-control" id="name-field" placeholder=""  ng-model="vm.name">
@@ -44,7 +44,7 @@
             <div class="checkbox">
               <label class="control-label" for="consent">
                 <input id="consent" type="checkbox" ng-model="vm.consent" name="consent" class="form-control" required>
-                <sup style="color: red;">*</sup>Please read our <a href="/about/privacy/requests-feedback">Privacy notice</a> and tick the check box to give consent for us to use you personal data outlined in the privacy policy.
+                <sup style="color: red;">*</sup>We may store your name &amp; email address for our own records &amp; internal use only (please see our <a href="https://www.ebi.ac.uk/data-protection/privacy-notice/hgnc-requests-and-feedback">Privacy notice</a>). Please tick the box if you agree to this.
               </label>
             </div>
             <p class="help-block error" ng-if="feedbackForm.consent.$error.required">

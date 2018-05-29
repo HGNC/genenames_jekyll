@@ -4,3 +4,10 @@
 @import "/css/genenames.css";
 @import "/css/firefox.css";
 @import "/css/email-form.css";
+
+.feedback-form .form-control {
+    border-color: rgb(204, 204, 204);
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 4px;
+}
