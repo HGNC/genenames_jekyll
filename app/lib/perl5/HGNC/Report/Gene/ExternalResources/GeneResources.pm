@@ -61,7 +61,7 @@ sub BUILD {
   elsif($value = $self->db_result->{"derived_ncbi_gene"} ){
     push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://view.ncbi.nlm.nih.gov/gene/$value", source => 'NCBI', type => 'NCBI Gene')];
   }
-  
+=head  
   if(my $value = $self->db_result->{"curated_vega_gene"} ){
     push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url=> "http://www.vega.org/Homo_sapiens/Gene/Summary?g=$value", source => 'HGNC', type => 'Vega', links => [
       {
@@ -86,7 +86,7 @@ sub BUILD {
       }
     ])];
   }
-
+=cut
   if(my $value = $self->db_result->{"derived_ucsc_gene"} ){
     push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://genome.cse.ucsc.edu/cgi-bin/hgGene?org=Human&hgg_chrom=none&hgg_type=knownGene&hgg_gene=$value", source => 'UCSC', type => 'UCSC')];
   }
