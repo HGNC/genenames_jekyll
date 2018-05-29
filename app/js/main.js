@@ -13,7 +13,7 @@ window.addEventListener("load", function(){
       "expiryDays": 365,
     },
     "content": {
-      "href": "/about/privacy",
+      "href": "https://www.ebi.ac.uk/data-protection/privacy-notice/hgnc",
       "tcsURL": "https://www.ebi.ac.uk/about/terms-of-use"
     },
     "palette": {

@@ -30,7 +30,7 @@
         </div>
         <p>Please provide as much information as possible in the form below and click '<strong>Submit</strong>'. All non-public information will be treated in confidence.</p>
         <hr/>
-        <form name="requestForm" novalidate>
+        <form class="request-form" name="requestForm" novalidate>
           <div class="form-group">
             <label for="family-name-field" class="control-label">Family name</label>
             <input name="family-name" type="text" class="form-control" id="family-name-field" placeholder="" ng-model="vm.familyName">
@@ -145,7 +145,7 @@
             <div class="checkbox">
               <label class="control-label" for="consent">
                 <input id="consent" type="checkbox" ng-model="vm.consent" name="consent" class="form-control" required>
-                <sup style="color: red;">*</sup>Please read our <a href="/about/privacy/requests-feedback">Privacy notice</a> and tick the check box to give consent for us to use you personal data outlined in the privacy policy.
+                <sup style="color: red;">*</sup>We may store your name &amp; email address for our own records &amp; internal use only (please see our <a href="https://www.ebi.ac.uk/data-protection/privacy-notice/hgnc-requests-and-feedback">Privacy notice</a>). Please tick the box if you agree to this.
               </label>
             </div>
             <p class="help-block error" ng-if="feedbackForm.consent.$error.required">

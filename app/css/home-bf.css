@@ -370,6 +370,7 @@ html, body, div.page {
   .jumbotron .search-bar .input-group {
     display: table;
     width: 100%;
+    border: none !important;
   }
 
   .jumbotron .search-bar .styled-select,
