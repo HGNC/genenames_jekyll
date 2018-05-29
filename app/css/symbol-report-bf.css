@@ -182,9 +182,11 @@ tag.ambiguous .label-default {
   .page-title .other-ident .id {
     float: right;
   }
+  /*
   .page-title .name {
     margin-left: -5px;
   }
+  */
 
   .hgnc-table .section {
     padding: 0;
