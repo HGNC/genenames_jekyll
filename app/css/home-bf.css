@@ -318,6 +318,7 @@ html, body, div.page {
 
   .jumbotron .search-bar .search button.btn {
     width: 100%;
+    height: 52px;
   }
 
   .input-group {
@@ -341,6 +342,7 @@ html, body, div.page {
   .input-group .form-control:first-child {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
+    height: 52px;
   }
 
   .input-group-btn:last-child > .btn,
