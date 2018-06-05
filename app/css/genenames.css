@@ -94,10 +94,12 @@ h3, .h3 {
   font-size: 18px;
 }
 
+/*
 .form-control {
   border-radius: 0;
   border: none;
 }
+*/
 
 input[type=text] {
   -webkit-appearance: none;
@@ -110,6 +112,8 @@ input[type=text] {
 }
 
 .search-bar input {
+  border-radius: 0;
+  border: none;
   border-left: none;
   border-right: none;
   -webkit-box-shadow: none;
