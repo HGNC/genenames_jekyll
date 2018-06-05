@@ -94,6 +94,10 @@ h3, .h3 {
   font-size: 18px;
 }
 
+div#main.container {
+  margin-bottom: 10px;
+}
+
 /*
 .form-control {
   border-radius: 0;
@@ -838,3 +842,5 @@ span.copyright {
 .gc-death-shroud, .gc-window {
   z-index: 9999;
 }
+
+@import "/css/min-content-size.css";
