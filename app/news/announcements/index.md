@@ -15,7 +15,7 @@ published:  true
   {{ post.content }}
 {% endfor %}
 
-## Previous introduced features and changes
+## Previously introduced features and changes
 {% for post in site.categories['announcements'] offset:1 %}
 ### {{ post.title }} ({{ post.date | date: "%b %-d, %Y" }})
   {{ post.excerpt | strip_html | truncatewords:50 }}
