@@ -5,3 +5,7 @@
 @import "/css/firefox.css";
 @import "/css/github-syntax-hl.css";
 @import "/css/toc.css";
+
+em.fa.fa-star {
+    color: #fab700;
+}
