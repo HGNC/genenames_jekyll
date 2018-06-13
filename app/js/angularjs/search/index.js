@@ -32,8 +32,8 @@ angular.module('hgnc.search').component('searchGene', SearchGene);
 import SearchSite from './search-site/site.component';
 angular.module('hgnc.search').component('searchSite', SearchSite);
 
-import SearchFamily from './search-family/family.component';
-angular.module('hgnc.search').component('searchFamily', SearchFamily);
+import SearchGroup from './search-group/group.component';
+angular.module('hgnc.search').component('searchGroup', SearchGroup);
 
 
 

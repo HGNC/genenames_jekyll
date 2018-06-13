@@ -14,7 +14,7 @@ override tests => sub {
   $self->test_tag_with_attribute_value('h1', 'class', 'title');
   $self->test_tag('h1', 'HGNC specialist advisors');
   $self->test_tag_with_attribute_value('div', 'class', 'panel-heading');
-  $self->test_tag('div', 'Gene family specialist advisors');
+  $self->test_tag('div', 'Gene group specialist advisors');
   $self->test_tag_with_attribute('table', 'ng-table');
 };
 

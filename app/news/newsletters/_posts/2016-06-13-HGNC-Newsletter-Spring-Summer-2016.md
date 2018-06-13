@@ -1,5 +1,5 @@
 ---
-layout:     newsletters
+layout:     summer-newsletter
 title:      HGNC Newsletter Spring/Summer 2016
 date:       2016-06-13
 mod_date:   Monday, June 13, 2016
@@ -9,7 +9,6 @@ published:  true
 categories: newsletters
 ---
 
-<p><img style="float: right;" class="img-responsive active" alt="" src="/img/summer-tree.png" width="300" height="270" /></p>
 <h2>Welcome to Bryony</h2>
 <p>
   We would like to introduce a new member of our team: Dr Bryony Braschi, who joined the project in March 2016 as maternity cover for Dr Ruth Seal. Bryony completed a BSc in Biochemistry in 2001 and a PhD in Molecular Evolution in 2005 at the University of York.
@@ -41,7 +40,7 @@ categories: newsletters
 </p>
 <h2>Meeting News</h2>
 <p>
-  Susan attended the <a href="http://www.intlpag.org/">2016 International Plant & Animal Genome (PAG) XXIV conference</a> on January 9-13, 2016 in San Diego, USA. She gave a talk as part of the 'Genome annotation resources at the EBI' Workshop and presented a poster about our work on naming genes across vertebrate species.
+  Susan attended the <a href="http://www.intlpag.org/">2016 International Plant &amp; Animal Genome (PAG) XXIV conference</a> on January 9-13, 2016 in San Diego, USA. She gave a talk as part of the 'Genome annotation resources at the EBI' Workshop and presented a poster about our work on naming genes across vertebrate species.
 </p>
 <p>
   Kris went to the <a href="http://conferences.oreilly.com/fluent/javascript-html-us">O'Reilly Fluent Conference 2016</a> and attended talks on HTML, CSS, Javascript, UX (user experience) and new web development frameworks.

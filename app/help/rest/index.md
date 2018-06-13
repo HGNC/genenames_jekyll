@@ -624,13 +624,13 @@ published:  true
  <dd></dd>
  <dd></dd>
  <dt><strong>gene_family (string array)</strong></dt>
- <dd><a href="/genefamily/">HGNC gene family</a> names to which the gene belongs.</dd>
+ <dd><a href="/data/genegroup/">HGNC gene group</a> names to which the gene belongs.</dd>
  <dd></dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>gene_family_id (int array)</strong></dt>
- <dd><a href="/genefamily/">HGNC gene family</a> ID to which the gene belongs.</dd>
- <dd>/data/genefamily/set/&lt;ID&gt;</dd>
+ <dd><a href="/data/genegroup/">HGNC gene group</a> ID to which the gene belongs.</dd>
+ <dd>/data/genegroup/#!/group/&lt;ID&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>hgnc_id (string)</strong></dt>

@@ -31,8 +31,8 @@ sub test_setup {
       chromosome_location => 'X',
       hgnc_id => '1',
       symbol => 'BRAF',
-      family_ids => '1|2',
-      family_names => 'My family|Your family',
+      group_ids => '1|2',
+      group_names => 'My group|Your group',
     }
   ));
 }
@@ -43,7 +43,7 @@ sub test_constructor {
     new                 db_result            hgnc_id          symbol          hcop_symbol
     name                status               prev_symbols     prev_names      alias_symbols
     alias_names         chromosome_location  locus_group      locus_type      date_approved
-    date_modified       date_name_changed    families         ambiguous       placeholder
+    date_modified       date_name_changed    groups         ambiguous       placeholder
     external_resources  TO_JSON              _split_by_comma  _split_by_pipe  _split_by_quotes
   );
   ok my $mock = $test->mock_class, 'We should have a mocked class';
@@ -147,16 +147,16 @@ sub test_date_name_changed {
   is $test->mock_class->date_name_changed, '19781031', 'retrieved the date_name_changed correctly';
 }
 
-sub test_families {
+sub test_groups {
   my $test = shift;
-  throws_ok {$test->mock_class->families([])} qr/read-only\saccessor/, 'should not act as a setter';
-  cmp_deeply $test->mock_class->families, [{
+  throws_ok {$test->mock_class->groups([])} qr/read-only\saccessor/, 'should not act as a setter';
+  cmp_deeply $test->mock_class->groups, [{
     id => 1,
-    name => 'My family'
+    name => 'My group'
   },{
     id => 2,
-    name => 'Your family'
-  }], 'retrieved the families correctly';
+    name => 'Your group'
+  }], 'retrieved the groups correctly';
 }
 
 sub test_ambiguous {
@@ -209,13 +209,13 @@ sub test_TO_JSON {
                     ],
     'date_modified' => '19781031',
     'hcop_symbol' => 'BRAF',
-    'families' => [
+    'groups' => [
                     {
-                      'name' => 'My family',
+                      'name' => 'My group',
                       'id' => '1'
                     },
                     {
-                      'name' => 'Your family',
+                      'name' => 'Your group',
                       'id' => '2'
                     }
                   ],

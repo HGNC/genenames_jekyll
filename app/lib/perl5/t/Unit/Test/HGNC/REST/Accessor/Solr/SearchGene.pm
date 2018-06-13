@@ -78,7 +78,7 @@ BEGIN {
           'numFound' => 4,
           'docs' => [
             {
-              'gene_family' => [
+              'gene_group' => [
                 'Mitogen-activated protein kinase kinase kinases',
                 'RAF family'
               ],
@@ -102,7 +102,7 @@ BEGIN {
               ],
               'locus_type' => 'gene with protein product',
               'iuphar' => 'objectId:1943',
-              'gene_family_id' => [
+              'gene_group_id' => [
                 654,
                 1157
               ],
@@ -249,7 +249,7 @@ sub test_setup {
         "pubmed_id":[2284096,
           1565476],
         "refseq_accession":["NM_004333"],
-        "gene_family":["Mitogen-activated protein kinase kinase kinases",
+        "gene_group":["Mitogen-activated protein kinase kinase kinases",
           "RAF family"],
         "vega_id":"OTTHUMG00000157457",
         "lsdb":["LRG_299|http://www.lrg-sequence.org/LRG/LRG_299"],
@@ -260,7 +260,7 @@ sub test_setup {
         "uniprot_ids":["P15056"],
         "ucsc_id":"uc003vwc.5",
         "rgd_id":["RGD:619908"],
-        "gene_family_id":[654,
+        "gene_group_id":[654,
           1157],
         "location_sortable":"07q34",
         "uuid":"f70ce751-b459-4db5-a601-91dc31503c68",

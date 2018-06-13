@@ -130,7 +130,8 @@ tag.ambiguous .label-default {
   padding: 0;
 }
 
-.hgnc-table .row {
+.hgnc-table .row,
+.row.title-bar {
   margin-left: 0;
   margin-right:0;
 }

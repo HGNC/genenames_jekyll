@@ -25,7 +25,7 @@ with 'HGNC::REST::Accessor::Solr';
 sub _query_trigger {
   my ($self, $query) = @_;
   return '' unless $query;
-  foreach my $key (qw(family_name family_alias gene_alias_name gene_name gene_prev_name page_title)){
+  foreach my $key (qw(group_name group_alias gene_alias_name gene_name gene_prev_name page_title)){
     $query = _expand_text_query($query, $key);
   }
   if($query !~ m/[":]/){
@@ -52,7 +52,7 @@ sub _facet_set {
       count => 0
     },
     {
-      name  => 'Family',
+      name  => 'Group',
       count => 0
     },
     {

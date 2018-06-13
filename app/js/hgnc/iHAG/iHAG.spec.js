@@ -5,7 +5,7 @@ import IHAG from './iHAG.js';
 describe('IHAG', () => {
   let iHAG, mock;
   beforeEach(() => {
-    jQuery(document.body).append('<div id="family-hag" style="width: 970px"></div>');
+    jQuery(document.body).append('<div id="group-hag" style="width: 970px"></div>');
     mock = new MockIHAG();
     iHAG = new IHAG(mock.data, mock.userSettings);
   });
@@ -59,22 +59,22 @@ describe('IHAG', () => {
     it('should call ._centric()',() => expect(iHAG._centric).toHaveBeenCalled());
     it('should call .paper.connection()',() => expect(iHAG.paper.connection).toHaveBeenCalled());
     it('should have mouse events on rects', () => {
-      jQuery.each(iHAG.data, (level, families) => {
-        jQuery.each(families, (fam_num, family) => {
-          jQuery.each(family.link, (linkIndex, link) => {
-            if(link != family.id){
-              expect(iHAG.paper.getById(`rec${family.id}`).events).toBeDefined();
+      jQuery.each(iHAG.data, (level, groups) => {
+        jQuery.each(groups, (fam_num, group) => {
+          jQuery.each(group.link, (linkIndex, link) => {
+            if(link != group.id){
+              expect(iHAG.paper.getById(`rec${group.id}`).events).toBeDefined();
             }
           });
         });
       });
     });
     it('should have mouse events on texts', () => {
-      jQuery.each(iHAG.data, (level, families) => {
-        jQuery.each(families, (fam_num, family) => {
-          jQuery.each(family.link, (linkIndex, link) => {
-            if(link != family.id){
-              expect(iHAG.paper.getById(`text${family.id}`).events).toBeDefined();
+      jQuery.each(iHAG.data, (level, groups) => {
+        jQuery.each(groups, (fam_num, group) => {
+          jQuery.each(group.link, (linkIndex, link) => {
+            if(link != group.id){
+              expect(iHAG.paper.getById(`text${group.id}`).events).toBeDefined();
             }
           });
         });

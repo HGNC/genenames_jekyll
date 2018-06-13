@@ -11,7 +11,7 @@ export default class MockPfam {
       aliEnd: 1508,
       modelLength: 264,
       text: 'Pkinase',
-      href: '/family/PF00069',
+      href: '/group/PF00069',
       type: 'pfama',
       metadata: {
         scoreName: 'e-value',
@@ -46,7 +46,7 @@ export default class MockPfam {
         "aliEnd": 1508,
         "modelLength": 264,
         "text": "Pkinase",
-        "href": "/family/PF00069",
+        "href": "/group/PF00069",
         "type": "pfama",
         "metadata": {
           "scoreName": "e-value",

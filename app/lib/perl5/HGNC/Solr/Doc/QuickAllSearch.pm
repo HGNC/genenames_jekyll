@@ -78,17 +78,17 @@ around BUILDARGS => sub {
       }
     ];
   }
-  elsif($doc->{document_type} eq 'family'){
-    $args{title} = $doc->{family_name}->[0];
-    $args{url} = sprintf '/data/genefamily/#!/set/%d', $doc->{family_id}->[0];
+  elsif($doc->{document_type} eq 'group'){
+    $args{title} = $doc->{group_name}->[0];
+    $args{url} = sprintf '/data/genegroup/#!/group/%d', $doc->{group_id}->[0];
     $args{display} = [
       {
         label => 'Page type',
-        value => 'Family'
+        value => 'Group'
       },
       {
-        label => 'HGNC Family ID',
-        value => $doc->{family_id}->[0]
+        label => 'HGNC Group ID',
+        value => $doc->{group_id}->[0]
       }
     ];
   }
@@ -117,14 +117,14 @@ around BUILDARGS => sub {
         when ('root_symbol'){
           $highlights{'Root symbol'} = $hl->{$uuid}->{$key};
         }
-        when ('family_alias'){
-          $highlights{'Family alias'} = $hl->{$uuid}->{$key};
+        when ('group_alias'){
+          $highlights{'Group alias'} = $hl->{$uuid}->{$key};
         }
-        when ('family_id'){
-          $highlights{'Family ID'} = $hl->{$uuid}->{$key};
+        when ('group_id'){
+          $highlights{'Group ID'} = $hl->{$uuid}->{$key};
         }
-        when ('family_name'){
-          $highlights{'Family name'} = $hl->{$uuid}->{$key};
+        when ('group_name'){
+          $highlights{'Group name'} = $hl->{$uuid}->{$key};
         }
         when ('gene_alias_name'){
           $highlights{'Gene name alias'} = $hl->{$uuid}->{$key};

@@ -7,7 +7,7 @@ class RequestSymbolCtrl {
     this._RequestSymbol = RequestSymbol;
     this._Modal = Modal;
 
-    this.familyName = '';
+    this.groupName = '';
     this.firstName = '';
     this.email = '';
     this.affiliation = '';
@@ -32,7 +32,7 @@ class RequestSymbolCtrl {
     if (this._$scope.requestForm.$valid && this._$scope.gRecaptchaResponse) {
       let consent = this.consent ? '19-May-2018' : 'None';
       this._RequestSymbol.submit({
-        familyName:  this.familyName,
+        groupName:  this.groupName,
         firstName:   this.firstName,
         email:       this.email,
         affiliation: this.affiliation,
@@ -75,7 +75,7 @@ class RequestSymbolCtrl {
   resetForm(){ 
     this._$scope.$broadcast('show-errors-reset');
     this._$scope.noCaptchaCtrl.reset();
-    this.familyName = '';
+    this.groupName = '';
     this.firstName = '';
     this.email = '';
     this.affiliation = '';

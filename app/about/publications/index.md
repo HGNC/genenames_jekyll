@@ -12,6 +12,7 @@ published:  true
 <tbody>
 <tr>
 <td style="text-align: center;"><strong><a data-ng-anchor="#recent">Recent</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#2016">2016</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2015">2015</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2014">2014</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2013">2013</a></strong></td>
@@ -25,8 +26,23 @@ published:  true
 </tbody>
 </table>
 <h2><a id="recent"></a>Recent Publications</h2>
+<p>Pujar S, O'Leary NA, Farrell CM, Loveland JE, Mudge JM, Wallin C, Girón CG, Diekhans M, Barnes I, Bennett R, Berry AE, Cox E, Davidson C, Goldfarb T, Gonzalez JM, Hunt T, Jackson J, Joardar V, Kay MP, Kodali VK, Martin FJ, McAndrews M, McGarvey KM, Murphy M, Rajput B, Rangwala SH, Riddick LD, Seal RL, Suner MM, Webb D, Zhu S, Aken BL, Bruford EA, Bult CJ, Frankish A, Murphy T, Pruitt KD. <strong>Consensus coding sequence (CCDS) database: a standardized set of human and mouse protein-coding regions supported by expert curation.</strong> Nucleic Acids Res. Epub 2016 Oct 30. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/29126148">29126148</a> DOI:<a href="https://doi.org/10.1093/nar/gkx1031">10.1093/nar/gkx1031</a></p>
+
+<p>de Castro F, Seal R, Maggi R. <strong>ANOS1: a unified nomenclature for Kallmann syndrome 1 gene (KAL1) and anosmin-1.</strong> Brief Funct Genomics (2017) 16 (4): 205-210 [Epub ahead of print] PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/27899353">27899353</a> DOI:<a href="https://doi.org/10.1093/bfgp/elw037">10.1093/bfgp/elw037</a></p>
+
+<p>Yates B, Braschi B, Gray K, Seal R, Tweedie S, Bruford E. <strong>Genenames.org: the HGNC and VGNC resources in 2017.</strong> Nucleic Acids Res. 2017 Jan 4; 45(D1):D619-625. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/27799471">27799471</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5210531/">PMC5210531</a></p>
+
+<h2><a id="2016"></a>2016</h2>
+<p>Gladyshev VN, Arnér ES, Berry MJ, Brigelius-Flohé R, Bruford EA, Burk RF, Carlson BA, Castellano S, Chavatte L, Conrad M, Copeland PR, Diamond AM, Driscoll DM, Ferreiro A, Flohé L, Green FR, Guigó R, Handy DE, Hatfield DL, Hesketh J, Hoffmann PR, Holmgren A, Hondal RJ, Howard MT, Huang K, Kim HY, Kim IY, Köhrle J, Krol A, Kryukov GV, Lee BJ, Lee BC, Lei XG, Liu Q, Lescure A, Lobanov AV, Loscalzo J, Maiorino M, Mariotti M, Prabhu KS, Rayman MP, Rozovsky S, Salinas G, Schmidt EE, Schomburg L, Schweizer U, Simonović M, Sunde RA, Tsuji PA, Tweedie S, Ursini F, Whanger PD, Zhang Y. <strong>Selenoprotein Gene Nomenclature.</strong> J Biol Chem. 2016 Nov 11;291(46):24036-24040. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/27645994">27645994</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5104929/">PMC5104929</a></p>
+
+<p>Marenco L, Wang R, McDougal R, Olender T, Twik M, Bruford E, Liu X, Zhang J, Lancet D, Shepherd G, Crasto C. <strong>ORDB, HORDE, ODORactor and other on-line knowledge resources of olfactory receptor-odorant interactions.</strong> Database (Oxford) 2016 Oct 2. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/?term=27694208">27694208</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5045865/">PMC5045865</a></p>
+
+<p>Nebert DW, Dong H, Bruford EA, Thompson DC, Joenje H, Vasiliou V. <strong>Letter to the editor for "Update of the human and mouse Fanconi anemia genes".</strong> Hum Genomics 2016 2016 Jul 4;10(1):25. PMID:<a href="http://www.ncbi.nlm.nih.gov/pubmed/27377885">27377885</a> PMCID:<a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4932714/">PMC4932714</a></p>
+
 <p><a id="Booth"></a>Loughner CL, Bruford EA, McAndrews MS, Delp EE, Swamynathan S, Swamynathan SK. <strong>Organization, evolution and functions of the human and mouse Ly6/uPAR family genes. </strong>Hum Genomics 2016 Apr 21; 10(1):10. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/27098205">27098205</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4839075/">PMC4839075</a></p>
 <p>Gray KA , Seal RL , Tweedie S , Wright MW , Bruford EA. <strong>A review of the new HGNC gene family resource.</strong> Hum Genomics. 2016 Feb 3;10(1):6. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/26842383">26842383</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4739092/">PMC4739092</a></p>
+
+
 <h2><a id="2015"></a>2015</h2>
 <p>Dong H, Nebert DW, Bruford EA, Thompson DC, Joenje H, Vasiliou V. <strong>Update of the human and mouse Fanconi anemia genes.&nbsp;</strong>Hum Genomics 2015 Nov 24; 9(1):32. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/26596371">26596371</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/26596371">PMC4657327</a></p>
 <p>Kalman LV, Ag&uacute;ndez JA, Appell ML, Black JL, Bell GC, Boukouvala S, Bruckner C, Bruford E, Bruckner C,&nbsp;Caudle K, Coulthard S, Daly AK, Del Tredici AL, den Dunnen JT, Drozda K, Everts R, Flockhart D, Freimuth R, Gaedigk A, Hachad H, Hartshorne T, Ingelman-Sundberg M, Klein TE, Lauschke VM, Maglott DR, McLeod HL, McMillin GA, Meyer UA, M&uuml;ller DJ, Nickerson DA, Oetting WS, Pacanowski M, Pratt VM, Relling MV, Roberts A, Rubinstein WS, Sangkuhl K, Schwab M, Scott SA, Sim SC, Thirumaran RK, Toji LH, Tyndale R, van Schaik RH, Whirl-Carrillo M, Yeo KJ, Zanger UM. <strong>Pharmacogenetic Allele Nomenclature: International Workgroup Recommendations for Test Result Reporting.</strong> Clin Pharmacol Ther. 2015&nbsp;Oct 19. doi: 10.1002/cpt.280. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/26479518">26479518</a></p>

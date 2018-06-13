@@ -21,9 +21,9 @@ override tests => sub {
   ok exists $result->[0]{advisors}[0]{url}, 'Advisors array should contain hashes that have a key of url';
   ok exists $result->[0]{advisors}[0]{name}, 'Advisors array should contain hashes that have a key of name';
   ok exists $result->[0]{advisors}[0]{address}, 'Advisors array should contain hashes that have a key of address';
-  ok exists $result->[0]{familyID}, 'Advisor hash should have the field familyID';
-  ok exists $result->[0]{familyAbbrev}, 'Advisor hash should have the field familyAbbrev';
-  ok exists $result->[0]{familyName}, 'Advisor hash should have the field familyName';
+  ok exists $result->[0]{groupID}, 'Advisor hash should have the field groupID';
+  ok exists $result->[0]{groupAbbrev}, 'Advisor hash should have the field groupAbbrev';
+  ok exists $result->[0]{groupName}, 'Advisor hash should have the field groupName';
 };
 
 my $test = Test::About::SpecialistAdvisors::Service->new(

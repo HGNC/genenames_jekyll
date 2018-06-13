@@ -172,7 +172,7 @@ div#cookie-bar {
 
 .home .stats-link,
 .home .symbol-link,
-.home .family-link,
+.home .group-link,
 .home .request-link {
   display: inline-block;
   text-decoration: none;
@@ -180,7 +180,7 @@ div#cookie-bar {
 }
 
 .home .symbol-link h2,
-.home .family-link h2,
+.home .group-link h2,
 .home .request-link h2,
 .home .stats-link h2,
 .home .centre-title h2 {
@@ -221,16 +221,16 @@ div#cookie-bar {
   color: #4c4890;
 }
 
-.home .family-link {
+.home .group-link {
   color: #3A8B6E;
   background-color: #C2E0D5;
 }
 
-.home a.family-link:hover {
+.home a.group-link:hover {
   background-color: #9ccbaa;
 }
 
-.home .family-link h2 {
+.home .group-link h2 {
   color: #3A8B6E;
 }
 

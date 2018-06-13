@@ -381,21 +381,21 @@ published:  true
   </div>
 </div>
 
-<div id="family.id" class="attribute">
+<div id="group.id" class="attribute">
   <h3>
-    <a name="family.id"></a>Gene Family ID <small>(int)</small>
+    <a name="group.id"></a>Gene Group ID <small>(int)</small>
   </h3>
   <div>
-    <p>ID used to designate a gene family or group the gene has been assigned to. Each gene family has an associated family ID and family name. If a particular gene is a member of more than one gene family, the IDs and the names will be shown in the same order. This field can contain multiple values as a pipe (i.e |) delimited list.</p>
+    <p>ID used to designate a gene group the gene has been assigned to. Each gene group has an associated group ID and group name. If a particular gene is a member of more than one gene group, the IDs and the names will be shown in the same order. This field can contain multiple values as a pipe (i.e |) delimited list.</p>
   </div>
 </div>
 
-<div id="family.name" class="attribute">
+<div id="group.name" class="attribute">
   <h3>
-    <a name="family.name"></a>Gene Family Name <small>(text)</small>
+    <a name="group.name"></a>Gene Group Name <small>(text)</small>
   </h3>
   <div>
-    <p>Name given to a gene family or group the gene has been assigned to. Each gene family has an associated family ID and family name. If a particular gene is a member of more than one gene family, the IDs and the names will be shown in the same order. This field can contain multiple values as a pipe (i.e |) delimited list.</p>
+    <p>Name given to a gene group the gene has been assigned to. Each gene group has an associated group ID and group name. If a particular gene is a member of more than one gene group, the IDs and the names will be shown in the same order. This field can contain multiple values as a pipe (i.e |) delimited list.</p>
   </div>
 </div>
 
@@ -537,5 +537,5 @@ published:  true
 <h3>Terms can be combined with and/or</h3>
 Examples:
 
-The whole opsin family (opsins and rhodopsin):
+The whole opsin group (opsins and rhodopsin):
 <ul><li><a href="/download/custom?col=gd_hgnc_id&col=gd_app_sym&col=gd_app_name&col=gd_status&col=gd_prev_sym&col=gd_aliases&col=gd_pub_chrom_map&col=gd_pub_acc_ids&col=gd_pub_refseq_ids&status=Approved&status=Entry%20Withdrawn&hgnc_dbtag=on&order_by=gd_app_sym_sort&format=text&where=gd_app_sym%20LIKE%20%27OPN%25%27%20or%20gd_app_sym%20=%20%27RHO%27"><tt>gd_app_sym LIKE 'OPN%' or gd_app_sym = 'RHO'</tt></a></li></ul>

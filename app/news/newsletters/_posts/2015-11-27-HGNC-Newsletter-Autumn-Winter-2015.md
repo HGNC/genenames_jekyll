@@ -1,5 +1,5 @@
 ---
-layout:     newsletters
+layout:     winter-newsletter
 title:      HGNC Newsletter Autumn/Winter 2015
 date:       2015-11-27
 mod_date:   Wednesday, May 25, 2016
@@ -9,7 +9,6 @@ published:  true
 categories: newsletters
 ---
 
-<p><img style="float: right;" class="img-responsive active" alt="" src="/img/autumn-tree.png" width="300" height="270" /></p>
 <h2>The great gene name clean-up</h2>
 <p>As part of our current funding cycle we are working towards naming genes for vertebrate species that currently do not have a dedicated gene nomenclature committee, to be consistent with their human orthologs. We have started some &lsquo;behind the scenes&rsquo; work on chimpanzee genes and will bring you more news on this project soon. In preparation for transferring our names to other species we have been looking at ways to standardise and simplify gene name formats, including removing punctuation wherever this does not create ambiguity. We are also actively removing the names of other species for genes that have <span style="display: none;" class="CmCaReT">&iuml;&iquest;&frac12;</span>been named after homologs, and removing molecular weights if these do not form part of the gene symbol. For cases where we are proposing simplifying the format of gene family names we are contacting our specialist advisors to discuss this with them; some example gene families that have undergone this process already include the&nbsp;<a href="http://www.genenames.org/cgi-bin/genefamilies/set/417">ABC family</a>, the&nbsp;<a href="http://www.genenames.org/cgi-bin/genefamilies/set/640">NADH:ubiquinone oxidoreductase subunits of mitochondrial complex I</a>&nbsp;and the&nbsp;<a href="http://www.genenames.org/cgi-bin/genefamilies/set/781">tumor necrosis factor superfamily</a>.</p>
 <h2>Public release of useful HGNC code</h2>

@@ -29,8 +29,8 @@ describe('Search bar component', () => {
       expect(ctrl.query).toBeDefined();
       expect(ctrl.rowOptions).toEqual([
         {value: 'all',      name: 'Search all'},
-        {value: 'genes',    name: 'Gene reports'},
-        {value: 'families', name: 'Family reports'},
+        {value: 'genes',    name: 'Genes'},
+        {value: 'groups', name: 'Gene groups'},
         {value: 'site',     name: 'Other pages'}
       ]);
       expect(ctrl.selectedRowOption).toEqual({value: 'all', name: 'Search all'});
@@ -64,11 +64,11 @@ describe('Search bar component', () => {
       expect(ctrl.selectedRowOption).toEqual({value: 'genes', name: 'Gene reports'});
     });
 
-    it('should be watching the location (/families)', () => {
+    it('should be watching the location (/groups)', () => {
       spyOn($location, 'absUrl').and.returnValue('/tools/search');
-      spyOn($location, 'path').and.returnValue('/families');
+      spyOn($location, 'path').and.returnValue('/groups');
       scope.$digest();
-      expect(ctrl.selectedRowOption).toEqual({value: 'families', name: 'Family reports'});
+      expect(ctrl.selectedRowOption).toEqual({value: 'groups', name: 'Gene groups'});
     });
 
     describe('.search()', () => {
@@ -91,9 +91,9 @@ describe('Search bar component', () => {
         expect(ctrl._$window.location.href).toBe('/tools/search/#!/genes?query=TEST');
       });
 
-      it('should be able to search families', () => {
-        ctrl.search({value: 'families'}, 'TEST');
-        expect(ctrl._$window.location.href).toBe('/tools/search/#!/families?query=TEST');
+      it('should be able to search groups', () => {
+        ctrl.search({value: 'groups'}, 'TEST');
+        expect(ctrl._$window.location.href).toBe('/tools/search/#!/groups?query=TEST');
       });
 
       it('should be able to search site', () => {
@@ -131,8 +131,8 @@ describe('Search bar component', () => {
             '<div class="input-group-btn styled-select">',
               '<select name="search_type" ng-options="option.name for option in vm.rowOptions track by option.value" ng-model="vm.selectedRowOption" ng-change="vm.updateRows(vm.selectedRowOption)" class="ng-pristine ng-untouched ng-valid ng-not-empty">',
                 '<option label="Search all" value="all" selected="selected">Search all</option>',
-                '<option label="Gene reports" value="genes">Gene reports</option>',
-                '<option label="Family reports" value="families">Family reports</option>',
+                '<option label="Genes" value="genes">Genes</option>',
+                '<option label="Gene groups" value="groups">Gene groups</option>',
                 '<option label="Other pages" value="site">Other pages</option>',
               '</select>',
             '</div>',

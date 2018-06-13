@@ -7,7 +7,7 @@ use HGNC::Mailer;
 
 use namespace::autoclean;
 
-has family_name => (
+has group_name => (
   isa      => 'Maybe[Str]',
   is       => 'rw',
   default  => '',
@@ -176,7 +176,7 @@ sub BUILD {
     );
     my $message = sprintf $message_template,
                           $self->first_name,
-                          $self->family_name,
+                          $self->group_name,
                           $self->consent,
                           $self->email,
                           $self->affiliation,

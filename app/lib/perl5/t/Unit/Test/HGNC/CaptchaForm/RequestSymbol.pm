@@ -30,7 +30,7 @@ sub test_setup {
     qr{recaptcha/api/siteverify}, HTTP::Response->new('200', 'OK', ['Content-Type' => 'application/json'], q({"success": true}))
   );
   $self->mocked_class( HGNC::CaptchaForm::RequestSymbol->new({
-    family_name => 'Wibble',
+    group_name => 'Wibble',
     first_name => 'Wobble',
     email => 'kris@ebi.ac.uk',
     affiliation => 'EMBL-EBI',
@@ -57,7 +57,7 @@ after 'test_constructor' => sub {
   my $test = shift;
   can_ok $test->class_name, qw(
     new
-    family_name
+    group_name
     first_name
     email
     affiliation
@@ -118,9 +118,9 @@ after 'test_constructor' => sub {
   is $test->mailer->{message}, $email->{message}, 'should create the expected message';
 };
 
-sub test_family_name {
+sub test_group_name {
   my $test = shift;
-  is $test->mocked_class->family_name, 'Wibble', 'fetches correct "family_name"';
+  is $test->mocked_class->group_name, 'Wibble', 'fetches correct "group_name"';
 }
 
 sub test_first_name {
@@ -218,7 +218,7 @@ sub test_recaptcha {
     qr{recaptcha/api/siteverify}, HTTP::Response->new('200', 'OK', ['Content-Type' => 'application/json'], q({"success": false}))
   );
   $self->mocked_class( $self->class_name->new({
-    family_name => 'Wibble',
+    group_name => 'Wibble',
     first_name => 'Wobble',
     email => 'kris@ebi.ac.uk',
     affiliation => 'EMBL-EBI',
