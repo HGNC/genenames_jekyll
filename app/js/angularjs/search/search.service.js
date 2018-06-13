@@ -12,7 +12,7 @@ export default class Search {
     const ajaxURL = {
       '/all': '/cgi-bin/search/all',
       '/genes': '/cgi-bin/search/gene',
-      '/families': '/cgi-bin/search/family',
+      '/groups': '/cgi-bin/search/group',
       '/site': '/cgi-bin/search/site'
     };
 
@@ -51,13 +51,13 @@ export default class Search {
             }
           }
         }
-        if(response.data.documents[i].type === 'family'){
+        if(response.data.documents[i].type === 'group'){
           for (j = 0; j < response.data.documents[i].display.length; j++){
             if(
-              response.data.documents[i].display[j].label === 'HGNC Family ID' ||
-              response.data.documents[i].display[j].label === 'HGNC family ID'
+              response.data.documents[i].display[j].label === 'HGNC Group ID' ||
+              response.data.documents[i].display[j].label === 'HGNC Group ID'
             ){
-              response.data.documents[i].url = '/data/genefamily/#!/set/';
+              response.data.documents[i].url = '/data/genegroup/#!/group/';
               response.data.documents[i].url += response.data.documents[i].display[j].value;
               break;
             }

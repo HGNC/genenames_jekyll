@@ -9,7 +9,7 @@ published:  true
 ---
 
 <p>
-Each gene with an approved HGNC symbol has its own Symbol Report that contains our manually curated data and links to many other external biomedical resources.  The HGNC "core data" is displayed at the top of the page in a separate box and presents the approved nomenclature, the unique HGNC ID number, synonyms, previous nomenclature, locus type, chromosomal location, gene families and a HCOP orthology prediction link. The table below the HGNC "core data" provides links to external resources such as homologs in other species (i.e mouse and rat), nucleotide resources, gene resources, protein resources, clinical resources, publications and other database links.
+Each gene with an approved HGNC symbol has its own Symbol Report that contains our manually curated data and links to many other external biomedical resources.  The HGNC "core data" is displayed at the top of the page in a separate box and presents the approved nomenclature, the unique HGNC ID number, synonyms, previous nomenclature, locus type, chromosomal location, gene group and a HCOP orthology prediction link. The table below the HGNC "core data" provides links to external resources such as homologs in other species (i.e mouse and rat), nucleotide resources, gene resources, protein resources, clinical resources, publications and other database links.
 </p>
 
 <h2>Symbols</h2>
@@ -72,13 +72,13 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
 <div id="alias_syms">
   <h3><a name="alias_syms"></a>Alias symbols</h3>
   <p>
-    Alternative symbols that have been used to refer to the gene. Aliases may be from literature, from other databases or may be added to represent membership of a gene family.
+    Alternative symbols that have been used to refer to the gene. Aliases may be from literature, from other databases or may be added to represent membership of a gene group.
   </p>
 </div>
 <div id="alias_names">
   <h3><a name="alias_names"></a>Alias names</h3>
   <p>
-    Alternative names for the gene. Aliases may be from literature, from other databases or may be added to represent membership of a gene family.
+    Alternative names for the gene. Aliases may be from literature, from other databases or may be added to represent membership of a gene group.
   </p>
 </div>
 <div id="locus_type">
@@ -120,10 +120,10 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     Indicates the cytogenetic location of the gene or region on the chromosome.
   </p>
 </div>
-<div id="gene_fam">
-  <h3><a name="gene_fam"></a>Gene family</h3>
+<div id="gene_group">
+  <h3><a name="gene_group"></a>Gene group</h3>
   <p>
-    Links to HGNC-curated gene family pages. Each link is to the relevant gene family or group the gene has been assigned to, according to either sequence similarity or information from publications, specialist advisors for that family or other databases. Families/groups may be either structural or functional; note that a gene may belong to more than one family/group.
+    Links to HGNC-curated gene group pages. Each link is to the relevant gene group the gene has been assigned to, according to either sequence similarity or information from publications, specialist advisors for that group or other databases. Ggroups may be either structural or functional; note that a gene may belong to more than one group.
   </p>
 </div>
 <div id="hcop">

@@ -9,19 +9,22 @@ published:  true
 ---
 
 <p>The Scientific Advisory Board (SAB) for the HUGO Gene Nomenclature Committee is constituted to provide advice and input on science and strategy. Members of the committee initially serve for a two or three year period, and are listed below.</p>
-<h2>HGNC SAB (2016)</h2>
+<h2>HGNC SAB (2018)</h2>
+
 <ul>
-<li><a href="http://www.riken.jp/en/research/labs/ims/integr_bioinf/">Todd Taylor</a>&nbsp;(Chair)&nbsp;<br />RIKEN Centre for Integrative Medical Sciences, Yokohama, Japan</li>
-<li><a href="http://www.cuh.org.uk/addenbrookes/services/clinical/genetics/clinical_genetics/meet_the_team/consultants/helen_firth.html">Helen Firth</a>&nbsp;<br />Cambridge University Hospitals Trust, UK</li>
-<li><a href="https://acbs.cals.arizona.edu/people/fiona-mccarthy">Fiona McCarthy</a>&nbsp;<br />University of Arizona, USA</li>
-<li>Kim Pruitt&nbsp;<br />National Center for Biotechnology Information, Bethesda, USA</li>
-<li><a href="http://www.bioinf.uni-leipzig.de/~studla/">Peter Stadler</a>&nbsp;<br />University of Leipzig, Germany</li>
-<li><a href="http://www.sanger.ac.uk/people/directory/zeggini-eleftheria">Eleftheria Zeggini</a>&nbsp;<br />Wellcome Trust Sanger Institute, Hinxton, UK</li>
+<li><a href="https://www.cuh.nhs.uk/clinical-genetics/meet-clinical-genetics-team/consultants/dr-helen-firth">Helen Firth</a> (Chair)(2014-)<br/>Cambridge University Hospitals Trust, UK</li>
+<li><a href="http://www.bioinf.uni-leipzig.de/%7Estudla/">Peter Stadler</a> (2014-)<br />University of Leipzig, Germany</li>
+<li><a href="https://metasystems.riken.jp/wiki/Todd_Taylor">Todd Taylor</a> (2014-)<br/>RIKEN Centre for Integrative Medical Sciences, Yokohama, Japan</li>
+<li><a href="https://acbs.cals.arizona.edu/people/fiona-mccarthy">Fiona McCarthy</a> (2016-)<br />University of Arizona, USA</li>
+<li><a href="http://www.sanger.ac.uk/people/directory/zeggini-eleftheria">Eleftheria Zeggini</a> (2016-)<br />Wellcome Trust Sanger Institute, Hinxton, UK</li>
+<li>Terence Murphy (2017-)<br/>National Center for Biotechnology Information, Bethesda, USA</li>
 </ul>
+
 <h2>Past Members</h2>
 <ul>
 <li><a href="http://www.ans.iastate.edu/faculty/index.php?id=jreecy">Jim Reecy</a>&nbsp;(2014-2015)&nbsp;<br />Iowa State University, USA</li>
 <li><a href="http://www.ndm.ox.ac.uk/principal-investigators/researcher/mark-mccarthy">Mark McCarthy</a>&nbsp; (2014-2015)<br />Wellcome Trust Centre for Human Genetics, Oxford, UK</li>
+<li>Kim Pruitt (2014-2016)<br />National Center for Biotechnology Information, Bethesda, USA</li>
 </ul>
 <p>&nbsp;</p>
 <p>The SAB supercedes the HGNC's International Advisory Committee (IAC) which was first set up by invitation in October 1999; more information about the IAC can be found <a href="/about/sab/iac/">here</a></p>

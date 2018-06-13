@@ -266,7 +266,7 @@ export default class IHAG {
       this.paper.safari();
     };
 
-    $.each(this.data, (levelNum, families) => {
+    $.each(this.data, (levelNum, groups) => {
       //change width
       let x = lastX + 100,
         lastY = 0,
@@ -274,12 +274,12 @@ export default class IHAG {
 
       if(levelNum == 0) x = 15;
       
-      $.each(families, (fam_num, family) => {
+      $.each(groups, (fam_num, group) => {
         let textColor   = this.settings.defaultTextColor,
             fillColor   = this.settings.defaultRectFillColor,
             strokeColor = this.settings.defaultRectStrokeColor,
             fillOpacity = this.settings.defaultNormOpacity;
-        if(this.settings.targetSubjectID == family.id){
+        if(this.settings.targetSubjectID == group.id){
           textColor   = this.settings.subjectTextColor;
           fillColor   = this.settings.subjectRectFillColor;
           strokeColor = this.settings.subjectRectStrokeColor;
@@ -288,15 +288,15 @@ export default class IHAG {
         //change height
         let y = lastY + 50;
         if(fam_num == 0) y = 50;
-        const el = this.paper.text(x, y, this._wrapString(family.name, 18)).attr({
+        const el = this.paper.text(x, y, this._wrapString(group.name, 18)).attr({
           "font-size": "12",
           "font-family": "Luxi Sans,Helvetica,Arial,Geneva,sans-serif",
           "text-anchor": "start",
           "fill": textColor,
           "cursor": "move"
         }).drag(mouseDrag, mouseDown, mouseUp);
-        el.id = `text${family.id}`;
-        el.node.id = `text${family.id}`;
+        el.id = `text${group.id}`;
+        el.node.id = `text${group.id}`;
         if(lastX < el.getBBox().x2){
           lastX = el.getBBox().x2;
         }
@@ -322,13 +322,13 @@ export default class IHAG {
           "stroke-width": 2,
           "cursor": "move"
         }).drag(mouseDrag, mouseDown, mouseUp);
-        rec.id = `rec${family.id}`;
-        rec.node.id = `rec${family.id}`;
+        rec.id = `rec${group.id}`;
+        rec.node.id = `rec${group.id}`;
         rec.toBack();
         // Associate the elements
         rec.pair = el;
         el.pair = rec;
-        level.push({'id': family.id, 'rec': rec, 'text': el});
+        level.push({'id': group.id, 'rec': rec, 'text': el});
       });
       levels.push(level);
     });
@@ -346,11 +346,11 @@ export default class IHAG {
     
     if(this.settings.layout == 'centric') this._centric(levels, this.settings.minPaperY);
 
-    $.each(this.data, (level, families) => {
-      $.each(families, (fam_num, family) => {
-        $.each(family.link, (linkIndex, link) => {
-          if(link != family.id){
-            connections.push(this.paper.connection(this.paper.getById(`rec${family.id}`), this.paper.getById(`rec${link}`), this.settings));
+    $.each(this.data, (level, groups) => {
+      $.each(groups, (fam_num, group) => {
+        $.each(group.link, (linkIndex, link) => {
+          if(link != group.id){
+            connections.push(this.paper.connection(this.paper.getById(`rec${group.id}`), this.paper.getById(`rec${link}`), this.settings));
           }
         });
       });

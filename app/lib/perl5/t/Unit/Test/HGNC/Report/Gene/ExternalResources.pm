@@ -64,8 +64,8 @@ sub test_setup {
       chromosome_location => 'X',
       hgnc_id => '1',
       symbol => 'BRAF',
-      family_ids => '1|2',
-      family_names => 'My family|Your family',
+      group_ids => '1|2',
+      group_names => 'My group|Your group',
     }
   ));
 }

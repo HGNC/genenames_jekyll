@@ -242,7 +242,7 @@ describe('SymbolReport', () => {
             alias_symbols: ['A'],
             alias_names:  ['a', 'b', 'c', 'd', 'e'],
             chromosome_location: 'H',
-            families: [{id: 1, name: 'a'}, {id: 2, name: 'b'}]
+            groups: [{id: 1, name: 'a'}, {id: 2, name: 'b'}]
           }};
           ctrl = $componentController('hgncDataPanel', null, bindings);
         });
@@ -267,7 +267,7 @@ describe('SymbolReport', () => {
             ['alias_symbols',       'Alias symbols',        'alias_syms'],
             ['alias_names',         'Alias names',          'alias_names'],
             ['chromosome_location', 'Chromosomal location', 'chromosome_location'],
-            ['families',            'Gene families',        'gene_fam']
+            ['groups',            'Gene groups',        'gene_group']
           ]));
 
           it('should parse hgncData and produce data variable when $onInit', () => {
@@ -282,7 +282,7 @@ describe('SymbolReport', () => {
               {label: 'Alias symbols', helpURL: '/help/symbol-report/index.html#alias_syms', values: ['A']},
               {label: 'Alias names', helpURL: '/help/symbol-report/index.html#alias_names', values: ['a', 'b', 'c', 'd', 'e']},
               {label: 'Chromosomal location', helpURL: '/help/symbol-report/index.html#chromosome_location', values: ['H']},
-              {label: 'Gene families', helpURL: '/help/symbol-report/index.html#gene_fam', values: [{id: 1, name: 'a'}, {id: 2, name: 'b'}]}
+              {label: 'Gene groups', helpURL: '/help/symbol-report/index.html#gene_group', values: [{id: 1, name: 'a'}, {id: 2, name: 'b'}]}
             ]);
           });
         });

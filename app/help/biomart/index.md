@@ -18,10 +18,10 @@ published:  true
 <p>For more information about the BioMart project and to download the code visit the <a href="http://www.biomart.org">BioMart</a> site.</p>
 
 <h2>HGNC Marts</h2>
-<p>The <a href="http://biomart.genenames.org">HGNC BioMart homepage</a> provide a list of HGNC Marts that are available to use. By clicking on a Mart name the user will be taken to a mart form for the dataset of choice. So far we have two marts to choose from, a gene mart for gene symbol centric data and a family mart for the gene family centric data.</p>
+<p>The <a href="http://biomart.genenames.org">HGNC BioMart homepage</a> provide a list of HGNC Marts that are available to use. By clicking on a Mart name the user will be taken to a mart form for the dataset of choice. So far we have two marts to choose from, a gene mart for gene symbol centric data and a family mart for the gene group centric data.</p>
 <p>All the mart forms have the same template where the form is split into three parts, Datasets, Filters and Attributes.</p>
 <h3>Datasets</h3>
-<p>The datasets part of the mart form is for the user to select the database and the dataset they would like to query and download. The HGNC only have one database and so the database dropdown can be ignored.&nbsp;If the user has entered the site via the HGNC BioMart homepage the user will not have to change the dataset. However if the user has changed their mind and want to download data from another dataset the user can select a different dataset using the "Datasets" dropdown box which will change the form. As we have already mentioned we have two datasets to choose from so far, the gene dataset and the family dataset.</p>
+<p>The datasets part of the mart form is for the user to select the database and the dataset they would like to query and download. The HGNC only have one database and so the database dropdown can be ignored.&nbsp;If the user has entered the site via the HGNC BioMart homepage the user will not have to change the dataset. However if the user has changed their mind and want to download data from another dataset the user can select a different dataset using the "Datasets" dropdown box which will change the form. As we have already mentioned we have two datasets to choose from so far, the gene dataset and the family/group dataset.</p>
 <h3>Filters</h3>
 <p>The filters section is an area for the user to filter the data by the provided fields. There are several types of filter for the user to interact with, the most common type being the text input filter. The filters are split into subsections, according to the type of field/data they filter. Filters are not required for a BioMart search. If a user wants to select attributes for all the data in the dataset they should ignore this section of the form.</p>
 <dl>
@@ -215,19 +215,19 @@ published:  true
  <div id="FILTER-family__name_103">
   <dl>
    <dt><a name="FILTER-family__name_103"></a>Family name</dt>
-   <dd>The name given/chosen by the HGNC for the family.</dd>
+   <dd>The name given/chosen by the HGNC for the family/group.</dd>
   </dl>
  </div>
  <div id="FILTER-family__alias__alias_101">
   <dl>
    <dt><a name="FILTER-family__alias__alias_101"></a>Family alias</dt>
-   <dd>Alternative names that are also used to describe the gene family.</dd>
+   <dd>Alternative names that are also used to describe the gene family/group.</dd>
   </dl>
  </div>
  <div id="FILTER-family__root_symbol_103">
   <dl>
    <dt><a name="FILTER-family__root_symbol_103"></a>Root gene symbol</dt>
-   <dd>The root/stem symbol that is common to most of the genes belonging to the gene family.</dd>
+   <dd>The root/stem symbol that is common to most of the genes belonging to the gene family/group.</dd>
   </dl>
  </div>
  </dd>
@@ -236,7 +236,7 @@ published:  true
  <div id="FILTER-upload_ids">
   <dl>
    <dt><a name="FILTER-upload_ids"></a>Filter by IDs or symbols</dt>
-   <dd>This field allows the user to provide multiple family IDs, HGNC (gene) IDs and approved gene symbols to BioMart to search. The list of values must all be of the type selected using the drop down box.&nbsp;&nbsp;Values can be typed/pasted into the text area or uploaded within a file by clicking on the "upload file" link.</dd>
+   <dd>This field allows the user to provide multiple family/group IDs, HGNC (gene) IDs and approved gene symbols to BioMart to search. The list of values must all be of the type selected using the drop down box.&nbsp;&nbsp;Values can be typed/pasted into the text area or uploaded within a file by clicking on the "upload file" link.</dd>
   </dl>
  </div>
  </dd>
@@ -396,13 +396,13 @@ published:  true
  <div id="ATTRIB-hgnc_gene__hgnc_family__hgnc_family_id_109">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__hgnc_family__hgnc_family_id_109"></a>HGNC family ID</dt>
-   <dd><span>Each gene family has a unique numerical ID that forms the last part of the gene family page URL to aid linking and downloading.</span></dd>
+   <dd><span>Each gene family/group has a unique numerical ID that forms the last part of the gene family/group page URL to aid linking and downloading.</span></dd>
   </dl>
  </div>
  <div id="ATTRIB-hgnc_gene__hgnc_family__hgnc_family_name_109">
   <dl>
-   <dt><a name="ATTRIB-hgnc_gene__hgnc_family__hgnc_family_name_109"></a>HGNC family name</dt>
-   <dd>The name given/chosen by the HGNC for the family.</dd>
+   <dt><a name="ATTRIB-hgnc_gene__hgnc_family__hgnc_family_name_109"></a>HGNC family/group name</dt>
+   <dd>The name given/chosen by the HGNC for the family/group.</dd>
   </dl>
  </div>
  <div id="ATTRIB-hgnc_gene__date_approved_1010">
@@ -645,38 +645,38 @@ published:  true
  </div>
  </dd>
 </dl>
-<h4>Family attributes</h4>
+<h4>Family/group attributes</h4>
 <dl>
- <dt>HGNC family attributes</dt>
+ <dt>HGNC family/group attributes</dt>
  <dd>
  <div id="ATTRIB-family__family_id_103">
   <dl>
    <dt><a name="ATTRIB-family__family_id_103"></a>Family ID</dt>
-   <dd><span>Each gene family has a unique numerical ID that forms the last part of the gene family page URL to aid linking and downloading.</span></dd>
+   <dd><span>Each gene family/group has a unique numerical ID that forms the last part of the gene family/group page URL to aid linking and downloading.</span></dd>
   </dl>
  </div>
  <div id="ATTRIB-family__name_103">
   <dl>
    <dt><a name="ATTRIB-family__name_103"></a>Family name</dt>
-   <dd>The name given/chosen by the HGNC for the family.</dd>
+   <dd>The name given/chosen by the HGNC for the family/group.</dd>
   </dl>
  </div>
  <div id="ATTRIB-family__alias__alias_101">
   <dl>
    <dt><a name="ATTRIB-family__alias__alias_101"></a>Family alias</dt>
-   <dd><span>Other commonly-used gene family names and abbreviations.</span></dd>
+   <dd><span>Other commonly-used gene family/group names and abbreviations.</span></dd>
   </dl>
  </div>
  <div id="ATTRIB-family__root_symbol_103">
   <dl>
    <dt><a name="ATTRIB-family__root_symbol_103"></a>Root gene symbol</dt>
-   <dd>The root/stem symbol that is common to most of the genes belonging to the gene family.</dd>
+   <dd>The root/stem symbol that is common to most of the genes belonging to the gene family/group.</dd>
   </dl>
  </div>
  <div id="ATTRIB-family__description_103">
   <dl>
    <dt><a name="ATTRIB-family__description_103"></a>Description</dt>
-   <dd>A brief description about the gene family in question.</dd>
+   <dd>A brief description about the gene family/group in question.</dd>
   </dl>
  </div>
  <div id="ATTRIB-family__description_source_103">
@@ -686,30 +686,30 @@ published:  true
   </dl>
  </div>
  </dd>
- <dt>External family resources</dt>
+ <dt>External family/group resources</dt>
  <dd>
  <div id="ATTRIB-family__external_resource__name_102">
   <dl>
    <dt><a name="ATTRIB-family__external_resource__name_102"></a>Resource name</dt>
-   <dd>Gene family specific database resource name.</dd>
+   <dd>Gene family/group specific database resource name.</dd>
   </dl>
  </div>
  <div id="ATTRIB-family__external_resource__description_102">
   <dl>
    <dt><a name="ATTRIB-family__external_resource__description_102"></a>Resource description</dt>
-   <dd>Gene family specific database resource description.</dd>
+   <dd>Gene family/group specific database resource description.</dd>
   </dl>
  </div>
  <div id="ATTRIB-family__external_resource__url_102">
   <dl>
    <dt><a name="ATTRIB-family__external_resource__url_102"></a>Resource URL</dt>
-   <dd>Gene family specific database resource URL.</dd>
+   <dd>Gene family/group specific database resource URL.</dd>
   </dl>
  </div>
  <div id="ATTRIB-family__pubmed__pubmed_id_106">
   <dl>
    <dt><a name="ATTRIB-family__pubmed__pubmed_id_106"></a>PubMed ID</dt>
-   <dd><span>PubMed ID for a reference pertinent to the gene family. We do</span><span>&nbsp;not aim to list all possible published papers on the family but we provide PubMed IDs to papers that first described the gene family in question or papers that are particularly relevant to the nomenclature of the genes.</span></dd>
+   <dd><span>PubMed ID for a reference pertinent to the gene family/group. We do</span><span>&nbsp;not aim to list all possible published papers on the family/group but we provide PubMed IDs to papers that first described the gene family/group in question or papers that are particularly relevant to the nomenclature of the genes.</span></dd>
   </dl>
  </div>
  </dd>

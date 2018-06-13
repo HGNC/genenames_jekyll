@@ -13,8 +13,8 @@ class SearchBarCtrl {
 
     this.rowOptions = [
       {value: 'all',      name: 'Search all'},
-      {value: 'genes',    name: 'Gene reports'},
-      {value: 'families', name: 'Family reports'},
+      {value: 'genes',    name: 'Genes'},
+      {value: 'groups',   name: 'Gene groups'},
       {value: 'site',     name: 'Other pages'}
     ];
     this.selectedRowOption = {value: 'all', name: 'Search all'};
@@ -30,10 +30,10 @@ class SearchBarCtrl {
             this.selectedRowOption = {value: 'all', name: 'Search all'};
             break;
           case '/genes':
-            this.selectedRowOption = {value: 'genes', name: 'Gene reports'};
+            this.selectedRowOption = {value: 'genes', name: 'Genes'};
             break;
-          case '/families':
-            this.selectedRowOption = {value: 'families', name: 'Family reports'};
+          case '/groups':
+            this.selectedRowOption = {value: 'groups', name: 'Gene groups'};
             break;
           case '/site':
             this.selectedRowOption = {value: 'site', name: 'Other pages'};
@@ -51,8 +51,8 @@ class SearchBarCtrl {
       case 'genes':
         this._$window.location.href = '/tools/search/#!/genes?query='+query;
         break;
-      case 'families':
-        this._$window.location.href = '/tools/search/#!/families?query='+query;
+      case 'groups':
+        this._$window.location.href = '/tools/search/#!/groups?query='+query;
         break;
       case 'site':
         this._$window.location.href = '/tools/search/#!/site?query='+query;

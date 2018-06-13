@@ -10,8 +10,8 @@
 
 
     
-    <script type="text/ng-template" id="/filters/family">
-      <input type="text" name="{[{familyName}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by family" />
+    <script type="text/ng-template" id="/filters/group">
+      <input type="text" name="{[{groupName}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by group" />
     </script>
     <script type="text/ng-template" id="/filters/advisor">
       <input type="text" name="{[{advisorText}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by advisor" />
@@ -28,13 +28,13 @@
         </p>
         
         <div class="panel panel-primary" ng-cloak>
-          <div class="panel-heading">Gene family specialist advisors</div>
+          <div class="panel-heading">Gene group specialist advisors</div>
           <div class="panel-body">
             <table ng-table="vm.tableParams" class="table" show-filter="true">
-              <tr ng-repeat-start="row in $data | orderBy : familyName" vstore="outerOdd=$odd" ng-class="{stripe: $odd}">
+              <tr ng-repeat-start="row in $data | orderBy : groupName" vstore="outerOdd=$odd" ng-class="{stripe: $odd}">
                 
-                <td title="'Family'" data-th="Family" filter="{ familyName: '/filters/family' }" rowspan="{[{ row.advisors.length }]}">
-                  <a ng-href="">{[{ row.familyName }]}</a>
+                <td title="'Group'" data-th="Group" filter="{ groupName: '/filters/group' }" rowspan="{[{ row.advisors.length }]}">
+                  <a ng-href="">{[{ row.groupName }]}</a>
                 </td>
                 <!-- filter="{ advisors: 'text'}" sortable="'advisors'" -->
                 <td title="'Advisors'" data-th="Advisors" rowspan="1" filter="{ advisorText: '/filters/advisor'}">

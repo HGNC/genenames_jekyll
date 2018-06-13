@@ -9,7 +9,7 @@ use HGNC::CaptchaForm::RequestSymbol;
 my $r = Apache2::RequestUtil->request;
 my $req = Apache2::Request->new($r);
 my $recaptcha = $req->param('gRecaptchaResponse') || '';
-my $family_name = $req->param('familyName') || '';
+my $group_name = $req->param('groupName') || '';
 my $first_name  = $req->param('firstName') || '';
 my $email       = $req->param('email') || '';
 my $affiliation = $req->param('affiliation') || '';
@@ -29,7 +29,7 @@ my $consent     = $req->param('consent') || 'None';
 my $is_test     = $req->param('test') || 0;
 my $form = HGNC::CaptchaForm::RequestSymbol->new(
   recaptcha   => $recaptcha,
-  family_name => $family_name,
+  group_name => $group_name,
   first_name  => $first_name,
   email       => $email,
   affiliation => $affiliation,

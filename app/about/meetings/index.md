@@ -10,17 +10,39 @@ published:  true
 
 <h2>Future meetings</h2>
 <ul>
-<li>Livestock Genomics Meeting 2016 (Cambridge, UK) 14-16 September 2016</li>
-<li><strong><a href="https://registration.hinxton.wellcome.ac.uk/events/item.aspx?e=598">Genome Informatics 2016</a>&nbsp;</strong>(Hinxton, UK) 19-22 September 2016</li>
-<li><strong><a href="http://conferences.oreilly.com/oscon/open-source-eu">OSCON (Open Source Convention) 2016</a>&nbsp;</strong>(London, UK) 17-18 October 2016</li>
-<li><strong><a href="https://www.ashg.org/2016meeting/">ASHG2016</a>&nbsp;</strong>(Vancouver, Canada) 18-22 October 2016</li>
+<li><a href="https://coursesandconferences.wellcomegenomecampus.org/events/item.aspx?e=731">Genome Informatics 2018</a> (Hinxton, UK) 17-20 September 2018</li>
+<li>Livestock Genomics Meeting 2018 (Hinxton, UK) 21-22 September 2018</li>
 </ul>
-<h2>Meetings &amp; conferences attended</h2>
+
+
+<h2>Members of the HGNC team have attended the following meetings:</h2>
+
+<h3>2018</h3>
+<ul>
+    <li><a href="http://www.intlpag.org/">International Plant &amp; Animal Genome (PAG) XXVI</a> (San Diego, USA) 13-17 January 2018</li>
+    <li><a href="https://rnauk2018.wixsite.com/rnauk2018">RNA UK 2018</a> (Lake Windermere, UK) 26-28 January 2018</li>
+    <li><a href="https://2018.jsconf.is/">JSConf Iceland</a> (Reykjavik, Iceland) 1-2 March 2018</li>
+</ul>
+<h3>2017</h3>
+<ul>
+    <li><a href="http://www.intlpag.org/">International Plant &amp; Animal Genome (PAG) XXV</a> (San Diego, USA) 9-13 January 2017</li>
+    <li><a href="http://www.isag.us/2017/">36th International Society for Animal Genetics Conference (ISAG) 2017</a> (Dublin, Ireland) 16-21 July 2017</li>
+    <li><a href="https://coursesandconferences.wellcomegenomecampus.org/events/item.aspx?e=635">Animal Genetics and Diseases</a> (Hinxton, UK) 20-22 September 2017</li>
+    <li>NC-IUPHAR Meeting (Paris, France) 13-15 October 2017</li>
+    <li><a href="http://www.ashg.org/2017meeting/">ASHG2017</a> (Orlando, USA) 17-21 October 2017</li>
+    <li>RNAcentral Consortium Meeting</a> (Hinxton, UK) 6-7 November 2017</li>
+</ul>
+
 <h3>2016</h3>
 <ul>
-<li><a href="http://www.intlpag.org/">International Plant &amp; Animal Genome (PAG) XXIV</a>&nbsp;(San Diego, USA) 9-13 January 2016</li>
-<li><a href="http://conferences.oreilly.com/fluent/javascript-html-us">O'Reilly Fluent Conference 2016</a>&nbsp;(San Francisco, USA) 8-10 March 2016</li>
+    <li><a href="http://conferences.oreilly.com/fluent/javascript-html-us">O'Reilly Fluent Conference 2016</a> (San Francisco, USA) 8-10 March 2016</li>
+    <li>Livestock Genomics Meeting 2016 (Cambridge, UK) 14-16 September 2016</li>
+    <li><a href="https://registration.hinxton.wellcome.ac.uk/events/item.aspx?e=598">Genome Informatics 2016</a> (Hinxton, UK) 19-22 September 2016</li>
+    <li><a href="http://conferences.oreilly.com/oscon/open-source-eu">OSCON (Open Source Convention) 2016</a> (London, UK) 17-18 October 2016</li>
+    <li><a href="https://www.ashg.org/2016meeting/">ASHG2016</a> (Vancouver, Canada) 18-22 October 2016</li>
+    <li>NC-IUPHAR Meeting (Paris, France) 21-23 October 2016</li>
 </ul>
+
 <h3>2015</h3>
 <ul>
 <li>NC-IUPHAR Meeting (Edinburgh, Scotland) 17-19 April 2015</li>

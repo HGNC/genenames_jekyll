@@ -14,7 +14,7 @@ export default class MockIHAG {
         link: ['652']
       }],
     ];
-    this.userSettings = {containerID: 'family-hag'};
+    this.userSettings = {containerID: 'group-hag'};
     this.settings = {
       titleColor             : "#444",
       titleText              : "Horizontal acyclic graph",
@@ -38,7 +38,7 @@ export default class MockIHAG {
       minPaperY              : 1,
       layout                 : 'centric',
       targetSubjectID        : 0,
-      containerID            : 'family-hag',
+      containerID            : 'group-hag',
       paperColor             : '#F1F4F7'
     };
 

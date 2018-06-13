@@ -16,7 +16,7 @@ published:  true
  <li><img src="/img/wyo_file_coquette_easyicon_net_32.png" width="32" height="32" alt="image" style="border: 0px;">&nbsp;Link to the Custom downloads page for the locus type/group where users can specify exactly what data they wish to download.</li>
 </ul>
 <p>Above the tables there is a drop down menus that allow you to select a specific chromosome which will change the table statistics to show the data for the selected chromosome.</p>
-<p>Beneath the tables we also have text (tsv) and JSON files for our complete HGNC dataset, our gene families dataset and our locus specific database links set.</p>
+<p>Beneath the tables we also have text (tsv) and JSON files for our complete HGNC dataset, our gene groups dataset and our locus specific database links set.</p>
 
 <h2 id="Fields_within_the_tsv_and_JSON_files">Fields within the tsv and JSON files</h2>
 <dl class="group-spaced">
@@ -56,11 +56,11 @@ published:  true
   <dt>prev_name</dt>
   <dd>Gene names previously approved by the HGNC for this gene. Equates to the "<a href="/help/symbol-report#prev_names" target="_blank">Previous names</a>" field within the gene symbol report.</dd>
 
-  <dt>gene_family</dt>
-  <dd>The <a href="/help/genefamily#family_name_root" target="_blank">gene family name</a> as set by the HGNC and seen at the top of the gene family reports.</dd>
+  <dt>gene_group</dt>
+  <dd>The <a href="/help/genegroup#group_name_root" target="_blank">gene group name</a> as set by the HGNC and seen at the top of the gene group reports.</dd>
   
-  <dt>gene_family_id</dt>
-  <dd>ID used to designate a gene family or group the gene has been assigned to.</dd>
+  <dt>gene_group_id</dt>
+  <dd>ID used to designate a gene group the gene has been assigned to.</dd>
 
   <dt>date_approved_reserved</dt>
   <dd>The date the entry was first approved.</dd>

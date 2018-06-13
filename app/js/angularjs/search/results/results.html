@@ -25,7 +25,7 @@
       <dd ng-repeat-end ng-class="{'matches-container':$last, 'penultimate-value': $index == 1}">
         <span ng-if="i.label != 'Matches'" 
           ng-bind="i.value"
-          ng-class="{'label': i.label == 'Page type', 'label-family': i.value == 'Family', 'label-default': i.value == 'Other'}">
+          ng-class="{'label': i.label == 'Page type', 'label-group': i.value == 'Group', 'label-default': i.value == 'Other'}">
         </span>
         <table class="match_table" ng-if="i.label == 'Matches'">
           <tr ng-repeat="(field, highlights) in i.value">

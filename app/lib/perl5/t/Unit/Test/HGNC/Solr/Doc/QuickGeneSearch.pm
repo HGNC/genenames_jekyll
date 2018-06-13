@@ -4,7 +4,7 @@ use Test::Class::Moose;
 use HGNC::Solr::Doc::QuickGeneSearch;
 
 use constant DOC => {
-  'gene_family' => [
+  'gene_group' => [
     'Mitogen-activated protein kinase kinase kinases',
     'RAF family'
   ],
@@ -28,7 +28,7 @@ use constant DOC => {
   ],
   'locus_type' => 'gene with protein product',
   'iuphar' => 'objectId:1943',
-  'gene_family_id' => [
+  'gene_group_id' => [
     654,
     1157
   ],

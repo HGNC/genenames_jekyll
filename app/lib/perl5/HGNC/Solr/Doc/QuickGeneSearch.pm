@@ -100,8 +100,8 @@ around BUILDARGS => sub {
         when ('entrez_id'){
           $highlights{'NCBI gene ID'} = $hl->{$uuid}->{$key};
         }
-        when ('gene_family_id'){
-          $highlights{'HGNC family ID'} = $hl->{$uuid}->{$key};
+        when ('gene_group_id'){
+          $highlights{'HGNC group ID'} = $hl->{$uuid}->{$key};
         }
         when ('hgnc_id'){
           $highlights{'HGNC ID'} = $hl->{$uuid}->{$key};

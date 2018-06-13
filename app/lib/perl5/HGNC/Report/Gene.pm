@@ -86,7 +86,7 @@ has date_name_changed => (
   isa => 'Maybe[Str]'
 );
 
-has families => (
+has groups => (
   is => 'ro',
   isa => 'Maybe[ArrayRef]'
 );
@@ -164,17 +164,17 @@ sub BUILD {
     } 
   }
   
-  if($self->db_result->{family_ids}){
-    my $ids   = _split_by_pipe($self->db_result->{family_ids});
-    my $names = _split_by_pipe($self->db_result->{family_names});
-    my @families;
+  if($self->db_result->{group_ids}){
+    my $ids   = _split_by_pipe($self->db_result->{group_ids});
+    my $names = _split_by_pipe($self->db_result->{group_names});
+    my @groups;
     for (my $i=0; $i < scalar @$ids; $i++){
-      push @families, {
+      push @groups, {
         id   => $ids->[$i],
         name => $names->[$i]
       }
     }
-    $self->{families} = \@families;
+    $self->{groups} = \@groups;
   }
   
 

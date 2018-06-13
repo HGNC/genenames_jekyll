@@ -126,11 +126,11 @@ override tests => sub {
     ok exists $result->{prev_names}, 'Has a prev_names field';
     isa_ok $result->{prev_names}, 'ARRAY', "... which";
     
-    ok exists $result->{families}, 'Has a families field';
-    isa_ok $result->{families}, 'ARRAY', "... which";
-    isa_ok $result->{families}[0], 'HASH', "\t... an element of which";
-    ok exists $result->{families}[0]{name}, "'\t... and has a name field'";
-    ok exists $result->{families}[0]{id}, "'\t... and has an id field'";
+    ok exists $result->{groups}, 'Has a groups field';
+    isa_ok $result->{groups}, 'ARRAY', "... which";
+    isa_ok $result->{groups}[0], 'HASH', "\t... an element of which";
+    ok exists $result->{groups}[0]{name}, "'\t... and has a name field'";
+    ok exists $result->{groups}[0]{id}, "'\t... and has an id field'";
   }
 };
 

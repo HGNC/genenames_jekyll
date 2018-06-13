@@ -19,10 +19,10 @@ function config($stateProvider, $urlRouterProvider){
         component: 'searchGene'
     };
 
-    const familyState = {
-        name: 'family',
-        url: '/families',
-        component: 'searchFamily'
+    const groupState = {
+        name: 'group',
+        url: '/groups',
+        component: 'searchGroup'
     };
 
     const siteState = {
@@ -35,7 +35,7 @@ function config($stateProvider, $urlRouterProvider){
         .state('all',    allState)
         .state('index',  indexState)
         .state('gene',   geneState)
-        .state('family', familyState)
+        .state('group', groupState)
         .state('site',   siteState);
     $urlRouterProvider.otherwise('/');
 }

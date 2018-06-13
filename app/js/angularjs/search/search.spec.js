@@ -39,7 +39,7 @@ describe('Search', () => {
     describe('.createURL()', () => {
       it('should exist', () => expect(Service.createURL).toBeDefined());
       it('should create a search url', () => {
-        let paths = ['/all', '/genes', '/families', '/site', '/'];
+        let paths = ['/all', '/genes', '/groups', '/site', '/'];
         for(let i = 0; i < paths.length; i++){
           Service._$location = {
             path:   () => paths[i],
@@ -50,7 +50,7 @@ describe('Search', () => {
           const ajaxURL = {
             '/all': '/cgi-bin/search/all',
             '/genes': '/cgi-bin/search/gene',
-            '/families': '/cgi-bin/search/family',
+            '/groups': '/cgi-bin/search/group',
             '/site': '/cgi-bin/search/site'
           };
           const expURL = paths[i] === '/' ? '/cgi-bin/search/all?query=BRAF' : `${ajaxURL[paths[i]]}?query=BRAF`;
@@ -60,7 +60,7 @@ describe('Search', () => {
     });
 
     describe('.getResults()', () => {
-      let geneRequestHandler, familyRequestHandler;
+      let geneRequestHandler, groupRequestHandler;
       beforeEach(() => {
         geneRequestHandler = $httpBackend.whenGET('/cgi-bin/search/gene?query=BRAF&rows=1');
         geneRequestHandler.respond(200, {
@@ -82,17 +82,17 @@ describe('Search', () => {
           url: 'wibble',
           start_row: 1
         });
-        familyRequestHandler = $httpBackend.whenGET('/cgi-bin/search/family?query=BRAF&rows=1');
-        familyRequestHandler.respond(200, {
+        groupRequestHandler = $httpBackend.whenGET('/cgi-bin/search/group?query=BRAF&rows=1');
+        groupRequestHandler.respond(200, {
           documents: [{
-            type: 'family',
+            type: 'group',
             display: [{
-              label: 'HGNC Family ID',
+              label: 'HGNC Group ID',
               value: 1097
             }],
 
           }],
-          page: 'family',
+          page: 'group',
           query: 'BRAF',
           rows_in_page: 1,
           rows: 1,
@@ -127,18 +127,18 @@ describe('Search', () => {
         $httpBackend.flush();
       });
 
-      it('should use GET and return a successful family document', () => {
-        Service.getResults('/cgi-bin/search/family?query=BRAF&rows=1').then((res) => {
-          expect(res.documents[0].type).toBe('family');
-          expect(res.documents[0].display[0].label).toBe('HGNC Family ID');
-          expect(res.documents[0].url).toBe('/data/genefamily/#!/set/1097');
+      it('should use GET and return a successful group document', () => {
+        Service.getResults('/cgi-bin/search/group?query=BRAF&rows=1').then((res) => {
+          expect(res.documents[0].type).toBe('group');
+          expect(res.documents[0].display[0].label).toBe('HGNC Group ID');
+          expect(res.documents[0].url).toBe('/data/genegroup/#!/group/1097');
         });
         $httpBackend.flush();
       });
 
-      it('should use GET and return a successful family pageData', () => {
-        Service.getResults('/cgi-bin/search/family?query=BRAF&rows=1').then((res) => {
-         expect(res.pageData.page).toBe('family');
+      it('should use GET and return a successful group pageData', () => {
+        Service.getResults('/cgi-bin/search/group?query=BRAF&rows=1').then((res) => {
+         expect(res.pageData.page).toBe('group');
          expect(res.pageData.query).toBe('BRAF');
          expect(res.pageData.rows_in_page).toBe(1);
          expect(res.pageData.rows).toBe(1);
@@ -201,8 +201,8 @@ describe('Search', () => {
       expect($state.href('all')).toEqual('#!/all');
     });
 
-    it('should route the family state to #!/families', function() {
-      expect($state.href('family')).toEqual('#!/families');
+    it('should route the group state to #!/groups', function() {
+      expect($state.href('group')).toEqual('#!/groups');
     });
 
     it('should route the gene state to #!/genes', function() {
@@ -516,8 +516,8 @@ describe('Search', () => {
         expect(element.children()[0]).toBeDefined();
       });
       
-      it('should create the search-family.component', () => {
-        const element = compile(angular.element('<search-family></search-family>'))(scope);
+      it('should create the search-group.component', () => {
+        const element = compile(angular.element('<search-group></search-group>'))(scope);
         scope.$digest();
         expect(element.children()[0]).toBeDefined();
       });

@@ -8,14 +8,14 @@ editor:     Kristian Gray
 published:  true
 ---
 
-<p>Our search options allow users to search all of our active gene symbol reports, gene family reports and static web pages quickly and with ease. The search server utilises Apache Solr which offers a powerful full-text search, hit highlighting and faceted searching. Faceted searching allows you to search for a particular keyword and then filter the results by record/page type, locus group and locus type.</p>
+<p>Our search options allow users to search all of our active gene symbol reports, gene group reports and static web pages quickly and with ease. The search server utilises Apache Solr which offers a powerful full-text search, hit highlighting and faceted searching. Faceted searching allows you to search for a particular keyword and then filter the results by record/page type, locus group and locus type.</p>
 
-<p>The search form can be found within the mast head of each page. Enter a search term within the search input box and click on the spy glass icon; the default option searches the whole site including gene symbol reports and gene families. Users can also click on the drop down to the left of the input box and search only specific areas of the site (i.e symbols, gene families or static web pages).</p>
+<p>The search form can be found within the mast head of each page. Enter a search term within the search input box and click on the spy glass icon; the default option searches the whole site including gene symbol reports and gene groups. Users can also click on the drop down to the left of the input box and search only specific areas of the site (i.e symbols, gene groups or static web pages).</p>
 
 <h2>Basic search</h2>
 <p>The simplest way to search is to type a query word/ID into the input box within the mast head and click on the spy glass while the dropdown specifies "Search everything". The default option is a full-text search over all the indexes and fields. If reports are found containing the keyword/ID they are displayed in order of relevance (for more information see indexed fields for each search type). On the left hand side of the results page the filter options (where available) are shown with the numbers of reports associated with each facet. If the results include gene symbols then clicking on the facet "Gene" will filter the results by this type and will change the faceting to display the locus groups and types that are relevant to the search results; enabling further filtering by locus type. Users can also change the default number of results per page from 10 up to 200.</p>
 
-<p>The results display specific fields from within the search index which differ depending on the document type. The first line of each result contains the <strong>gene symbol</strong> and the <strong>gene name</strong> if the result is a gene symbol report, the <strong>family name</strong> if it's a gene family report or the <strong>page title</strong> if it hits any other page within the site. The second row will show the type of the indexed document (i.e gene, family or site) if searching everything, and will also contain some of the important fields to help identify the hit. The third row reports the field the keyword/ID matches, so if the keyword matched an approved symbol within a gene symbol report the third row would say "<strong>Matches: Gene symbol etc</strong>" as seen below in figure 1.</p>
+<p>The results display specific fields from within the search index which differ depending on the document type. The first line of each result contains the <strong>gene symbol</strong> and the <strong>gene name</strong> if the result is a gene symbol report, the <strong>group name</strong> if it's a gene group report or the <strong>page title</strong> if it hits any other page within the site. The second row will show the type of the indexed document (i.e gene, group or site) if searching everything, and will also contain some of the important fields to help identify the hit. The third row reports the field the keyword/ID matches, so if the keyword matched an approved symbol within a gene symbol report the third row would say "<strong>Matches: Gene symbol etc</strong>" as seen below in figure 1.</p>
 
 <figure>
   <img src="/img/search-all-765x562.png" alt="Search everything example" class="img-responsive center-block">
@@ -26,7 +26,7 @@ published:  true
 <p>The search application allows users to make advanced queries using the search box. In this section we describe how to specify the search type, use wildcards, logic operators and specify indexed fields.</p>
 
 <h3>Search types</h3>
-<p>Instead of searching everything, users can select to search only for gene symbol reports, gene families or the static content of the site (e.g. help or news pages) by selecting these options from the dropdown next to the search input box within the mast head.</p>
+<p>Instead of searching everything, users can select to search only for gene symbol reports, gene groups or the static content of the site (e.g. help or news pages) by selecting these options from the dropdown next to the search input box within the mast head.</p>
 
 <h3>Wildcard search</h3>
 <p>Sometimes it may be useful to match records based on a query pattern rather than a keyword or ID. Our search allows users to use wildcard operators with an asterisk (<code style="font-weight: bold;">*</code>) to stand in place for one or more characters and a question mark (<code style="font-weight: bold;">?</code>) to stand in place for a single character substitution. Multple wildcards can be used in the same query, for instance searching for <code style="font-weight: bold;">TP?T*</code> will find the symbol <code style="font-weight: bold;">TPST2P1</code>.</p>
@@ -56,14 +56,14 @@ published:  true
  <dt>entrez_id</dt>
  <dd><a href="https://www.ncbi.nlm.nih.gov/gene">Entrez gene</a> ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=entrez_id:673">673</a></dd>
  
- <dt>family_alias</dt>
- <dd><span>Other names used to refer to this</span> family as seen within the gene family reports under the "<a href="/help/genefamily/#also_known_as" target="_blank">Also known as</a>" field e.g. <a href="/tools/search/#!/all?query=family_alias:LPAAT">LPAAT</a></dd>
+ <dt>group_alias</dt>
+ <dd><span>Other names used to refer to this</span> group as seen within the gene group reports under the "<a href="/help/genegroup/#also_known_as" target="_blank">Also known as</a>" field e.g. <a href="/tools/search/#!/all?query=group_alias:LPAAT">LPAAT</a></dd>
  
- <dt>family_id</dt>
- <dd>The HGNC gene family ID which can be seen in the URL for a gene family page after the word "set" e.g. <a href="/tools/search/#!/all?query=family_id:46">46</a></dd>
+ <dt>group_id</dt>
+ <dd>The HGNC gene group ID which can be seen in the URL for a gene group page after the word "group" e.g. <a href="/tools/search/#!/all?query=group_id:46">46</a></dd>
  
- <dt>family_name</dt>
- <dd>The <a href="/help/genefamily/#family_name_root" target="_blank">gene family name</a> as set by the HGNC and seen at the top of the gene family reports e.g. <a href="/tools/search/#!/all?query=family_name:%221-acylglycerol-3-phosphate%20O-acyltransferases%22">1-acylglycerol-3-phosphate O-acyltransferases</a></dd>
+ <dt>group_name</dt>
+ <dd>The <a href="/help/genegroup/#group_name_root" target="_blank">gene group name</a> as set by the HGNC and seen at the top of the gene group reports e.g. <a href="/tools/search/#!/all?query=group_name:%221-acylglycerol-3-phosphate%20O-acyltransferases%22">1-acylglycerol-3-phosphate O-acyltransferases</a></dd>
  
  <dt>gene_alias_name</dt>
  <dd><span>Other names used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report/#alias_names" target="_blank">Alias names</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_alias_name:%22A-kinase%20anchor%20protein,%20350kDa%22">A-kinase anchor protein, 350kDa</a></dd>
@@ -111,7 +111,7 @@ published:  true
  <dd><a href="http://rgd.mcw.edu/">Rat genome database</a> gene ID. Found within the "<a href="/help/symbol-report/#homologs" target="_blank">Homologs</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=rgd_id:%22RGD:2981%22">RGD:2981</a></dd>
  
  <dt>root_symbol</dt>
- <dd>The <a href="/help/genefamily/#family_name_root" target="_blank">common root gene symbol</a> associated to a family if a common root symbol exists.</dd>
+ <dd>The <a href="/help/genegroup/#group_name_root" target="_blank">common root gene symbol</a> associated to a group if a common root symbol exists.</dd>
  
  <dt>symbol_status</dt>
  <dd><span>Status of the symbol report, which can be either "Approved" or "Entry Withdrawn"</span> e.g. <a href="/tools/search/#!/all?query=symbol_status:Approved">Approved</a></dd>
@@ -196,41 +196,41 @@ published:  true
  <dd><a href="http://vega.sanger.ac.uk">Vega</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=vega_id:OTTHUMG00000020722">OTTHUMG00000020722</a></dd>
 </dl>
 
-<h3>"Gene family search" fields</h3>
+<h3>"Gene group search" fields</h3>
 <dl class="group-spaced">
 
- <dt>family_alias</dt>
- <dd><span>Other names used to refer to this</span> family as seen within the gene family reports under the "<a href="/help/genefamily/#also_known_as" target="_blank">Also known as</a>" field e.g. <a href="/tools/search/#!/genes?query=family_alias:LPAAT">LPAAT</a></dd>
+ <dt>group_alias</dt>
+ <dd><span>Other names used to refer to this</span> group as seen within the gene group reports under the "<a href="/help/genegroup/#also_known_as" target="_blank">Also known as</a>" field e.g. <a href="/tools/search/#!/genes?query=group_alias:LPAAT">LPAAT</a></dd>
 
- <dt>family_id</dt>
- <dd>The HGNC gene family ID which can be seen in the URL for a gene family page after the word "set" e.g. <a href="/tools/search/#!/genes?query=family_id:46">46</a></dd>
+ <dt>group_id</dt>
+ <dd>The HGNC gene group ID which can be seen in the URL for a gene group page after the word "group" e.g. <a href="/tools/search/#!/genes?query=group_id:46">46</a></dd>
 
- <dt>family_name</dt>
- <dd>The <a href="/help/genefamily/#family_name_root" target="_blank">gene family name</a> as set by the HGNC and seen at the top of the gene family reports e.g. <a href="/tools/search/#!/genes?query=family_name:%221-acylglycerol-3-phosphate O-acyltransferases%22">1-acylglycerol-3-phosphate O-acyltransferases</a></dd>
+ <dt>group_name</dt>
+ <dd>The <a href="/help/genegroup/#group_name_root" target="_blank">gene group name</a> as set by the HGNC and seen at the top of the gene group reports e.g. <a href="/tools/search/#!/genes?query=group_name:%221-acylglycerol-3-phosphate O-acyltransferases%22">1-acylglycerol-3-phosphate O-acyltransferases</a></dd>
 
  <dt>gene_alias_name</dt>
- <dd><span>Other names used to refer to</span> a gene associated with the family and seen in the "<a href="/help/symbol-report/#alias_names" target="_blank">Alias names</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_alias_name:%22lysophosphatidic acid acyltransferase, beta%22">lysophosphatidic acid acyltransferase, beta</a></dd>
+ <dd><span>Other names used to refer to</span> a gene associated with the group and seen in the "<a href="/help/symbol-report/#alias_names" target="_blank">Alias names</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_alias_name:%22lysophosphatidic acid acyltransferase, beta%22">lysophosphatidic acid acyltransferase, beta</a></dd>
 
  <dt>gene_alias_symbol</dt>
- <dd><span>Other symbols used to refer to</span> a&nbsp;gene associated with the family and&nbsp;&nbsp;seen in the "<a href="/help/symbol-report/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_alias_symbol:MAG1">MAG1</a></dd>
+ <dd><span>Other symbols used to refer to</span> a&nbsp;gene associated with the group and seen in the "<a href="/help/symbol-report/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_alias_symbol:MAG1">MAG1</a></dd>
 
  <dt>gene_name</dt>
- <dd>HGNC approved name for a gene&nbsp;associated with the family and equates to the "<a href="/help/symbol-report/#app_name" target="_blank">Approved name</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_name:%22zinc%20finger%20protein%20536%22">zinc finger protein 536</a></dd>
+ <dd>HGNC approved name for a gene&nbsp;associated with the group and equates to the "<a href="/help/symbol-report/#app_name" target="_blank">Approved name</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_name:%22zinc%20finger%20protein%20536%22">zinc finger protein 536</a></dd>
 
  <dt>gene_prev_name</dt>
- <dd><span>Gene names previously approved by the HGNC for genes associated</span> with the gene family and equates to the "<a href="/help/symbol-report/#prev_names" target="_blank">Previous names</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_prev_name:%22Berardinelli-Seip congenital lipodystrophy%22">Berardinelli-Seip congenital lipodystrophy</a></dd>
+ <dd><span>Gene names previously approved by the HGNC for genes associated</span> with the gene group and equates to the "<a href="/help/symbol-report/#prev_names" target="_blank">Previous names</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_prev_name:%22Berardinelli-Seip congenital lipodystrophy%22">Berardinelli-Seip congenital lipodystrophy</a></dd>
 
  <dt>gene_prev_symbol</dt>
- <dd><span>Gene symbols previously approved by the HGNC for genes associated</span> with the gene family&nbsp;and equates to the "<a href="/help/symbol-report/#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_prev_symbol:BSCL">BSCL</a></dd>
+ <dd><span>Gene symbols previously approved by the HGNC for genes associated</span> with the gene group and equates to the "<a href="/help/symbol-report/#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_prev_symbol:BSCL">BSCL</a></dd>
 
  <dt>gene_symbol</dt>
- <dd>The HGNC approved gene symbol for a gene associated to the gene family and equates to the "<a href="/help/symbol-report/#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_symbol:AGPAT1">AGPAT1</a></dd>
+ <dd>The HGNC approved gene symbol for a gene associated to the gene group and equates to the "<a href="/help/symbol-report/#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_symbol:AGPAT1">AGPAT1</a></dd>
 
  <dt>hgnc_id</dt>
  <dd><a href="/help/symbol-report/#hgnc_id" target="_blank">HGNC ID</a>. <span>A unique ID created by the HGNC for every approved symbol</span> e.g. <a href="/tools/search/#!/genes?query=hgnc_id:324">HGNC:324</a></dd>
 
  <dt>root_symbol</dt>
- <dd>The <a href="/help/genefamily/#family_name_root" target="_blank">common root gene symbol</a> associated to a family if a common root symbol exists e.g. <a href="/tools/search/#!/genes?query=root_symbol:AGPAT">AGPAT</a></dd>
+ <dd>The <a href="/help/genegroup/#group_name_root" target="_blank">common root gene symbol</a> associated to a group if a common root symbol exists e.g. <a href="/tools/search/#!/genes?query=root_symbol:AGPAT">AGPAT</a></dd>
 </dl>
 
 <h3>"Site search" fields</h3>

@@ -131,7 +131,7 @@ BEGIN {
               1
             ],
             'document_type' => [
-              'family',
+              'group',
               6,
               'gene',
               4,
@@ -180,7 +180,7 @@ BEGIN {
               },
               {
                 'count' => 6,
-                'name' => 'Family'
+                'name' => 'Group'
               },
               {
                 'count' => 2,
@@ -270,7 +270,7 @@ sub test_setup {
     "facet_queries":{},
     "facet_fields":{
       "document_type":[
-        "family",6,
+        "group",6,
         "gene",4,
         "site",2],
       "locus_group":[
