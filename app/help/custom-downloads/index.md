@@ -334,7 +334,7 @@ published:  true
       <li><a href="http://microrna.sanger.ac.uk/">miRBase</a> the microRNA database</li>
       <li><a href="http://genome.weizmann.ac.il/horde/pages/about_us">HORDE ID</a> Human Olfactory Receptor Data Exploratorium</li>
       <li><a href="http://www.hcdm.org/">CD</a> Human Cell Differentiation Antigens</li>
-      <li><a href="http://rfam.sanger.ac.uk/">Rfam</a> RNA families database of alignments and CMs</li>
+      <li>NA - this column is left blank in this comma separated field.</li>
       <li><a href="http://www-snorna.biotoul.fr/">snoRNABase</a> database of human H/ACA and C/D box snoRNAs</li>
       <li><a href="http://znf.igb.uiuc.edu/human/">KZNF Gene Catalog</a> Human KZNF Gene Catalog</li>
       <li><a href="http://www.interfil.org/">Intermediate Filament</a> DB Human Intermediate Filament Database</li>
