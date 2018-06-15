@@ -18,7 +18,7 @@ with 'HGNC::DB::Accessor';
 sub _build_sql {
   return q{
     SELECT f.id AS group_id,
-             f.name AS group,
+             f.name AS group_name,
              f.abbreviation AS root_symbol,
              s.name,
              s.address,
@@ -28,7 +28,7 @@ sub _build_sql {
              family_has_specialist fhs
        WHERE f.id =  fhs.fam_id
          AND fhs.specialist_id = s.id
-    ORDER BY group, name
+    ORDER BY group_name, name
   };
 };
 
@@ -55,7 +55,7 @@ sub _build_all_genegroup_advisors {
       $current_id = $row->{group_id};
       $prev_genegroup = {};
       $prev_genegroup->{groupID} = $row->{group_id};
-      $prev_genegroup->{groupName} = fix_latin($row->{group});
+      $prev_genegroup->{groupName} = fix_latin($row->{group_name});
       $prev_genegroup->{groupAbbrev} = $row->{root_symbol};
       my @advisors;
       push @advisors, {
