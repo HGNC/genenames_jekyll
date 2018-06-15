@@ -18,7 +18,7 @@ published:  true
   <li><strong>Output format</strong> - the default option is an HTML table; this provides hyperlinks to HGNC gene Symbol Reports. You can choose to return data as a tab delimited text file, which can be saved and imported into tables and spreadsheets.</li>
   <li><strong>Approved symbols</strong> - Symbol checker will search approved symbols by default however if you are not interested in finding approved symbols this option can be switched off.</li>
   <li><strong>Previous symbols</strong> - search previous symbols within the database. This is on by default but can be switched off to stop searching this field.</li>
-  <li><strong>Synonyms</strong> - by default symbol checker will check submitted symbols against synonyms of a genes. This can be switched off so that a user can disregard the synonym hits.</li>
+  <li><strong>Synonyms</strong> - by default symbol checker will check submitted symbols against synonyms of a gene. This can be switched off so that a user can disregard the synonym hits.</li>
   <li><strong>Withdrawn</strong> - selected by default and will return hits that have been withdrawn within our database.</li>
   <li><strong>Unmatched</strong> - When switched on symbol checker will "retain failed matches" includes search terms that do not match any HGNC approved symbol, synonym or previous symbol in the results and indicates that these have no match. Numbers (not as part of a symbol) and punctuation are ignored regardless of this switch.</li>
 </ol>
@@ -27,7 +27,7 @@ published:  true
 
 <h2>Step 4</h2>
 <p>Review your results.</p>
-<p>If a particular input search term matches more than one gene record, these matches will appear in sequential rows in the results table. For example ACS3 will have two results as it is a previous symbol of TWIST1, and an synonym of ACSL3.</p>
+<p>If a particular input search term matches more than one gene record, these matches will appear in sequential rows in the results table. For example ACS3 will have two results as it is a previous symbol of TWIST1, and a synonym of ACSL3.</p>
 <p>The results table includes the Input search term, the Match Type, the Approved Name, HGNC ID and chromosomal Location.</p>
 <p>The Match Type column describes the relationship between each input search term and the matching HGNC approved symbol. There are 5 match types:</p>
 <ul>
