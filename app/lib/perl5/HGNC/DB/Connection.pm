@@ -76,7 +76,7 @@ sub _set_dbh {
   my ( $self, $dbname ) = @_;
   my $dsn = sprintf 'DBI:mysql:database=%s;host=%s;port=%s', $dbname, $self->server_config->{db}->{host}, $self->server_config->{db}->{port};
   my $dbh = DBI->connect(
-    $dsn, $self->server_config->{db}->{user}, $self->server_config->{db}->{passwd}, { RaiseError => 1, }
+    $dsn, $self->server_config->{db}->{user}, $self->server_config->{db}->{passwd}, { RaiseError => 1, mysql_enable_utf8 => 1}
   ) or confess "Database connection not made: $DBI::errstr";
   $self->{dbh}          = $dbh;
   $self->{connected_to} = $dbname;
