@@ -3,12 +3,12 @@ require 'nokogiri'
 module Jekyll
   module TOCGenerator
     #TOGGLE_HTML = '<div id="toctitle"><h2>%1</h2>%2</div>'
-    TOGGLE_HTML = '<div id="toctitle"><a role="button" href="" class="title">
+    TOGGLE_HTML = '<div id="toctitle"><a role="button" href="" class="title toctoggle">
       <i class="fa ng-scope fa-caret-square-o-up"></i>
       %1
     </a> %2</div>'
     #TOC_CONTAINER_HTML = '<div id="toc-container"><table class="toc" id="toc"><tbody><tr><td>%1<ul>%2</ul></td></tr></tbody></table></div>'
-    TOC_CONTAINER_HTML = '<div id="toc-container" class="panel panel-default"><div class="panel-heading">%1</div><div class="panel-body"><ol>%2</ol></div></div>'
+    TOC_CONTAINER_HTML = '<div id="toc-container" class="panel panel-default"><div class="panel-heading">%1</div><div class="panel-body toctoggle"><ol>%2</ol></div></div>'
     HIDE_HTML = '<span class="toctoggle">[<a id="toctogglelink" class="internal" href="#">%1</a>]</span>'
 
    def toc_generate(html)
@@ -27,7 +27,7 @@ module Jekyll
         anchor_prefix = config["anchorPrefix"] || 'tocAnchor-'
 
         # Text labels
-        contents_label = config["contentsLabel"] || 'Contents'
+        contents_label = config["contentsLabel"] || 'Contents wibble'
         hide_label = config["hideLabel"] || 'hide'
         show_label = config["showLabel"] || 'show'
         show_toggle_button = config["showToggleButton"]

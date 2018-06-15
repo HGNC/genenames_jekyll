@@ -1,8 +1,16 @@
-import $ from './jquery.cookiebar';
+//import $ from './jquery.cookiebar';
+import jQuery from 'jquery';
 import './gdprconsent.min';
+
+
 
 var GDPR_VERSION = '19-May-2018';
 window.addEventListener("load", function(){
+  jQuery('.title.toctoggle').click(function(e) {
+    e.preventDefault();
+    jQuery('.panel-body.toctoggle').toggle();
+  });
+
   window.gdprconsent.initialise({
     container: document.getElementsByTagName("body"),   //Change this to the element you wish
     "GDPR_VERSION": GDPR_VERSION,
