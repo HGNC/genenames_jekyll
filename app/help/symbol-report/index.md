@@ -12,36 +12,28 @@ published:  true
 Each gene with an approved HGNC symbol has its own Symbol Report that contains our manually curated data and links to many other external biomedical resources.  The HGNC "core data" is displayed at the top of the page in a separate box and presents the approved nomenclature, the unique HGNC ID number, synonyms, previous nomenclature, locus type, chromosomal location, gene group and a HCOP orthology prediction link. The table below the HGNC "core data" provides links to external resources such as homologs in other species (i.e mouse and rat), nucleotide resources, gene resources, protein resources, clinical resources, publications and other database links.
 </p>
 
-<h2>Symbols</h2>
+<h2>Tags</h2>
 <div id="symbols">
   <p>
-    <a name="placeholder"></a>&#8224; - Placeholder symbol. If you have functional data about this gene or its product(s) please <a href="/about/feedback">contact us</a>.
-  </p>
-
-
-  <tag label="'Placeholder symbol'" class="placeholder ng-scope ng-isolate-scope">
-    <span class="label label-default">
-      <i class="fa fa-tag"></i>
-      <span ng-bind="$ctrl.label" class="ng-binding">Placeholder symbol</span>
-    </span>
-  </tag>
-
-
-
-
-  <p>
-    <a name="ambiguous"></a>&#8225; - Ambiguous locus type. This symbol is shown when the protein coding status is uncertain.
+    <tag label="'Placeholder symbol'" style="background-color: #7f9ed3; padding: 2px; padding-bottom: 5px; border-radius: .25em;"><span class="label"><i class="fa fa-tag"></i> Placeholder symbol</span></tag> - If you have functional data about this gene or its product(s) please <a href="/about/feedback">contact us</a>.
   </p>
   <p>
-    <a name="C"></a> <strong>C</strong> - Where links to external resources have been manually curated by a member of the HGNC, the letter <strong>C</strong> for <strong>curated</strong> is displayed after the assertion.
+    <tag label="'Ambiguous symbol'" style="background-color: #7f9ed3; padding: 2px; padding-bottom: 5px; border-radius: .25em;"><span class="label"><i class="fa fa-tag"></i> Ambiguous locus type</span></tag> - This tag is shown when the locus type is uncertain.
   </p>
   <p>
-    <a name="D"></a> <strong>D</strong> - Where links have been downloaded from external resources, the letter <strong>D</strong> for <strong>downloaded</strong> is displayed after the assertion; please note that these assertions are not subject to our strict manual checking and curation procedures and hence we cannot guarantee the reliability of the data.
+    <tag label="'Curated'" style="background-color: #fde9b2; padding: 2px; padding-bottom: 5px; border-radius: .25em;"><span class="label" style="color: #454545"><i class="fa fa-tag"></i> Curated</span></tag> - Where links to external resources have been manually curated by a member of the HGNC.
+  </p>
+  <p>
+    <tag label="'VGNC ortholog'" style="background-color: #E4EFD8; border: 1px solid #628f4d; padding: 2px; padding-bottom: 5px; border-radius: .25em;"><span class="label" style="color: #628f4d"><i class="fa fa-tag"></i> VGNC</span></tag> - Derived homology by the HGNC as part of the Vertebrate Gene Nomenclature Committee (VGNC) project.
   </p>
 </div>
-<p>
-  The text that follows is a field-by-field guide to the information provided in the Symbol Report.
-</p>
+
+<div>
+  <p>
+    The text that follows is a field-by-field guide to the information provided in the Symbol Report.
+  </p>
+</div>
+
 <h2>Core Data fields</h2>
 <div id="app_sym">
   <h3>
