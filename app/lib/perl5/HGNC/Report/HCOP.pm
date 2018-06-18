@@ -128,6 +128,7 @@ around BUILDARGS => sub {
   my $suffix = $params{suffix};
   my %tax_id_2_species = (
     4932  => 'S.cerevisiae',
+    284812 => 'S.pombe',
     6239  => 'C.elegans',
     7227  => 'Drosophila',
     7955  => 'Zebrafish',
@@ -137,6 +138,7 @@ around BUILDARGS => sub {
     9598  => 'Chimp',
     9606  => 'Human',
     9615  => 'Dog',
+    9685  => 'Cat',
     9796  => 'Horse',
     9823  => 'Pig',
     9913  => 'Cow',
@@ -177,7 +179,8 @@ around BUILDARGS => sub {
       8364  => 'XENBASE',
       4932  => 'SGD',
       7227  => 'FLYBASE',
-      10090 => 'MGI'
+      10090 => 'MGI',
+      284812 => 'PomBase'
     );
     $obj_values{mod_source} = $ref_db_lookup{$obj_values{tax_id}};
   }
@@ -191,7 +194,8 @@ around BUILDARGS => sub {
       'ZFIN'    => 'http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID=%s',
       'CGNC'    => 'http://birdgenenames.org/cgnc/GeneReport?id=%s',
       'XENBASE' => 'http://www.xenbase.org/gene/showgene.do?method=displayGeneSummary&geneId=%s',
-      'MGI'     => 'http://www.informatics.jax.org/marker/%s'
+      'MGI'     => 'http://www.informatics.jax.org/marker/%s',
+      'PomBase' => 'https://www.pombase.org/gene/%s'
     );
     if(
       $obj_values{gene_symbol_source} eq 'HGNC' ||
@@ -199,7 +203,8 @@ around BUILDARGS => sub {
       $obj_values{gene_symbol_source} eq 'RGD'  ||
       $obj_values{gene_symbol_source} eq 'ZFIN' ||
       $obj_values{gene_symbol_source} eq 'CGNC' ||
-      $obj_values{gene_symbol_source} eq 'XENBASE'
+      $obj_values{gene_symbol_source} eq 'XENBASE' ||
+      $obj_values{gene_symbol_source} eq 'PomBase'
     ){
       $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{mod_id};
     }

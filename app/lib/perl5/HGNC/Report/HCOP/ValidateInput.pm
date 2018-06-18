@@ -91,7 +91,7 @@ sub _set_query_type {
   my @types = qw(
     hgnc     symbol   egene  mgi
     name     ensembl  rgd    sgd
-    xenbase  flybase  zfin
+    xenbase  flybase  zfin   pombase
   );
   
   if ( grep { $_ eq $query_type } @types ){   
@@ -112,36 +112,39 @@ sub _validate_query_string {
     symbol  =>  ['Approved symbol(s)', [9606, 10090, 10116, 7955, 4932, 6239, 7227, 8364, 9031, 9913] ],
     name    =>  ['Approved name contains', [9606, 10090, 10116, 7955, 4932, 6239, 7227, 8364, 9031, 9913] ],
     hgnc    =>  ['HGNC ID(s)', [9606] ],
-    egene   =>  ['EntrezGene ID(s)', ['All'] ],
+    egene   =>  ['NCBI Gene ID(s)', [4932, 6239, 7227, 7955, 9031, 9258, 9544, 9598, 9606, 9615, 9685, 9796, 9823, 9913, 10090, 10116, 13616, 28377, 8364] ],
     mgi     =>  ['MGI ID(s)', [10090] ],
     rgd     =>  ['RGD ID(s)', [10116] ],
     zfin    =>  ['ZFIN ID(s)', [7955] ],
     xenbase =>  ['Xenbase ID(s)', [8364] ],
     sgd     =>  ['SGD ID(s)', [4932] ],
     flybase =>  ['FlyBase ID(s)', [7227] ],           
-    ensembl =>  ['Ensembl Gene ID(s)', ['All'] ]                
+    ensembl =>  ['Ensembl Gene ID(s)', ['All'] ],
+    pombase =>  ['PomBase ID(s)', [284812] ]                
   );
   my $valid;
   # First check that match type supplied is valid for the specified query species
   my %species_alias_lookup = (
-    9606  => 'Human',
-    9598  => 'Chimp',
-    9544  => 'Macaque',
-    10090 => 'Mouse',
-    10116 => 'Rat',
-    9615  => 'Dog',
-    9796  => 'Horse',
-    9913  => 'Cow',
-    9823  => 'Pig',
-    13616 => 'Opossum',
-    9258  => 'Platypus',
-    9031  => 'Chicken',
-    28377 => 'Anole lizard',
-    8364  => 'Xenopus',
-    7955  => 'Zebrafish',
-    6239  => 'C.elegans',
-    7227  => 'Fruitfly',
-    4932  => 'S.cerevisiae' 
+    9606   => 'Human',
+    9598   => 'Chimp',
+    9544   => 'Macaque',
+    10090  => 'Mouse',
+    10116  => 'Rat',
+    9615   => 'Dog',
+    9685   => 'Cat',
+    9796   => 'Horse',
+    9913   => 'Cow',
+    9823   => 'Pig',
+    13616  => 'Opossum',
+    9258   => 'Platypus',
+    9031   => 'Chicken',
+    28377  => 'Anole lizard',
+    8364   => 'Xenopus',
+    7955   => 'Zebrafish',
+    6239   => 'C.elegans',
+    7227   => 'Fruitfly',
+    4932   => 'S.cerevisiae',
+    284812 => 'S.pombe'
   );
   
   foreach my $source (keys %query_type_lookup) { 
@@ -179,7 +182,8 @@ sub _validate_query_string {
     'cgnc'    => 'CGNC:\d+\s*',
     'bgd'     => 'BGD:\d+\s*',
     'zfin'    => 'ZFIN:\d+\s*',
-    'xenbase' => 'XENBASE:\d+\s*' 
+    'xenbase' => 'XENBASE:\d+\s*',
+    'pombase' => 'PomBase:\w+\s*' 
   ); 
   
   foreach my $query_type_key ( keys %query_type_regex_lookup ){
@@ -205,7 +209,7 @@ sub _validate_query_string {
   }
 
   $self->problematic_ids(\%problematic_ids);
-  $query_string =~ s/MGI:|RGD:|HGNC:|SGD:|XENBASE:|ZFIN:|CGNC:|BGD://g;
+  $query_string =~ s/MGI:|RGD:|HGNC:|SGD:|XENBASE:|ZFIN:|CGNC:|BGD:|PomBase://g;
   return $query_string; 
 }
 
@@ -218,18 +222,20 @@ sub _check_valid_species_pair {
     4   => ['Mouse', 10090],
     5   => ['Rat', 10116],
     6   => ['Dog', 9615],
-    7   => ['Horse', 9796],
-    8   => ['Cow', 9913],
-    9   => ['Pig', 9823],
-    10  => ['Opossum', 13616],
-    11  => ['Platypus', 9258],
-    12  => ['Chicken', 9031],
-    13  => ['Anole lizard', 28377],
-    14  => ['Xenopus', 8364],
-    15  => ['Zebrafish', 7955],
-    16  => ['C.elegans', 6239],
-    17  => ['Fruitfly', 7227],
-    18  => ['S.cerevisiae', 4932],
+    7   => ['Cat', 9685],
+    8   => ['Horse', 9796],
+    9   => ['Cow', 9913],
+    10   => ['Pig', 9823],
+    11  => ['Opossum', 13616],
+    12  => ['Platypus', 9258],
+    13  => ['Chicken', 9031],
+    14  => ['Anole lizard', 28377],
+    15  => ['Xenopus', 8364],
+    16  => ['Zebrafish', 7955],
+    17  => ['C.elegans', 6239],
+    18  => ['Fruitfly', 7227],
+    19  => ['S.cerevisiae', 4932],
+    20  => ['S.pombe', 284812],
   };
 
   my $valid_species = 0;

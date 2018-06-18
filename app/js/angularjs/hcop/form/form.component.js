@@ -56,6 +56,12 @@ class HCOPFormCtrl {
         disabled: false
       },
       {
+        name:  'Cat',
+        value: 9685,
+        filter: true,
+        disabled: false
+      },
+      {
         name:  'Horse',
         value: 9796,
         filter: true,
@@ -124,6 +130,12 @@ class HCOPFormCtrl {
       {
         name:  'S.cerevisiae',
         value: 4932,
+        filter: true,
+        disabled: false
+      },
+      {
+        name:  'S.pombe',
+        value: 284812,
         filter: true,
         disabled: false
       }
@@ -195,10 +207,26 @@ class HCOPFormCtrl {
         disabled: true
       },
       {
+        name:   'NCBI',
+        icon:   '/img/ncbi_favicon.png',
+        logo:   '/img/ncbi_logo.png',
+        value:  'ncbi',
+        filter: false,
+        disabled: true
+      },
+      {
         name:   'Panther',
         icon:   '/img/panther_favicon.png',
         logo:   '/img/panther_logo.png',
         value:  'panther',
+        filter: false,
+        disabled: true
+      },
+      {
+        name:   'PomBase',
+        icon:   '/img/pombase_favicon.png',
+        logo:   '/img/pombase_logo.png',
+        value:  'pombase',
         filter: false,
         disabled: true
       },
@@ -262,6 +290,10 @@ class HCOPFormCtrl {
         {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
         {value: 'egene',   name: 'NCBI Gene ID(s)'}
       ],//Dog
+      9685: [
+        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
+        {value: 'egene',   name: 'NCBI Gene ID(s)'}
+      ],//Cat
       9796:  [
         {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
         {value: 'egene',   name: 'NCBI Gene ID(s)'}
@@ -327,27 +359,33 @@ class HCOPFormCtrl {
         {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
         {value: 'egene',   name: 'NCBI Gene ID(s)'},
         {value: 'sgd',     name: 'SGD ID(s)'}
-      ]//Yeast
+      ],//Yeast
+      284812:  [
+        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
+        {value: 'pombase', name: 'PomBase ID(s)'}
+      ],//s.pombe
     };
 
     this.speciesResRules = {
-      9598:  [0, 1,    3, 4, 5, 6, 7, 8, 9, 10],//Chimp
-      9544:  [0, 1,    3, 4, 5, 6, 7, 8, 9, 10],//Macaque 
-      10090: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],//Mouse
-      10116: [0, 1,    3, 4, 5, 6, 7, 8, 9, 10],//Rat
-      9615:  [0, 1,    3, 4, 5, 6, 7, 8, 9, 10],//Dog
-      9796:  [0, 1,       4, 5, 6, 7, 8,    10],//Horse
-      9913:  [0, 1,    3, 4, 5, 6,    8, 9, 10],//Cow
-      9823:  [0, 1,       4, 5, 6,          10],//Pig
-      13616: [0, 1,       4, 5, 6, 7, 8, 9, 10],//Opossum
-      9258:  [0, 1,       4, 5, 6, 7, 8, 9, 10],//Platypus
-      9031:  [0, 1,    3, 4, 5, 6, 7, 8, 9, 10],//Chicken
-      28377: [0, 1,       4, 5, 6,          10],//Anole lizard
-      8364:  [0, 1,    3, 4, 5, 6,       9, 10],//Xenopus
-      7955:  [0, 1,    3, 4, 5, 6, 7, 8, 9, 10, 11],//Zebrafish
-      6239:  [0, 1,    3, 4, 5, 6, 7, 8, 9, 10],//Nematode
-      7227:  [0, 1,    3, 4, 5, 6, 7,    9, 10],//Fruitfly
-      4932:  [0, 1,    3, 4, 5, 6, 7, 8, 9, 10]//Yeast
+      9598:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Chimp
+      9544:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Macaque 
+      10090:  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Mouse
+      10116:  [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Rat
+      9615:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Dog
+      9685:   [0, 1,       4, 5, 6                         ],//Cat
+      9796:   [0, 1,       4, 5, 6, 7, 8, 9,         12    ],//Horse
+      9913:   [0, 1,    3, 4, 5, 6, 7,    9,     11, 12    ],//Cow
+      9823:   [0, 1,       4, 5, 6, 7,               12    ],//Pig
+      13616:  [0, 1,       4, 5, 6, 7, 8, 9,     11, 12    ],//Opossum
+      9258:   [0, 1,       4, 5, 6, 7, 8, 9,     11, 12    ],//Platypus
+      9031:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Chicken
+      28377:  [0, 1,       4, 5, 6, 7,               12    ],//Anole lizard
+      8364:   [0, 1,    3, 4, 5, 6, 7,           11, 12    ],//Xenopus
+      7955:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12, 13],//Zebrafish
+      6239:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Nematode
+      7227:   [0, 1,    3, 4, 5, 6, 7, 8,        11, 12    ],//Fruitfly
+      4932:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Yeast
+      284812: [0, 1,    3, 4,    6,       9, 10, 11        ]//S.Pombe
     };
 
     this.queryTaxID = this.querySpecies[0];

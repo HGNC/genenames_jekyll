@@ -80,8 +80,12 @@
                  ng-href="http://www.yeastgenome.org/cgi-bin/locus.fpl?dbid={{ctrl.hcop.mod_id}}"
                  ng-bind="ctrl.hcop.mod_id"
                  class="hgnc-icon hgnc-icon-sgd"
+                 external-to-tab></a>
+              <a ng-if="ctrl.hcop.tax_id === '284812'"
+                 ng-href="{{ctrl.hcop.mod_id}}"
+                 ng-bind="ctrl.hcop.mod_id"
+                 class="hgnc-icon hgnc-icon-pombe"
                  external-to-tab></a></span>
-
 
             <a ng-if="ctrl.hcop.ensembl_id"
                class="hgnc-icon hgnc-icon-ensembl"

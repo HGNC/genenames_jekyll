@@ -114,112 +114,123 @@ sub TO_JSON {
 
 sub _taxon_lookup {
   my %display_lookup = (
-    4932  => 'S.cerevisiae',
-    6239  => 'C.elegans',
-    7227  => 'Drosophila',
-    7955  => 'Zebrafish',
-    9031  => 'Chicken',
-    9258  => 'Platypus',
-    9544  => 'Macaque',
-    9598  => 'Chimp',
-    9606  => 'Human',
-    9615  => 'Dog',
-    9796  => 'Horse',
-    9823  => 'Pig',
-    9913  => 'Cow',
-    10090 => 'Mouse',
-    10116 => 'Rat',
-    13616 => 'Opossum',
-    28377 => 'Anole lizard',
-    8364  => 'Xenopus'    
+    4932   => 'S.cerevisiae',
+    284812 => 'S.pombe',
+    6239   => 'C.elegans',
+    7227   => 'Drosophila',
+    7955   => 'Zebrafish',
+    9031   => 'Chicken',
+    9258   => 'Platypus',
+    9544   => 'Macaque',
+    9598   => 'Chimp',
+    9606   => 'Human',
+    9615   => 'Dog',
+    9685   => 'Cat',
+    9796   => 'Horse',
+    9823   => 'Pig',
+    9913   => 'Cow',
+    10090  => 'Mouse',
+    10116  => 'Rat',
+    13616  => 'Opossum',
+    28377  => 'Anole lizard',
+    8364   => 'Xenopus'    
   );
 
   my %link_lookup = (
-    4932  => 'S.cerevisiae',
-    6239  => 'C.elegans',
-    7227  => 'Drosophila',
-    7955  => 'Zebrafish',
-    9031  => 'Chicken',
-    9258  => 'Platypus',
-    9544  => 'Macaque',
-    9598  => 'Chimp',
-    9606  => 'Human',
-    9615  => 'Dog',
-    9796  => 'Horse',
-    9823  => 'Pig',
-    9913  => 'Cow',
-    10090 => 'Mouse',
-    10116 => 'Rat',
-    13616 => 'Opossum',
-    28377 => 'Anolis',
-    8364  => 'Xenopus'
+    4932   => 'S.cerevisiae',
+    284812 => 'S.pombe',
+    6239   => 'C.elegans',
+    7227   => 'Drosophila',
+    7955   => 'Zebrafish',
+    9031   => 'Chicken',
+    9258   => 'Platypus',
+    9544   => 'Macaque',
+    9598   => 'Chimp',
+    9606   => 'Human',
+    9615   => 'Dog',
+    9685   => 'Cat',
+    9796   => 'Horse',
+    9823   => 'Pig',
+    9913   => 'Cow',
+    10090  => 'Mouse',
+    10116  => 'Rat',
+    13616  => 'Opossum',
+    28377  => 'Anolis',
+    8364   => 'Xenopus'
   );
 
   my %ensembl_lookup = (
-    4932  => 'Saccharomyces_cerevisiae',
-    6239  => 'Caenorhabditis_elegans',
-    7227  => 'Drosophila_melanogaster',
-    7955  => 'Danio_rerio',
-    9031  => 'Gallus_gallus',
-    9258  => 'Ornithorhynchus_anatinus',
-    9544  => 'Macaca_mulatta',
-    9598  => 'Pan_troglodytes',
-    9606  => 'Homo_sapiens',
-    9615  => 'Canis_familiaris',
-    9796  => 'Equus_caballus',
-    9823  => 'Sus_scrofa',
-    9913  => 'Bos_taurus',
-    10090 => 'Mus_musculus',
-    10116 => 'Rattus_norvegicus',
-    13616 => 'Monodelphis_domestica',
-    28377 => 'Anolis_carolinensis',
-    8364  => 'Xenopus tropicalis'
+    4932   => 'Saccharomyces_cerevisiae',
+    284812 => 'Schizosaccharomyces_pombe',
+    6239   => 'Caenorhabditis_elegans',
+    7227   => 'Drosophila_melanogaster',
+    7955   => 'Danio_rerio',
+    9031   => 'Gallus_gallus',
+    9258   => 'Ornithorhynchus_anatinus',
+    9544   => 'Macaca_mulatta',
+    9598   => 'Pan_troglodytes',
+    9606   => 'Homo_sapiens',
+    9615   => 'Canis_familiaris',
+    9685   => 'Felis_catus',
+    9796   => 'Equus_caballus',
+    9823   => 'Sus_scrofa',
+    9913   => 'Bos_taurus',
+    10090  => 'Mus_musculus',
+    10116  => 'Rattus_norvegicus',
+    13616  => 'Monodelphis_domestica',
+    28377  => 'Anolis_carolinensis',
+    8364   => 'Xenopus_tropicalis'
   );
 
   my %inparanoid_lookup = (
-    4932  => 208,
-    6239  => 229,
-    7227  => 242,
-    7955  => 249,
-    9031  => 255,
-    9258  => 257,
-    9544  => 260,
-    9598  => 262,
-    9606  => 264,
-    9615  => 265,
-    9796  => 268,
-    9823  => 269,
-    9913  => 270,
-    10090 => 128,
-    10116 => 129,
-    13616 => 136,
-    28377 => 170,
+    4932   => 208,
+    6239   => 229,
+    7227   => 242,
+    7955   => 249,
+    9031   => 255,
+    9258   => 257,
+    9544   => 260,
+    9598   => 262,
+    9606   => 264,
+    9615   => 265,
+    9796   => 268,
+    9823   => 269,
+    9913   => 270,
+    10090  => 128,
+    10116  => 129,
+    13616  => 136,
+    28377  => 170,
+    9685   => 121,
+    284812 => 173
   );
 
   my %orthomcl_lookup = (
-    6239  => 'cele',
-    7227  => 'dmel',
-    7955  => 'drer',
-    9031  => 'ggal',
-    9258  => 'oana',
-    9544  => 'mmul',
-    9598  => 'ptro',
-    9606  => 'hsap',
-    9615  => 'clup',
-    9796  => 'ecab',
-    10090 => 'mmus',
-    10116 => 'rnor',
-    13616 => 'mdom',
+    6239   => 'cele',
+    7227   => 'dmel',
+    7955   => 'drer',
+    9031   => 'ggal',
+    9258   => 'oana',
+    9544   => 'mmul',
+    9598   => 'ptro',
+    9606   => 'hsap',
+    9615   => 'clup',
+    9796   => 'ecab',
+    10090  => 'mmus',
+    10116  => 'rnor',
+    13616  => 'mdom',
+    284812 => 'spom',
+    4932   => 'scer'
   );
 
   my %ref_db_lookup = (
-    10016 => 'RGD',
-    7955  => 'ZFIN',
-    9913  => 'BGD',
-    9031  => 'CGNC',
-    8364  => 'XENBASE',
-    4932  => 'SGD',
-    7227  => 'FLYBASE'
+    10016  => 'RGD',
+    7955   => 'ZFIN',
+    9913   => 'BGD',
+    9031   => 'CGNC',
+    8364   => 'XENBASE',
+    4932   => 'SGD',
+    7227   => 'FLYBASE',
+    284812 => 'POMBASE'
   );
 
   my %lookup = (
@@ -250,6 +261,8 @@ sub _create_evidence {
     orthomcl   => 'http://orthomcl.org/orthomcl/showRecord.do?name=SequenceRecordClasses.SequenceRecordClass&full_id=%s|%s',
     phylomedb  => 'http://phylomedb.org/?q=search_tree&seqid=%s',
     eggnog     => 'http://eggnogdb.embl.de/#/app/results?target_nogs=%s',
+    pombase    => 'https://www.pombase.org/gene/%s',
+    ncbi       => 'https://www.ncbi.nlm.nih.gov/gene/?Term=ortholog_gene_%s[group]'
   );
   my %dispatch = (
     ensembl => sub{
@@ -270,6 +283,13 @@ sub _create_evidence {
       return {
         url => sprintf($support_links{homologene}, $id_a),
         source => 'HomoloGene'
+      };
+    },
+    ncbi => sub{
+      my($id_a, $id_b) = @_;
+      return {
+        url => sprintf($support_links{ncbi}, $id_a),
+        source => 'NCBI'
       };
     },
     treefam => sub{
@@ -335,6 +355,13 @@ sub _create_evidence {
         source => 'PhylomeDB'
       };
     },
+    pombase => sub{
+      my($id_a, $id_b) = @_;
+      return {
+        url => sprintf($support_links{pombase}, $id_b),
+        source => 'PomBase'
+      };
+    },
     zfin => sub{
       my($id_a, $id_b) = @_;
       return {
@@ -349,7 +376,7 @@ sub _create_evidence {
   my @evid;
   for(my $i=0; $i< scalar @evid_sources; $i++){
     my $lc_source = lc $evid_sources[$i];
-    next if $lc_source eq 'ncbi';
+    #next if $lc_source eq 'ncbi';
     push @evid, $dispatch{$lc_source}->($evid_ids_a[$i], $evid_ids_b[$i]);
   }
   return \@evid;
@@ -394,7 +421,8 @@ around BUILDARGS => sub {
       'ZFIN'    => 'http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID=%s',
       'CGNC'    => 'http://birdgenenames.org/cgnc/GeneReport?id=%s',
       'XENBASE' => 'http://www.xenbase.org/gene/showgene.do?method=displayGeneSummary&geneId=%s',
-      'MGI'     => 'http://www.informatics.jax.org/marker/%s'
+      'MGI'     => 'http://www.informatics.jax.org/marker/%s',
+      'POMBASE' => 'https://www.pombase.org/gene/%s',
     );
     if(
       $obj_values{gene_symbol_source} eq 'HGNC' ||
@@ -402,7 +430,8 @@ around BUILDARGS => sub {
       $obj_values{gene_symbol_source} eq 'RGD'  ||
       $obj_values{gene_symbol_source} eq 'ZFIN' ||
       $obj_values{gene_symbol_source} eq 'CGNC' ||
-      $obj_values{gene_symbol_source} eq 'XENBASE'
+      $obj_values{gene_symbol_source} eq 'XENBASE' ||
+      $obj_values{gene_symbol_source} eq 'POMBASE'
     ){
       $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{mod_id};
     }
