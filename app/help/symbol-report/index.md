@@ -17,6 +17,18 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
   <p>
     <a name="placeholder"></a>&#8224; - Placeholder symbol. If you have functional data about this gene or its product(s) please <a href="/about/feedback">contact us</a>.
   </p>
+
+
+  <tag label="'Placeholder symbol'" class="placeholder ng-scope ng-isolate-scope">
+    <span class="label label-default">
+      <i class="fa fa-tag"></i>
+      <span ng-bind="$ctrl.label" class="ng-binding">Placeholder symbol</span>
+    </span>
+  </tag>
+
+
+
+
   <p>
     <a name="ambiguous"></a>&#8225; - Ambiguous locus type. This symbol is shown when the protein coding status is uncertain.
   </p>
