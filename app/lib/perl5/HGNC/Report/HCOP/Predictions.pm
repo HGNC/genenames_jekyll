@@ -11,6 +11,11 @@ has s_cerevisiae => (
   isa => 'Maybe[ArrayRef]'
 );
 
+has s_pombe => (
+  is  => 'ro',
+  isa => 'Maybe[ArrayRef]'
+);
+
 has c_elegans => (
   is  => 'ro',
   isa => 'Maybe[ArrayRef]'
@@ -52,6 +57,11 @@ has human => (
 );
 
 has dog => (
+  is  => 'ro',
+  isa => 'Maybe[ArrayRef]'
+);
+
+has cat => (
   is  => 'ro',
   isa => 'Maybe[ArrayRef]'
 );
@@ -112,6 +122,7 @@ around BUILDARGS => sub {
 
   my %obj_values = (
     s_cerevisiae => [],
+    s_pombe      => [],
     c_elegans    => [],
     drosophila   => [],
     zebrafish    => [],
@@ -121,6 +132,7 @@ around BUILDARGS => sub {
     chimp        => [],
     human        => [],
     dog          => [],
+    cat          => [],
     horse        => [],
     pig          => [],
     cow          => [],
@@ -132,24 +144,26 @@ around BUILDARGS => sub {
   );
 
   my %dispatch = (
-    4932  => sub{ push @{$obj_values{s_cerevisiae}}, shift; },
-    6239  => sub{ push @{$obj_values{c_elegans}},    shift; },
-    7227  => sub{ push @{$obj_values{drosophila}},   shift; },
-    7955  => sub{ push @{$obj_values{zebrafish}},    shift; },
-    9031  => sub{ push @{$obj_values{chicken}},      shift; },
-    9258  => sub{ push @{$obj_values{platypus}},     shift; },
-    9544  => sub{ push @{$obj_values{macaque}},      shift; },
-    9598  => sub{ push @{$obj_values{chimp}},        shift; },
-    9606  => sub{ push @{$obj_values{human}},        shift; },
-    9615  => sub{ push @{$obj_values{dog}},          shift; },
-    9796  => sub{ push @{$obj_values{horse}},        shift; },
-    9823  => sub{ push @{$obj_values{pig}},          shift; },
-    9913  => sub{ push @{$obj_values{cow}},          shift; },
-    10090 => sub{ push @{$obj_values{mouse}},        shift; },
-    10116 => sub{ push @{$obj_values{rat}},          shift; },
-    13616 => sub{ push @{$obj_values{opossum}},      shift; },
-    28377 => sub{ push @{$obj_values{anole_lizard}}, shift; },
-    8364  => sub{ push @{$obj_values{xenopus}},      shift; }
+    4932   => sub{ push @{$obj_values{s_cerevisiae}}, shift; },
+    284812 => sub{ push @{$obj_values{s_pombe}},      shift; },
+    6239   => sub{ push @{$obj_values{c_elegans}},    shift; },
+    7227   => sub{ push @{$obj_values{drosophila}},   shift; },
+    7955   => sub{ push @{$obj_values{zebrafish}},    shift; },
+    9031   => sub{ push @{$obj_values{chicken}},      shift; },
+    9258   => sub{ push @{$obj_values{platypus}},     shift; },
+    9544   => sub{ push @{$obj_values{macaque}},      shift; },
+    9598   => sub{ push @{$obj_values{chimp}},        shift; },
+    9606   => sub{ push @{$obj_values{human}},        shift; },
+    9615   => sub{ push @{$obj_values{dog}},          shift; },
+    9685   => sub{ push @{$obj_values{cat}},          shift; },
+    9796   => sub{ push @{$obj_values{horse}},        shift; },
+    9823   => sub{ push @{$obj_values{pig}},          shift; },
+    9913   => sub{ push @{$obj_values{cow}},          shift; },
+    10090  => sub{ push @{$obj_values{mouse}},        shift; },
+    10116  => sub{ push @{$obj_values{rat}},          shift; },
+    13616  => sub{ push @{$obj_values{opossum}},      shift; },
+    28377  => sub{ push @{$obj_values{anole_lizard}}, shift; },
+    8364   => sub{ push @{$obj_values{xenopus}},      shift; }
   );
 
   my $suffix = $params{suffix} eq 'a' ? 'b' : 'a';

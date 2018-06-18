@@ -28,6 +28,15 @@ form.hcop-form {
 
 .hcop-form legend {
   margin-top: 10px;
+  border: none;
+  margin-bottom: 4px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.hcop-form legend .check-toggle {
+  font-size: 12px;
+  padding: 5px;
 }
 
 .panel-primary > .panel-heading a.title {
@@ -116,6 +125,10 @@ form.hcop-form {
   content: url(/img/flybase_icon.png);
 }
 
+.hcop-result .hgnc-icon-pombe::before {
+  content: url(/img/pombase_icon.png);
+}
+
 .ortho-resource-link:hover{
   text-decoration: none;
 }
@@ -154,6 +167,29 @@ form.hcop-form {
   padding: 10px;
   margin-bottom: 10px;
 }
+
+.hcop-form .field label {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.hcop-form .field label.first {
+  margin-top: 0;
+}
+
+.hcop-form field-set label {
+  font-weight: normal;
+}
+
+.bulk-downloads-container field-set legend {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.download:hover {
+  cursor: pointer;
+} 
 
 @media (min-width: 768px){
   .dl-horizontal dd {

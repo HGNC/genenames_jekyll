@@ -45,6 +45,10 @@
              ng-href="/data/gene-symbol-report/#!/hgnc_id/{{ctrl.prediction.mod_id}}"
              ng-bind="ctrl.prediction.mod_id"
              class="hgnc-icon hgnc-icon-hgnc"></a>
+          <a ng-if="ctrl.prediction.tax_id === '284812'"
+             ng-href="https://www.pombase.org/gene/{{ctrl.prediction.mod_id}}"
+             ng-bind="ctrl.prediction.mod_id"
+             class="hgnc-icon hgnc-icon-pombe"></a>
           <a ng-if="ctrl.prediction.tax_id === '10090'"
              ng-href="http://www.informatics.jax.org/marker/{{ctrl.prediction.mod_id}}"
              ng-bind="ctrl.prediction.mod_id"
@@ -81,7 +85,12 @@
              class="hgnc-icon hgnc-icon-sgd"
              external-to-tab></a>
         </span>
-        <a ng-if="ctrl.prediction.ensembl_id"
+        <a ng-if="ctrl.prediction.ensembl_id && ctrl.prediction.tax_id === '284812'"
+           ng-href="https://fungi.ensembl.org/id/{{ctrl.prediction.ensembl_id}}"
+           class="hgnc-icon hgnc-icon-ensembl"
+           ng-bind="ctrl.prediction.ensembl_id"
+           external-to-tab></a>
+        <a ng-if="ctrl.prediction.ensembl_id && ctrl.prediction.tax_id !== '284812'"
            ng-href="https://www.ensembl.org/id/{{ctrl.prediction.ensembl_id}}"
            class="hgnc-icon hgnc-icon-ensembl"
            ng-bind="ctrl.prediction.ensembl_id"
