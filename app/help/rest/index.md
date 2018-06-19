@@ -12,6 +12,8 @@ published:  true
 <h2>Making a request</h2>
 <p>There are three requests that can be made using the genenames.org REST web-service, but all use the same root URL of <a href="http://rest.genenames.org/">http://rest.genenames.org/</a>. The types of request you may use are explained below.</p>
 
+<p><strong>Please only send REST requests at a rate of 10 requests per second</strong> otherwise you may swamp the server and reduce the speed and user experience for all. If we are experiencing higher rates, causing an adverse affect on the service we may IP block the machine and send a 403 error from our servers. If you experience 403 errors please contact us via our <a href="/contact/feedback/">feedback form</a>.</p>
+
 <h3>Types of request</h3>
 <h4>info</h4>
 <p>The info request (<a href="http://rest.genenames.org/info">http://rest.genenames.org/info</a>) is used to request information about the service rather than fetching any data from the server. The response from info will contain information such as when the data within the server was last updated (lastModified), the number of documents (numDoc), which fields can be queried using <strong>search</strong> and <strong>fetch</strong> (searchableFields) and which fields may be returned by fetch (storedFields). Below is an example of a JSON response and an XML response.</p>
