@@ -1,5 +1,6 @@
 ---
-layout:     winter-newsletter
+layout:     newsletter
+season:     winter
 title:      HGNC Newsletter Autumn/Winter 2015
 date:       2015-11-27
 mod_date:   Wednesday, May 25, 2016

@@ -1,7 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" class="no-js">
-  {% include head.html %}
+  <head>
+    {% include gtag-head-script.html %}
+    {% include meta-tags.html %}
+    <title>{{page.title}} | HUGO Gene Nomenclature Committee</title>
+    <link type="text/css" rel="stylesheet" media="all" href="/css/default-bf.css">
+  </head>
   <body>
+    {% include gtag-body-noscript.html %}
     {% include ie-warning.html %}
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.12/css/jquery.dataTables.min.css">
     <div class="page">

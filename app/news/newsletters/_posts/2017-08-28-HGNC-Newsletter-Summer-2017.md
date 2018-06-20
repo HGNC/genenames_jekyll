@@ -1,5 +1,6 @@
 ---
-layout:     summer-newsletter
+layout:     newsletter
+season:     summer
 title:      HGNC Newsletter Summer 2017
 date:       2017-08-28
 mod_date:   Thursday, June 08, 2017
