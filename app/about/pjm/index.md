@@ -1,5 +1,6 @@
 ---
-layout:     default-no-toc
+layout:     default
+no_toc:     true
 title:      Dr Phyllis J. McAlpine
 date:       2016-07-19
 mod_date:   Tuesday, July 19, 2016

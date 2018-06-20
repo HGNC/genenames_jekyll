@@ -1,5 +1,6 @@
 ---
-layout:     default-no-toc
+layout:     default
+no_toc:     true
 title:      HGNC publications
 date:       2016-05-11
 mod_date:   Tuesday, May 24, 2016

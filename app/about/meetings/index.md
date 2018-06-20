@@ -1,5 +1,6 @@
 ---
-layout:     default-no-toc
+layout:     default
+no_toc:     true
 title:      Meetings attended by the HGNC team
 date:       2016-05-12
 mod_date:   Thursday, May 12, 2016

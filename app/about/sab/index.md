@@ -1,5 +1,6 @@
 ---
-layout:     default-no-toc
+layout:     default
+no_toc:     true
 title:      Scientific Advisory Board
 date:       2015-06-26
 mod_date:   Thursday, May 12, 2016

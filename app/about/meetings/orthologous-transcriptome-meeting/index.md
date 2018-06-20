@@ -1,5 +1,6 @@
 ---
-layout:     default-no-toc
+layout:     default
+no_toc:     true
 title:      Orthologous Transcriptome Meeting
 date:       2017-05-04
 mod_date:   Thursday, May 4, 2017

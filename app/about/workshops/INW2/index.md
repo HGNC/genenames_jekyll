@@ -1,5 +1,6 @@
 ---
-layout:     default-no-toc
+layout:     default
+no_toc:     true
 title:      2nd International Nomenclature Workshop (INW2)
 date:       2016-05-12
 mod_date:   Thursday, May 12, 2016

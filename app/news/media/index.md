@@ -1,5 +1,6 @@
 ---
-layout:     default-no-toc
+layout:     default
+no_toc:     true
 title:      Gene names in the News
 date:       2016-07-04
 mod_date:   Monday, July 4, 2016
