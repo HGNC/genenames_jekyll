@@ -1,5 +1,6 @@
 ---
-layout:     winter-newsletter
+layout:     newsletter
+season:     winter
 title:      HGNC Newsletter Autumn/Winter 2017
 date:       2017-12-06
 mod_date:   Wednesday, December 06, 2017

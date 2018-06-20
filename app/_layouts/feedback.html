@@ -1,23 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" class="no-js hello" ng-controller="FeedbackCtrl as vm" ng-cloak>
   <head>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-33040314-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-33040314-1', { 'anonymize_ip': true });
-    </script>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include gtag-head-script.html %}
+    {% include meta-tags.html %}
     <title>Feedback | HUGO Gene Nomenclature Committee</title>
-
-    <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
     <link type="text/css" rel="stylesheet" media="all" href="/css/feedback-bf.css">
   </head>
   <body>
+    {% include gtag-body-noscript.html %}
     {% include ie-warning.html %}
     <div class="page symbol-report">
       {% include bootstrap-masthead.html %}

@@ -1,5 +1,6 @@
 ---
-layout:     winter-newsletter
+layout:     newsletter
+season:     winter
 title:      HGNC Newsletter Winter 2016
 date:       2016-12-16
 mod_date:   Friday, December 16, 2016

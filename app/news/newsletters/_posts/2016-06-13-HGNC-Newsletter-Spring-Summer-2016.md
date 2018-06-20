@@ -1,5 +1,6 @@
 ---
-layout:     summer-newsletter
+layout:     newsletter
+season:     summer
 title:      HGNC Newsletter Spring/Summer 2016
 date:       2016-06-13
 mod_date:   Monday, June 13, 2016

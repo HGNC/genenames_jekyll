@@ -1,5 +1,6 @@
 ---
-layout:     spring-newsletter
+layout:     newsletter
+season:     spring
 title:      HGNC Newsletter Spring 2017
 date:       2017-05-10
 mod_date:   Wednesday, May 10, 2017
