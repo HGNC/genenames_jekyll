@@ -21,7 +21,7 @@
           </p>
         </noscript>
         {% for post in site.categories['newsletters']  limit:1 %}
-          <h1>{{ post.title }}{% if page.season == "winter" %}<img src="/img/winter-robin.png" style="height: 50px;">{% elsif page.season == "spring" %}<img src="/img/spring-chick.png" style="height: 50px; margin-left: 10px;">{% elsif page.season == "summer" %}<img src="/img/summer-swallow.png" style="height: 50px;">{% elsif page.season == "autumn" %}<img src="/img/autumn-waxwing.png" style="height: 50px; margin-left: 10px;">{% endif %}</h1>
+          <h1>{{ post.title }}{% if page.season == "winter" %}<img src="/img/winter.png" style="height: 50px;">{% elsif page.season == "spring" %}<img src="/img/spring.png" style="height: 50px; margin-left: 10px;">{% elsif page.season == "summer" %}<img src="/img/summer.png" style="height: 50px;">{% elsif page.season == "autumn" %}<img src="/img/autumn.png" style="height: 50px; margin-left: 10px;">{% endif %}</h1>
           <p>{{ post.date | date: "%b %-d, %Y" }}</p>
           {{ post.content | toc_generate }}
         {% endfor %}
