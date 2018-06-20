@@ -9,13 +9,29 @@ editor:     Kristian Gray
 published:  true
 ---
 
-<p><strong>Sites that provide information on topical science issues:</strong></p>
-<p><a href="http://news.bbc.co.uk/1/hi/sci/tech/default.stm">BBC Science</a>&nbsp;-&nbsp;Latest News</p>
-<p><a href="http://www.nature.com/news/index.html">Nature</a>&nbsp;-&nbsp;News and Comment</p>
-<p><a href="http://www.genome.gov/Newsroom/">National Human Genome Research Institute</a>&nbsp;(NHGRI) - Newsroom</p>
-<p><a href="http://www.newscientist.com/">New Scientist</a>&nbsp;-&nbsp;Find out all the latest science news</p>
-<p><a href="http://www.scientificamerican.com/">Scientific American</a>&nbsp;-&nbsp;Latest online news</p>
-<p><a href="http://news.sciencemag.org/">Science Magazine</a>&nbsp;- Daily News</p>
-<p><a href="http://www.wellcome.ac.uk/News/index.htm">Wellcome Trust</a>&nbsp;- News and Features</p>
-<p>&nbsp;</p>
-<p>Return to&nbsp;<a href="/useful/links/education">Education Resources</a></p>
+**Sites that provide information on topical science issues:**
+
+[BBC Science][1] - Latest News
+
+[Nature][2] - News and Comment
+
+[National Human Genome Research Institute][3] (NHGRI) - Newsroom
+
+[New Scientist][4] - Find out all the latest science news
+
+[Scientific American][5] - Latest online news
+
+[Science Magazine][6] \- Daily News
+
+[Wellcome Trust][7] \- News and Features
+
+Return to [Education Resources][8]
+
+[1]: http://news.bbc.co.uk/1/hi/sci/tech/default.stm
+[2]: http://www.nature.com/news/index.html
+[3]: http://www.genome.gov/Newsroom/
+[4]: http://www.newscientist.com/
+[5]: http://www.scientificamerican.com/
+[6]: http://news.sciencemag.org/
+[7]: http://www.wellcome.ac.uk/News/index.htm
+[8]: /useful/links/education

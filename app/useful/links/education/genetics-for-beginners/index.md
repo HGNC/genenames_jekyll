@@ -8,11 +8,23 @@ editor:     Kristian Gray
 published:  true
 ---
 
-<p><strong>Sites that provide a basic guide to genetics and general science:</strong></p>
-<p><a href="http://vector.cshl.org/dnaftb/index.html"></a><a href="http://www.dnaftb.org/">DNA from the Beginning</a>&nbsp;-&nbsp;An excellent animated site with general introductions to DNA, genes and heredity.</p>
-<p><a href="http://learn.genetics.utah.edu/">Genetic Science Learning Center</a>&nbsp;-&nbsp;Introduces basic genetics and aims to help people understand how genetics affects their lives and society.</p>
-<p><a href="http://library.thinkquest.org/17109/">Genetics: Gateway to the Future</a>&nbsp;-&nbsp;Explains basic genetics and explores such diverse topics as technology, ethics, forensics, careers in genetics, and genetic diseases.&nbsp; Also has an interactive game, quiz, and discussion forum.&nbsp;</p>
-<p><a href="http://www.kumc.edu/gec/glossary.html">Glossaries of Genome/Human Genetics Terms</a>&nbsp;-&nbsp;Lists links to glossaries of&nbsp;genomics&nbsp;and human genetics terms.</p>
-<p><a href="http://www.ornl.gov/sci/techresources/Human_Genome/home.shtml">Human Genome Project Information</a>&nbsp;-&nbsp;Lots of information on the Human Genome Project.&nbsp; Includes its history, the science behind the project and the social issues that it creates.&nbsp; You can also print off a free chromosome poster.</p>
-<p>&nbsp;</p>
-<p>Return to&nbsp;<a href="/useful/links/education">Education Resources</a></p>
+**Sites that provide a basic guide to genetics and general science:**
+
+[DNA from the Beginning][1] - An excellent animated site with general introductions to DNA, genes and heredity.
+
+[Genetic Science Learning Center][2] - Introduces basic genetics and aims to help people understand how genetics affects their lives and society.
+
+[Genetics: Gateway to the Future][3] - Explains basic genetics and explores such diverse topics as technology, ethics, forensics, careers in genetics, and genetic diseases.  Also has an interactive game, quiz, and discussion forum. 
+
+[Glossaries of Genome/Human Genetics Terms][4] - Lists links to glossaries of genomics and human genetics terms.
+
+[Human Genome Project Information][5] - Lots of information on the Human Genome Project.  Includes its history, the science behind the project and the social issues that it creates.  You can also print off a free chromosome poster.
+
+Return to [Education Resources][6]
+
+[1]: http://www.dnaftb.org/
+[2]: http://learn.genetics.utah.edu/
+[3]: http://library.thinkquest.org/17109/
+[4]: http://www.kumc.edu/gec/glossary.html
+[5]: http://www.ornl.gov/sci/techresources/Human_Genome/home.shtml
+[6]: /useful/links/education
