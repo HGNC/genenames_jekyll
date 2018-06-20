@@ -27,7 +27,7 @@ module Jekyll
         anchor_prefix = config["anchorPrefix"] || 'tocAnchor-'
 
         # Text labels
-        contents_label = config["contentsLabel"] || 'Contents wibble'
+        contents_label = config["contentsLabel"] || 'Contents'
         hide_label = config["hideLabel"] || 'hide'
         show_label = config["showLabel"] || 'show'
         show_toggle_button = config["showToggleButton"]

@@ -1,5 +1,6 @@
 ---
-layout:     default-no-toc
+layout:     default
+no_toc:     true
 title:      Science in the news
 date:       2016-05-23
 mod_date:   Monday, May 23, 2016

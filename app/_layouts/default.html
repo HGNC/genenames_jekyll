@@ -21,7 +21,11 @@
             <a target="_blank" title="Learn how to enable JavaScript" href="/help/browser">more...</a>
           </p>
         </noscript>
-        {{ content | toc_generate }}
+        {% if page.no_toc %}
+          {{ content }}
+        {% else %}
+          {{ content | toc_generate }}
+        {% endif %}
       </div>
     
       <hgnc-footer></hgnc-footer>

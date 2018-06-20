@@ -1,5 +1,6 @@
 ---
-layout:     default-no-toc
+layout:     default
+no_toc:     true
 title:      Help index
 date:       2016-06-14
 mod_date:   Tuesday, June 14, 2016

@@ -1,5 +1,6 @@
 ---
-layout:     default-no-toc
+layout:     default
+no_toc:     true
 title:      HGNC nomenclature committee collaborations
 date:       2018-06-14
 mod_date:   Thursday, Jun 14, 2018

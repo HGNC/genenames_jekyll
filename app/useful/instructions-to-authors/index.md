@@ -1,5 +1,6 @@
 ---
-layout:     default-no-toc
+layout:     default
+no_toc:     true
 title:      Recommended Nomenclature Instructions to Authors
 date:       2017-05-04
 mod_date:   Thursday, May 4, 2017

@@ -1,5 +1,6 @@
 ---
-layout:     default-no-toc
+layout:     default
+no_toc:     true
 title:      Feedback and request symbol privacy notice 
 date:       2018-05-23
 mod_date:   Wednesday, May 23, 2018
