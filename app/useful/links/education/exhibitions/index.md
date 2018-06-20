@@ -8,13 +8,32 @@ editor:     Kristian Gray
 published:  true
 ---
 
-<p><strong>Sites that provide information on science-related places to visit:</strong></p>
-<p><a href="http://www.astc.org/">ASTC&nbsp;(Association of Science-Technology Centers)</a>&nbsp;- Information on American science&nbsp;centres&nbsp;and museums</p>
-<p><a href="http://www.big.uk.com/centres">British Interactive Group (BIG)</a>&nbsp;-&nbsp; Find a science&nbsp;centre&nbsp;to visit in the UK</p>
-<p><a href="http://www.ecsite.eu/about">ECSITE&nbsp;(European Collaborative for Science, Industry and Technology Exhibitions)</a>&nbsp;- Information on European&nbsp;travelling&nbsp;exhibitions.&nbsp;</p>
-<p><a href="http://www.cs.cmu.edu/~mwm/sci.html">Hands-on Science Centers Worldwide</a>&nbsp;- World-wide listing from Mark Maimone at Carnegie Mellon University</p>
-<p><a href="http://www.rigb.org/">The Royal Institution of Great Britain</a>&nbsp;-&nbsp;<a href="http://www.rigb.org/eventControl?action=eventsCalendar">Events</a>&nbsp;include the famous&nbsp;<a href="http://richannel.org/christmas-lectures">Christmas Lectures</a>&nbsp;and various symposia &amp; seminars.</p>
-<p><a href="http://www.sciencemuseum.org.uk/">Science Museum</a>&nbsp;- Find out what's on at the museum and also check out their&nbsp;<a href="http://www.sciencemuseum.org.uk/onlinestuff.aspx">online exhibitions</a>.</p>
-<p><a href="http://www.wellcomecollection.org/whats-on/exhibitions.aspx">Wellcome&nbsp;Trust Exhibitions</a>&nbsp;-&nbsp; Exhibitions designed to interest, inform, influence and support public engagement with science policy and practice.</p>
-<p>&nbsp;</p>
-<p>Return to&nbsp;<a href="/useful/links/education">Education Resources</a></p>
+**Sites that provide information on science-related places to visit:**
+
+[ASTC (Association of Science-Technology Centers)][1] \- Information on American science centres and museums
+
+[British Interactive Group (BIG)][2] -  Find a science centre to visit in the UK
+
+[ECSITE (European Collaborative for Science, Industry and Technology Exhibitions)][3] \- Information on European travelling exhibitions. 
+
+[Hands-on Science Centers Worldwide][4] \- World-wide listing from Mark Maimone at Carnegie Mellon University
+
+[The Royal Institution of Great Britain][5] - [Events][6] include the famous [Christmas Lectures][7] and various symposia & seminars.
+
+[Science Museum][8] \- Find out what's on at the museum and also check out their [online exhibitions][9].
+
+[Wellcome Trust Exhibitions][10] -  Exhibitions designed to interest, inform, influence and support public engagement with science policy and practice.
+
+Return to [Education Resources][11]
+
+[1]: http://www.astc.org/
+[2]: http://www.big.uk.com/centres
+[3]: http://www.ecsite.eu/about
+[4]: http://www.cs.cmu.edu/~mwm/sci.html
+[5]: http://www.rigb.org/
+[6]: http://www.rigb.org/eventControl?action=eventsCalendar
+[7]: http://richannel.org/christmas-lectures
+[8]: http://www.sciencemuseum.org.uk/
+[9]: http://www.sciencemuseum.org.uk/onlinestuff.aspx
+[10]: http://www.wellcomecollection.org/whats-on/exhibitions.aspx
+[11]: /useful/links/education
