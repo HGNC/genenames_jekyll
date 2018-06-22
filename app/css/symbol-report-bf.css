@@ -13,6 +13,10 @@ body {
   color: #3d3d3d;
 }
 
+.external {
+  white-space: normal;
+}
+
 /* test start*/
 .title-bar {
   color: #3d3d3d;
@@ -100,14 +104,17 @@ div.tab-content {
 }
 
 .label-default.hgnc-curated {
+  border: 1px solid #FBD467;  
   background-color: #fde9b2;
   color: #454545;
+  display: inline-block;
 }
 
 .label-default.vgnc-curated {
   border: 1px solid #628f4d;
   background-color: #E4EFD8;
   color: #628f4d;
+  display: inline-block;
 }
 
 tag.placeholder {

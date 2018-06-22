@@ -118,7 +118,7 @@ published:  true
             <p>
                 <strong>Principal Investigators:</strong> Sue Povey (1996-2007), Phyllis McAlpine (1988-1996)</p>
             <p>
-                <strong>Nomenclature Advisors:</strong> Matt Wright, Susan Gordon, Tam Sneddon, Kate Sneddon, Ruth Lovering, Varsha,
+                <strong>Nomenclature Advisors:</strong> Matt Wright, Susan Gordon, Tam Sneddon, Kate Sneddon, Ruth Lovering, Varsha
                 Khodiyar, Hester Wain, Audrey Duncanson, Joseph Nahmias, Julia White</p>
             <p>
                 <strong>Bioinformatics Support:</strong> Michael Lush, Fabrice Ducluzeau, Tina Eyre, John Bowker, John Attwood</p>
