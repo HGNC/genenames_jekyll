@@ -4,12 +4,7 @@ class SearchBarCtrl {
     
     this._$scope = $scope;
     this._$window = $window;
-    
-    if($location.search().query){
-      this.query = $location.search().query;
-    } else {
-      this.query = '';
-    }
+
 
     this.rowOptions = [
       {value: 'all',      name: 'Search all'},
@@ -41,9 +36,25 @@ class SearchBarCtrl {
         }
       }
     });
+
+    if($location.search().query){
+      this.query = $location.search().query;
+      this.previousQuery = $location.search().query;
+    } else {
+      this.query = '';
+      this.previousQuery = undefined;
+    }
+    this.previousType = this.selectedRowOption.value;
   }
 
   search(option, query) {
+    if (this.previousQuery && this.previousQuery === query){
+      if (this.previousType === option.value) {
+        return;
+      }
+    }
+    this.previousQuery = query;
+    this.previousType = option.value;
     switch(option.value){
       case 'all':
         this._$window.location.href = '/tools/search/#!/all?query='+query;

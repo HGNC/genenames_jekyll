@@ -9,8 +9,8 @@ export default class SearchCtrl {
     this.params = Location.search();
 
     $scope.$watch(() => this.params = Location.search(), () => {
-      this.params.rows  = this.params.rows  || 10;
-      this.params.start = this.params.start || 0;
+      this.params.rows  = this.params.rows  || '10';
+      this.params.start = this.params.start || '0';
       this.getResult();
     });
   }
@@ -36,7 +36,8 @@ export default class SearchCtrl {
         this.spin = false;
         this.data = data;
         this._Location.changeURLParam('rows', option.id, false);
-        this.params.start = this.params.start - (this.params.start % parseInt(option.id));
+        var start = this.params.start - (this.params.start % parseInt(option.id));
+        this.params.start = start.toString();
         this._Location.changeURLParam('start', this.params.start, false);
       })
       .catch((error) => {

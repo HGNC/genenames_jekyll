@@ -18,7 +18,7 @@
                         search-title="'Other pages'">
         </applied-facets>
        
-        <items-per-page class="items-per-page" on-update="vm.updateRows(option)"></items-per-page>
+        <items-per-page class="items-per-page" on-update="vm.updateRows(option)" query="vm.params"></items-per-page>
       </div>
       <div class="col-sm-results">
         <search-paginator page-data="vm.data.pageData" class="search-paginator"></search-paginator>
