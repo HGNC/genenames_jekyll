@@ -18,7 +18,7 @@ class HGNCDataPanelCtrl{
       ['prev_names',          'Previous names',       'prev_names'],
       ['alias_symbols',       'Alias symbols',        'alias_syms'],
       ['alias_names',         'Alias names',          'alias_names'],
-      ['chromosome_location', 'Chromosomal location', 'chromosome_location'],
+      ['chromosome_location', 'Chromosomal location', 'chr'],
       ['groups',              'Gene groups',          'gene_group']
     ];
   }
