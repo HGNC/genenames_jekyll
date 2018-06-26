@@ -91,6 +91,11 @@ has ensembl_id =>(
   isa => 'Maybe[Str]'
 );
 
+has vgnc_id =>(
+  is  => 'ro',
+  isa => 'Maybe[Str]'
+);
+
 has ncbi_gene_id =>(
   is  => 'ro',
   isa => 'Maybe[Int]'
@@ -398,6 +403,7 @@ around BUILDARGS => sub {
     mod_id             => $prediction->{"db_id_$suffix"} || undef,
     ensembl_id         => $prediction->{"ensembl_$suffix"} || undef,
     ncbi_gene_id       => $prediction->{"entrez_$suffix"} || undef,
+    vgnc_id            => $prediction->{"vgnc_$suffix"} || undef,
     gene_symbol        => $prediction->{"symbol_$suffix"} || 'Unknown',
     gene_symbol_source => $prediction->{"symbol_source_$suffix"} || 'Unknown',
     gene_name          => $prediction->{"name_$suffix"} || 'Unknown',
@@ -423,6 +429,7 @@ around BUILDARGS => sub {
       'XENBASE' => 'http://www.xenbase.org/gene/showgene.do?method=displayGeneSummary&geneId=%s',
       'MGI'     => 'http://www.informatics.jax.org/marker/%s',
       'POMBASE' => 'https://www.pombase.org/gene/%s',
+      'VGNC'    => 'https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/%s'
     );
     if(
       $obj_values{gene_symbol_source} eq 'HGNC' ||
@@ -434,6 +441,9 @@ around BUILDARGS => sub {
       $obj_values{gene_symbol_source} eq 'POMBASE'
     ){
       $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{mod_id};
+    }
+    elsif($obj_values{gene_symbol_source} eq 'VGNC'){
+      $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{vgnc_id};
     }
     elsif($obj_values{gene_symbol_source} eq 'Ensembl'){
       $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{ensembl_id};

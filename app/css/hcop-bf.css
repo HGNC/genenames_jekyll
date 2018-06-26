@@ -89,6 +89,14 @@ form.hcop-form {
   content: url(/img/ncbi_icon.png);
 }
 
+.hcop-result .hgnc-icon-vgnc::before {
+  content: url(/img/vgnc_icon.png);
+}
+
+.hcop-result .hgnc-icon-bgd::before {
+  content: url(/img/bgd_icon.png);
+}
+
 .hcop-result .hgnc-icon-ensembl::before {
   content: url(/img/ensembl_icon.png);
 }
