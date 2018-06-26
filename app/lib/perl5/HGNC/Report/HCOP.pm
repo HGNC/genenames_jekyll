@@ -93,6 +93,11 @@ has ensembl_id =>(
   isa => 'Maybe[Str]'
 );
 
+has vgnc_id =>(
+  is  => 'ro',
+  isa => 'Maybe[Str]'
+);
+
 has ncbi_gene_id =>(
   is  => 'ro',
   isa => 'Maybe[Int]'
@@ -169,18 +174,23 @@ around BUILDARGS => sub {
     )
   );
 
+  if($first_row->{"vgnc_$suffix"}){
+    $obj_values{vgnc_id} = $first_row->{"vgnc_$suffix"};
+  }
+  
   if($obj_values{mod_id}){
     my %ref_db_lookup = (
-      9606  => 'HGNC',
-      10016 => 'RGD',
-      7955  => 'ZFIN',
-      9913  => 'BGD',
-      9031  => 'CGNC',
-      8364  => 'XENBASE',
-      4932  => 'SGD',
-      7227  => 'FLYBASE',
-      10090 => 'MGI',
-      284812 => 'PomBase'
+      9606   => 'HGNC',
+      10016  => 'RGD',
+      7955   => 'ZFIN',
+      9913   => 'BGD',
+      9031   => 'CGNC',
+      8364   => 'XENBASE',
+      4932   => 'SGD',
+      7227   => 'FLYBASE',
+      10090  => 'MGI',
+      284812 => 'PomBase',
+      9913   => 'BGD'
     );
     $obj_values{mod_source} = $ref_db_lookup{$obj_values{tax_id}};
   }
@@ -195,7 +205,8 @@ around BUILDARGS => sub {
       'CGNC'    => 'http://birdgenenames.org/cgnc/GeneReport?id=%s',
       'XENBASE' => 'http://www.xenbase.org/gene/showgene.do?method=displayGeneSummary&geneId=%s',
       'MGI'     => 'http://www.informatics.jax.org/marker/%s',
-      'PomBase' => 'https://www.pombase.org/gene/%s'
+      'PomBase' => 'https://www.pombase.org/gene/%s',
+      'VGNC'    => 'https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/%s'
     );
     if(
       $obj_values{gene_symbol_source} eq 'HGNC' ||
@@ -207,6 +218,10 @@ around BUILDARGS => sub {
       $obj_values{gene_symbol_source} eq 'PomBase'
     ){
       $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{mod_id};
+    }
+    elsif($obj_values{gene_symbol_source} eq 'VGNC'){
+      warn "WTF!!!!!!";
+      $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{vgnc_id};
     }
     elsif($obj_values{gene_symbol_source} eq 'Ensembl'){
       $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{ensembl_id};

@@ -84,7 +84,17 @@
              ng-bind="ctrl.prediction.mod_id"
              class="hgnc-icon hgnc-icon-sgd"
              external-to-tab></a>
+          <a ng-if="ctrl.prediction.tax_id === '9913'"
+             ng-href="http://www.bovinegenome.org/genepages/btau40/genes/{{ctrl.prediction.mod_id}}"
+             ng-bind="ctrl.prediction.mod_id"
+             class="hgnc-icon hgnc-icon-bgd"
+             external-to-tab></a>
         </span>
+        <a ng-if="ctrl.prediction.vgnc_id"
+           ng-href="https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/{{ctrl.prediction.vgnc_id}}"
+           class="hgnc-icon hgnc-icon-vgnc"
+           ng-bind="ctrl.prediction.vgnc_id"
+           external-to-tab></a>
         <a ng-if="ctrl.prediction.ensembl_id && ctrl.prediction.tax_id === '284812'"
            ng-href="https://fungi.ensembl.org/id/{{ctrl.prediction.ensembl_id}}"
            class="hgnc-icon hgnc-icon-ensembl"

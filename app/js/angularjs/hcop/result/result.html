@@ -85,8 +85,18 @@
                  ng-href="{{ctrl.hcop.mod_id}}"
                  ng-bind="ctrl.hcop.mod_id"
                  class="hgnc-icon hgnc-icon-pombe"
+                 external-to-tab></a>
+              <a ng-if="ctrl.hcop.tax_id === '9913'"
+                 ng-href="http://www.bovinegenome.org/genepages/btau40/genes/{{ctrl.hcop.mod_id}}"
+                 ng-bind="ctrl.hcop.mod_id"
+                 class="hgnc-icon hgnc-icon-bgd"
                  external-to-tab></a></span>
 
+            <a ng-if="ctrl.hcop.vgnc_id"
+               class="hgnc-icon hgnc-icon-vgnc"
+               external-to-tab
+               ng-bind="ctrl.hcop.vgnc_id"
+               ng-href="https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/{{ctrl.hcop.vgnc_id}}"></a>
             <a ng-if="ctrl.hcop.ensembl_id"
                class="hgnc-icon hgnc-icon-ensembl"
                external-to-tab
