@@ -50,7 +50,10 @@ my $form = HGNC::CaptchaForm::RequestSymbol->new(
 );
 
 if($form->has_errors){
-  my $errors = join "\n", @{$form->errors};
+  my $errors = 'unknown error';
+  if($form->errors){
+    $errors = join "\n", @{$form->errors};
+  }
   $r->status(400);
   $r->custom_response(Apache2::Const::HTTP_BAD_REQUEST, $errors);
 }
