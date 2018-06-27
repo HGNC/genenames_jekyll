@@ -89,12 +89,11 @@ sub BUILD {
     push(@resources, \@lsdbs) if @lsdbs;
   }
   
-  
   push @resources, [HGNC::Report::Gene::ExternalResource->new(
     id => sprintf('Search via %s', $self->db_result->{symbol}),
-    url => sprintf('http://www.genetests.org/by-gene/?gene=%s', $self->db_result->{symbol}),
+    url => sprintf('https://ghr.nlm.nih.gov/search?query=%s', $self->db_result->{symbol}),
     source => 'Link only',
-    type => 'Gene Tests'
+    type => 'Genetics Home Reference'
   )] if $self->db_result->{symbol};
 
   push @resources, [HGNC::Report::Gene::ExternalResource->new(
