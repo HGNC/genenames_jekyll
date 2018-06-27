@@ -4,7 +4,7 @@ class CuratedCtrl {
     if(this.source === 'VGNC'){
       this.tooltipText = 'Derived homology by the HGNC as part of the Vertebrate Gene Nomenclature Committee (VGNC) project.';
     } else {
-      this.tooltipText = 'Manually curated by a member of the HGNC and is not derived from the resource in question.';
+      this.tooltipText = 'Manually curated by a member of the HGNC and not derived from the linked resource.';
     }
 
     if(this.source){

@@ -220,7 +220,6 @@ around BUILDARGS => sub {
       $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{mod_id};
     }
     elsif($obj_values{gene_symbol_source} eq 'VGNC'){
-      warn "WTF!!!!!!";
       $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{vgnc_id};
     }
     elsif($obj_values{gene_symbol_source} eq 'Ensembl'){
