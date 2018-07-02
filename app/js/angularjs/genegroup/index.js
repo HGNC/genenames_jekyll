@@ -6,10 +6,11 @@ import './../pubmedalizer';
 import 'ng-table';
 import 'ng-table-export';
 import 'angular-spinner';
+import 'angular-sanitize';
 
 // Mount on window for testing 'hgnc.groupMap'
 const ggModule = angular.module('hgnc.genegroup', [
-  'ui.router', 'ngTable', 'ngTableExport', 'angularSpinner',
+  'ui.router', 'ngTable', 'ngTableExport', 'angularSpinner', 'ngSanitize',
   'hgnc.pubmedalizer'
 ]);
 
