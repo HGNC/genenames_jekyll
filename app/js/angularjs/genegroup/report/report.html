@@ -59,7 +59,7 @@
     <div ng-if="vm.group.comments" class="row key-val-container">
       <div class="col-md-3 col-sm-4 key-label">Comments <a href="/help/genegroup/#core-fields" class="clickable" ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene group help'})"><i class="fa fa-question-circle"></i></a></div>
       <div class="col-md-9 col-sm-8 value-container">
-        <span ng-bind="vm.group.comments"></span>
+        <span ng-bind-html="vm.group.comments"></span>
       </div>
     </div>
 
