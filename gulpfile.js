@@ -11,6 +11,7 @@ var babelify      = require('babelify');
 var rename        = require('gulp-rename');
 var templateCache = require('gulp-angular-templatecache');
 var uglify        = require('gulp-uglify');
+var pump          = require('pump');
 var merge         = require('merge-stream');
 var runSequence   = require('run-sequence');
 var gutil         = require('gulp-util');
@@ -18,7 +19,9 @@ var child         = require('child_process');
 var path          = require('path');
 var fs            = require('fs-extra');
 var karma         = require('karma');
-
+var sourcemaps    = require('gulp-sourcemaps');
+var cssnano       = require('gulp-cssnano');
+var cachebust     = require('gulp-cache-bust');
 var exec          = require('gulp-exec');
 
 var debug         = require('gulp-debug');
@@ -239,6 +242,42 @@ gulp.task('wc', function() {
     .on('error', interceptErrors);
 });
 
+gulp.task('uglifyJS', function(cb){
+  pump([
+      gulp.src(['dist/js/*.js'], {base: 'dist'}),
+      //sourcemaps.init(),
+      uglify(),
+      //sourcemaps.write('.'),
+      gulp.dest('dist')
+    ],
+    cb
+  );
+});
+
+gulp.task('uglifyCSS', function(cb){
+  pump([
+      gulp.src(['dist/css/*.css'], {base: 'dist'}),
+      //sourcemaps.init(),
+      cssnano(),
+      //sourcemaps.write('.'),
+      gulp.dest('dist')
+    ],
+    cb
+  );
+});
+
+gulp.task('cacheBust', function(cb){
+  pump([
+      gulp.src(['dist/**/*.html'], {base: 'dist'}),
+      cachebust({
+        type: 'timestamp'
+      }),
+      gulp.dest('dist')
+    ],
+    cb
+  );
+});
+
 gulp.task('build-dev-no-test', function(){
   runSequence(
     'apacheDown',
@@ -270,7 +309,7 @@ gulp.task('build-dist', function(){
     'jsCopyDev',
     'cleanDist',
     'dev2dist',
+    ['uglifyJS', 'uglifyCSS', 'cacheBust'],
     'apacheUp'
   );
 });
-
