@@ -8,7 +8,7 @@ function ggConfig($stateProvider, $urlRouterProvider){
         url: '/',
         component: 'ggIndex',
         resolve: {
-            response: (Genegroup) => Genegroup.getGroupIndex()
+            response: ['Genegroup', (Genegroup) => Genegroup.getGroupIndex()]
         }
     };
 
@@ -17,7 +17,7 @@ function ggConfig($stateProvider, $urlRouterProvider){
         url: '/group/:groupId',
         component: 'ggReport',
         resolve: {
-            response: ($transition$, Genegroup) => Genegroup.getGroup($transition$.params().groupId)
+            response: ['$transition$', 'Genegroup', ($transition$, Genegroup) => Genegroup.getGroup($transition$.params().groupId)]
         }
     };
 
