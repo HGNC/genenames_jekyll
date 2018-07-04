@@ -203,7 +203,7 @@ tag.ambiguous .label-default {
   
   .hgnc-table .th {
     float: left;
-    width: 172px;
+    width: 175px;
     overflow: hidden;
     clear: left;
     text-align: right;
@@ -213,7 +213,7 @@ tag.ambiguous .label-default {
 
   .hgnc-table .td {
     word-wrap: break-word;
-    margin-left: 180px;
+    margin-left: 183px;
     padding-left: 0;
   }
 
@@ -338,5 +338,11 @@ tag.ambiguous .label-default {
 @media (max-width: 479px) {
   #narrow-browser-alert {
     display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  body {
+    font-size: 16px;
   }
 }
