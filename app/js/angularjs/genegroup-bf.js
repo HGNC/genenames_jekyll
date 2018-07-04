@@ -1,11 +1,11 @@
-import angular from 'angular';
 import 'jquery';
 import 'bootstrap';
-import './../main';
+import angular from 'angular';
 import appConfig  from './config/app.config';
 import './config/app.templates';
 import './components';
 import './genegroup';
+import './../main';
 
 require('./../../css/genegroup-bf.css');
 
@@ -19,4 +19,6 @@ window.app = angular.module('hgnc', requires);
 
 angular.module('hgnc').config(appConfig);
 
-angular.bootstrap(document, ['hgnc'], {});
+angular.bootstrap(document, ['hgnc'], {
+  strictDi: true
+});
