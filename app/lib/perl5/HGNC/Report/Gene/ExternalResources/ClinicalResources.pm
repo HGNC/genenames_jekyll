@@ -71,7 +71,7 @@ sub BUILD {
       if($db_type eq 'LRG'){
         push @lrgs, HGNC::Report::Gene::ExternalResource->new(
           id     => $title,
-          url    => "http://www.lrg-sequence.org/LRG/$title",
+          url    => "http://ftp.ebi.ac.uk/pub/databases/lrgex/$title.xml",
           source => 'HGNC',
           type   => $db_type
         );
