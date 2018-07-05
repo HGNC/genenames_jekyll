@@ -164,6 +164,28 @@ tag.ambiguous .label-default {
   padding-bottom: 5px; 
 }
 
+.hgnc-table .flex-cont {
+  display: inline-flex;
+  max-height: 138px;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: baseline;
+}
+
+.hgnc-table .flex-item {
+  width: 100%;
+  margin-right: 10px;
+  float: left;
+}
+
+.hgnc-table .names:before {
+  content: "\"";
+}
+
+.hgnc-table .names:after {
+  content: "\"";
+}
+
 .extra-link {
   display: inline-block;
 }
