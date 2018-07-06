@@ -158,17 +158,24 @@ tag.ambiguous .label-default {
 }
 
 .hgnc-table .flex-cont {
-  display: inline-flex;
-  max-height: 138px;
+  display: flex;
+  max-height: 80px;
   flex-wrap: wrap;
-  flex-direction: column;
+  flex-direction: row;
   align-items: baseline;
 }
 
 .hgnc-table .flex-item {
-  width: 100%;
-  margin-right: 10px;
+  margin-right: 0.3em;
   float: left;
+}
+
+ .flex-item:after {
+  content: "\;";
+}
+
+.flex-item:last-child:after {
+  content: '';
 }
 
 .hgnc-table .names:before {
@@ -228,8 +235,8 @@ tag.ambiguous .label-default {
 
   .hgnc-table .td {
     word-wrap: break-word;
-    margin-left: 183px;
-    padding-left: 0;
+    margin-left: 175px;
+    padding-left: 1em;
   }
 
 }
