@@ -56,7 +56,7 @@
   ul.secondary li a .tab
   {
     _display: inline; /* Otherwise the blocks mistakenly get 100% width in IE5 */
-    _di\splay: inline-block; /* Otherwise the blocks mistakenly get 100% width in IE6 */
+    _display: inline-block; /* Otherwise the blocks mistakenly get 100% width in IE6 */
     cursor: pointer;
   }
 
@@ -64,7 +64,7 @@
   ul.secondary
   {
     _width: 100%; /* Otherwise IE5 treats the ul as floated */
-    _w\idth: auto; /* Reset to auto width for IE6 */
+    _width: auto; /* Reset to auto width for IE6 */
   }
 
   ul.primary li a
