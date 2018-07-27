@@ -62,7 +62,7 @@ export default  class FeedbackCtrl {
   successModal() {
     this._Modal.open({
       title: 'Thank you for your feedback',
-      content: `Your comments has been forwarded to the HGNC team and we shall respond back to you at the following address: ${this.email}` 
+      content: `Your comments have been forwarded to the HGNC team and we shall respond back to you at the following address: ${this.email}` 
     });
   }
 
