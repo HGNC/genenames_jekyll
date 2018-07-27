@@ -12,7 +12,7 @@ my $recaptcha = $req->param('gRecaptchaResponse') || '';
 my $name = $req->param('name') ? $req->param('name') : 'unknown';
 my $email = $req->param('email') || '';
 my $consent = $req->param('consent') || 'None';
-my $newsletter = $req->param('newsletter') ? 'yes' : 'no';
+my $newsletter = $req->param('newsletter') eq 'true' ? 'yes' : 'no';
 my $feedback = $req->param('message');
 my $is_test = $req->param('test');
 
