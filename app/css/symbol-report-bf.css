@@ -17,7 +17,6 @@ body {
   white-space: normal;
 }
 
-/* test start*/
 .title-bar {
   color: #3d3d3d;
   background-color: #fde9b2;
@@ -37,19 +36,13 @@ body {
 .page-title .other-ident {
   width: 100%;
 }
-/*
-.page-title .other-ident .name:first-letter{
-  text-transform: uppercase;
-}
-*/
+
 .page-title .name,
 .page-title .other-ident .id,
 .page-title .other-ident .locus-type {
   display: block;
   margin-bottom: 10px;
 }
-
-/* test end*/
 
 uib-tab-heading {
   font-weight: bold;
@@ -165,17 +158,24 @@ tag.ambiguous .label-default {
 }
 
 .hgnc-table .flex-cont {
-  display: inline-flex;
-  max-height: 138px;
+  display: flex;
+  max-height: 80px;
   flex-wrap: wrap;
-  flex-direction: column;
+  flex-direction: row;
   align-items: baseline;
 }
 
 .hgnc-table .flex-item {
-  width: 100%;
-  margin-right: 10px;
+  margin-right: 0.3em;
   float: left;
+}
+
+ .flex-item:after {
+  content: "\;";
+}
+
+.flex-item:last-child:after {
+  content: '';
 }
 
 .hgnc-table .names:before {
@@ -235,8 +235,8 @@ tag.ambiguous .label-default {
 
   .hgnc-table .td {
     word-wrap: break-word;
-    margin-left: 183px;
-    padding-left: 0;
+    margin-left: 175px;
+    padding-left: 1em;
   }
 
 }
@@ -368,3 +368,71 @@ tag.ambiguous .label-default {
     font-size: 16px;
   }
 }
+
+
+/* reduce space - START */
+.panel {
+  margin-bottom: 10px;
+}
+
+.panel-heading {
+  padding: 5px 8px;
+}
+
+.panel-body {
+  padding: 8px;
+}
+
+.set-middle, .set-last {
+  padding-top: 0;
+}
+
+@media (min-width: 992px) {
+  .hgnc-table .row {
+    padding-bottom: 0;
+    padding-top: 0;
+  }
+}
+
+.row {
+  margin-right: -8px;
+  margin-left: -8px;
+}
+
+.title-bar {
+  font-size: 16px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.title-bar {
+  color: #003366;
+  background-color: #fff;
+  border-radius: 0;
+  border: none;
+  margin-top: 0;
+  margin-bottom: 10px;
+  padding-bottom: 0;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.nav > li > a {
+  position: relative;
+  display: block;
+  padding: 5px 15px;
+}
+
+div.report .panel-primary {
+  border-color: #fab800;
+}
+
+div.report .panel-primary > .panel-heading {
+  background-color: #fab800;
+  border-color: #fab800;
+  color: #3d3d3d;
+}
+
+
+
+/* reduce space - STOP */
