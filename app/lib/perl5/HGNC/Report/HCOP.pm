@@ -100,7 +100,7 @@ has vgnc_id =>(
 
 has ncbi_gene_id =>(
   is  => 'ro',
-  isa => 'Maybe[Int]'
+  isa => 'Maybe[Str]'
 );
 
 has predictions => (
