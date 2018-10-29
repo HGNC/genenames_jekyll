@@ -1,0 +1,40 @@
+@import "/css/home-bf.css";
+@import "/css/vgnc.css";
+
+.jumbotron {
+  background-color: #41924b;
+}
+
+.jumbotron .navbar {
+  border-bottom: 1px solid #7ab281;
+}
+
+.jumbotron .navbar .outer-nav-container {
+  border-bottom: 1px solid #2d6634;
+}
+
+.jumbotron .search-bar .styled-select select {
+	background: transparent url(/img/vgnc-select-arrow.svg) 95% 50% no-repeat;
+	background-size: 10px;
+	color: #41924b;
+}
+
+.jumbotron .search-bar .styled-select select {
+	color: #41924b;
+}
+
+.jumbotron .search-bar .search button.btn {
+	color: #41924b;
+}
+
+.home header {
+  border-bottom: 1px solid #7ab281;
+}
+
+.home .stats-link {
+	color: #41924b;
+}
+
+.home .stats-link h2 {
+  color: #41924b;
+}
