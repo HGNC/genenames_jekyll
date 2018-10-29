@@ -27,12 +27,12 @@ window.addEventListener("load", function(){
     "palette": {
       "popup": {
         "background":"#F1F4F7",
-        "text": "#003366"
+        "text": "#41924b"
       },
       "button": {
         "background": "transparent",
-        "border": "#003366",
-        "text": "#003366"
+        "border": "#41924b",
+        "text": "#41924b"
       }
     },
     "type": "info",
