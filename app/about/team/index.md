@@ -11,7 +11,7 @@ published:  true
 <div class="current-team row">
     <div class="col-sm-3 team-member">
         <div>
-            <img style="display: block; margin-left: auto; margin-right: auto;" class="img-responsive active" alt="Elspeth Bruford"
+            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Elspeth Bruford"
                 src="/img/bruford_elspeth.jpg" />
         </div>
         <div style="text-align: center;">
