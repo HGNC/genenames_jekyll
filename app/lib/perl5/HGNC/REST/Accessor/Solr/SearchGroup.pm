@@ -29,7 +29,7 @@ sub _query_trigger {
 }
 
 sub _build_url {
-  return '/tools/search/#!/group';
+  return '/tools/search/#!/groups';
 }
 
 sub _build_solr_url {
