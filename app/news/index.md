@@ -11,8 +11,5 @@ published:  true
 <h2><a href="/news/announcements" target="_self">Announcements</a></h2>
 <p>News and announcements specifically about the HGNC data, the team or our web applications.</p>
 
-<h2><a href="/news/media" target="_self">Gene names in the News</a></h2>
-<p>Here you will find news snippets and links to article in the media that are related to gene symbols.</p>
-
 <h2><a href="/news/newsletters" target="_self">Newsletters</a></h2>
 <p>Newsletter archive containing our quarterly newsletters.</p>
