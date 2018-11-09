@@ -28,6 +28,7 @@ class PaginatorCtrl {
       if(this.pageData.filter){
         url = `${url}&filter=${this.pageData.filter}`;
       }
+      url = url.substring(16);
       this._$location.url(url);
     }
   }
@@ -42,10 +43,3 @@ const Paginator = {
 };
 
 export default Paginator;
-
-
-
-
-
-
-
