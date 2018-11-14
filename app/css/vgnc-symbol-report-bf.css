@@ -1,0 +1,10 @@
+@import "/css/symbol-report-bf.css";
+@import "/css/vgnc.css";
+
+.page-title .gene-symbol {
+  color: #41924b;
+}
+
+.title-bar {
+  color: #41924b;
+}
