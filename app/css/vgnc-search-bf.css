@@ -47,3 +47,16 @@
 .glyphicon-one-fine-blue-dot:before {
   color: #41924b;
 }
+
+.res-image {
+	float: left;
+}
+ 
+.res-content {
+	padding-left: 55px
+}
+
+.res-species{
+  margin-top: 5px;
+	margin-right: 5px;
+}

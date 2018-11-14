@@ -1,0 +1,44 @@
+<div class="search-result" ng-repeat="doc in $ctrl.documents" ng-switch on="doc.type">
+	<div class="res-image">
+		<img class="res-species" ng-src={[{doc.image}]} />
+  </div>
+	<div class="res-content">       
+  	<a ng-href="{[{ doc.url }]}" ng-switch-when="gene">
+    	<span class="title"><strong ng-bind="doc.gene_symbol"></strong>: <span ng-bind="doc.gene_name"></span></span>
+    	<dl>
+      	<dt ng-repeat-start="i in doc.display" ng-class="{'matches-label':$last, 'type-key': i.label === 'Page type'}" ng-bind="i.label"></dt>
+      	<dd ng-repeat-end ng-class="{'matches-container':$last, 'penultimate-value': $index == 2 || $index ==3}">
+        	<span ng-if="i.label != 'Matches'" 
+              ng-bind="i.value"
+              ng-class="{'label': i.label == 'Page type', 'label-gene': i.value == 'Gene'}">
+        	</span>
+        	<table class="match_table" ng-if="i.label == 'Matches'">
+          	<tr ng-repeat="(field, highlights) in i.value">
+            	<th class="match_thead" rowspan="{[{ highlights.length }]}" class="match_key" ng-bind="field"></th>
+            	<td class="match_td" ng-repeat="highlight in highlights" ng-bind-html="highlight | toTrustedHTML"></td>
+          	</tr>
+        	</table>
+      	</dd>
+    	</dl>
+  	</a>
+
+  	<a ng-href="{[{ doc.url }]}" ng-switch-default>
+    	<span class="title"><strong ng-bind="doc.title"></strong></span>
+    	<dl>
+      	<dt ng-repeat-start="i in doc.display" ng-class="{'matches-label':$last, 'type-key': i.label === 'Page type'}" ng-bind="i.label"></dt>
+      	<dd ng-repeat-end ng-class="{'matches-container':$last, 'penultimate-value': $index == 1}">
+        	<span ng-if="i.label != 'Matches'" 
+          	ng-bind="i.value"
+          	ng-class="{'label': i.label == 'Page type', 'label-group': i.value == 'Group', 'label-default': i.value == 'Other'}">
+        	</span>
+        	<table class="match_table" ng-if="i.label == 'Matches'">
+          	<tr ng-repeat="(field, highlights) in i.value">
+            	<th class="match_thead" rowspan="{[{ highlights.length }]}" class="match_key" ng-bind="field"></th>
+            	<td class="match_td" ng-repeat="highlight in highlights" ng-bind-html="highlight | toTrustedHTML"></td>
+          	</tr>
+        	</table>
+      	</dd>
+    	</dl>
+		</a>
+	</div>
+</div>

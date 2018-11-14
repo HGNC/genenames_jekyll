@@ -2,7 +2,7 @@ package HGNC::REST::Accessor::Solr::SearchGene;
 
 use Modern::Perl '2010';
 use Moose;
-use HGNC::Solr::Doc::QuickGeneSearch;
+use VGNC::Solr::Doc::QuickGeneSearch;
 use namespace::autoclean;
 
 has facets => (
@@ -243,7 +243,7 @@ sub BUILD {
   
   my @docs;
   foreach my $doc (@{$self->solr_result->{response}->{docs}}){
-    push @docs, HGNC::Solr::Doc::QuickGeneSearch->new($doc, $self->solr_result->{highlighting} );
+    push @docs, VGNC::Solr::Doc::QuickGeneSearch->new($doc, $self->solr_result->{highlighting} );
   }
   $self->documents(\@docs);
 }
