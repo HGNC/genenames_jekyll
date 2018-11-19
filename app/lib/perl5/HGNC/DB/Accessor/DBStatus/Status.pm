@@ -16,7 +16,7 @@ has report => (
 with 'HGNC::DB::Accessor';
 
 sub _build_sql {
-  return 'show tabls';
+  return 'show tables';
 }
 
 sub _build_report {
