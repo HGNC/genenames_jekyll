@@ -14,3 +14,9 @@ img.spring,
 img.autumn {
     margin-left: 10px;
 }
+
+table.table-post th,
+table.table-post td {
+    padding: 1rem;
+    border: 1px solid;
+}
