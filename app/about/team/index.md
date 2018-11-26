@@ -54,7 +54,7 @@ published:  true
             <strong class="blue">Gene Nomenclature Advisor</strong>
         </div>
         <div style="text-align: center;">
-            <strong class="orange">Susan Tweedie</strong>
+            <strong class="orange">Paul Denny</strong>
         </div>
     </div>
 </div>
@@ -80,7 +80,7 @@ published:  true
             <strong class="blue">Gene Nomenclature Advisor</strong>
         </div>
         <div style="text-align: center;">
-            <strong class="orange">Susan Tweedie</strong>
+            <strong class="orange">Tamsin Jones</strong>
         </div>
     </div>
     <div class="col-sm-3 team-member">
