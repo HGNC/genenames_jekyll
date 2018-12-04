@@ -1,0 +1,69 @@
+package VGNC::DB::Accessor::Gene::ReportById;
+
+use Modern::Perl '2010';
+use Moose;
+use Encoding::FixLatin qw(fix_latin);
+use VGNC::Report::Gene;
+use namespace::autoclean;
+
+extends 'HGNC::DB::Accessor::Gene::ReportById';
+
+with 'VGNC::DB::Accessor';
+
+has report => (
+  is => 'ro',
+  isa => 'Maybe[VGNC::Report::Gene]',
+  lazy => 1,
+  builder => '_build_report'
+);
+
+sub _build_report {
+  my $self = shift;
+	my $schema = $self->db_connection->schema;
+		
+	my $gene = $schema->resultset('Gene')->search({
+		'assigned_id' => 'VGNC:' . $self->id
+	},{
+		select => [qw/
+			genefam_id
+			assigned_id
+			assigned_symbol
+			assigned_name
+			taxon_id
+			species.display_name
+			species.ensembl_species_name
+			locus_type.type
+			locus_group.name
+		/],
+		as => [qw/
+			genefam_id
+			vgnc_id
+			symbol
+			name
+			tax_id
+			species
+			latin_spp
+			locus_type
+			locus_group
+		/],
+		prefetch => [
+			{ gene_species => 'species' },
+			{ alt_symbols => { 'alt_symbol' => 'type_prev_symbol'}},
+			{ gene_locus_type => { 'locus_type' => 'locus_group' }},
+			{ xrefs => {'xref' => 'external_db'}}
+		],
+	})->first;
+	
+	
+	my $xrefs = $gene->xrefs;
+	$schema->storage->debug(0);
+	
+	if ($gene) { 
+		return VGNC::Report::Gene->new(
+			db_result => $gene
+		);
+	}
+	return undef;
+}
+
+__PACKAGE__->meta->make_immutable;
