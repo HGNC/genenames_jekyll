@@ -5,6 +5,7 @@ use Apache2::Request;
 use JSON qw( decode_json encode_json );
 use VGNC::REST::Accessor::Solr::SearchGene;
 
+
 my $r = Apache2::RequestUtil->request;
 my $req = Apache2::Request->new($r);
 my $query = $req->param('query') || '';

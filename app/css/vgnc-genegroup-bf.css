@@ -1,0 +1,20 @@
+@import "/css/genegroup-bf.css";
+@import "/css/vgnc.css";
+
+.genegroup-report .key-label {
+  color: #41924b;
+}
+
+.genegroup-report dt {
+  color: #41924b;
+}
+
+.genegroup-report .panel-primary > .panel-heading {
+  background-color: #41924b;
+  border-color: #41924b;
+}
+
+.group-species {
+	width: 40px;
+	height: 40px;
+}
