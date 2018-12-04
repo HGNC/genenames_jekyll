@@ -8,3 +8,11 @@
 .title-bar {
   color: #41924b;
 }
+
+img.symbol-species {
+	float: right;
+}
+
+.hgnc-table {
+	float: left;
+}

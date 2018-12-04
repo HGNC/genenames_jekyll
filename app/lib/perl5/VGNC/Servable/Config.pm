@@ -18,13 +18,14 @@ $VGNC::Servable::Config = {
     'solr' => {
       'host' => 'http://solr',
       'port' =>  8983,
-      'db_suffix' => '-vgnc-dev'
+      'db_suffix' => '-vgnc-dev',
     },
     'db'             => {
       'host'   => 'hgncdb',
       'user'   => 'root',
       'passwd' => 'root',
-      'port'   => 3306
+      'port'   => 3306,
+			'schema_type' => 'VGNC::DB::Schema'			
     }
   },
   'ves-hx-bd.ebi.ac.uk' => {
