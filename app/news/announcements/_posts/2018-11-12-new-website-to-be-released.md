@@ -19,10 +19,10 @@ Some of the URLs will change, however, we are adding redirects for most of the p
   </tr>
   <tr>
     <td>https://www.genenames.org/cgi-bin/gene_symbol_report?hgnc_id=&lt;ID&gt;</td>
-    <td>https://www.genenames.org/cgi-bin/gene_symbol_report?match=&lt;symbol&gt;</td>
+    <td>https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/&lt;ID&gt;</td>
   </tr>
   <tr>
-    <td>https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/&lt;ID&gt;</td>
+    <td>https://www.genenames.org/cgi-bin/gene_symbol_report?match=&lt;symbol&gt;</td>
     <td>https://www.genenames.org/data/gene-symbol-report/#!/symbol/&lt;symbol&gt;</td>
   </tr>
 </table>
