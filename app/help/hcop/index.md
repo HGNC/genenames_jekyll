@@ -8,7 +8,7 @@ editor:     Kristian Gray
 published:  true
 ---
 
-The **HGNC Comparison of Orthology Predictions (HCOP)** search is a tool that integrates and displays the orthology assertions predicted for a specified human gene, or set of human genes, by [eggNOG][1], [Ensembl Compara][2], [HGNC][3], [HomoloGene][4], [Inparanoid][5], [NCBI Gene Orthology][33], [OMA][6], [OrthoDB][7], [OrthoMCL][8], [Panther][9], [PhylomeDB][10], [PomBase][32], [TreeFam][11] and [ZFIN][12]. An indication of the reliability of a prediction is provided by the number of databases which concur. HCOP was originally designed to show orthology predictions between human and mouse, but has been expanded to include data from chimp, macaque, rat, dog, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, _C. elegans_, _Drosophila_ and _S. cerevisiae,_ meaning that there are currently 18 genomes available for comparison in HCOP.
+The **HGNC Comparison of Orthology Predictions (HCOP)** search is a tool that integrates and displays the orthology assertions predicted for a specified human gene, or set of human genes, by [eggNOG][1], [Ensembl Compara][2], [HGNC][3], [HomoloGene][4], [Inparanoid][5], [NCBI Gene Orthology][31], [OMA][6], [OrthoDB][7], [OrthoMCL][8], [Panther][9], [PhylomeDB][10], [PomBase][32], [TreeFam][11] and [ZFIN][12]. An indication of the reliability of a prediction is provided by the number of databases which concur. HCOP was originally designed to show orthology predictions between human and mouse, but has been expanded to include data from chimp, macaque, rat, dog, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, _C. elegans_, _Drosophila_ and _S. cerevisiae,_ meaning that there are currently 18 genomes available for comparison in HCOP.
 
 ## Using the search
 
@@ -85,7 +85,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>Ensembl</td>
-      <td>Release 92</td>
+      <td>Release 94</td>
       <td>All species</td>
     </tr>
     <tr>
@@ -105,12 +105,12 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>OMA</td>
-      <td>Release December 2017</td>
+      <td>Release December 2018</td>
       <td>All species</td>
     </tr>
     <tr>
       <td>OrthoDB</td>
-      <td>Version 9.1</td>
+      <td>Version 10</td>
       <td>Human, chimp, macaque, mouse, rat, dog, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, C. elegans and fruitfly</td>
     </tr>
     <tr>
@@ -153,7 +153,7 @@ These data are used to ensure that we have the current approved gene symbols, na
 
 For versioned orthology sources the pipeline used for updating HCOP will detect that the version of the data has changed and update the data accordingly. For those ortholog sources where no data version is specified the data will be updated each time the HCOP pipeline is run (currently weekly), so that HCOP will never be more than one week out of sync with the data source.
 
-If there is an orthology source that you would like to see in HCOP please contact us via our [feedback form][31] and we will see if it is possible for it to be incorporated.
+If there is an orthology source that you would like to see in HCOP please contact us via our [feedback form][30] and we will see if it is possible for it to be incorporated.
 
 ## Using the Bulk downloads tool
 
@@ -180,11 +180,11 @@ Images used in HCOP are either used with permission from the image owner, or are
 *   The [Ensembl][24] logo is used with their permission
 *   The Homologene and NCBI logos are used with permission of the [NCBI][25]
 *   The [Inparanoid][26] logo is used with their permission
-*   The [OMA][27] logo is used with their permission
-*   The [OrthoDB][28] logo is used with their permission
-*   The [Panther][29] logo is used with their permission
+*   The [OMA][6] logo is used with their permission
+*   The [OrthoDB][27] logo is used with their permission
+*   The [Panther][28] logo is used with their permission
 *   The [PomBase][32] logo is used with their permission
-*   The [Treefam][30] logo is used with their permission
+*   The [Treefam][29] logo is used with their permission
 
 [1]: http://eggnog.embl.de/version_4.0.beta/
 [2]: https://www.ensembl.org/info/genome/compara/index.html
@@ -212,10 +212,9 @@ Images used in HCOP are either used with permission from the image owner, or are
 [24]: https://www.ensembl.org/index.html
 [25]: https://www.ncbi.nlm.nih.gov/
 [26]: http://inparanoid.sbc.su.se/cgi-bin/index.cgi
-[27]: http://omabrowser.org/cgi-bin/gateway.pl
-[28]: http://orthodb.org
-[29]: http://www.pantherdb.org/
-[30]: http://www.treefam.org/
-[31]: /contact/feedback/
+[27]: http://orthodb.org
+[28]: http://www.pantherdb.org/
+[29]: http://www.treefam.org/
+[30]: /contact/feedback/
 [32]: https://www.pombase.org/
-[33]: https://www.ncbi.nlm.nih.gov/books/NBK3841/#EntrezGene.General_Gene_Information
+[31]: https://www.ncbi.nlm.nih.gov/books/NBK3841/#EntrezGene.General_Gene_Information

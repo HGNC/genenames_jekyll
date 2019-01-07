@@ -142,7 +142,7 @@ published:  true
 *   [Metazome](http://www.metazome.net/) database and graphical user interface enabling comparative genomic studies within the metazoa
 *   [OMA](http://omabrowser.org/) (Orthologous Matrix project)
 *   [OPTIC](http://genserv.anat.ox.ac.uk/clades) Clade genomics web server
-*   [OrthoDB](http://cegg.unige.ch/orthodb4) The Hierarchical Catalog of Eukaryotic Orthologs
+*   [OrthoDB](https://www.orthodb.org) The Hierarchical Catalog of Eukaryotic Orthologs
 *   [OrthoInspector](http://lbgi.igbmc.fr/orthoinspector/dbquery/)
 *   [OrthoMCL](http://orthomcl.org/orthomcl/) Ortholog Groups of Protein Sequences
 *   [OXGRID](http://oxgrid.angis.org.au/) the Oxford Grid project
