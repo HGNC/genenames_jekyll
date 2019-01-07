@@ -33,7 +33,7 @@
               <span class="text">Report</span>
             </a>
           </li>
-          <li role="presentation" class="next" ng-if="vm.data.hcop_symbol">
+          <li role="presentation" class="next" ng-if="vm.data.hcop_symbol && vm.data.status !== 'Entry Withdrawn' && vm.data.status !== 'Symbol Withdrawn'">
             <a href="#hcop" id="hcop-tab" role="tab" data-toggle="tab" aria-controls="hcop" ng-click="vm.getHCOP(vm.data.hgnc_id)">
               <span class="text">HCOP homology predictions</span>
             </a>
