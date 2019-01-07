@@ -16,3 +16,7 @@
 a.img-link:hover, a.img-link:focus {
   text-decoration: none;
 }
+
+.no-img-link.top-padded {
+  padding-top: 8px;
+}
