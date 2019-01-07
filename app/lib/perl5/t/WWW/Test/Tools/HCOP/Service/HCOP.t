@@ -65,7 +65,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7R7WQ7&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7R7WQ7"
               }
             ],
             gene_symbol        => "BRAF",
@@ -89,7 +89,7 @@ sub _build_expected_results {
             evidence         => [
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7R7WQ7&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7R7WQ7"
               }
             ],
             gene_symbol        => "RAF1",
@@ -221,7 +221,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7NPB14&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7NPB14"
               }
             ],
             gene_symbol        => "Braf",
@@ -306,7 +306,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7R7WQ7&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7R7WQ7"
               },
               {
                 source => "Treefam",
@@ -339,7 +339,7 @@ sub _build_expected_results {
             evidence           => [
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7R7WQ7&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7R7WQ7"
               }
             ],
             class        => "Gene",
@@ -383,7 +383,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7NPB14&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7NPB14"
               },
               {
                 source => "EggNOG",
@@ -471,7 +471,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7VDWJZ&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7VDWJZ"
               },
               {
                 source => "OMA",
@@ -551,7 +551,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7R7WQ7&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7R7WQ7"
               },
               {
                 source => "OrthoMCL",
@@ -603,7 +603,7 @@ sub _build_expected_results {
             evidence         => [
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7R7WQ7&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7R7WQ7"
               }
             ],
             gene_symbol        => "raf1a",
@@ -627,7 +627,7 @@ sub _build_expected_results {
             evidence         => [
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7R7WQ7&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7R7WQ7"
               }
             ],
             gene_symbol        => "raf1b",
@@ -677,7 +677,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7NPB14&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7NPB14"
               }
             ],
             gene_symbol        => "BRAF",
@@ -733,7 +733,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7SXR18&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7SXR18"
               }
             ],
             class        => "Gene",
@@ -789,7 +789,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7NPB14&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7NPB14"
               }
             ],
             class        => "Gene",
@@ -871,7 +871,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7F5128&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7F5128"
               }
             ],
             gene_symbol        => "braf",
@@ -901,7 +901,7 @@ sub _build_expected_results {
             evidence           => [
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7F5128&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7F5128"
               }
             ],
             class       => "Gene",
@@ -922,7 +922,7 @@ sub _build_expected_results {
             evidence           => [
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7F5128&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7F5128"
               }
             ],
             class       => "Gene",
@@ -967,7 +967,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7NPB14&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7NPB14"
               },
               {
                 source => "Treefam",
@@ -1116,7 +1116,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7NPB14&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7NPB14"
               }
             ],
             class        => "Gene",
@@ -1178,7 +1178,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7F5128&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7F5128"
               }
             ],
             gene_symbol        => "Raf",
@@ -1269,7 +1269,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7VDWJZ&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7VDWJZ"
               },
               {
                 source => "OMA",
@@ -1368,7 +1368,7 @@ sub _build_expected_results {
               },
               {
                 source => "OrthoDB",
-                url    => "http://cegg.unige.ch/orthodb7/results?searchtext=EOG7NPB14&level=Metazoa&tree=Arth&swaptree=Meta"
+                url    => "https://www.orthodb.org/?query=EOG7NPB14"
               },
               {
                 source => "Treefam",

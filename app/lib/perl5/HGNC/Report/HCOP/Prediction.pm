@@ -257,7 +257,7 @@ sub _create_evidence {
     ensembl    => 'https://www.ensembl.org/%s/multicontigview?s1=%s;g1=%s;gene=%s',
     homologene => 'https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=%s',
     oma        => 'http://omabrowser.org/cgi-bin/gateway.pl?f=DisplayGroup&p1=%s',
-    orthodb    => 'http://cegg.unige.ch/orthodb7/results?searchtext=%s&level=Metazoa&tree=Arth&swaptree=Meta',
+    orthodb    => 'https://www.orthodb.org/?query=%s',
     panther    => 'http://www.pantherdb.org/genes/gene.do?acc=%s',
     zfin       => 'http://zfin.org/cgi-bin/webdriver?MIval=aa-orthoviewdetailed.apg&abbrev=tbr1&userid=GUEST&OID=%s',
     inparanoid => 'http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=%s&idtype=proteinid&all_or_selection=selection&specieslist=%s&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection',
