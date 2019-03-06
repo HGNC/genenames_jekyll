@@ -1,5 +1,5 @@
 class DBLastUpdatedCtrl {
-  constructor(GetDBLastUpdated){
+  constructor(GetDBLastUpdated) {
     'ngInject';
 
     this.date = undefined;
@@ -7,10 +7,10 @@ class DBLastUpdatedCtrl {
     this.getDate();
   }
 
-  getDate(){
+  getDate() {
     this._GetDBLastUpdated
       .getDate()
-      .then((d) => {
+      .then(d => {
         let month = '' + (d.getMonth() + 1);
         let day = '' + d.getDate();
         const year = d.getFullYear();
@@ -18,7 +18,7 @@ class DBLastUpdatedCtrl {
         if (day.length < 2) day = '0' + day;
         this.date = [year, month, day].join('-');
       })
-      .catch((error) => console.log(error));
+      .catch(error => console.log(error));
   }
 }
 

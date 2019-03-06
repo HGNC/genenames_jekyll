@@ -1,11 +1,11 @@
 export default class Modal {
-  constructor($uibModal){
+  constructor($uibModal) {
     'ngInject';
 
     this._$uibModal = $uibModal;
   }
 
-  open(settings){
+  open(settings) {
     const templUrl = settings.templUrl || 'components/modal/default-modal.html';
     const size = settings.size || '';
 

@@ -1,7 +1,7 @@
 import jQuery from 'jquery';
 
 class HelpModal {
-  constructor($uibModal, $exceptionHandler, $http, $q, $sce){
+  constructor($uibModal, $exceptionHandler, $http, $q, $sce) {
     'ngInject';
 
     this._$q = $q;
@@ -12,21 +12,23 @@ class HelpModal {
     this.modalInstance = {};
   }
 
-  _getHelp(url){
+  _getHelp(url) {
     const urlAry = url.split('#', 2);
     return this._$http({
       url: urlAry[0],
       method: 'GET',
-      headers : {
-       'Content-Type': 'text/html'
-      },
-    }).then((res) => {
-      const div = jQuery(res.data).find(`div#${urlAry[1]}`);
-      return div[0].outerHTML;
-    }).catch((err) => this._$q.reject(err));
+      headers: {
+        'Content-Type': 'text/html'
+      }
+    })
+      .then(res => {
+        const div = jQuery(res.data).find(`div#${urlAry[1]}`);
+        return div[0].outerHTML;
+      })
+      .catch(err => this._$q.reject(err));
   }
 
-  _openModal(title, data){
+  _openModal(title, data) {
     this.modalInstance = this._$uibModal.open({
       animation: false,
       templateUrl: 'components/help-modal/help-modal.html',
@@ -41,12 +43,12 @@ class HelpModal {
     });
   }
 
-  open(settings){
+  open(settings) {
     const url = settings.event.currentTarget.href;
 
     return this._getHelp(url)
-      .then((data) => this._openModal(settings.title, data))
-      .catch((error) => {
+      .then(data => this._openModal(settings.title, data))
+      .catch(error => {
         this._$exceptionHandler(error);
       });
   }
