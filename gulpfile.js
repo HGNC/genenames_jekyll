@@ -17,7 +17,7 @@ var log = require('fancy-log');
 var child = require('child_process');
 var path = require('path');
 var fs = require('fs-extra');
-var karma = require('karma');
+// var karma = require('karma');
 var cssnano = require('gulp-cssnano');
 var cachebust = require('gulp-cache-bust');
 var exec = require('gulp-exec');
@@ -54,7 +54,7 @@ var interceptErrors = function(error) {
   this.emit('end');
 };
 
-gulp.task('apacheDown', function(cb) {
+gulp.task('systemctlHttpdDown', function(cb) {
   child.exec('sudo systemctl stop httpd.service', function(
     err,
     stdout,
@@ -66,12 +66,28 @@ gulp.task('apacheDown', function(cb) {
   });
 });
 
-gulp.task('apacheUp', function(cb) {
+gulp.task('systemctlHttpdUp', function(cb) {
   child.exec('sudo systemctl start httpd.service', function(
     err,
     stdout,
     stderr
   ) {
+    if (stdout) console.log(stdout);
+    if (err) return cb(err);
+    cb();
+  });
+});
+
+gulp.task('initHttpdDown', function(cb) {
+  child.exec('sudo /etc/init.d/httpd stop', function(err, stdout, stderr) {
+    if (stdout) console.log(stdout);
+    if (err) return cb(err);
+    cb();
+  });
+});
+
+gulp.task('initHttpdUp', function(cb) {
+  child.exec('sudo /etc/init.d/httpd start', function(err, stdout, stderr) {
     if (stdout) console.log(stdout);
     if (err) return cb(err);
     cb();
@@ -230,42 +246,6 @@ gulp.task('browserify', function(cb) {
   cb();
 });
 
-gulp.task('jsTest', function(cb) {
-  child.exec('xvfb-run karma start', function(err, stdout) {
-    var karmaRE = new RegExp('TOTAL:\\s\\d+\\sFAILED');
-    var karmaMatch = karmaRE.exec(stdout);
-    var xvfbRE = new RegExp('/usr/bin/xvfb-run:.+No\\ssuch\\sprocess');
-    var xvfbMatch = xvfbRE.exec(err);
-    if (err && !xvfbMatch) {
-      log(err);
-      cb(new CaughtError('ERROR with xvfb process ↑'));
-    } else {
-      if (karmaMatch) {
-        log(stdout);
-        cb(new CaughtError('See error(s) above ↑'));
-      } else {
-        cb();
-      }
-    }
-  });
-});
-
-gulp.task('wc', function() {
-  var options = {
-    continueOnError: false, // default = false, true means don't emit error event
-    pipeStdout: false // default = false, true means stdout is written to file.contents
-  };
-  var reportOptions = {
-    err: true, // default = true, false means don't write err
-    stderr: true, // default = true, false means don't write stderr
-    stdout: true // default = true, false means don't write stdout
-  };
-  return gulp
-    .src(['app/lib/perl5/**/*.t'], { base: 'app' })
-    .pipe(exec('prove <%= file.path %>', options))
-    .on('error', interceptErrors);
-});
-
 gulp.task('uglifyJS', function(cb) {
   pump(
     [
@@ -306,33 +286,21 @@ gulp.task('cacheBust', function(cb) {
 });
 
 gulp.task(
-  'build-dev-no-test',
+  'build-dev-docker',
   gulp.series(
-    'apacheDown',
+    'systemctlHttpdDown',
     'cleanDev',
     'jekyllDev',
     gulp.parallel('copyAdmDev', gulp.series('views', 'browserify')),
     'jsCopyDev',
-    'apacheUp'
+    'systemctlHttpdUp'
   )
 );
 
 gulp.task(
-  'build-dev',
+  'build-dist-docker',
   gulp.series(
-    'apacheDown',
-    'cleanDev',
-    gulp.parallel('jekyllDev', 'jsTest'),
-    gulp.parallel('copyAdmDev', gulp.series('views', 'browserify')),
-    'jsCopyDev',
-    'apacheUp'
-  )
-);
-
-gulp.task(
-  'build-dist',
-  gulp.series(
-    'apacheDown',
+    'systemctlHttpdDown',
     'cleanDev',
     'jekyllDev',
     gulp.parallel('copyAdmDev', gulp.series('views', 'browserify')),
@@ -340,6 +308,33 @@ gulp.task(
     'cleanDist',
     'dev2dist',
     gulp.parallel('uglifyJS', 'uglifyCSS', 'cacheBust'),
-    'apacheUp'
+    'systemctlHttpdUp'
+  )
+);
+
+gulp.task(
+  'build-dev-hx',
+  gulp.series(
+    'initHttpdDown',
+    'cleanDev',
+    'jekyllDev',
+    gulp.parallel('copyAdmDev', gulp.series('views', 'browserify')),
+    'jsCopyDev',
+    'initHttpdUp'
+  )
+);
+
+gulp.task(
+  'build-dist-hx',
+  gulp.series(
+    'initHttpdDown',
+    'cleanDev',
+    'jekyllDev',
+    gulp.parallel('copyAdmDev', gulp.series('views', 'browserify')),
+    'jsCopyDev',
+    'cleanDist',
+    'dev2dist',
+    gulp.parallel('uglifyJS', 'uglifyCSS', 'cacheBust'),
+    'initHttpdUp'
   )
 );
