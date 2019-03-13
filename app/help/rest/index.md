@@ -84,11 +84,13 @@ published:  true
  <span style="color: #093;">"rgd_id"</span>,
  <span style="color: #093;">"kznf_gene_catalog"</span>,
  <span style="color: #093;">"ensembl_gene_id"</span>,
+ <span style="color: #093;">"gtrnadb"</span>,
  <span style="color: #093;">"mamit-trnadb"</span>,
  <span style="color: #093;">"omim_id"</span>,
  <span style="color: #093;">"date_name_changed"</span>,
  <span style="color: #093;">"cd"</span>,
  <span style="color: #093;">"date_modified"</span>,
+ <span style="color: #093;">"lncipedia"</span>,
  <span style="color: #093;">"ucsc_id"</span>,
  <span style="color: #093;">"lncrnadb"</span>,
  <span style="color: #093;">"enzyme_id"</span>,
@@ -172,11 +174,13 @@ published:  true
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>rgd_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>kznf_gene_catalog<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ensembl_gene_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>gtrnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>mamit-trnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>omim_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>date_name_changed<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>cd<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>date_modified<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>lncipedia<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ucsc_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>lncrnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>enzyme_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
@@ -635,6 +639,11 @@ published:  true
  <dd>/data/genegroup/#!/group/&lt;ID&gt;</dd>
  <dd></dd>
  <dd></dd>
+ <dt><strong>gtrnadb (string)</strong></dt>
+ <dd>The <a href="http://gtrnadb.ucsc.edu/">GtRNAdb</a> ID to which the gene belongs. This will only appear if the gene is a tRNA.</dd>
+ <dd>http://gtrnadb.ucsc.edu/genomes/eukaryota/Hsapi38/genes/&lt;gtrnadb&gt;.html</dd>
+ <dd></dd>
+ <dd></dd>
  <dt><strong>hgnc_id (string)</strong></dt>
  <dd>See <a href="#hgnc_id">hgnc_id</a> within the searchable fields for the definition</dd>
  <dd>/data/gene-symbol-report/#!/hgnc_id/&lt;HGNC ID&gt;</dd>
@@ -668,6 +677,11 @@ published:  true
  <dt><strong>kznf_gene_catalog (int)</strong></dt>
  <dd>ID used to link to the <a href="http://znf.igb.uiuc.edu/human/">Human KZNF Gene Catalog</a></dd>
  <dd><a href="http://znf.igb.uiuc.edu/human/"></a>http://znf.igb.uiuc.edu/human/action/exploreView?type=locus&amp;id=&lt;ID&gt;</dd>
+ <dd></dd>
+ <dd></dd>
+ <dt><strong>lncipedia (string)</strong></dt>
+ <dd>The <a href="https://lncipedia.org/">LNCipedia</a> ID to which the gene belongs. This will only appear if the gene is a long non-coding RNA.</dd>
+ <dd>https://lncipedia.org/db/gene/&lt;lncipedia&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>lncrnadb (string)</strong></dt>
