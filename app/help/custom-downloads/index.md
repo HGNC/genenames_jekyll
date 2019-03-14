@@ -1,12 +1,13 @@
 ---
-layout:     default
-title:      Custom downloads help
-date:       2016-07-14
-mod_date:   Thursday, July 14, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: Custom downloads help
+date: 2016-07-14
+mod_date: Thursday, July 14, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
+
 <p>The <a href="/download/custom">HGNC Custom Downloads</a> application serves as a front end for a MySQL database and provides a web-based interface which allows users to select columns of data for output, execute limited SQL queries, and save searches for future reference.</p>
 
 <h2>Overview</h2>
@@ -483,6 +484,25 @@ published:  true
   </div>
 </div>
 
+<div id="md_lncipedia" class="attribute">
+  <h3>
+    <a name="md_lncipedia"></a>LNCipedia <small>(varchar(15))</small>
+  </h3>
+  <div>
+    <p>LNCipedia is a public database for long non-coding RNA (lncRNA) sequence and annotation.</p>
+    <p>LNCipedia IDs that are return via the custom downloads tool are derived from the current build of the <a href="https://lncipedia.org/">LNCipedia</a> database</p>
+  </div>
+</div>
+
+<div id="md_gtrnadb" class="attribute">
+  <h3>
+    <a name="md_gtrnadb"></a>GtRNAdb <small>(varchar(20))</small>
+  </h3>
+  <div>
+    <p>GtRNAdb contains tRNA gene predictions made by tRNAscan-SE on complete or nearly complete genomes.</p>
+    <p>GtRNAdb IDs that are return via the custom downloads tool are derived from the current build of the <a href="http://gtrnadb.ucsc.edu/">GtRNAdb</a> database</p>
+  </div>
+</div>
 
 <h2><a name="patternmatching"></a>Pattern matching</h2>
 <p>SQL syntax can be used within the <strong>WHERE</strong> box to limit the data returned to a particular set. The main operators are <strong>=, LIKE, SIMILAR TO and ~</strong>. Negative versions of each of these operators can also be obtained (see below).</p>
@@ -538,4 +558,5 @@ published:  true
 Examples:
 
 The whole opsin group (opsins and rhodopsin):
+
 <ul><li><a href="/download/custom?col=gd_hgnc_id&col=gd_app_sym&col=gd_app_name&col=gd_status&col=gd_prev_sym&col=gd_aliases&col=gd_pub_chrom_map&col=gd_pub_acc_ids&col=gd_pub_refseq_ids&status=Approved&status=Entry%20Withdrawn&hgnc_dbtag=on&order_by=gd_app_sym_sort&format=text&where=gd_app_sym%20LIKE%20%27OPN%25%27%20or%20gd_app_sym%20=%20%27RHO%27"><tt>gd_app_sym LIKE 'OPN%' or gd_app_sym = 'RHO'</tt></a></li></ul>
