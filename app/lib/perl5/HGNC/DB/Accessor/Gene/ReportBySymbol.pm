@@ -8,15 +8,15 @@ use HGNC::Report::Gene;
 use namespace::autoclean;
 
 has symbol => (
-  is => 'ro',
-  isa => 'Str',
+  is       => 'ro',
+  isa      => 'Str',
   required => 1
 );
 
 has report => (
-  is => 'ro',
-  isa => 'HGNC::Report::Gene',
-  lazy => 1,
+  is      => 'ro',
+  isa     => 'HGNC::Report::Gene',
+  lazy    => 1,
   builder => '_build_report'
 );
 
@@ -62,7 +62,8 @@ sub _build_sql {
               md_mgd_id as derived_mgd_ids,
               md_rgd_id as derived_rgd_ids,
               md_lncipedia as derived_lncipedia_gene,
-              md_rna_central_ids as derived_rna_central_id
+              md_rna_central_ids as derived_rna_central_id,
+              md_gtrnadb as derived_gtrnadb_gene
       from pub_hgnc
       left outer join (
         gene_has_family inner join family_new on gene_has_family.family_id = family_new.id
@@ -74,13 +75,11 @@ sub _build_sql {
 
 sub _build_report {
   my $self = shift;
-  my $sth = $self->db_connection->dbh->prepare($self->sql);
-  $sth->execute($self->symbol);
-  my @data = @{$sth->fetchall_arrayref({})};
-  if(scalar @data){
-    return HGNC::Report::Gene->new(
-      db_result => $data[0]
-    );
+  my $sth  = $self->db_connection->dbh->prepare( $self->sql );
+  $sth->execute( $self->symbol );
+  my @data = @{ $sth->fetchall_arrayref( {} ) };
+  if ( scalar @data ) {
+    return HGNC::Report::Gene->new( db_result => $data[0] );
   }
   return undef;
 }

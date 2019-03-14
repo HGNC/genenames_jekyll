@@ -240,6 +240,21 @@ sub BUILD {
       ];
   }
 
+  if ( $self->db_result->{derived_gtrnadb_gene} ) {
+    push @resources,
+      [
+      HGNC::Report::Gene::ExternalResource->new(
+        id => $self->db_result->{derived_gtrnadb_gene},
+        url =>
+          sprintf(
+          'http://gtrnadb.ucsc.edu/genomes/eukaryota/Hsapi38/genes/%s.html',
+          $self->db_result->{derived_gtrnadb_gene} ),
+        source => 'GtRNAdb',
+        type   => 'GtRNAdb'
+      )
+      ];
+  }
+
   $self->{resources} = \@resources if scalar @resources;
 }
 
