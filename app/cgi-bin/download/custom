@@ -1,6 +1,5 @@
 #!/usr/bin/env perl
 
-
 use Modern::Perl '2010';
 use Apache2::RequestUtil;
 use Apache2::Request;
@@ -8,15 +7,16 @@ use JSON qw( decode_json encode_json );
 use bytes;
 use HGNC::DB::Accessor::Gene::CustomDownload;
 
-my $r = Apache2::RequestUtil->request;
-my $req = Apache2::Request->new($r);
-my @attrs = $req->param('col');
-my @chrs = $req->param('chr');
-my $where = $req->param('where') || undef;
+my $r        = Apache2::RequestUtil->request;
+my $req      = Apache2::Request->new($r);
+my @attrs    = $req->param('col');
+my @chrs     = $req->param('chr');
+my $where    = $req->param('where') || undef;
 my @statuses = $req->param('status');
-my $limit = $req->param('limit') || undef;
-my $order = $req->param('order_by') || undef;
-my $prefix = $req->param('hgnc_dbtag') && $req->param('hgnc_dbtag') eq 'on' ? 1 : 0;
+my $limit    = $req->param('limit') || undef;
+my $order    = $req->param('order_by') || undef;
+my $prefix =
+  $req->param('hgnc_dbtag') && $req->param('hgnc_dbtag') eq 'on' ? 1 : 0;
 my $data = HGNC::DB::Accessor::Gene::CustomDownload->new(
   attrs    => \@attrs,
   chrs     => \@chrs,
@@ -65,20 +65,22 @@ my $labels = {
   'md_vega_id'          => 'Vega ID(supplied by Vega)',
   'md_ucsc_id'          => 'UCSC ID(supplied by UCSC)',
   'md_mgd_id'           => 'Mouse genome database ID(supplied by MGI)',
-  'md_rgd_id'           => 'Rat genome database ID(supplied by RGD)'
+  'md_rgd_id'           => 'Rat genome database ID(supplied by RGD)',
+  'md_lncipedia'        => 'LNCipedia ID (supplied by LNCipedia)',
+  'md_gtrnadb'          => 'GtRNAdb ID (supplied by GtRNAdb)'
 };
 
 $r->content_type('text/plain; charset=UTF-8');
 my @header;
-foreach my $attr (@attrs){
+foreach my $attr (@attrs) {
   push @header, $labels->{$attr};
 }
 my $out = join "\t", @header;
 $out .= "\n";
 
-while(my $row = shift @$data){
+while ( my $row = shift @$data ) {
   my @data_row;
-  foreach my $attr (@attrs){
+  foreach my $attr (@attrs) {
     my $d = $row->{$attr} || '';
     push @data_row, $d;
   }
