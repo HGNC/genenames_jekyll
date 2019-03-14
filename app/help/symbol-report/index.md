@@ -1,11 +1,11 @@
 ---
-layout:     default
-title:      Symbol report help
-date:       2016-03-02
-mod_date:   Friday, March 4, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: Symbol report help
+date: 2016-03-02
+mod_date: Friday, March 4, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 <p>
@@ -160,6 +160,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <li><a href="http://www.bioparadigms.org/slc/intro.htm" title="BioParadigms SLC tables">BioParadigms SLC tables</a> provides the latest up-to-date information on the SLC families and their members.</li>
     <li><a href="https://lncipedia.org/">LNCipedia</a> - a comprehensive compendium of human long non-coding RNAs.</li>
     <li><a href="http://www.lncrnadb.org/">ncRNAdb</a> - a database that provides comprehensive annotations of eukaryotic long non-coding RNAs.</li>
+    <li><a href="http://gtrnadb.ucsc.edu">GtRNAdb</a> - a database that contains tRNA gene predictions made by tRNAscan-SE on complete or nearly complete genomes.</li>
   </ol>
 </div>
 <div id="homologs">
