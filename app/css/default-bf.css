@@ -1,22 +1,23 @@
-@import "node_modules/bootstrap/dist/css/bootstrap.css";
-@import "node_modules/font-awesome/css/font-awesome.css";
-@import "/css/jquery.cookiebar.css";
-@import "/css/genenames.css";
-@import "/css/firefox.css";
-@import "/css/github-syntax-hl.css";
-@import "/css/toc.css";
+@import 'node_modules/bootstrap/dist/css/bootstrap.css';
+@import 'node_modules/font-awesome/css/font-awesome.css';
+@import '/css/jquery.cookiebar.css';
+@import '/css/genenames.css';
+@import '/css/firefox.css';
+@import '/css/github-syntax-hl.css';
+@import '/css/toc.css';
+@import '/css/responsive-media.css';
 
 em.fa.fa-star {
-    color: #fab700;
+  color: #fab700;
 }
 
 img.spring,
 img.autumn {
-    margin-left: 10px;
+  margin-left: 10px;
 }
 
 table.table-post th,
 table.table-post td {
-    padding: 1rem;
-    border: 1px solid;
+  padding: 1rem;
+  border: 1px solid;
 }
