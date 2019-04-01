@@ -1,11 +1,14 @@
-@import "node_modules/bootstrap/dist/css/bootstrap.css";
-@import "node_modules/font-awesome/css/font-awesome.css";
-@import "/css/jquery.cookiebar.css";
-@import "/css/genenames.css";
-@import "/css/firefox.css";
-@import "/css/hcop-bf.css";
+@import 'node_modules/bootstrap/dist/css/bootstrap.css';
+@import 'node_modules/font-awesome/css/font-awesome.css';
+@import '/css/jquery.cookiebar.css';
+@import '/css/genenames.css';
+@import '/css/firefox.css';
+@import '/css/hcop-bf.css';
 
-.nav, .pagination, .carousel, .panel-title a {
+.nav,
+.pagination,
+.carousel,
+.panel-title a {
   cursor: pointer;
 }
 
@@ -91,13 +94,13 @@ div.tab-content {
   color: #fab700;
 }
 
-.panel-body>.col {
+.panel-body > .col {
   padding-left: 0;
   padding-right: 0;
 }
 
 .label-default.hgnc-curated {
-  border: 1px solid #FBD467;  
+  border: 1px solid #fbd467;
   background-color: #fde9b2;
   color: #454545;
   display: inline-block;
@@ -105,26 +108,24 @@ div.tab-content {
 
 .label-default.vgnc-curated {
   border: 1px solid #628f4d;
-  background-color: #E4EFD8;
+  background-color: #e4efd8;
   color: #628f4d;
   display: inline-block;
 }
 
-tag.placeholder {
+tag.placeholder,
+tag.ambiguous {
   margin-bottom: 10px;
   display: block;
+  vertical-align: 6px;
 }
 
-tag.placeholder .label-default {
+.page-title > tag.placeholder .label-default,
+.page-title > tag.ambiguous .label-default {
   background-color: #7f9ed3;
   color: #fde9b2;
+  font-size: 12px;
 }
-
-tag.ambiguous .label-default {
-  background-color: #7f9ed3;
-  color: #fde9b2;
-}
-
 
 .hgnc-table {
   padding: 0;
@@ -133,7 +134,7 @@ tag.ambiguous .label-default {
 .hgnc-table .row,
 .row.title-bar {
   margin-left: 0;
-  margin-right:0;
+  margin-right: 0;
 }
 
 .hgnc-table .th {
@@ -149,12 +150,13 @@ tag.ambiguous .label-default {
   background-color: transparent;
 }
 
-.hgnc-table .td.row .col-xs-5, .hgnc-table .td.row .col-xs-7 {
+.hgnc-table .td.row .col-xs-5,
+.hgnc-table .td.row .col-xs-7 {
   padding: 0;
 }
 
 .hgnc-table .section {
-  padding-bottom: 5px; 
+  padding-bottom: 5px;
 }
 
 .hgnc-table .flex-cont {
@@ -170,8 +172,8 @@ tag.ambiguous .label-default {
   float: left;
 }
 
- .flex-item:after {
-  content: "\;";
+.flex-item:after {
+  content: '\;';
 }
 
 .flex-item:last-child:after {
@@ -179,11 +181,11 @@ tag.ambiguous .label-default {
 }
 
 .hgnc-table .names:before {
-  content: "\"";
+  content: '"';
 }
 
 .hgnc-table .names:after {
-  content: "\"";
+  content: '"';
 }
 
 .extra-link {
@@ -208,7 +210,6 @@ tag.ambiguous .label-default {
     display: inline-block;
   }
 
-  
   .page-title .other-ident .id {
     float: right;
   }
@@ -222,7 +223,7 @@ tag.ambiguous .label-default {
     padding: 0;
     padding-bottom: 5px;
   }
-  
+
   .hgnc-table .th {
     float: left;
     width: 175px;
@@ -238,7 +239,6 @@ tag.ambiguous .label-default {
     margin-left: 175px;
     padding-left: 1em;
   }
-
 }
 
 @media (min-width: 992px) {
@@ -247,7 +247,7 @@ tag.ambiguous .label-default {
   }*/
 
   .hgnc-table .section {
-    padding-bottom: 0; 
+    padding-bottom: 0;
   }
   .hgnc-table .row {
     padding-bottom: 5px;
@@ -255,15 +255,11 @@ tag.ambiguous .label-default {
   }
 }
 
-
-
-
-
 /**
  * Responsive Bootstrap Tabs by @hayatbiralem
  * 15 May 2015
  */
- @media screen and (max-width: 479px) {
+@media screen and (max-width: 479px) {
   .nav-tabs-responsive > li {
     display: none;
     width: 23%;
@@ -285,21 +281,29 @@ tag.ambiguous .label-default {
   .nav-tabs-responsive > li.active:first-child {
     margin-left: 23%;
   }
-  .nav-tabs-responsive > li.active, .nav-tabs-responsive > li.prev, .nav-tabs-responsive > li.next {
+  .nav-tabs-responsive > li.active,
+  .nav-tabs-responsive > li.prev,
+  .nav-tabs-responsive > li.next {
     display: block;
   }
-  .nav-tabs-responsive > li.prev, .nav-tabs-responsive > li.next {
+  .nav-tabs-responsive > li.prev,
+  .nav-tabs-responsive > li.next {
     -webkit-transform: scale(0.9);
     transform: scale(0.9);
   }
-  .nav-tabs-responsive > li.next > a, .nav-tabs-responsive > li.prev > a {
+  .nav-tabs-responsive > li.next > a,
+  .nav-tabs-responsive > li.prev > a {
     -webkit-transition: none;
     transition: none;
   }
-  .nav-tabs-responsive > li.next > a .text, .nav-tabs-responsive > li.prev > a .text {
+  .nav-tabs-responsive > li.next > a .text,
+  .nav-tabs-responsive > li.prev > a .text {
     display: none;
   }
-  .nav-tabs-responsive > li.next > a:after, .nav-tabs-responsive > li.next > a:after, .nav-tabs-responsive > li.prev > a:after, .nav-tabs-responsive > li.prev > a:after {
+  .nav-tabs-responsive > li.next > a:after,
+  .nav-tabs-responsive > li.next > a:after,
+  .nav-tabs-responsive > li.prev > a:after,
+  .nav-tabs-responsive > li.prev > a:after {
     position: relative;
     top: 1px;
     display: inline-block;
@@ -311,16 +315,16 @@ tag.ambiguous .label-default {
     -moz-osx-font-smoothing: grayscale;
   }
   .nav-tabs-responsive > li.prev > a:after {
-    content: "\e079";
+    content: '\e079';
   }
   .nav-tabs-responsive > li.next > a:after {
-    content: "\e080";
+    content: '\e080';
   }
   .nav-tabs-responsive > li.dropdown > a > .caret {
     display: none;
   }
   .nav-tabs-responsive > li.dropdown > a:after {
-    content: "\e114";
+    content: '\e114';
   }
   .nav-tabs-responsive > li.dropdown.active > a:after {
     display: none;
@@ -369,7 +373,6 @@ tag.ambiguous .label-default {
   }
 }
 
-
 /* reduce space - START */
 .panel {
   margin-bottom: 10px;
@@ -383,7 +386,8 @@ tag.ambiguous .label-default {
   padding: 8px;
 }
 
-.set-middle, .set-last {
+.set-middle,
+.set-last {
   padding-top: 0;
 }
 
@@ -432,7 +436,5 @@ div.report .panel-primary > .panel-heading {
   border-color: #fab800;
   color: #3d3d3d;
 }
-
-
 
 /* reduce space - STOP */
