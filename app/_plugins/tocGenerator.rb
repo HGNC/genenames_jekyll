@@ -4,7 +4,7 @@ module Jekyll
   module TOCGenerator
     #TOGGLE_HTML = '<div id="toctitle"><h2>%1</h2>%2</div>'
     TOGGLE_HTML = '<div id="toctitle"><a role="button" href="" class="title toctoggle">
-      <i class="fa ng-scope fa-caret-square-o-up"></i>
+      <i class="far ng-scope fa-caret-square-up"></i>
       %1
     </a> %2</div>'
     #TOC_CONTAINER_HTML = '<div id="toc-container"><table class="toc" id="toc"><tbody><tr><td>%1<ul>%2</ul></td></tr></tbody></table></div>'

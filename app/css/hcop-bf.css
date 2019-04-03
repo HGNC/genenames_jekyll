@@ -1,11 +1,12 @@
-@import "node_modules/bootstrap/dist/css/bootstrap.css";
-@import "node_modules/font-awesome/css/font-awesome.css";
-@import "node_modules/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css";
-@import "/css/jquery.cookiebar.css";
-@import "/css/genenames.css";
-@import "/css/firefox.css";
-@import "/css/github-syntax-hl.css";
-@import "/css/toc.css";
+@import 'node_modules/bootstrap/dist/css/bootstrap.css';
+/* @import "node_modules/font-awesome/css/font-awesome.css"; */
+@import 'node_modules/@fortawesome/fontawesome-free/css/all.css';
+@import 'node_modules/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css';
+@import '/css/jquery.cookiebar.css';
+@import '/css/genenames.css';
+@import '/css/firefox.css';
+@import '/css/github-syntax-hl.css';
+@import '/css/toc.css';
 
 .margin-above {
   margin-top: 10px;
@@ -62,8 +63,8 @@ form.hcop-form {
   font-size: 16px;
 }
 
-.hcop-result .zebra .prediction{
-  background-color: #DEE0E2;
+.hcop-result .zebra .prediction {
+  background-color: #dee0e2;
 }
 
 .hcop-result .prediction {
@@ -71,7 +72,7 @@ form.hcop-form {
   padding-top: 15px;
 }
 
-.hcop-result .first-org .first-pred .prediction{
+.hcop-result .first-org .first-pred .prediction {
   border-top: 0 solid #000;
   padding-top: 0;
 }
@@ -83,7 +84,6 @@ form.hcop-form {
 .hcop-result .hgnc-icon::before {
   margin-right: 2px;
 }
-
 
 .hcop-result .hgnc-icon-ncbi::before {
   content: url(/img/ncbi_icon.png);
@@ -137,17 +137,17 @@ form.hcop-form {
   content: url(/img/pombase_icon.png);
 }
 
-.ortho-resource-link:hover{
+.ortho-resource-link:hover {
   text-decoration: none;
 }
 
-.ortho-resource-link img{
+.ortho-resource-link img {
   border: 1px solid #3d3d3d;
   margin-bottom: 4px;
   margin-right: 4px;
 }
 
-.ortho-resource-link img:hover{
+.ortho-resource-link img:hover {
   border: 1px solid #fab800;
 }
 
@@ -167,7 +167,6 @@ form.hcop-form {
 .reciprocal-container .popover {
   width: 400px;
 }
-
 
 .bulk-downloads-container {
   border: 1px solid #e5e5e5;
@@ -197,9 +196,9 @@ form.hcop-form {
 
 .download:hover {
   cursor: pointer;
-} 
+}
 
-@media (min-width: 768px){
+@media (min-width: 768px) {
   .dl-horizontal dd {
     word-wrap: break-word;
   }

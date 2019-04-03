@@ -1,11 +1,11 @@
-@import "node_modules/bootstrap/dist/css/bootstrap.css";
-@import "node_modules/font-awesome/css/font-awesome.css";
-@import "/css/jquery.cookiebar.css";
-@import "/css/genenames.css";
-@import "/css/firefox.css";
-@import "/css/github-syntax-hl.css";
-@import "/css/toc.css";
-
+@import 'node_modules/bootstrap/dist/css/bootstrap.css';
+/* @import "node_modules/font-awesome/css/font-awesome.css"; */
+@import 'node_modules/@fortawesome/fontawesome-free/css/all.css';
+@import '/css/jquery.cookiebar.css';
+@import '/css/genenames.css';
+@import '/css/firefox.css';
+@import '/css/github-syntax-hl.css';
+@import '/css/toc.css';
 
 h1.title {
   display: inline;
@@ -56,12 +56,12 @@ h1.title {
   vertical-align: middle;
 }
 
-@media (min-width: 768px){
+@media (min-width: 768px) {
   .title-bar {
     padding-left: 15px;
     padding-right: 15px;
   }
-  
+
   .col-sm-facets.collapse {
     display: block;
     height: auto !important;
@@ -82,7 +82,7 @@ h1.title {
     width: 72%;
     padding-right: 0;
     float: left;
-  }  
+  }
 }
 
 a:hover {
@@ -126,8 +126,7 @@ a:hover {
 
 .facets .group-facets > li > a,
 .applied-filters li > a,
-.facets .page-type-facets > li > a
-{
+.facets .page-type-facets > li > a {
   font-weight: bold;
   overflow: hidden;
   margin-top: 4px;
@@ -137,19 +136,18 @@ a:hover {
   margin-top: 5px;
 }
 
-.facets .type-facets > li > a{
+.facets .type-facets > li > a {
   overflow: hidden;
   padding-left: 12px;
 }
 
 .facets .facet-count,
-.applied-filters .facet-count
- {
+.applied-filters .facet-count {
   float: right;
   clear: right;
 }
 
-.items-per-page select{
+.items-per-page select {
   width: 150px;
 }
 
@@ -212,22 +210,22 @@ a:hover {
 }
 
 .search-result dt {
-  float:left;
+  float: left;
   margin-right: 10px;
   font-weight: bold;
-  color: #7F9ED3;
+  color: #7f9ed3;
   font-size: 12px;
 }
 
 .search-result dd {
   margin-left: 0;
   margin-right: 10px;
-  color: #3D3D3D;
+  color: #3d3d3d;
   font-size: 12px;
 }
 
 .search-result dd.penultimate-value {
-  float: none
+  float: none;
 }
 
 .search-result dd.matches-container {
@@ -240,7 +238,7 @@ a:hover {
 }
 
 .search-result th::after {
-  content: ":";
+  content: ':';
 }
 
 .search-result th {
@@ -255,39 +253,39 @@ a:hover {
 }
 
 .label {
-  padding: .1em .4em .2em;
+  padding: 0.1em 0.4em 0.2em;
   font-size: 90%;
 }
 
 .label-gene {
-  background-color: #EF981B;
+  background-color: #ef981b;
 }
 
 .label-group {
   background-color: #003366;
 }
 
-span[class*="glyphicon-one-fine"] {
-  margin-bottom: -.5em;
+span[class*='glyphicon-one-fine'] {
+  margin-bottom: -0.5em;
   margin-top: -1.5em;
   overflow: hidden;
   overflow: hidden;
 }
 
 .glyphicon-one-fine-orange-dot:before {
-  content:"\25cf";
+  content: '\25cf';
   font-size: 3em;
-  color: #EF981B;
+  color: #ef981b;
 }
 
 .glyphicon-one-fine-blue-dot:before {
-  content:"\25cf";
+  content: '\25cf';
   font-size: 3em;
   color: #003366;
 }
 
 .glyphicon-one-fine-grey-dot:before {
-  content:"\25cf";
+  content: '\25cf';
   font-size: 3em;
   color: #777;
 }
@@ -300,14 +298,14 @@ span[class*="glyphicon-one-fine"] {
   overflow: none;
 }
 
-@media (min-width: 540px){
+@media (min-width: 540px) {
   .search-result dd {
     float: left;
   }
 }
 
-@media (min-width: 768px){
-  .items-per-page select{
+@media (min-width: 768px) {
+  .items-per-page select {
     width: 100%;
   }
 }
