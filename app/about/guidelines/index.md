@@ -1,11 +1,11 @@
 ---
-layout:     default
-title:      HGNC Guidelines
-date:       2016-05-10
-mod_date:   Monday, July 4, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: HGNC Guidelines
+date: 2016-05-10
+mod_date: Monday, July 4, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 <div style="text-align: center;"><strong>Guidelines for Human Gene Nomenclature</strong><br />Hester M. Wain, Elspeth A. Bruford, Ruth C. Lovering, Michael J. Lush, Mathew W. Wright and Sue Povey<br /><a href="https://www.ncbi.nlm.nih.gov/pubmed/11944974">Genomics 79(4):464-470 (2002)</a></div>
@@ -228,6 +228,10 @@ published:  true
 <tr>
 <td>#</td>
 <td>gene family</td>
+</tr>
+<tr>
+<td>_</td>
+<td>gene on structurally variant genomic region that is an alternate haplotype in the human reference genome</td>
 </tr>
 </tbody>
 </table>
