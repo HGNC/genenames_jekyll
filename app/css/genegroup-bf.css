@@ -1,12 +1,13 @@
-@import "node_modules/bootstrap/dist/css/bootstrap.css";
-@import "node_modules/font-awesome/css/font-awesome.css";
-@import "node_modules/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css";
-@import "/css/jquery.cookiebar.css";
-@import "/css/genenames.css";
-@import "/css/firefox.css";
-@import "/css/github-syntax-hl.css";
-@import "/css/toc.css";
-@import "/css/switch.css";
+@import 'node_modules/bootstrap/dist/css/bootstrap.css';
+/* @import "node_modules/font-awesome/css/font-awesome.css"; */
+@import 'node_modules/@fortawesome/fontawesome-free/css/all.css';
+@import 'node_modules/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css';
+@import '/css/jquery.cookiebar.css';
+@import '/css/genenames.css';
+@import '/css/firefox.css';
+@import '/css/github-syntax-hl.css';
+@import '/css/toc.css';
+@import '/css/switch.css';
 
 .gg-report.alert.alert-danger {
   margin-top: 20px;
@@ -34,26 +35,26 @@
 }
 
 .table td:last-child {
-  padding-bottom: .5em;
+  padding-bottom: 0.5em;
 }
 .table td:before {
-  content: attr(data-th) "";
+  content: attr(data-th) '';
   font-weight: bold;
   display: block;
 }
 
 .table th:before {
-  content: attr(data-title-text) "";
+  content: attr(data-title-text) '';
   display: block;
   font-weight: bold;
 }
 
-.table th, .table td {
+.table th,
+.table td {
   text-align: left;
 }
 
-.table td:empty:after
- {
+.table td:empty:after {
   content: '\2014';
   display: block;
   padding-left: 10px;
@@ -99,7 +100,7 @@
 }
 
 .genegroup-report .desc-label:after {
-  content: ":";
+  content: ':';
 }
 
 #group-hag svg {
@@ -137,9 +138,9 @@
   text-align: center;
 }
 
- .genegroup-report .key-val-container {
+.genegroup-report .key-val-container {
   margin-top: 10px;
- }
+}
 
 .genegroup-report .key-label {
   font-size: 22px;
@@ -159,7 +160,7 @@
 
 .genegroup-report .value-container .article:nth-of-type(2),
 .genegroup-report .value-container .field-value:first-child {
-  margin-top: 0
+  margin-top: 0;
 }
 
 .genegroup-report .section {
@@ -170,7 +171,7 @@
   color: #ef981b;
 }
 
-@media (min-width: 992px){
+@media (min-width: 992px) {
   .genegroup-report .columns {
     -moz-column-count: 2;
     -moz-column-gap: 20px;
@@ -192,7 +193,7 @@
   }
 
   .genegroup-report .dl-horizontal dd {
-    padding-top: 6px
+    padding-top: 6px;
   }
 
   .two-col-lists ul,
@@ -219,7 +220,9 @@
     border-top: none;
   }
 
-  .table th, .table td, .table td:empty {
+  .table th,
+  .table td,
+  .table td:empty {
     display: table-cell;
   }
 
