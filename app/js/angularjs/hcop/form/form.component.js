@@ -413,7 +413,6 @@ class HCOPFormCtrl {
     this.symbolQueue = $queueFactory(6, true);
 
     this.$onInit = () => {
-      console.log('HELLO 1');
       this.querySpeciesSpecificOptions(this.queryTaxID);
       this.parseURLQuery();
     };
@@ -422,7 +421,6 @@ class HCOPFormCtrl {
       () => this._$location.search(),
       (a, b) => {
         if (a.hasOwnProperty('q') && JSON.stringify(a) !== JSON.stringify(b)) {
-          console.log('HELLO 2');
           this.querySpeciesSpecificOptions(this.queryTaxID);
           this.parseURLQuery();
         }
