@@ -240,7 +240,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <li><a href="http://www.genatlas.org/">GENATLAS</a> - links to the GENATLAS: GENE database pages. These pages contain information relevant to gene mapping, gene products and genetic diseases.</li>
     <li><a href="http://www.genecards.org/">GeneCards</a> - provides concise genomic related information on human genes.</li>
     <li><a href="http://www.gopubmed.org/">GOPubMed</a> - links to a search of the GOPubMed literature search engine with the approved symbol for the gene. GOPubMed provides several different results display options, including listing references by year, MeSH term, GO term or researcher.</li>
-    <li><a href="http://www.h-invitational.jp/hinv/ahg-db/index.jsp">H-InvDB</a> - links to the Locus view page of the H-Invitational Database. The H-InvDB contains gene annotation models and information on gene expression, gene products and related diseases.</li>
+    <!-- <li><a href="http://www.h-invitational.jp/hinv/ahg-db/index.jsp">H-InvDB</a> - links to the Locus view page of the H-Invitational Database. The H-InvDB contains gene annotation models and information on gene expression, gene products and related diseases.</li> -->
     <li><a href="https://www.ebi.ac.uk/QuickGO/">QuickGO</a> - links to a list of all Gene Ontology (GO) terms annotated for the gene product. GO terms are controlled vocabulary terms that describe the gene product characteristics. GO terms are mapped via QuickGO to the UniProt protein accession.</li>
     <li><a href="http://www.wikigenes.org/">WikiGenes</a> - gene-based pages that combine information curated by scientists in a "wiki" format with sentences mined automatically from the literature.</li>
   </ol>
