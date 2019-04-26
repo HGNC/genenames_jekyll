@@ -1,21 +1,26 @@
 ---
-layout:     default
-no_toc:     true
-title:      Meetings attended by the HGNC team
-date:       2016-05-12
-mod_date:   Thursday, May 12, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+no_toc: true
+title: Meetings attended by the HGNC team
+date: 2016-05-12
+mod_date: Thursday, May 12, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 <h2>Future meetings</h2>
 <ul>
-    <li><a href="http://www.intlpag.org/2019/">International Plant & Animal Genome (PAG) XXVII</a> (San Diego, USA) 12-16 January 2019</li>
+    <li><a href="https://questfororthologs.org/meetings#quest_for_orthologs_6">Quest for Orthologs 6</a> (Okazaki, Japan) 31 July-2 August 2019</li>
 </ul>
 
 <h2>Members of the HGNC team have attended the following meetings:</h2>
 
+<h3>2019</h3>
+<ul>
+    <li><a href="http://www.intlpag.org/2019/">International Plant & Animal Genome (PAG) XXVII</a> (San Diego, USA) 12-16 January 2019</li>
+    <li><a href="https://www.biocuration2019.org/">12th International Biocuration Conference</a> (Cambridge, UK) 7-10 April 2019</li>
+</ul>
 <h3>2018</h3>
 <ul>
     <li><a href="http://www.intlpag.org/">International Plant &amp; Animal Genome (PAG) XXVI</a> (San Diego, USA) 13-17 January 2018</li>
