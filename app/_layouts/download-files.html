@@ -1,28 +1,44 @@
 <!DOCTYPE html>
 <html lang="en" class="no-js" ng-controller="DownloadFilesCtrl as vm">
   <head>
-    {% include gtag-head-script.html %}
-    {% include meta-tags.html %}
-    <title>Statistics &amp; download files | HUGO Gene Nomenclature Committee</title>
-    <link type="text/css" rel="stylesheet" media="all" href="/css/download-files-bf.css" />
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <title>
+      Statistics &amp; download files | HUGO Gene Nomenclature Committee
+    </title>
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/download-files-bf.css"
+    />
   </head>
   <body>
-    {% include gtag-body-noscript.html %}
-    {% include ie-warning.html %}
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
     <div class="page">
       {% include bootstrap-masthead.html %}
 
       <div id="main" class="container">
         <h1 class="title">
           Statistics &amp; download files
-          <a class="clickable help" title="Help" href="/help/statistics-and-downloads/">
+          <a
+            class="clickable help"
+            title="Help"
+            href="/help/statistics-and-downloads/"
+          >
             <i class="fa fa-question-circle"></i>
           </a>
         </h1>
-        <form name="choose-chr" novalidate >
+        <form name="choose-chr" novalidate>
           <div class="form-group">
-            <label for="chr-field" class="control-label">Filter statistics and download files by chromosome</label>
-            <select id="chr-field" class="form-control" ng-model="vm.chr" ng-change="vm.updateStats()">
+            <label for="chr-field" class="control-label"
+              >Filter statistics and download files by chromosome</label
+            >
+            <select
+              id="chr-field"
+              class="form-control"
+              ng-model="vm.chr"
+              ng-change="vm.updateStats()"
+            >
               <option selected="" value="all">
                 All chromosomes
               </option>
@@ -98,16 +114,21 @@
               <option value="Y">
                 Chromosome Y
               </option>
-              <option value="MT">
+              <option value="mitochondria">
                 Mitochondrial
               </option>
             </select>
           </div>
         </form>
 
-        
-        <div class="panel panel-primary" ng-if="vm.referenceStats.groups.length" ng-cloak>
-          <div class="panel-heading">Statistics <span ng-bind="vm.statTitle"></span></div>
+        <div
+          class="panel panel-primary"
+          ng-if="vm.referenceStats.groups.length"
+          ng-cloak
+        >
+          <div class="panel-heading">
+            Statistics <span ng-bind="vm.statTitle"></span>
+          </div>
           <div class="table-responsive panel-body">
             <table class="table table-bordered">
               <thead>
@@ -118,49 +139,116 @@
                   <th colspan="2">Total by Locus Type</th>
                 </tr>
               </thead>
-              <tbody ng-repeat="g in vm.referenceStats.groups" ng-if="g.count" ng-class="{'stripe': $odd}">
+              <tbody
+                ng-repeat="g in vm.referenceStats.groups"
+                ng-if="g.count"
+                ng-class="{'stripe': $odd}"
+              >
                 <tr>
                   <th rowspan="{[{ g.types.length }]}" ng-bind="g.group"></th>
                   <td rowspan="{[{ g.types.length }]}" ng-bind="g.count"></td>
                   <td rowspan="{[{ g.types.length }]}">
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_groups/{[{ g.file }]}.txt" title="Text file in tsv format" class="img-link">
-                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_groups/{[{ g.file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/txt_file_coquette_easyicon_net_32.png"
+                        alt="text file"
+                      />
                     </a>
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_groups/{[{ g.file }]}.json" title="JSON file" class="img-link">
-                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_groups/{[{ g.file }]}.json"
+                      title="JSON file"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/json_file_coquette_easyicon_net_32.png"
+                        alt="json"
+                      />
                     </a>
-                    <a href="" title="Go to custom downloads application" class="img-link">
-                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    <a
+                      href="{[{ g.custD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/wyo_file_coquette_easyicon_net_32.png"
+                        alt="custom"
+                      />
                     </a>
                   </td>
                   <td rowspan="1" ng-bind="g.types[0].type"></td>
                   <td rowspan="1" ng-bind="g.types[0].count"></td>
                   <td rowspan="1">
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_types/{[{ g.types[0].file }]}.txt" title="Text file in tsv format" class="img-link">
-                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_types/{[{ g.types[0].file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/txt_file_coquette_easyicon_net_32.png"
+                        alt="text file"
+                      />
                     </a>
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_types/{[{ g.types[0].file }]}.json" title="JSON file" class="img-link">
-                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_types/{[{ g.types[0].file }]}.json"
+                      title="JSON file"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/json_file_coquette_easyicon_net_32.png"
+                        alt="json"
+                      />
                     </a>
-                    <a href="" title="Go to custom downloads application" class="img-link">
-                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    <a
+                      href="{[{ g.types[0].custD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/wyo_file_coquette_easyicon_net_32.png"
+                        alt="custom"
+                      />
                     </a>
                   </td>
                 </tr>
-                <tr ng-repeat='t in g.types' ng-hide="$first">
-                   <td rowspan="1" ng-bind="t.type"></td>
-                   <td rowspan="1" ng-bind="t.count"></td>
-                   <td rowspan="1">
-                     <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_types/{[{ t.file }]}.txt" title="Text file in tsv format" class="img-link">
-                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                <tr ng-repeat="t in g.types" ng-hide="$first">
+                  <td rowspan="1" ng-bind="t.type"></td>
+                  <td rowspan="1" ng-bind="t.count"></td>
+                  <td rowspan="1">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_types/{[{ t.file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/txt_file_coquette_easyicon_net_32.png"
+                        alt="text file"
+                      />
                     </a>
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_types/{[{ t.file }]}.json" title="JSON file" class="img-link">
-                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_types/{[{ t.file }]}.json"
+                      title="JSON file"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/json_file_coquette_easyicon_net_32.png"
+                        alt="json"
+                      />
                     </a>
-                    <a href="" title="Go to custom downloads application" class="img-link">
-                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    <a
+                      href="{[{ t.custD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/wyo_file_coquette_easyicon_net_32.png"
+                        alt="custom"
+                      />
                     </a>
-                   </td>
+                  </td>
                 </tr>
               </tbody>
               <tfoot>
@@ -168,24 +256,51 @@
                   <th colspan="4">Total Approved Symbols</th>
                   <td rowspan="1">{[{vm.referenceStats.total}]}</td>
                   <td rowspan="1">
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/{[{ vm.nonAltLociFile }]}.txt" title="Text file in tsv format" class="img-link">
-                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/{[{ vm.nonAltLociFile }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/txt_file_coquette_easyicon_net_32.png"
+                        alt="text file"
+                      />
                     </a>
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/{[{ vm.nonAltLociFile }]}.json" title="JSON file" class="img-link">
-                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/{[{ vm.nonAltLociFile }]}.json"
+                      title="JSON file"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/json_file_coquette_easyicon_net_32.png"
+                        alt="json"
+                      />
                     </a>
-                    <a href="" title="Go to custom downloads application" class="img-link">
-                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    <a
+                      href="{[{ vm.nonAltLociCustD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/wyo_file_coquette_easyicon_net_32.png"
+                        alt="custom"
+                      />
                     </a>
                   </td>
                 </tr>
               </tfoot>
-            </table> 
+            </table>
           </div>
         </div>
 
-        <div class="panel panel-primary" ng-if="vm.altLociStats.groups.length" ng-cloak>
-          <div class="panel-heading">Alternative Loci Statistics <span ng-bind="vm.statTitle"></span></div>
+        <div
+          class="panel panel-primary"
+          ng-if="vm.altLociStats.groups.length"
+          ng-cloak
+        >
+          <div class="panel-heading">
+            Alternative Loci Statistics <span ng-bind="vm.statTitle"></span>
+          </div>
           <div class="table-responsive panel-body">
             <table class="table table-bordered">
               <thead ng-if="vm.altLociStats.groups.length">
@@ -196,103 +311,264 @@
                   <th colspan="2">Total by Locus Type</th>
                 </tr>
               </thead>
-              <tbody ng-repeat="g in vm.altLociStats.groups" ng-if="g.count" ng-class="{'stripe': $odd}">
+              <tbody
+                ng-repeat="g in vm.altLociStats.groups"
+                ng-if="g.count"
+                ng-class="{'stripe': $odd}"
+              >
                 <tr>
                   <th rowspan="{[{ g.types.length }]}" ng-bind="g.group"></th>
                   <td rowspan="{[{ g.types.length }]}" ng-bind="g.count"></td>
                   <td rowspan="{[{ g.types.length }]}">
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_groups/{[{ g.file }]}.txt" title="Text file in tsv format" class="img-link">
-                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_groups/{[{ g.file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/txt_file_coquette_easyicon_net_32.png"
+                        alt="text file"
+                      />
                     </a>
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_groups/{[{ g.file }]}.json" title="JSON file" class="img-link">
-                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_groups/{[{ g.file }]}.json"
+                      title="JSON file"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/json_file_coquette_easyicon_net_32.png"
+                        alt="json"
+                      />
                     </a>
-                    <a href="" title="Go to custom downloads application" class="img-link">
-                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    <a
+                      href="{[{ g.custD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/wyo_file_coquette_easyicon_net_32.png"
+                        alt="custom"
+                      />
                     </a>
                   </td>
                   <td rowspan="1" ng-bind="g.types[0].type"></td>
                   <td rowspan="1" ng-bind="g.types[0].count"></td>
                   <td rowspan="1">
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_types/{[{ g.types[0].file }]}.txt" title="Text file in tsv format" class="img-link">
-                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_types/{[{ g.types[0].file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/txt_file_coquette_easyicon_net_32.png"
+                        alt="text file"
+                      />
                     </a>
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_types/{[{ g.types[0].file }]}.json" title="JSON file" class="img-link">
-                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_types/{[{ g.types[0].file }]}.json"
+                      title="JSON file"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/json_file_coquette_easyicon_net_32.png"
+                        alt="json"
+                      />
                     </a>
-                    <a href="" title="Go to custom downloads application" class="img-link">
-                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    <a
+                      href="{[{ g.types[0].custD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/wyo_file_coquette_easyicon_net_32.png"
+                        alt="custom"
+                      />
                     </a>
                   </td>
                 </tr>
-                <tr ng-repeat='t in g.types' ng-hide="$first">
-                   <td rowspan="1" ng-bind="t.type"></td>
-                   <td rowspan="1" ng-bind="t.count"></td>
-                   <td rowspan="1">
-                     <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_types/{[{ t.file }]}.txt" title="Text file in tsv format" class="img-link">
-                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                <tr ng-repeat="t in g.types" ng-hide="$first">
+                  <td rowspan="1" ng-bind="t.type"></td>
+                  <td rowspan="1" ng-bind="t.count"></td>
+                  <td rowspan="1">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/locus_types/{[{ t.file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/txt_file_coquette_easyicon_net_32.png"
+                        alt="text file"
+                      />
                     </a>
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_types/{[{ t.file }]}.json" title="JSON file" class="img-link">
-                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/locus_types/{[{ t.file }]}.json"
+                      title="JSON file"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/json_file_coquette_easyicon_net_32.png"
+                        alt="json"
+                      />
                     </a>
-                    <a href="" title="Go to custom downloads application" class="img-link">
-                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    <a
+                      href="{[{ t.custD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/wyo_file_coquette_easyicon_net_32.png"
+                        alt="custom"
+                      />
                     </a>
-                   </td>
+                  </td>
                 </tr>
               </tbody>
               <tfoot>
                 <tr>
                   <th colspan="4">Total Approved Symbols</th>
-                  <td rowspan="1" ng-if="vm.altLociStats.groups.length">{[{vm.altLociStats.total}]}</td>
                   <td rowspan="1" ng-if="vm.altLociStats.groups.length">
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/{[{ vm.altLociFile }]}.txt" title="Text file in tsv format" class="img-link">
-                      <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text file">
+                    {[{vm.altLociStats.total}]}
+                  </td>
+                  <td rowspan="1" ng-if="vm.altLociStats.groups.length">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/{[{ vm.altLociFile }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/txt_file_coquette_easyicon_net_32.png"
+                        alt="text file"
+                      />
                     </a>
-                    <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/{[{ vm.altLociFile }]}.json" title="JSON file" class="img-link">
-                      <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json">
+                    <a
+                      href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/{[{ vm.altLociFile }]}.json"
+                      title="JSON file"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/json_file_coquette_easyicon_net_32.png"
+                        alt="json"
+                      />
                     </a>
-                    <a href="" title="Go to custom downloads application" class="img-link">
-                      <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom">
+                    <a
+                      href="{[{ vm.altLociCustD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/wyo_file_coquette_easyicon_net_32.png"
+                        alt="custom"
+                      />
                     </a>
                   </td>
-                  <td rowspan="2" ng-if="vm.altLociStats.groups.length < 1">{[{vm.altLociStats.total}]}</td>
+                  <td rowspan="2" ng-if="vm.altLociStats.groups.length < 1">
+                    {[{vm.altLociStats.total}]}
+                  </td>
                 </tr>
               </tfoot>
             </table>
-          </div>       
+          </div>
         </div>
-        <p><strong>Last updated:</strong> <span ng-bind="vm.referenceStats.date"></span></p>
+        <p>
+          <strong>Last updated:</strong>
+          <span ng-bind="vm.referenceStats.date"></span>
+        </p>
         <h2>Complete dataset download links</h2>
         <ul class="dataset-list">
-          <li>Complete HGNC dataset <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/hgnc_complete_set.txt"><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"></a> <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/hgnc_complete_set.json"><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"></a></li>
-          <li>HGNC genes within groups dataset <a href="/cgi-bin/genegroup/download-all"><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"></a> <a href="/cgi-bin/genegroup/download-all?format=json"><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"></a></li>
-          <li>Withdrawn symbol reports
-            <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/withdrawn.txt"><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"></a>
-            <a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/withdrawn.json"><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"></a>
+          <li>
+            Complete HGNC dataset
+            <a
+              href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/hgnc_complete_set.txt"
+              ><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"
+            /></a>
+            <a
+              href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/hgnc_complete_set.json"
+              ><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"
+            /></a>
           </li>
-          <li class="no-img-link"><a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/lsdb_links.txt.gz">Locus specific database links</a></li>
-          <li class="no-img-link top-padded"><a href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/csv/genefamily_db_tables">Gene group database table files (i.e full group hierarchy)</a></li>
+          <li>
+            HGNC genes within groups dataset
+            <a href="/cgi-bin/genegroup/download-all"
+              ><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"
+            /></a>
+            <a href="/cgi-bin/genegroup/download-all?format=json"
+              ><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"
+            /></a>
+          </li>
+          <li>
+            Withdrawn symbol reports
+            <a
+              href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/tsv/withdrawn.txt"
+              ><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"
+            /></a>
+            <a
+              href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/json/withdrawn.json"
+              ><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"
+            /></a>
+          </li>
+          <li class="no-img-link">
+            <a
+              href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/lsdb_links.txt.gz"
+              >Locus specific database links</a
+            >
+          </li>
+          <li class="no-img-link top-padded">
+            <a
+              href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/new/csv/genefamily_db_tables"
+              >Gene group database table files (i.e full group hierarchy)</a
+            >
+          </li>
         </ul>
         <h2>Help &amp; information</h2>
         <p>
-          A comprehensive list of all the columns contained within the download files, can be found in the <a href="/help/statistics-and-downloads/">Statistics &amp; downloads help</a> page.
+          A comprehensive list of all the columns contained within the download
+          files, can be found in the
+          <a href="/help/statistics-and-downloads/"
+            >Statistics &amp; downloads help</a
+          >
+          page.
         </p>
         <ul>
           <li>
-            Click on the <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"> icon to download the fields as a tab delimited text file. Columns the contain multiple values will be double quoted and the values within delimited by a pipe (i.e |).
+            Click on the
+            <img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text" />
+            icon to download the fields as a tab delimited text file. Columns
+            the contain multiple values will be double quoted and the values
+            within delimited by a pipe (i.e |).
           </li>
           <li>
-            Click on the <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"> icon to download as a json file.
+            Click on the
+            <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json" />
+            icon to download as a json file.
           </li>
           <li>
-            Click on the <img src="/img/wyo_file_coquette_easyicon_net_32.png" alt="custom"> icon to use the <a href="/download/custom/">Custom Downloads</a> page to select which <a href="/download/custom/">fields</a> are in the download</li>
+            Click on the
+            <img
+              src="/img/wyo_file_coquette_easyicon_net_32.png"
+              alt="custom"
+            />
+            icon to use the
+            <a href="/download/custom/">Custom Downloads</a> page to select
+            which <a href="/download/custom/">fields</a> are in the download
+          </li>
           <li>
-            Fields found within the <a class="button_text"><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"></a> and <a class="button_json"><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"></a> files can be found within the <a href="/help/statistics-and-downloads/">Statistics &amp; downloads help</a> page.
+            Fields found within the
+            <a class="button_text"
+              ><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"
+            /></a>
+            and
+            <a class="button_json"
+              ><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"
+            /></a>
+            files can be found within the
+            <a href="/help/statistics-and-downloads/"
+              >Statistics &amp; downloads help</a
+            >
+            page.
           </li>
         </ul>
       </div>
-    
+
       <hgnc-footer></hgnc-footer>
     </div>
     <!-- /#page-inner, /#page -->
