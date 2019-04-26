@@ -1,7 +1,7 @@
 import jQuery from 'jquery';
 
 class CustomDownloadsCtrl {
-  constructor($location, $window, formFields, NgTableParams, Modal, HelpModal){
+  constructor($location, $window, formFields, NgTableParams, Modal, HelpModal) {
     'ngInject';
 
     this._$location = $location;
@@ -9,7 +9,6 @@ class CustomDownloadsCtrl {
     this._formFields = formFields;
     this._Modal = Modal;
     this._HelpModal = HelpModal;
-
 
     this.chromosomes = formFields.CHROMOSOMES.HUMAN;
     this.statuses = formFields.STATUSES;
@@ -25,31 +24,34 @@ class CustomDownloadsCtrl {
     for (let i = 0; i < formFields.ATTRIBUTES.EXTERNAL.length; i++) {
       this.attrLookUp[formFields.ATTRIBUTES.EXTERNAL[i].value] = true;
       this.attrTable.push({
-        name:  formFields.ATTRIBUTES.EXTERNAL[i].name,
+        name: formFields.ATTRIBUTES.EXTERNAL[i].name,
         value: formFields.ATTRIBUTES.EXTERNAL[i].value
       });
     }
     this.output = formFields.OUTPUT;
 
-    this.tableParams = new NgTableParams({count: 10}, {dataset: this.attrTable, counts: [5, 10, 20, 40]}); 
+    this.tableParams = new NgTableParams(
+      { count: 10 },
+      { dataset: this.attrTable, counts: [5, 10, 20, 40] }
+    );
     this.hgncAttrsToggleText = 'Select all';
     this.extAttrsToggleText = 'Select all';
     this.reset();
   }
 
-  openHelp(config){
+  openHelp(config) {
     this._HelpModal.open(config);
   }
 
-  submit(){
-    if(jQuery.isEmptyObject(this.query.attrs)){
+  submit() {
+    if (jQuery.isEmptyObject(this.query.attrs)) {
       this._Modal.open({
         content: 'Cannot submit without any column data attributes.',
         title: 'Error'
       });
     } else {
       const patt = /^Make URL/;
-      if(patt.test(this.query.output)){
+      if (patt.test(this.query.output)) {
         const qurl = this._createURI(this.query);
         this._Modal.open({
           title: 'URL for your query',
@@ -57,12 +59,12 @@ class CustomDownloadsCtrl {
           qurl: qurl
         });
       } else {
-        this._$window.location.href = (this._createURI(this.query));
+        this._$window.location.href = this._createURI(this.query);
       }
     }
   }
 
-  reset(){
+  reset() {
     const uriParams = this._$location.search();
     const defaultParams = {
       order_by: this.order_by[1],
@@ -85,16 +87,16 @@ class CustomDownloadsCtrl {
       }
     };
     this.query = this._parseURI(uriParams, defaultParams);
-    if(this.query.submit === '1'){
+    if (this.query.submit === '1') {
       this.submit();
     }
   }
 
-  toggleHGNCAttrs(){
+  toggleHGNCAttrs() {
     let i;
-    if (this.hgncAttrsToggleText !== 'Select all'){
+    if (this.hgncAttrsToggleText !== 'Select all') {
       for (i = 0; i < this._formFields.ATTRIBUTES.HGNC.length; i++) {
-        if(this.query.attrs[this._formFields.ATTRIBUTES.HGNC[i].value]){
+        if (this.query.attrs[this._formFields.ATTRIBUTES.HGNC[i].value]) {
           delete this.query.attrs[this._formFields.ATTRIBUTES.HGNC[i].value];
         }
       }
@@ -107,12 +109,14 @@ class CustomDownloadsCtrl {
     }
   }
 
-  toggleExtAttrs(){
+  toggleExtAttrs() {
     let i;
-    if (this.extAttrsToggleText !== 'Select all'){
+    if (this.extAttrsToggleText !== 'Select all') {
       for (i = 0; i < this._formFields.ATTRIBUTES.EXTERNAL.length; i++) {
-        if(this.query.attrs[this._formFields.ATTRIBUTES.EXTERNAL[i].value]){
-          delete this.query.attrs[this._formFields.ATTRIBUTES.EXTERNAL[i].value];
+        if (this.query.attrs[this._formFields.ATTRIBUTES.EXTERNAL[i].value]) {
+          delete this.query.attrs[
+            this._formFields.ATTRIBUTES.EXTERNAL[i].value
+          ];
         }
       }
       this.extAttrsToggleText = 'Select all';
@@ -124,126 +128,138 @@ class CustomDownloadsCtrl {
     }
   }
 
-  _createURI(){
+  _createURI() {
     let rootPath = '/cgi-bin/download/custom?';
     let key;
     const cols = [];
-    for (key in this.query.attrs){
-      if(this.query.attrs.hasOwnProperty(key) && parseInt(this.query.attrs[key]) === 1 ) {
-        cols.push('col='+key);
+    for (key in this.query.attrs) {
+      if (
+        this.query.attrs.hasOwnProperty(key) &&
+        parseInt(this.query.attrs[key]) === 1
+      ) {
+        cols.push('col=' + key);
       }
     }
     rootPath = rootPath.concat(cols.join('&'));
 
     const statuses = [];
-    for (key in this.query.status){
-      if(this.query.status.hasOwnProperty(key) && parseInt(this.query.status[key]) === 1 ) {
-        statuses.push('status='+encodeURI(key));
+    for (key in this.query.status) {
+      if (
+        this.query.status.hasOwnProperty(key) &&
+        parseInt(this.query.status[key]) === 1
+      ) {
+        statuses.push('status=' + encodeURI(key));
       }
     }
-    if(statuses.length){
+    if (statuses.length) {
       rootPath = rootPath.concat('&', statuses.join('&'));
     }
-    
+
     const chrs = [];
-    for (key in this.query.chrs){
-      if(this.query.chrs.hasOwnProperty(key) && parseInt(this.query.chrs[key]) === 1) {
-        chrs.push('chr='+key);
+    for (key in this.query.chrs) {
+      if (
+        this.query.chrs.hasOwnProperty(key) &&
+        parseInt(this.query.chrs[key]) === 1
+      ) {
+        chrs.push('chr=' + key);
       }
     }
-    if(chrs.length){
+    if (chrs.length) {
       rootPath = rootPath.concat('&', chrs.join('&'));
     }
-    
-    if(this.query.prefix){
+
+    if (this.query.prefix) {
       rootPath = rootPath.concat('&hgnc_dbtag=on');
     }
 
-    if(this.query.limit){
+    if (this.query.limit) {
       rootPath = rootPath.concat('&limit=', this.query.limit);
     }
 
-    if(this.query.order_by){
+    if (this.query.order_by) {
       rootPath = rootPath.concat('&order_by=', this.query.order_by.value);
     }
 
-    if(this.query.output){
+    if (this.query.output) {
       const patt = /JSON$/;
-      if(patt.test(this.query.output)){
+      if (patt.test(this.query.output)) {
         rootPath = rootPath.concat('&format=json');
       } else {
         rootPath = rootPath.concat('&format=text');
       }
     }
 
-    if(this.query.where){
+    if (this.query.where) {
       rootPath = rootPath.concat('&where=', encodeURI(this.query.where));
     }
 
     rootPath = rootPath.concat('&submit=submit');
-    
+
     return rootPath;
   }
 
-  _parseURI(params, query){
-    if(! jQuery.isEmptyObject(params)){
+  _parseURI(params, query) {
+    if (!jQuery.isEmptyObject(params)) {
       let i;
       //attributes
-      if(typeof params.col !== 'undefined'){
-        if( typeof params.col === 'string' ) {
-          params.col = [ params.col ];
+      if (typeof params.col !== 'undefined') {
+        if (typeof params.col === 'string') {
+          params.col = [params.col];
         }
-        for (i = 0; i < params.col.length; i++) {  
-          if(i === 0){
+        for (i = 0; i < params.col.length; i++) {
+          if (i === 0) {
             query.attrs = {};
           }
-          if(this.attrLookUp[params.col[i]]){
+          if (this.attrLookUp[params.col[i]]) {
             query.attrs[params.col[i]] = '1';
           }
         }
       }
 
       //status
-      if(typeof params.status !== 'undefined'){
-        if( typeof params.status === 'string' ) {
-          params.status = [ params.status ];
+      if (typeof params.status !== 'undefined') {
+        if (typeof params.status === 'string') {
+          params.status = [params.status];
         }
         for (i = 0; i < params.status.length; i++) {
           params.status[i] = params.status[i].replace('%20', ' ');
-          if(i === 0){
+          if (i === 0) {
             query.status = {};
           }
-          if(params.status[i] === 'Approved' || params.status[i] === 'Entry Withdrawn'){
+          if (
+            params.status[i] === 'Approved' ||
+            params.status[i] === 'Entry Withdrawn'
+          ) {
             query.status[params.status[i]] = '1';
           }
         }
       }
 
       //chromosomes
-      if(typeof params.chr !== 'undefined'){
-        if( typeof params.chr === 'string' ) {
-          params.chr = [ params.chr ];
+      if (typeof params.chr !== 'undefined') {
+        if (typeof params.chr === 'string') {
+          params.chr = [params.chr];
         }
         for (i = 0; i < params.chr.length; i++) {
           const patt = /^(\d+|X|Y|mito|reserved|XandY)$/;
-          if(i === 0){
+          if (i === 0) {
             query.chrs = {};
           }
-          if(patt.test(params.chr[i])){
+          if (patt.test(params.chr[i])) {
             query.chrs[params.chr[i]] = '1';
           }
         }
       }
 
       //where
-      if(typeof params.where === 'string' ){
-        query.where  = params.where;
+      if (typeof params.where === 'string') {
+        query.where = params.where;
       }
 
       //orderBy
-      if(typeof params.order_by === 'string'){
+      if (typeof params.order_by === 'string') {
         for (i = 0; i < this.order_by.length; i++) {
-          if(this.order_by[i].value === params.order_by){
+          if (this.order_by[i].value === params.order_by) {
             query.order_by = this.order_by[i];
             break;
           }
@@ -251,9 +267,9 @@ class CustomDownloadsCtrl {
       }
 
       //output
-      if(typeof params.format === 'string'){
+      if (typeof params.format === 'string') {
         for (i = 0; i < this.output.length; i++) {
-          if(this.output[i].value === params.format){
+          if (this.output[i].value === params.format) {
             query.output = this.output[i];
             break;
           }
@@ -261,23 +277,22 @@ class CustomDownloadsCtrl {
       }
 
       //limit
-      if(typeof params.limit === 'string'){
+      if (typeof params.limit === 'string') {
         query.limit = parseInt(params.limit);
       }
 
       //prefix
-      if(typeof params.hgnc_dbtag === 'string' && params.hgnc_dbtag === 'on'){
+      if (typeof params.hgnc_dbtag === 'string' && params.hgnc_dbtag === 'on') {
         query.prefix = '1';
       }
 
       //submit
-      if(typeof params.submit === 'string'){
+      if (typeof params.submit === 'string') {
         query.submit = '1';
       }
     }
     return query;
   }
-
 }
 
 export default CustomDownloadsCtrl;
