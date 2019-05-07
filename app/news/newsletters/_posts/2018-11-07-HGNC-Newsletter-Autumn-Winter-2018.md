@@ -1,14 +1,15 @@
 ---
-layout:     newsletter
-season:     autumn
-title:      HGNC Newsletter Autumn 2018
-date:       2018-11-07
-mod_date:   Wednesday, November 7, 2018
-author:     Ruth Seal
-editor:     Ruth Seal
-published:  true
+layout: newsletter
+season: winter
+title: HGNC Newsletter Autumn/Winter 2018
+date: 2018-11-07
+mod_date: Wednesday, November 7, 2018
+author: Ruth Seal
+editor: Ruth Seal
+published: true
 categories: newsletters
 ---
+
 ## New website coming soon!
 
 Many thanks to all who tested and sent feedback on the beta version of the new site, [https://beta.genenames.org/](https://beta.genenames.org). We are delighted to announce that we plan to release the new website in mid November. As our regular newsletter readers may remember, the main reasons for the launch of a new version of genenames.org are to make the site fully cmopatible with mobile devices, to improve our search application and to give the site a more modern appearance. Based on valuable feedback, we have changed the format of the Symbol Reports so that the HGNC data in the top box is always in a single column, and we have reduced white space on the page to reduce the amount of scrolling needed when interacting with the page. Please make sure that you are following our Twitter account, @genenames, to ensure that you receive instant notification of when the new site is released. We hope that you will enjoy the improvements!
