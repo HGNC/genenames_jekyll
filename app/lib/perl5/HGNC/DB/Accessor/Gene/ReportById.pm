@@ -62,11 +62,13 @@ sub _build_sql {
             md_rgd_id as derived_rgd_ids,
             md_lncipedia as derived_lncipedia_gene,
             md_rna_central_ids as derived_rna_central_id,
-            md_gtrnadb as derived_gtrnadb_gene
+            md_gtrnadb as derived_gtrnadb_gene,
+            GROUP_CONCAT(comment.note SEPARATOR '|') as comments
     from pub_hgnc
     left outer join (
       gene_has_family inner join family_new on gene_has_family.family_id = family_new.id
     ) on gene_has_family.hgnc_id = pub_hgnc.gd_hgnc_id
+    left outer join comment on comment.hgnc_id = pub_hgnc.gd_hgnc_id
     where pub_hgnc.gd_hgnc_id = ?
     group by gd_hgnc_id, gd_app_sym, gd_app_name, gd_status, gd_prev_sym, gd_prev_name, gd_aliases, gd_name_aliases, gd_pub_chrom_map, gd_locus_group, gd_locus_type, gd_date2app_or_res, gd_date_mod, gd_date_name_change
   };
