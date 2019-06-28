@@ -176,7 +176,7 @@
         ></a>
         <a
           ng-if="ctrl.prediction.ncbi_gene_id"
-          ng-href="https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids={{
+          ng-href="https://www.ncbi.nlm.nih.gov/gene/{{
             ctrl.prediction.ncbi_gene_id
           }}"
           class="hgnc-icon hgnc-icon-ncbi"
