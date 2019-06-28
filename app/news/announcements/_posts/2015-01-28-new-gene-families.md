@@ -16,4 +16,4 @@ We changed our search results to include not only the matching field type, but a
 
 ### REST service: entrez_id and hgnc_id are now strings
 
-In order to make it clear that the HGNC ID is officially HGNC:# rather than just number, we have changed the type associated with the hgnc_id field from int to string and the resulting hgnc_id will have the "HGNC:" prefix. The entrez_id field has also changed to a string due to backend code reasons. We hope that this has not caused too much disruption to anyone using our REST service.
+In order to make it clear that the HGNC ID is officially HGNC:# rather than just number, we have changed the type associated with the hgnc_id field from an int to string and the resulting hgnc_id will have the "HGNC:" prefix. The entrez_id field has also changed to a string due to backend code reasons. We hope that this has not caused too much disruption to anyone using our REST service.
