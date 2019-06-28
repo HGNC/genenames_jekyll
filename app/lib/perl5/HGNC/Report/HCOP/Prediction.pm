@@ -254,8 +254,7 @@ sub _create_evidence {
   my $target_suffix = $query_suffix eq 'a' ? 'b' : 'a';
   my %support_links = (
     ensembl => 'https://www.ensembl.org/%s/multicontigview?s1=%s;g1=%s;gene=%s',
-    homologene =>
-'https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=%s',
+    homologene => 'https://www.ncbi.nlm.nih.gov/homologene/%s',
     oma     => 'http://omabrowser.org/cgi-bin/gateway.pl?f=DisplayGroup&p1=%s',
     orthodb => 'https://www.orthodb.org/?query=%s',
     panther => 'http://www.pantherdb.org/genes/gene.do?acc=%s',
@@ -436,9 +435,8 @@ around BUILDARGS => sub {
     my %source_to_url = (
       'HGNC'    => '/data/gene-symbol-report/#!/hgnc_id/%s',
       'Ensembl' => 'https://www.ensembl.org/id/%s',
-      'NCBI' =>
-'https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=%d',
-      'RGD' => 'http://rgd.mcw.edu/tools/genes/genes_view.cgi?id=%s',
+      'NCBI'    => 'https://www.ncbi.nlm.nih.gov/gene/%d',
+      'RGD'     => 'http://rgd.mcw.edu/tools/genes/genes_view.cgi?id=%s',
       'ZFIN' =>
         'http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID=%s',
       'CGNC' => 'http://birdgenenames.org/cgnc/GeneReport?id=%s',
