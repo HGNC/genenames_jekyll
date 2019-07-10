@@ -19,6 +19,7 @@
     "jquery.customSelect": "0.5.2",
     "jquery.raphael.spinner": "git+https://github.com/hgnc/jquery.raphael.spinner",
     "malihu-custom-scrollbar-plugin": "git+https://github.com/hgnc/malihu-custom-scrollbar-plugin#3.x",
+    "ng-showdown": "^1.1.0",
     "ng-table": "git+https://github.com/hgnc/ng-table#master",
     "ng-table-export": "git+https://github.com/hgnc/ng-table-export#master",
     "ngQueue": "git+https://github.com/hgnc/ngQueue",
