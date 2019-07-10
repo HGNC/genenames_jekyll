@@ -39,8 +39,8 @@ sub _build_sql {
             gd_date_name_change as date_name_changed,
             gd_lsdb_links as lrg_lsdbs,
             gd_other_ids_list as other_ids,
-            GROUP_CONCAT(family_new.id SEPARATOR '|') as group_ids,
-            GROUP_CONCAT(family_new.name SEPARATOR '|') as group_names,
+            groups.group_ids as group_ids,
+            groups.group_names as group_names,
             gd_ambiguous as ambiguous,
             gd_pub_acc_ids as curated_insdc,
             gd_ccds_ids as curated_ccds,
@@ -63,21 +63,37 @@ sub _build_sql {
             md_lncipedia as derived_lncipedia_gene,
             md_rna_central_ids as derived_rna_central_id,
             md_gtrnadb as derived_gtrnadb_gene,
-            GROUP_CONCAT(comment.note SEPARATOR '|') as comments
+            curator_notes.comments
     from pub_hgnc
     left outer join (
-      gene_has_family inner join family_new on gene_has_family.family_id = family_new.id
-    ) on gene_has_family.hgnc_id = pub_hgnc.gd_hgnc_id
-    left outer join comment on comment.hgnc_id = pub_hgnc.gd_hgnc_id
+      select pub_hgnc.gd_hgnc_id as hgnc_id,
+      GROUP_CONCAT(family_new.id SEPARATOR '|') as group_ids,
+      GROUP_CONCAT(family_new.name SEPARATOR '|') as group_names
+      from pub_hgnc
+      join gene_has_family on pub_hgnc.gd_hgnc_id = gene_has_family.hgnc_id
+      join family_new on gene_has_family.family_id = family_new.id
+      where pub_hgnc.gd_hgnc_id = ?
+      GROUP BY pub_hgnc.gd_hgnc_id
+    ) AS groups on pub_hgnc.gd_hgnc_id = groups.hgnc_id
+    left outer join (
+      select pub_hgnc.gd_hgnc_id as hgnc_id,
+      GROUP_CONCAT(comment.note SEPARATOR '|') as comments
+      from pub_hgnc
+      join comment on pub_hgnc.gd_hgnc_id = comment.hgnc_id
+      where pub_hgnc.gd_hgnc_id = ?
+      GROUP BY pub_hgnc.gd_hgnc_id
+    ) AS curator_notes on pub_hgnc.gd_hgnc_id = curator_notes.hgnc_id
     where pub_hgnc.gd_hgnc_id = ?
-    group by gd_hgnc_id, gd_app_sym, gd_app_name, gd_status, gd_prev_sym, gd_prev_name, gd_aliases, gd_name_aliases, gd_pub_chrom_map, gd_locus_group, gd_locus_type, gd_date2app_or_res, gd_date_mod, gd_date_name_change
+    group by gd_hgnc_id, gd_app_sym, gd_app_name, gd_status, gd_prev_sym, gd_prev_name,
+             gd_aliases, gd_name_aliases, gd_pub_chrom_map, gd_locus_group, gd_locus_type,
+             gd_date2app_or_res, gd_date_mod, gd_date_name_change
   };
 }
 
 sub _build_report {
   my $self = shift;
   my $sth  = $self->db_connection->dbh->prepare( $self->sql );
-  $sth->execute( $self->id );
+  $sth->execute( $self->id, $self->id, $self->id);
   my @data = @{ $sth->fetchall_arrayref( {} ) };
   if ( scalar @data ) {
     return HGNC::Report::Gene->new( db_result => $data[0] );
