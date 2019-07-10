@@ -130,6 +130,14 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     Links to HGNC-curated gene group pages. Each link is to the relevant gene group the gene has been assigned to, according to either sequence similarity or information from publications, specialist advisors for that group or other databases. Groups may be either structural or functional; note that a gene may belong to more than one group.
   </p>
 </div>
+
+<div id="cur_notes">
+  <h3><a name="cur_notes"></a>Curator notes</h3>
+  <p>
+    This field contains additional information related to this entry that has been manually added by an HGNC curator.
+  </p>
+</div>
+
 <div id="hcop">
   <h3><a name="hcop"></a>HCOP</h3>
   <p>
