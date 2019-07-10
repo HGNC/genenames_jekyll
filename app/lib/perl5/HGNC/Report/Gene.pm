@@ -6,133 +6,138 @@ use HGNC::Report::Gene::ExternalResources;
 use namespace::autoclean;
 
 has db_result => (
-  is  => 'ro',
-  isa => 'HashRef',
+  is       => 'ro',
+  isa      => 'HashRef',
   required => 1
 );
 
 has hgnc_id => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Str'
 );
 
 has symbol => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Str'
 );
 
 has hcop_symbol => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Maybe[Str]'
 );
 
 has name => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Str'
 );
 
 has status => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Str'
 );
 
 has prev_symbols => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Maybe[ArrayRef]'
 );
 
 has prev_names => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Maybe[ArrayRef]'
 );
 
 has alias_symbols => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Maybe[ArrayRef]'
 );
 
 has alias_names => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Maybe[ArrayRef]'
 );
 
 has chromosome_location => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Maybe[Str]'
 );
 
 has locus_group => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Maybe[Str]'
 );
 
 has locus_type => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Maybe[Str]'
 );
 
 has date_approved => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Maybe[Str]'
 );
 
 has date_modified => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Maybe[Str]'
 );
 
 has date_name_changed => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Maybe[Str]'
 );
 
 has groups => (
-  is => 'ro',
+  is  => 'ro',
+  isa => 'Maybe[ArrayRef]'
+);
+
+has comments => (
+  is  => 'ro',
   isa => 'Maybe[ArrayRef]'
 );
 
 has ambiguous => (
-  is => 'ro',
-  isa => 'Bool',
+  is      => 'ro',
+  isa     => 'Bool',
   default => 0
 );
 
 has placeholder => (
-  is => 'ro',
-  isa => 'Bool',
+  is      => 'ro',
+  isa     => 'Bool',
   default => 0
 );
 
 has external_resources => (
-  is => 'ro',
+  is  => 'ro',
   isa => 'Maybe[HGNC::Report::Gene::ExternalResources]'
 );
 
 sub TO_JSON {
   my %this = %{ shift() };
   delete $this{db_result};
-  return { %this };
+  return {%this};
 }
 
 sub _split_by_comma {
   my $to_split = shift;
-  if ($to_split){
-    return [split(m/,\s+/, $to_split)];
+  if ($to_split) {
+    return [ split( m/,\s+/, $to_split ) ];
   }
   return undef;
 }
 
 sub _split_by_pipe {
   my $to_split = shift;
-  if ($to_split){
-    return [split(m/\|/, $to_split)];
+  if ($to_split) {
+    return [ split( m/\|/, $to_split ) ];
   }
   return undef;
 }
 
 sub _split_by_quotes {
   my $to_split = shift;
-  if ($to_split){
+  if ($to_split) {
     my @names = $to_split =~ m/"(.+?)"/g;
     return \@names;
   }
@@ -142,50 +147,63 @@ sub _split_by_quotes {
 sub BUILD {
   my $self = shift;
 
-  foreach my $key (qw(prev_symbols alias_symbols)){
-    $self->{$key} = _split_by_comma($self->db_result->{$key}) if $self->db_result->{$key};
+  foreach my $key (qw(prev_symbols alias_symbols)) {
+    $self->{$key} = _split_by_comma( $self->db_result->{$key} )
+      if $self->db_result->{$key};
   }
-  foreach my $key (qw(prev_names alias_names)){
-    $self->{$key} = _split_by_quotes($self->db_result->{$key}) if $self->db_result->{$key};
+  foreach my $key (qw(prev_names alias_names)) {
+    $self->{$key} = _split_by_quotes( $self->db_result->{$key} )
+      if $self->db_result->{$key};
   }
-  foreach my $key (qw(ambiguous locus_group status locus_type date_approved date_name_changed date_modified name chromosome_location)){
+  foreach my $key (
+    qw(ambiguous locus_group status locus_type date_approved date_name_changed date_modified name chromosome_location)
+    )
+  {
     $self->{$key} = $self->db_result->{$key} if $self->db_result->{$key};
   }
-  $self->{hgnc_id} = 'HGNC:' . $self->db_result->{hgnc_id} if $self->db_result->{hgnc_id};
+  $self->{hgnc_id} = 'HGNC:' . $self->db_result->{hgnc_id}
+    if $self->db_result->{hgnc_id};
 
-  if($self->db_result->{symbol}){
+  if ( $self->db_result->{symbol} ) {
     $self->{symbol} = $self->db_result->{symbol};
-    if (
-      $self->{symbol} =~ m/^KIAA\d+/ ||
-      $self->{symbol} =~ m/^C[1-9XY]{1,2}orf/ || 
-      $self->{symbol} =~ m/^FAM/
-    ){
+    if ( $self->{symbol} =~ m/^KIAA\d+/
+      || $self->{symbol} =~ m/^C[1-9XY]{1,2}orf/
+      || $self->{symbol} =~ m/^FAM/ )
+    {
       $self->{placeholder} = 1;
-    } 
+    }
   }
-  
-  if($self->db_result->{group_ids}){
-    my $ids   = _split_by_pipe($self->db_result->{group_ids});
-    my $names = _split_by_pipe($self->db_result->{group_names});
+
+  if ( $self->db_result->{group_ids} ) {
+    my $ids   = _split_by_pipe( $self->db_result->{group_ids} );
+    my $names = _split_by_pipe( $self->db_result->{group_names} );
     my @groups;
-    for (my $i=0; $i < scalar @$ids; $i++){
-      push @groups, {
+    for ( my $i = 0 ; $i < scalar @$ids ; $i++ ) {
+      push @groups,
+        {
         id   => $ids->[$i],
         name => $names->[$i]
-      }
+        };
     }
     $self->{groups} = \@groups;
   }
-  
 
+  if ( $self->db_result->{comments} ) {
+    my $comments = _split_by_pipe( $self->db_result->{comments} );
+    $self->{comments} = $comments;
+  }
 
-  if($self->db_result->{locus_type} && $self->db_result->{locus_type} !~ m/RNA|pseudogene/){
+  if ( $self->db_result->{locus_type}
+    && $self->db_result->{locus_type} !~ m/RNA|pseudogene/ )
+  {
     $self->{hcop_symbol} = $self->db_result->{symbol};
   }
 
-  $self->{external_resources} = HGNC::Report::Gene::ExternalResources->new(db_result => $self->db_result);
+  $self->{external_resources} =
+    HGNC::Report::Gene::ExternalResources->new( db_result => $self->db_result );
 
 }
 
 __PACKAGE__->meta->make_immutable;
+
 1;
