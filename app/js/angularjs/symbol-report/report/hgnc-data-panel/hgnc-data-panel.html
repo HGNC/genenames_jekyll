@@ -33,20 +33,27 @@
             ng-class="{'set-middle': !$first}"
             ng-if="ctrl.labelEven !== 'Alias symbols' && ctrl.labelEven !== 'Previous symbols'"
           >
-            <div ng-if="ctrl.labelEven === 'Gene groups'">
-              <a href="/data/genegroup/#!/group/{{ value.id }}">{{
-                value.name
-              }}</a>
-            </div>
-            <div
-              ng-if="ctrl.labelEven === 'Curator notes'"
-              markdown-to-html="value"
-            ></div>
-            <div
-              ng-if="ctrl.labelEven !== 'Gene groups' && ctrl.labelEven !== 'Curator notes'"
-              ng-class="{'names': ctrl.labelEven === 'Previous names' || ctrl.labelEven === 'Alias names'}"
-            >
-              {{ value }}
+            <div ng-switch="ctrl.labelEven">
+              <div ng-switch-when="Gene groups">
+                <a href="/data/genegroup/#!/group/{{ value.id }}">{{
+                  value.name
+                }}</a>
+              </div>
+              <div
+                ng-switch-when="Curator notes"
+                markdown-to-html="value"
+              ></div>
+              <div
+                ng-switch-when="Approved name"
+                markdown-to-html="value"
+                class="app-name"
+              ></div>
+              <div
+                ng-switch-default
+                ng-class="{'names': ctrl.labelEven === 'Previous names' || ctrl.labelEven === 'Alias names'}"
+              >
+                {{ value }}
+              </div>
             </div>
           </div>
         </div>

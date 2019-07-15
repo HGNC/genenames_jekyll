@@ -14,6 +14,7 @@ class HGNCDataPanelCtrl {
       ['name', 'Approved name', 'app_name'],
       ['locus_type', 'Locus type', 'locus_type'],
       ['hgnc_id', 'HGNC ID', 'hgnc_id'],
+      ['status', 'Symbol status', 'status'],
       ['prev_symbols', 'Previous symbols', 'prev_syms'],
       ['prev_names', 'Previous names', 'prev_names'],
       ['alias_symbols', 'Alias symbols', 'alias_syms'],
