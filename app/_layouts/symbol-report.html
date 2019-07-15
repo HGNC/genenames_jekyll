@@ -43,6 +43,13 @@
             <a class="clickable help" title="Help" href="/help/symbol-report"
               ><i class="fa fa-question-circle"></i
             ></a>
+            <div
+              class="withdrawn-warning"
+              ng-if="vm.data.status === 'Entry Withdrawn' || vm.data.status === 'Symbol Withdrawn'"
+            >
+              <i class="fa fa-exclamation-triangle"></i>&nbsp;This record has
+              been withdrawn by HGNC
+            </div>
           </div>
         </div>
 

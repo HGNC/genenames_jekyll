@@ -138,6 +138,13 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
   </p>
 </div>
 
+<div id="status">
+  <h3><a name="status"></a>Symbol status</h3>
+  <p>
+    Status of the symbol report, which can be either "Approved" or "Entry Withdrawn".
+  </p>
+</div>
+
 <div id="hcop">
   <h3><a name="hcop"></a>HCOP</h3>
   <p>

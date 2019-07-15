@@ -438,4 +438,17 @@ div.report .panel-primary > .panel-heading {
   color: #3d3d3d;
 }
 
+div.app-name p {
+  margin: 0;
+}
+
+.withdrawn-warning {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.withdrawn-warning i.fa.fa-exclamation-triangle {
+  color: #c00;
+}
+
 /* reduce space - STOP */
