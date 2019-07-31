@@ -75,7 +75,9 @@ export default class Search {
       let facet = '';
       if (response.data.filters) {
         data.filters = response.data.filters;
-        facet = data.filters[0].key + '%3A%22' + data.filters[0].value + '%22';
+        data.filters.forEach(filter => {
+          facet += `&filter=${filter.key}%3A%22${filter.value}%22`;  
+        });
       }
       
       data.pageData = {

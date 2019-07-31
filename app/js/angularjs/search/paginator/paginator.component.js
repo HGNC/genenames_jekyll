@@ -26,7 +26,7 @@ class PaginatorCtrl {
       const start = ( this.pageData.page - 1) * this.pageData.rows;
       let url = `${this.pageData.url}?query=${this.pageData.query}&start=${start}&rows=${this.pageData.rows}`;
       if(this.pageData.filter){
-        url = `${url}&filter=${this.pageData.filter}`;
+        url = `${url}${this.pageData.filter}`;
       }
       url = url.substring(16);
       this._$location.url(url);
