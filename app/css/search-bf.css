@@ -125,6 +125,7 @@ a:hover {
 }
 
 .facets .group-facets > li > a,
+.facets .symbol-status-facets > li > a,
 .applied-filters li > a,
 .facets .page-type-facets > li > a {
   font-weight: bold;
@@ -132,6 +133,7 @@ a:hover {
   margin-top: 4px;
 }
 
+.facets .symbol-status-facets > li > a.first-group,
 .facets .group-facets > li > a.first-group {
   margin-top: 5px;
 }
