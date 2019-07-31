@@ -46,9 +46,28 @@ sub _facet_set {
   my ( $self, $facets ) = @_;
   my %types =  @{$facets->{locus_type}};
   my %groups = @{$facets->{locus_group}};
+  my %statuses = @{$facets->{status}};
 
+  my (@new_statuses, @new_facets);
 
-  my @new_facets;
+  my $status_facet_template = [
+    {
+      name => 'Approved',
+      count => 0
+    },
+    {
+      name => 'Entry Withdrawn',
+      count => 0
+    }
+  ];
+  foreach my $status (@{$status_facet_template}){
+    if (exists $statuses{lc $status->{name}}){
+      $status->{count} = $statuses{lc $status->{name}};
+      push @new_statuses, $status;
+    }
+  }
+  $facets->{status_set} = \@new_statuses;
+
   my $facet_template = [
     {
       name  => 'Protein-coding gene',
@@ -188,7 +207,6 @@ sub _facet_set {
       types => undef
     },
   ];
-
   foreach my $group (@{$facet_template}){
     if (exists $groups{lc $group->{name}}){
       $group->{count} = $groups{lc $group->{name}};
@@ -219,7 +237,7 @@ sub _build_solr_url {
   my $self = shift;
   
   my $search_url = sprintf(
-    '%s:%d/solr/symbols%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=locus_type&facet.field=locus_group&facet.mincount=1&start=%d&rows=%d',
+    '%s:%d/solr/symbols%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=locus_type&facet.field=locus_group&facet.field=status&facet.mincount=1&start=%d&rows=%d',
     $self->server_config->{solr}->{host},
     $self->server_config->{solr}->{port},
     $self->server_config->{solr}->{db_suffix},

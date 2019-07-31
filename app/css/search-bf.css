@@ -147,6 +147,11 @@ a:hover {
   clear: right;
 }
 
+.facets .link,
+.applied-filters .link {
+  cursor: pointer;
+}
+
 .items-per-page select {
   width: 150px;
 }
