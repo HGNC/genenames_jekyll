@@ -205,6 +205,8 @@ a:hover {
 
 .search-result {
   padding-left: 5px;
+  margin-bottom: 20px;
+  overflow: hidden;
 }
 
 .search-result:hover {
@@ -216,33 +218,28 @@ a:hover {
   color: #003366;
 }
 
-.search-result dt {
-  float: left;
+.search-result .search-info,
+.search-result .search-matches {
+  font-size: 12px;
+  color: #3d3d3d;
+  clear: both;
+}
+
+.search-result .search-info div {
   margin-right: 10px;
+}
+
+.search-result .key {
   font-weight: bold;
   color: #7f9ed3;
-  font-size: 12px;
 }
 
-.search-result dd {
-  margin-left: 0;
-  margin-right: 10px;
-  color: #3d3d3d;
-  font-size: 12px;
+.search-result .search-matches .key {
+  float: left;
+  margin-right: 5px;
 }
 
-.search-result dd.penultimate-value {
-  float: none;
-}
 
-.search-result dd.matches-container {
-  float: none;
-}
-
-.search-result dt,
-.search-result td {
-  font-size: 12px;
-}
 
 .search-result th::after {
   content: ':';
@@ -306,7 +303,7 @@ span[class*='glyphicon-one-fine'] {
 }
 
 @media (min-width: 540px) {
-  .search-result dd {
+  .search-result .search-info div {
     float: left;
   }
 }
