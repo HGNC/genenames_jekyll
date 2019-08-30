@@ -1,6 +1,9 @@
 <div class="search-result" ng-repeat="doc in $ctrl.documents" ng-switch on="doc.type">
-	<div class="res-image">
+	<div class="res-image" ng-switch-when="gene">
 		<img class="res-species" ng-src={[{doc.image}]} />
+	</div>
+	<div class="res-image" ng-switch-default>
+		<img class="res-species" src="/img/family.png" />
   </div>
 	<div class="res-content">       
   	<a ng-href="{[{ doc.url }]}" ng-switch-when="gene">

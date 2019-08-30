@@ -2,7 +2,7 @@
     <ul class="list-unstyled group-facets">
       <li ng-repeat="sp in $ctrl.facets.displaySpecies track by sp.name">
         <a ng-class="{'first-group': $first}"
-           href="/tools/search/#!/genes?query={{ $ctrl.query }}&filter=species%3A%22{{ sp.name | lowercase }}%22&rows={{ $ctrl.rows }}&start=0">
+           href="{{ $ctrl.url }}?query={{ $ctrl.query }}&filter=species%3A%22{{ sp.name }}%22&rows={{ $ctrl.rows }}&start=0">
           <span ng-bind="sp.name"></span>
           <span class="facet-count" ng-bind="sp.count"></span>
         </a>

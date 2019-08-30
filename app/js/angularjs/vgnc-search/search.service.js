@@ -2,9 +2,9 @@ import Search from './../search/search.service';
 
 Search.prototype.createURL = function() {
 	const ajaxURL = {
-		'/all': '/cgi-bin/search/all',
+		'/all': '/cgi-bin/search/vgnc-all',
 		'/genes': '/cgi-bin/search/vgnc-gene',
-		'/groups': '/cgi-bin/search/group',
+		'/groups': '/cgi-bin/search/vgnc-group',
 		'/site': '/cgi-bin/search/site'
 	};
 

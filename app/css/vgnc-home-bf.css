@@ -38,3 +38,11 @@
 .home .stats-link h2 {
   color: #41924b;
 }
+
+.jumbotron .tag-line {
+	font-size: 26px;
+}
+
+div.grantinfo p {
+	font-size: 13px;
+}

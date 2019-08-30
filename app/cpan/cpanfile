@@ -12,3 +12,4 @@ requires 'Email::Valid';
 requires 'Encoding::FixLatin';
 requires 'Throwable::Error';
 requires 'DBIx::Class';
+requires 'DBIx::Class::TimeStamp';

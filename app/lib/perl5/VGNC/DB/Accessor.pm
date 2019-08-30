@@ -9,7 +9,7 @@ use HGNC::DB::Accessor;
 has db_connection => (
   isa      => 'VGNC::DB::Connection',
   is       => 'ro',
-  default  => sub{VGNC::DB::Connection->new(db => 'vgnc_public')},
+  default  => sub{VGNC::DB::Connection->new(db => 'vgnc_public_test')},
 );
 
 no Moose::Role; 
