@@ -12,18 +12,16 @@
     <not-found ng-if="vm.data.pageData.num_found == 0" search-type="'all'" query="vm.params.query"></not-found>
     <div ng-if="vm.data.pageData.num_found != 0">
       <div class="col-sm-facets collapse" id="collapseFilters">
-        <page-facets class="facets"
-                     facets="vm.data.facets"
-                     start="vm.params.start"
-                     rows="vm.params.rows"
-                     query="vm.params.query">
+        <page-facets class="facets" facets="vm.data.facets" start="vm.params.start" rows="vm.params.rows"
+          query="vm.params.query">
         </page-facets>
-        
-        <locus-group-facets class="facets"
-                      facets="vm.data.facets"
-                      start="vm.params.start"
-                      rows="vm.params.rows"
-                      query="vm.params.query">
+
+        <status-facets class="facets" facets="vm.data.facets" start="vm.params.start" rows="vm.params.rows"
+          query="vm.params.query" filters="vm.data.filters">
+        </status-facets>
+
+        <locus-group-facets class="facets" facets="vm.data.facets" start="vm.params.start" rows="vm.params.rows"
+          query="vm.params.query" filters="vm.data.filters">
         </locus-group-facets>
 
         <items-per-page class="items-per-page" on-update="vm.updateRows(option)" query="vm.params"></items-per-page>
@@ -33,7 +31,7 @@
         <search-results documents="vm.data.documents"></search-results>
         <search-paginator page-data="vm.data.pageData" class="search-paginator"></search-paginator>
       </div>
-    </div> 
+    </div>
 
   </div>
 </div>

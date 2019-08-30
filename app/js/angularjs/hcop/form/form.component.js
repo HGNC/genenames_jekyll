@@ -2,13 +2,24 @@ import $ from 'jquery';
 import angular from 'angular';
 
 class HCOPFormCtrl {
-  constructor ($scope, $window, $location, $log, $sce, $exceptionHandler,
-  $queueFactory, HCOP, Modernizr, HCOPFileSaver){
+  constructor(
+    $scope,
+    $window,
+    $location,
+    $log,
+    $sce,
+    $exceptionHandler,
+    $queueFactory,
+    HCOP,
+    Modernizr,
+    HCOPFileSaver
+  ) {
     'ngInject';
 
     this._$scope = $scope;
     this._$window = $window;
     this._$location = $location;
+    // this._$location.replace();
     this._$exceptionHandler = $exceptionHandler;
     this._$sce = $sce;
     this._HCOPService = HCOP;
@@ -20,121 +31,121 @@ class HCOPFormCtrl {
 
     this.querySpecies = [
       {
-        name:  'Human',
+        name: 'Human',
         value: 9606,
         filter: true,
         disabled: true
       },
       {
-        name:  'Chimp',
+        name: 'Chimp',
         value: 9598,
         filter: true,
         disabled: false
       },
       {
-        name:  'Macaque',
+        name: 'Macaque',
         value: 9544,
         filter: true,
         disabled: false
       },
       {
-        name:  'Mouse',
+        name: 'Mouse',
         value: 10090,
         filter: true,
         disabled: false
       },
       {
-        name:  'Rat',
+        name: 'Rat',
         value: 10116,
         filter: true,
         disabled: false
       },
       {
-        name:  'Dog',
+        name: 'Dog',
         value: 9615,
         filter: true,
         disabled: false
       },
       {
-        name:  'Cat',
+        name: 'Cat',
         value: 9685,
         filter: true,
         disabled: false
       },
       {
-        name:  'Horse',
+        name: 'Horse',
         value: 9796,
         filter: true,
         disabled: false
       },
       {
-        name:  'Cow',
+        name: 'Cow',
         value: 9913,
         filter: true,
         disabled: false
       },
       {
-        name:  'Opossum',
+        name: 'Opossum',
         value: 13616,
         filter: true,
         disabled: false
       },
       {
-        name:  'Pig',
+        name: 'Pig',
         value: 9823,
         filter: true,
         disabled: false
       },
       {
-        name:  'Platypus',
+        name: 'Platypus',
         value: 9258,
         filter: true,
         disabled: false
       },
       {
-        name:  'Chicken',
+        name: 'Chicken',
         value: 9031,
         filter: true,
         disabled: false
       },
       {
-        name:  'Anole lizard',
+        name: 'Anole lizard',
         value: 28377,
         filter: true,
         disabled: false
       },
       {
-        name:  'Xenopus',
+        name: 'Xenopus',
         value: 8364,
         filter: true,
         disabled: false
       },
       {
-        name:  'Zebrafish',
+        name: 'Zebrafish',
         value: 7955,
         filter: true,
         disabled: false
       },
       {
-        name:  'C.elegans',
+        name: 'C.elegans',
         value: 6239,
         filter: true,
         disabled: false
       },
       {
-        name:  'Fruitfly',
+        name: 'Fruitfly',
         value: 7227,
         filter: true,
         disabled: false
       },
       {
-        name:  'S.cerevisiae',
+        name: 'S.cerevisiae',
         value: 4932,
         filter: true,
         disabled: false
       },
       {
-        name:  'S.pombe',
+        name: 'S.pombe',
         value: 284812,
         filter: true,
         disabled: false
@@ -143,253 +154,253 @@ class HCOPFormCtrl {
 
     this.resources = [
       {
-        name:   'EggNOG',
-        icon:   '/img/eggnog_favicon.png',
-        logo:   '/img/eggnog_logo.png',
-        value:  'eggnog',
+        name: 'EggNOG',
+        icon: '/img/eggnog_favicon.png',
+        logo: '/img/eggnog_logo.png',
+        value: 'eggnog',
         filter: false,
         disabled: true
       },
       {
-        name:   'Ensembl',
-        icon:   '/img/ensembl_favicon.png',
-        logo:   '/img/ensembl_logo.png',
-        value:  'ensembl',
+        name: 'Ensembl',
+        icon: '/img/ensembl_favicon.png',
+        logo: '/img/ensembl_logo.png',
+        value: 'ensembl',
         filter: false,
         disabled: true
       },
       {
-        name:   'HGNC',
-        icon:   '/img/hgnc_favicon.png',
-        logo:   '/img/hgnc_logo.png',
-        value:  'hgnc',
+        name: 'HGNC',
+        icon: '/img/hgnc_favicon.png',
+        logo: '/img/hgnc_logo.png',
+        value: 'hgnc',
         filter: false,
         disabled: true
       },
       {
-        name:   'HomoloGene',
-        icon:   '/img/homologene_favicon.png',
-        logo:   '/img/homologene_logo.png',
-        value:  'homologene',
+        name: 'HomoloGene',
+        icon: '/img/homologene_favicon.png',
+        logo: '/img/homologene_logo.png',
+        value: 'homologene',
         filter: false,
         disabled: true
       },
       {
-        name:   'Inparanoid',
-        icon:   '/img/inparanoid_favicon.png',
-        logo:   '/img/inparanoid_logo.png',
-        value:  'inparanoid',
+        name: 'Inparanoid',
+        icon: '/img/inparanoid_favicon.png',
+        logo: '/img/inparanoid_logo.png',
+        value: 'inparanoid',
         filter: false,
         disabled: true
       },
       {
-        name:   'OMA',
-        icon:   '/img/oma_favicon.png',
-        logo:   '/img/oma_logo.png',
-        value:  'oma',
+        name: 'OMA',
+        icon: '/img/oma_favicon.png',
+        logo: '/img/oma_logo.png',
+        value: 'oma',
         filter: false,
         disabled: true
       },
       {
-        name:   'OrthoDB',
-        icon:   '/img/orthodb_favicon.png',
-        logo:   '/img/orthodb_logo.png',
-        value:  'orthodb',
+        name: 'OrthoDB',
+        icon: '/img/orthodb_favicon.png',
+        logo: '/img/orthodb_logo.png',
+        value: 'orthodb',
         filter: false,
         disabled: true
       },
       {
-        name:   'OrthoMCL',
-        icon:   '/img/orthomcl_favicon.png',
-        logo:   '/img/orthomcl_logo.png',
-        value:  'orthomcl',
+        name: 'OrthoMCL',
+        icon: '/img/orthomcl_favicon.png',
+        logo: '/img/orthomcl_logo.png',
+        value: 'orthomcl',
         filter: false,
         disabled: true
       },
       {
-        name:   'NCBI',
-        icon:   '/img/ncbi_favicon.png',
-        logo:   '/img/ncbi_logo.png',
-        value:  'ncbi',
+        name: 'NCBI',
+        icon: '/img/ncbi_favicon.png',
+        logo: '/img/ncbi_logo.png',
+        value: 'ncbi',
         filter: false,
         disabled: true
       },
       {
-        name:   'Panther',
-        icon:   '/img/panther_favicon.png',
-        logo:   '/img/panther_logo.png',
-        value:  'panther',
+        name: 'Panther',
+        icon: '/img/panther_favicon.png',
+        logo: '/img/panther_logo.png',
+        value: 'panther',
         filter: false,
         disabled: true
       },
       {
-        name:   'PomBase',
-        icon:   '/img/pombase_favicon.png',
-        logo:   '/img/pombase_logo.png',
-        value:  'pombase',
+        name: 'PomBase',
+        icon: '/img/pombase_favicon.png',
+        logo: '/img/pombase_logo.png',
+        value: 'pombase',
         filter: false,
         disabled: true
       },
       {
-        name:   'PhylomeDB',
-        icon:   '/img/phylomedb_favicon.png',
-        logo:   '/img/phylomedb_logo.png',
-        value:  'phylomedb',
+        name: 'PhylomeDB',
+        icon: '/img/phylomedb_favicon.png',
+        logo: '/img/phylomedb_logo.png',
+        value: 'phylomedb',
         filter: false,
         disabled: true
       },
       {
-        name:   'Treefam',
-        icon:   '/img/treefam_favicon.png',
-        logo:   '/img/treefam_logo.png',
-        value:  'treefam',
+        name: 'Treefam',
+        icon: '/img/treefam_favicon.png',
+        logo: '/img/treefam_logo.png',
+        value: 'treefam',
         filter: false,
         disabled: true
       },
       {
-        name:   'ZFIN',
-        icon:   '/img/zfin_favicon.png',
-        logo:   '/img/zfin_logo.png',
-        value:  'zfin',
+        name: 'ZFIN',
+        icon: '/img/zfin_favicon.png',
+        logo: '/img/zfin_logo.png',
+        value: 'zfin',
         filter: false,
         disabled: true
       }
     ];
 
     this.queryTypesArchive = {
-      9606:  [
-        {value: 'symbol',  name: 'Approved symbol(s)'},
-        {value: 'name',    name: 'Approved name contains'},
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'},
-        {value: 'hgnc',    name: 'HGNC ID(s)'}
-      ],//Human
-      9598:  [
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'}
-      ],//Chimp
-      9544:  [
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'}
-      ],//Macaque 
+      9606: [
+        { value: 'symbol', name: 'Approved symbol(s)' },
+        { value: 'name', name: 'Approved name contains' },
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' },
+        { value: 'hgnc', name: 'HGNC ID(s)' }
+      ], //Human
+      9598: [
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' }
+      ], //Chimp
+      9544: [
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' }
+      ], //Macaque
       10090: [
-        {value: 'symbol',  name: 'Approved symbol(s)'},
-        {value: 'name',    name: 'Approved name contains'},
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'},
-        {value: 'mgi',     name: 'MGI ID(s)'}
-      ],//Mouse
+        { value: 'symbol', name: 'Approved symbol(s)' },
+        { value: 'name', name: 'Approved name contains' },
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' },
+        { value: 'mgi', name: 'MGI ID(s)' }
+      ], //Mouse
       10116: [
-        {value: 'symbol',  name: 'Approved symbol(s)'},
-        {value: 'name',    name: 'Approved name contains'},
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'},
-        {value: 'rgd',     name: 'RGD ID(s)'}
-      ],//Rat
-      9615:  [
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'}
-      ],//Dog
+        { value: 'symbol', name: 'Approved symbol(s)' },
+        { value: 'name', name: 'Approved name contains' },
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' },
+        { value: 'rgd', name: 'RGD ID(s)' }
+      ], //Rat
+      9615: [
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' }
+      ], //Dog
       9685: [
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'}
-      ],//Cat
-      9796:  [
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'}
-      ],//Horse
-      9913:  [
-        {value: 'symbol',  name: 'Approved symbol(s)'},
-        {value: 'name',    name: 'Approved name contains'},
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'}
-      ],//Cow
-      9823:  [
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'}
-      ],//Pig
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' }
+      ], //Cat
+      9796: [
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' }
+      ], //Horse
+      9913: [
+        { value: 'symbol', name: 'Approved symbol(s)' },
+        { value: 'name', name: 'Approved name contains' },
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' }
+      ], //Cow
+      9823: [
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' }
+      ], //Pig
       13616: [
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'}
-      ],//Opossum
-      9258:  [
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'}
-      ],//Platypus
-      9031:  [
-        {value: 'symbol',  name: 'Approved symbol(s)'},
-        {value: 'name',    name: 'Approved name contains'},
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'}
-      ],//Chicken
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' }
+      ], //Opossum
+      9258: [
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' }
+      ], //Platypus
+      9031: [
+        { value: 'symbol', name: 'Approved symbol(s)' },
+        { value: 'name', name: 'Approved name contains' },
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' }
+      ], //Chicken
       28377: [
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'}
-      ],//Anole lizard
-      8364:  [
-        {value: 'symbol',  name: 'Approved symbol(s)'},
-        {value: 'name',    name: 'Approved name contains'},
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'},
-        {value: 'xenbase', name: 'XENBASE ID(s)'}
-      ],//Xenopus
-      7955:  [
-        {value: 'symbol',  name: 'Approved symbol(s)'},
-        {value: 'name',    name: 'Approved name contains'},
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'},
-        {value: 'zfin',    name: 'ZFIN ID(s)'}
-      ],//Zebrafish
-      6239:  [
-        {value: 'symbol',  name: 'Approved symbol(s)'},
-        {value: 'name',    name: 'Approved name contains'},
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'}
-      ],//Nematode
-      7227:  [
-        {value: 'symbol',  name: 'Approved symbol(s)'},
-        {value: 'name',    name: 'Approved name contains'},
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'},
-        {value: 'flybase', name: 'FlyBase ID(s)'}
-      ],//Fruitfly
-      4932:  [
-        {value: 'symbol',  name: 'Approved symbol(s)'},
-        {value: 'name',    name: 'Approved name contains'},
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'egene',   name: 'NCBI Gene ID(s)'},
-        {value: 'sgd',     name: 'SGD ID(s)'}
-      ],//Yeast
-      284812:  [
-        {value: 'ensembl', name: 'Ensembl Gene ID(s)'},
-        {value: 'pombase', name: 'PomBase ID(s)'}
-      ],//s.pombe
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' }
+      ], //Anole lizard
+      8364: [
+        { value: 'symbol', name: 'Approved symbol(s)' },
+        { value: 'name', name: 'Approved name contains' },
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' },
+        { value: 'xenbase', name: 'XENBASE ID(s)' }
+      ], //Xenopus
+      7955: [
+        { value: 'symbol', name: 'Approved symbol(s)' },
+        { value: 'name', name: 'Approved name contains' },
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' },
+        { value: 'zfin', name: 'ZFIN ID(s)' }
+      ], //Zebrafish
+      6239: [
+        { value: 'symbol', name: 'Approved symbol(s)' },
+        { value: 'name', name: 'Approved name contains' },
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' }
+      ], //Nematode
+      7227: [
+        { value: 'symbol', name: 'Approved symbol(s)' },
+        { value: 'name', name: 'Approved name contains' },
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' },
+        { value: 'flybase', name: 'FlyBase ID(s)' }
+      ], //Fruitfly
+      4932: [
+        { value: 'symbol', name: 'Approved symbol(s)' },
+        { value: 'name', name: 'Approved name contains' },
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'egene', name: 'NCBI Gene ID(s)' },
+        { value: 'sgd', name: 'SGD ID(s)' }
+      ], //Yeast
+      284812: [
+        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
+        { value: 'pombase', name: 'PomBase ID(s)' }
+      ] //s.pombe
     };
 
     this.speciesResRules = {
-      9598:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Chimp
-      9544:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Macaque 
-      10090:  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Mouse
-      10116:  [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Rat
-      9615:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Dog
-      9685:   [0, 1,       4, 5, 6                         ],//Cat
-      9796:   [0, 1,       4, 5, 6, 7, 8, 9,         12    ],//Horse
-      9913:   [0, 1,    3, 4, 5, 6, 7,    9,     11, 12    ],//Cow
-      9823:   [0, 1,       4, 5, 6, 7,               12    ],//Pig
-      13616:  [0, 1,       4, 5, 6, 7, 8, 9,     11, 12    ],//Opossum
-      9258:   [0, 1,       4, 5, 6, 7, 8, 9,     11, 12    ],//Platypus
-      9031:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Chicken
-      28377:  [0, 1,       4, 5, 6, 7,               12    ],//Anole lizard
-      8364:   [0, 1,    3, 4, 5, 6, 7,           11, 12    ],//Xenopus
-      7955:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12, 13],//Zebrafish
-      6239:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Nematode
-      7227:   [0, 1,    3, 4, 5, 6, 7, 8,        11, 12    ],//Fruitfly
-      4932:   [0, 1,    3, 4, 5, 6, 7, 8, 9,     11, 12    ],//Yeast
-      284812: [0, 1,    3, 4,    6,       9, 10, 11        ]//S.Pombe
+      9598: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Chimp
+      9544: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Macaque
+      10090: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Mouse
+      10116: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Rat
+      9615: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Dog
+      9685: [0, 1, 4, 5, 6], //Cat
+      9796: [0, 1, 4, 5, 6, 7, 8, 9, 12], //Horse
+      9913: [0, 1, 3, 4, 5, 6, 7, 9, 11, 12], //Cow
+      9823: [0, 1, 4, 5, 6, 7, 12], //Pig
+      13616: [0, 1, 4, 5, 6, 7, 8, 9, 11, 12], //Opossum
+      9258: [0, 1, 4, 5, 6, 7, 8, 9, 11, 12], //Platypus
+      9031: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Chicken
+      28377: [0, 1, 4, 5, 6, 7, 12], //Anole lizard
+      8364: [0, 1, 3, 4, 5, 6, 7, 11, 12], //Xenopus
+      7955: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13], //Zebrafish
+      6239: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Nematode
+      7227: [0, 1, 3, 4, 5, 6, 7, 8, 11, 12], //Fruitfly
+      4932: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Yeast
+      284812: [0, 1, 3, 4, 6, 9, 10, 11] //S.Pombe
     };
 
     this.queryTaxID = this.querySpecies[0];
-    
+
     this.queryType = this.queryTypesArchive[this.queryTaxID.value][0];
     this.selectedAllComparitors = true;
     this.selectedAllResources = true;
@@ -405,55 +416,65 @@ class HCOPFormCtrl {
       this.querySpeciesSpecificOptions(this.queryTaxID);
       this.parseURLQuery();
     };
+
+    $scope.$watch(
+      () => this._$location.search(),
+      (a, b) => {
+        if (a.hasOwnProperty('q') && JSON.stringify(a) !== JSON.stringify(b)) {
+          this.querySpeciesSpecificOptions(this.queryTaxID);
+          this.parseURLQuery();
+        }
+      }
+    );
   }
 
-  parseURLQuery(){
-    if(
+  parseURLQuery() {
+    if (
       this._$location.search().q &&
       this._$location.search().qtype &&
       this._$location.search().qtax_id &&
       this._$location.search().ttax_id &&
       this._$location.search().submit
-    ){
+    ) {
       let i;
       for (i = 0; i < this.querySpecies.length; i++) {
-        if(this.querySpecies[i].value === parseInt(this._$location.search().qtax_id)){
+        if (
+          this.querySpecies[i].value ===
+          parseInt(this._$location.search().qtax_id)
+        ) {
           this.queryTaxID = this.querySpecies[i];
           break;
         }
       }
-      
+
       this.query = this._$location.search().q;
       this.splitQuery();
       this.tTaxIDs = this._$location.search().ttax_id;
-      if(this.tTaxIDs.constructor !== Array){
+      if (this.tTaxIDs.constructor !== Array) {
         this.tTaxIDs = [this.tTaxIDs];
       }
-      
+
       const qtypes = this.queryTypesArchive[this._$location.search().qtax_id];
-      
       for (i = 0; i < qtypes.length; i++) {
-        if(qtypes[i].value === this._$location.search().qtype){
+        if (qtypes[i].value === this._$location.search().qtype) {
           this.queryType = qtypes[i];
           break;
         }
       }
-      
+      this.queryTypes = qtypes;
       this.send();
     }
   }
 
-  querySpeciesSpecificOptions(querySpecies){
-    if(querySpecies.value === 9606){
+  querySpeciesSpecificOptions(querySpecies) {
+    if (querySpecies.value === 9606) {
       this.comparitors = this.querySpecies.slice();
       this.comparitors.shift();
     } else {
-      this.comparitors = [
-        this.querySpecies[0]
-      ];
+      this.comparitors = [this.querySpecies[0]];
     }
     this.specDependentRes();
-    if(! this.ignoreQtypeDefaults){
+    if (!this.ignoreQtypeDefaults) {
       this.queryType = this.queryTypesArchive[this.queryTaxID.value][0];
       this.ignoreQtypeDefaults = false;
     }
@@ -461,104 +482,119 @@ class HCOPFormCtrl {
     this.comparitorSpeciesSpecificOptions();
   }
 
-  comparitorSpeciesSpecificOptions(){
+  comparitorSpeciesSpecificOptions() {
     this.specDependentRes();
     this.tTaxIDs = [];
     for (let i = 0; i < this.comparitors.length; i++) {
-      if(this.comparitors[i].filter){
+      if (this.comparitors[i].filter) {
         this.tTaxIDs.push(this.comparitors[i].value);
       }
     }
   }
 
-  submitReportQueue(params){
+  submitReportQueue(params) {
     const ctrl = this;
-    ctrl.reportQueue.enqueue(function(params){
-      let thisDataSet = this;
-      return ctrl._HCOPService
-              .getResult(params)
-              .then((response) => {
-                thisDataSet[params.query].data = response;
-              })
-              .catch((error) => {
-                const err = ctrl._$sce.trustAsHtml(error.data);
-                thisDataSet[params.query].data = {error: err};
-              });
-    }, this.dataset, [params]);
+    ctrl.reportQueue.enqueue(
+      function(params) {
+        let thisDataSet = this;
+        return ctrl._HCOPService
+          .getResult(params)
+          .then(response => {
+            thisDataSet[params.query].data = response;
+          })
+          .catch(error => {
+            const err = ctrl._$sce.trustAsHtml(error.data);
+            thisDataSet[params.query].data = { error: err };
+          });
+      },
+      this.dataset,
+      [params]
+    );
   }
 
-  send(){
+  onSubmit() {
+    this._$location.replace();
+    this._$location.url('');
+    this.send();
+  }
+
+  send() {
     this.dataset = {};
     let counter = 0;
     let params;
     const symbols = {};
     for (let i = 0; i < this.queries.length; i++) {
-      if(this.queries[i].match(/\*|%|_/)){
-        if(this.queryType.value === 'symbol'){
-          symbols[this.queries[i]] = {index: i, data: undefined};
+      if (this.queries[i].match(/\*|%|_/)) {
+        if (this.queryType.value === 'symbol') {
+          symbols[this.queries[i]] = { index: i, data: undefined };
           params = {
             query: this.queries[i],
             qTaxID: this.queryTaxID.value
           };
           const ctrl = this;
           const query = this.queries[i];
-          this.symbolQueue.enqueue(function(params){
-            return ctrl._HCOPService
-                  .getMatchingSymbols(params)
-                  .then((data) => {
-                    for (let j = 0; j < data.length; j++) {
-                      ctrl.dataset[data[j]] = {index: counter, data: undefined};
-                      counter++;
-                      const qparams = {
-                        query:   data[j],
-                        qType:   ctrl.queryType.value,
-                        qTaxID:  ctrl.queryTaxID.value,
-                        tTaxIDs: ctrl.tTaxIDs
-                      };
-                      ctrl.submitReportQueue(qparams);
-                    }
-                  })
-                  .catch((error) => {
-                    const err = ctrl._$sce.trustAsHtml(error.data.replace(/%25/g, '*'));
-                    ctrl.dataset[query] = {data: {error: err}};
-                  });
-          }, {}, [params]);
-        }
-        else {
-          const err = this._$sce.trustAsHtml('Wildcards cannot be used if the query type is not a an approved symbol');
-          this.dataset[this.queries[i]] = {data: {error: err}};
+          this.symbolQueue.enqueue(
+            function(params) {
+              return ctrl._HCOPService
+                .getMatchingSymbols(params)
+                .then(data => {
+                  for (let j = 0; j < data.length; j++) {
+                    ctrl.dataset[data[j]] = { index: counter, data: undefined };
+                    counter++;
+                    const qparams = {
+                      query: data[j],
+                      qType: ctrl.queryType.value,
+                      qTaxID: ctrl.queryTaxID.value,
+                      tTaxIDs: ctrl.tTaxIDs
+                    };
+                    ctrl.submitReportQueue(qparams);
+                  }
+                })
+                .catch(error => {
+                  const err = ctrl._$sce.trustAsHtml(
+                    error.data.replace(/%25/g, '*')
+                  );
+                  ctrl.dataset[query] = { data: { error: err } };
+                });
+            },
+            {},
+            [params]
+          );
+        } else {
+          const err = this._$sce.trustAsHtml(
+            'Wildcards cannot be used if the query type is not a an approved symbol'
+          );
+          this.dataset[this.queries[i]] = { data: { error: err } };
         }
       } else {
-        this.dataset[this.queries[i]] = {index: counter, data: undefined};
+        this.dataset[this.queries[i]] = { index: counter, data: undefined };
         counter++;
         params = {
-          query:   this.queries[i],
-          qType:   this.queryType.value,
-          qTaxID:  this.queryTaxID.value,
+          query: this.queries[i],
+          qType: this.queryType.value,
+          qTaxID: this.queryTaxID.value,
           tTaxIDs: this.tTaxIDs
         };
         this.submitReportQueue(params);
       }
     }
-    
   }
 
-  toJSON(){
+  toJSON() {
     this._HCOPFileSaver.toJSON(this.dataset);
   }
 
-  toText(){
+  toText() {
     this._HCOPFileSaver.toText(this.dataset);
   }
 
-  onReciprocalSearch(qtype, query, species){
+  onReciprocalSearch(qtype, query, species) {
     this.query = query;
     this.queryTaxID = this.querySpecies[species];
 
-      
     const queryTypes = this.queryTypesArchive[this.queryTaxID.value];
     for (let i = 0; i < queryTypes.length; i++) {
-      if(queryTypes[i].value === qtype){
+      if (queryTypes[i].value === qtype) {
         this.queryType = queryTypes[i];
         break;
       }
@@ -566,74 +602,83 @@ class HCOPFormCtrl {
     this.ignoreQtypeDefaults = true;
     this.splitQuery();
     this.tTaxIDs = [9606];
+    this._$location.replace();
+    this._$location.url('');
     this.send();
     this.querySpeciesSpecificOptions(this.queryTaxID);
   }
 
-  splitQuery(){
+  splitQuery() {
     this.queries = [];
-    if(this.query){
-      $('input[type=\'file\']').val(null);
-      let queryStr = this.query.replace(/^\s+|\s+$/gm,'');
-      this.queries = queryStr.replace( /,\s*|\s+/g, ' ' ).split( ' ' );
+    if (this.query) {
+      $("input[type='file']").val(null);
+      let queryStr = this.query.replace(/^\s+|\s+$/gm, '');
+      this.queries = queryStr.replace(/,\s*|\s+/g, ' ').split(' ');
     }
   }
 
-  selectComparitorTaxIDs(){
+  selectComparitorTaxIDs() {
     for (let i = 0; i < this.comparitors.length; i++) {
-      if(this.comparitors[i].disabled === false){
+      if (this.comparitors[i].disabled === false) {
         this.comparitors[i].filter = true;
       }
     }
     this.selectedAllComparitors = true;
   }
 
-  deselectComparitorTaxIDs(){
+  deselectComparitorTaxIDs() {
     for (let i = 0; i < this.comparitors.length; i++) {
-      if(this.comparitors[i].disabled === false){
+      if (this.comparitors[i].disabled === false) {
         this.comparitors[i].filter = false;
       }
     }
     this.selectedAllComparitors = false;
   }
 
-  selectResources(){
+  selectResources() {
     for (let i = 0; i < this.resources.length; i++) {
-      if(this.resources[i].disabled === false){
+      if (this.resources[i].disabled === false) {
         this.resources[i].filter = true;
       }
     }
     this.selectedAllResources = true;
   }
 
-  deselectResources(){
+  deselectResources() {
     for (let i = 0; i < this.resources.length; i++) {
-      if(this.resources[i].disabled === false){
+      if (this.resources[i].disabled === false) {
         this.resources[i].filter = false;
       }
     }
     this.selectedAllResources = false;
   }
 
-  specDependentRes(){
+  specDependentRes() {
     const queryTaxID = this.queryTaxID.value;
-    for(let i = 0; i < this.resources.length; i++){
+    for (let i = 0; i < this.resources.length; i++) {
       this.resources[i].filter = false;
       this.resources[i].disabled = true;
     }
-    if(queryTaxID === 9606){
+    if (queryTaxID === 9606) {
       for (let i = 0; i < this.comparitors.length; i++) {
-        if(this.comparitors[i].filter === true){
-          for (let j = 0; j < this.speciesResRules[this.comparitors[i].value].length; j++) {
-            this.resources[this.speciesResRules[this.comparitors[i].value][j]].filter = true;
-            this.resources[this.speciesResRules[this.comparitors[i].value][j]].disabled = false;
+        if (this.comparitors[i].filter === true) {
+          for (
+            let j = 0;
+            j < this.speciesResRules[this.comparitors[i].value].length;
+            j++
+          ) {
+            this.resources[
+              this.speciesResRules[this.comparitors[i].value][j]
+            ].filter = true;
+            this.resources[
+              this.speciesResRules[this.comparitors[i].value][j]
+            ].disabled = false;
           }
         } else {
           continue;
         }
       }
-    }
-    else {
+    } else {
       for (let i = 0; i < this.speciesResRules[queryTaxID].length; i++) {
         this.resources[this.speciesResRules[queryTaxID][i]].filter = true;
         this.resources[this.speciesResRules[queryTaxID][i]].disabled = false;
@@ -641,15 +686,15 @@ class HCOPFormCtrl {
     }
   }
 
-  fileChanged(files){
+  fileChanged(files) {
     const reader = new this._$window.FileReader();
-    reader.addEventListener('load', (event) => {
+    reader.addEventListener('load', event => {
       // The file's text will be printed here
       let queryStr = event.target.result;
-      if(! queryStr) return;
-      queryStr = queryStr.replace(/^\s+|\s+$/gm,'');
+      if (!queryStr) return;
+      queryStr = queryStr.replace(/^\s+|\s+$/gm, '');
       this._$scope.$apply(() => {
-        this.queries = queryStr.replace( /,\s*|\s+/g, ' ' ).split( ' ' );
+        this.queries = queryStr.replace(/,\s*|\s+/g, ' ').split(' ');
       });
     });
     reader.readAsText(files[0]);

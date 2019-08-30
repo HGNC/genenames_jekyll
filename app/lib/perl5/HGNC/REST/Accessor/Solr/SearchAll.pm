@@ -44,8 +44,28 @@ sub _facet_set {
   my %cats = @{$facets->{document_type}};
   my %groups = @{$facets->{locus_group}};
   my %types = @{$facets->{locus_type}};
+  my %stats = @{$facets->{symbol_status}};
 
-  my (@new_cats, @new_groups);
+  my (@new_statuses, @new_cats, @new_groups);
+  
+  my $status_template = [
+    {
+      name => 'Approved',
+      count => 0
+    },
+    {
+      name => 'Entry Withdrawn',
+      count => 0
+    }
+  ];
+  foreach my $status (@{$status_template}){
+    if (exists $stats{lc $status->{name}}){
+      $status->{count} = $stats{lc $status->{name}};
+      push @new_statuses, $status;
+    }
+  }
+  $facets->{status_set} = \@new_statuses;
+
   my $category_template = [
     {
       name  => 'Gene',
@@ -60,7 +80,14 @@ sub _facet_set {
       count => 0
     },
   ];
-  my @new_loci;
+  foreach my $doc_type (@{$category_template}){
+    if (exists $cats{lc $doc_type->{name}}){
+      $doc_type->{count} = $cats{lc $doc_type->{name}};
+      push @new_cats, $doc_type;
+    }
+  }
+  $facets->{category_set} = \@new_cats;
+  
   my $locus_template = [
     {
       name  => 'Protein-coding gene',
@@ -200,16 +227,6 @@ sub _facet_set {
       types => undef
     }
   ];
-  foreach my $doc_type (@{$category_template}){
-    if (exists $cats{lc $doc_type->{name}}){
-      $doc_type->{count} = $cats{lc $doc_type->{name}};
-      push @new_cats, $doc_type;
-    }
-  }
-  $facets->{category_set} = \@new_cats;
-
-
-
   foreach my $group (@{$locus_template}){
     if (exists $groups{lc $group->{name}}){
       $group->{count} = $groups{lc $group->{name}};
@@ -240,7 +257,7 @@ sub _facet_set {
 sub _build_solr_url {
   my $self = shift;
   my $search_url = sprintf(
-    '%s:%d/solr/all%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=document_type&facet.field=locus_group&facet.field=locus_type&facet.mincount=1&start=%d&rows=%d',
+    '%s:%d/solr/all%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=document_type&facet.field=locus_group&facet.field=locus_type&facet.field=symbol_status&facet.mincount=1&start=%d&rows=%d',
     $self->server_config->{solr}->{host},
     $self->server_config->{solr}->{port},
     $self->server_config->{solr}->{db_suffix},

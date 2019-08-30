@@ -11,102 +11,101 @@ has db_result => (
 );
 
 has tax_id => (
-  is  => 'ro',
-  isa => 'Int',
+  is       => 'ro',
+  isa      => 'Int',
   required => 1
 );
 
 has species_name => (
-  is  => 'ro',
-  isa => 'Str',
+  is       => 'ro',
+  isa      => 'Str',
   required => 1
 );
 
-has gene_symbol =>(
-  is  => 'ro',
-  isa => 'Str',
+has gene_symbol => (
+  is       => 'ro',
+  isa      => 'Str',
   required => 1
 );
 
-has gene_symbol_source =>(
-  is  => 'ro',
-  isa => 'Str',
+has gene_symbol_source => (
+  is       => 'ro',
+  isa      => 'Str',
   required => 1
 );
 
-has gene_symbol_link =>(
+has gene_symbol_link => (
   is  => 'ro',
   isa => 'Maybe[Str]'
 );
 
-has gene_name =>(
-  is  => 'ro',
-  isa => 'Str',
+has gene_name => (
+  is       => 'ro',
+  isa      => 'Str',
   required => 1
 );
 
-has gene_name_source =>(
-  is  => 'ro',
-  isa => 'Str',
+has gene_name_source => (
+  is       => 'ro',
+  isa      => 'Str',
   required => 1
 );
 
-
-has locus_type =>(
-  is  => 'ro',
-  isa => 'Str',
+has locus_type => (
+  is       => 'ro',
+  isa      => 'Str',
   required => 1
 );
 
-has locus_type_source =>(
-  is  => 'ro',
-  isa => 'Str',
+has locus_type_source => (
+  is       => 'ro',
+  isa      => 'Str',
   required => 1
 );
 
-has chrom_location =>(
-  is  => 'ro',
-  isa => 'Str',
+has chrom_location => (
+  is      => 'ro',
+  isa     => 'Str',
   default => 'Unknown'
 );
 
-has mod_id =>(
+has mod_id => (
   is  => 'ro',
   isa => 'Maybe[Str]'
 );
 
-has mod_source =>(
+has mod_source => (
   is  => 'ro',
   isa => 'Maybe[Str]'
 );
 
-has class =>(
-  is  => 'ro',
-  isa => 'Str',
+has class => (
+  is       => 'ro',
+  isa      => 'Str',
   required => 1
 );
 
-has ensembl_id =>(
+has ensembl_id => (
   is  => 'ro',
   isa => 'Maybe[Str]'
 );
 
-has vgnc_id =>(
+has vgnc_id => (
   is  => 'ro',
   isa => 'Maybe[Str]'
 );
 
-has ncbi_gene_id =>(
+has ncbi_gene_id => (
   is  => 'ro',
   isa => 'Maybe[Int]'
 );
 
-has reciprocal =>(
+has reciprocal => (
   is  => 'ro',
   isa => 'Maybe[Str]'
 );
 
-has evidence =>(
+has evidence => (
   is  => 'ro',
   isa => 'Maybe[ArrayRef]'
 );
@@ -114,7 +113,7 @@ has evidence =>(
 sub TO_JSON {
   my %this = %{ shift() };
   delete $this{db_result};
-  return { %this };
+  return {%this};
 }
 
 sub _taxon_lookup {
@@ -138,7 +137,7 @@ sub _taxon_lookup {
     10116  => 'Rat',
     13616  => 'Opossum',
     28377  => 'Anole lizard',
-    8364   => 'Xenopus'    
+    8364   => 'Xenopus'
   );
 
   my %link_lookup = (
@@ -239,236 +238,268 @@ sub _taxon_lookup {
   );
 
   my %lookup = (
-    display => \%display_lookup,
-    ensembl => \%ensembl_lookup,
-    inparanoid  => \%inparanoid_lookup,
-    orthomcl  => \%orthomcl_lookup,
-    links => \%link_lookup,
-    ref_db => \%ref_db_lookup,        
+    display    => \%display_lookup,
+    ensembl    => \%ensembl_lookup,
+    inparanoid => \%inparanoid_lookup,
+    orthomcl   => \%orthomcl_lookup,
+    links      => \%link_lookup,
+    ref_db     => \%ref_db_lookup,
   );
 
   return \%lookup;
 }
 
 sub _create_evidence {
-  my ($taxon_lookup, $prediction, $query_suffix) = @_;
+  my ( $taxon_lookup, $prediction, $query_suffix ) = @_;
   my $target_suffix = $query_suffix eq 'a' ? 'b' : 'a';
   my %support_links = (
-    ensembl    => 'https://www.ensembl.org/%s/multicontigview?s1=%s;g1=%s;gene=%s',
-    homologene => 'https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?cmd=Retrieve&db=homologene&dopt=HomoloGene&list_uids=%s',
-    oma        => 'http://omabrowser.org/cgi-bin/gateway.pl?f=DisplayGroup&p1=%s',
-    orthodb    => 'http://cegg.unige.ch/orthodb7/results?searchtext=%s&level=Metazoa&tree=Arth&swaptree=Meta',
-    panther    => 'http://www.pantherdb.org/genes/gene.do?acc=%s',
-    zfin       => 'http://zfin.org/cgi-bin/webdriver?MIval=aa-orthoviewdetailed.apg&abbrev=tbr1&userid=GUEST&OID=%s',
-    inparanoid => 'http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=%s&idtype=proteinid&all_or_selection=selection&specieslist=%s&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection',
-    treefam    => 'http://www.treefam.org/family/%s#tabview=tab1',
-    hgnc       => '/data/gene-symbol-report/#!/hgnc_id/%s',
-    orthomcl   => 'http://orthomcl.org/orthomcl/showRecord.do?name=SequenceRecordClasses.SequenceRecordClass&full_id=%s|%s',
-    phylomedb  => 'http://phylomedb.org/?q=search_tree&seqid=%s',
-    eggnog     => 'http://eggnogdb.embl.de/#/app/results?target_nogs=%s',
-    pombase    => 'https://www.pombase.org/gene/%s',
-    ncbi       => 'https://www.ncbi.nlm.nih.gov/gene/?Term=ortholog_gene_%s[group]'
+    ensembl => 'https://www.ensembl.org/%s/multicontigview?s1=%s;g1=%s;gene=%s',
+    homologene => 'https://www.ncbi.nlm.nih.gov/homologene/%s',
+    oma     => 'http://omabrowser.org/cgi-bin/gateway.pl?f=DisplayGroup&p1=%s',
+    orthodb => 'https://www.orthodb.org/?query=%s',
+    panther => 'http://www.pantherdb.org/genes/gene.do?acc=%s',
+    zfin =>
+'http://zfin.org/cgi-bin/webdriver?MIval=aa-orthoviewdetailed.apg&abbrev=tbr1&userid=GUEST&OID=%s',
+    inparanoid =>
+'http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=%s&idtype=proteinid&all_or_selection=selection&specieslist=%s&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection',
+    treefam => 'http://www.treefam.org/family/%s#tabview=tab1',
+    hgnc    => '/data/gene-symbol-report/#!/hgnc_id/%s',
+    orthomcl =>
+'http://orthomcl.org/orthomcl/showRecord.do?name=SequenceRecordClasses.SequenceRecordClass&full_id=%s|%s',
+    phylomedb => 'http://phylomedb.org/?q=search_tree&seqid=%s',
+    eggnog    => 'http://eggnogdb.embl.de/#/app/results?target_nogs=%s',
+    pombase   => 'https://www.pombase.org/gene/%s',
+    ncbi      => 'https://www.ncbi.nlm.nih.gov/kis/ortholog/%s'
   );
   my %dispatch = (
-    ensembl => sub{
-      my($id_a, $id_b) = @_;
+    ensembl => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf( 
+        url => sprintf(
           $support_links{ensembl},
-          $taxon_lookup->{ensembl}->{$prediction->{"taxon_$query_suffix"}},
-          $taxon_lookup->{ensembl}->{$prediction->{"taxon_$target_suffix"}},
+          $taxon_lookup->{ensembl}->{ $prediction->{"taxon_$query_suffix"} },
+          $taxon_lookup->{ensembl}->{ $prediction->{"taxon_$target_suffix"} },
           $id_b,
           $id_a
         ),
         source => 'Ensembl'
       };
     },
-    homologene => sub{
-      my($id_a, $id_b) = @_;
+    homologene => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf($support_links{homologene}, $id_a),
+        url    => sprintf( $support_links{homologene}, $id_a ),
         source => 'HomoloGene'
       };
     },
-    ncbi => sub{
-      my($id_a, $id_b) = @_;
+    ncbi => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf($support_links{ncbi}, $id_a),
+        url    => sprintf( $support_links{ncbi}, $id_a ),
         source => 'NCBI'
       };
     },
-    treefam => sub{
-      my($id_a, $id_b) = @_;
+    treefam => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf($support_links{treefam}, $id_b),
+        url    => sprintf( $support_links{treefam}, $id_b ),
         source => 'Treefam'
       };
     },
-    oma => sub{
-      my($id_a, $id_b) = @_;
+    oma => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf($support_links{oma}, $id_a),
+        url    => sprintf( $support_links{oma}, $id_a ),
         source => 'OMA'
       };
     },
-    panther => sub{
-      my($id_a, $id_b) = @_;
+    panther => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf($support_links{panther}, $id_b),
+        url    => sprintf( $support_links{panther}, $id_b ),
         source => 'Panther'
       };
     },
-    orthodb => sub{
-      my($id_a, $id_b) = @_;
+    orthodb => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf($support_links{orthodb}, $id_a),
+        url    => sprintf( $support_links{orthodb}, $id_a ),
         source => 'OrthoDB'
       };
     },
-    eggnog => sub{
-      my($id_a, $id_b) = @_;
+    eggnog => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf($support_links{eggnog}, $id_a),
+        url    => sprintf( $support_links{eggnog}, $id_a ),
         source => 'EggNOG'
       };
     },
-    orthomcl => sub{
-      my($id_a, $id_b) = @_;
+    orthomcl => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf($support_links{orthomcl}, $taxon_lookup->{orthomcl}->{$prediction->{"taxon_$target_suffix"}}, $id_b),
+        url => sprintf(
+          $support_links{orthomcl},
+          $taxon_lookup->{orthomcl}->{ $prediction->{"taxon_$target_suffix"} },
+          $id_b
+        ),
         source => 'OrthoMCL'
       };
     },
-    hgnc => sub{
-      my($id_a, $id_b) = @_;
+    hgnc => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf($support_links{hgnc}, $id_a),
+        url    => sprintf( $support_links{hgnc}, $id_a ),
         source => 'HGNC'
       };
     },
-    inparanoid => sub{
-      my($id_a, $id_b) = @_;
+    inparanoid => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf($support_links{inparanoid}, $id_b, $taxon_lookup->{inparanoid}->{$prediction->{"taxon_$query_suffix"}}),
+        url => sprintf(
+          $support_links{inparanoid},
+          $id_b,
+          $taxon_lookup->{inparanoid}->{ $prediction->{"taxon_$query_suffix"} }
+        ),
         source => 'Inparanoid'
       };
     },
-    phylomedb => sub{
-      my($id_a, $id_b) = @_;
+    phylomedb => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf($support_links{phylomedb}, $id_b),
+        url    => sprintf( $support_links{phylomedb}, $id_b ),
         source => 'PhylomeDB'
       };
     },
-    pombase => sub{
-      my($id_a, $id_b) = @_;
+    pombase => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf($support_links{pombase}, $id_b),
+        url    => sprintf( $support_links{pombase}, $id_b ),
         source => 'PomBase'
       };
     },
-    zfin => sub{
-      my($id_a, $id_b) = @_;
+    zfin => sub {
+      my ( $id_a, $id_b ) = @_;
       return {
-        url => sprintf($support_links{zfin}, $id_b),
+        url    => sprintf( $support_links{zfin}, $id_b ),
         source => 'ZFIN'
       };
     }
   );
   my @evid_sources = split m/,/, $prediction->{support};
-  my @evid_ids_a = split m/,/, $prediction->{"text_link_$query_suffix"};
-  my @evid_ids_b = split m/,/, $prediction->{"text_link_$target_suffix"};
+  my @evid_ids_a   = split m/,/, $prediction->{"text_link_$query_suffix"};
+  my @evid_ids_b   = split m/,/, $prediction->{"text_link_$target_suffix"};
   my @evid;
-  for(my $i=0; $i< scalar @evid_sources; $i++){
+  for ( my $i = 0 ; $i < scalar @evid_sources ; $i++ ) {
     my $lc_source = lc $evid_sources[$i];
+
     #next if $lc_source eq 'ncbi';
-    push @evid, $dispatch{$lc_source}->($evid_ids_a[$i], $evid_ids_b[$i]);
+    push @evid, $dispatch{$lc_source}->( $evid_ids_a[$i], $evid_ids_b[$i] );
   }
   return \@evid;
 }
 
 around BUILDARGS => sub {
-  my $orig  = shift;
-  my $class = shift;
+  my $orig   = shift;
+  my $class  = shift;
   my %params = @_;
   return $class->$orig() unless $params{suffix};
-  my $prediction = $params{db_result};
-  my $tax_lookup = _taxon_lookup();
-  my $suffix = $params{suffix} eq 'a' ? 'b' : 'a';
+  my $prediction   = $params{db_result};
+  my $tax_lookup   = _taxon_lookup();
+  my $suffix       = $params{suffix} eq 'a' ? 'b' : 'a';
   my $query_suffix = $params{suffix};
-  my %obj_values = (
-    db_result          => $prediction,
-    species_name       => $tax_lookup->{display}->{$prediction->{"taxon_$suffix"}} || undef,
-    tax_id             => $prediction->{"taxon_$suffix"} || undef,
-    mod_id             => $prediction->{"db_id_$suffix"} || undef,
-    ensembl_id         => $prediction->{"ensembl_$suffix"} || undef,
-    ncbi_gene_id       => $prediction->{"entrez_$suffix"} || undef,
-    vgnc_id            => $prediction->{"vgnc_$suffix"} || undef,
-    gene_symbol        => $prediction->{"symbol_$suffix"} || 'Unknown',
+  my %obj_values   = (
+    db_result    => $prediction,
+    species_name => $tax_lookup->{display}->{ $prediction->{"taxon_$suffix"} }
+      || undef,
+    tax_id             => $prediction->{"taxon_$suffix"}         || undef,
+    mod_id             => $prediction->{"db_id_$suffix"}         || undef,
+    ensembl_id         => $prediction->{"ensembl_$suffix"}       || undef,
+    ncbi_gene_id       => $prediction->{"entrez_$suffix"}        || undef,
+    vgnc_id            => $prediction->{"vgnc_$suffix"}          || undef,
+    gene_symbol        => $prediction->{"symbol_$suffix"}        || 'Unknown',
     gene_symbol_source => $prediction->{"symbol_source_$suffix"} || 'Unknown',
-    gene_name          => $prediction->{"name_$suffix"} || 'Unknown',
-    gene_name_source   => $prediction->{"source_name_$suffix"} || 'Unknown',
-    locus_type         => $prediction->{"locus_type_$suffix"} || 'Unknown',
-    locus_type_source  => $prediction->{"locus_source_$suffix"} || 'Unknown',
-    class              => $prediction->{"class_$suffix"} || undef,
-    chrom_location     => $prediction->{"chr_$suffix"} || 'Unknown'
+    gene_name          => $prediction->{"name_$suffix"}          || 'Unknown',
+    gene_name_source   => $prediction->{"source_name_$suffix"}   || 'Unknown',
+    locus_type         => $prediction->{"locus_type_$suffix"}    || 'Unknown',
+    locus_type_source  => $prediction->{"locus_source_$suffix"}  || 'Unknown',
+    class              => $prediction->{"class_$suffix"}         || undef,
+    chrom_location     => $prediction->{"chr_$suffix"}           || 'Unknown'
   );
-  
-  if($obj_values{mod_id}){
-    $obj_values{mod_source} = $tax_lookup->{ref_db}->{$prediction->{"taxon_$suffix"}},;
+
+  if ( $obj_values{mod_id} ) {
+    $obj_values{mod_source} =
+      $tax_lookup->{ref_db}->{ $prediction->{"taxon_$suffix"} },;
   }
 
-  if($obj_values{gene_symbol_source}){
+  if ( $obj_values{gene_symbol_source} ) {
     my %source_to_url = (
       'HGNC'    => '/data/gene-symbol-report/#!/hgnc_id/%s',
       'Ensembl' => 'https://www.ensembl.org/id/%s',
-      'NCBI'    => 'https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=%d',
+      'NCBI'    => 'https://www.ncbi.nlm.nih.gov/gene/%d',
       'RGD'     => 'http://rgd.mcw.edu/tools/genes/genes_view.cgi?id=%s',
-      'ZFIN'    => 'http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID=%s',
-      'CGNC'    => 'http://birdgenenames.org/cgnc/GeneReport?id=%s',
-      'XENBASE' => 'http://www.xenbase.org/gene/showgene.do?method=displayGeneSummary&geneId=%s',
+      'ZFIN' =>
+        'http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID=%s',
+      'CGNC' => 'http://birdgenenames.org/cgnc/GeneReport?id=%s',
+      'XENBASE' =>
+'http://www.xenbase.org/gene/showgene.do?method=displayGeneSummary&geneId=%s',
       'MGI'     => 'http://www.informatics.jax.org/marker/%s',
       'POMBASE' => 'https://www.pombase.org/gene/%s',
-      'VGNC'    => 'https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/%s'
+      'VGNC' =>
+        'https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/%s'
     );
-    if(
-      $obj_values{gene_symbol_source} eq 'HGNC' ||
-      $obj_values{gene_symbol_source} eq 'MGI'  ||
-      $obj_values{gene_symbol_source} eq 'RGD'  ||
-      $obj_values{gene_symbol_source} eq 'ZFIN' ||
-      $obj_values{gene_symbol_source} eq 'CGNC' ||
-      $obj_values{gene_symbol_source} eq 'XENBASE' ||
-      $obj_values{gene_symbol_source} eq 'POMBASE'
-    ){
-      $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{mod_id};
+    if ( $obj_values{gene_symbol_source} eq 'HGNC'
+      || $obj_values{gene_symbol_source} eq 'MGI'
+      || $obj_values{gene_symbol_source} eq 'RGD'
+      || $obj_values{gene_symbol_source} eq 'ZFIN'
+      || $obj_values{gene_symbol_source} eq 'CGNC'
+      || $obj_values{gene_symbol_source} eq 'XENBASE'
+      || $obj_values{gene_symbol_source} eq 'POMBASE' )
+    {
+      $obj_values{gene_symbol_link} =
+        sprintf $source_to_url{ $obj_values{gene_symbol_source} },
+        $obj_values{mod_id};
     }
-    elsif($obj_values{gene_symbol_source} eq 'VGNC'){
-      $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{vgnc_id};
+    elsif ( $obj_values{gene_symbol_source} eq 'VGNC' ) {
+      $obj_values{gene_symbol_link} =
+        sprintf $source_to_url{ $obj_values{gene_symbol_source} },
+        $obj_values{vgnc_id};
     }
-    elsif($obj_values{gene_symbol_source} eq 'Ensembl'){
-      $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{ensembl_id};
+    elsif ( $obj_values{gene_symbol_source} eq 'Ensembl' ) {
+      $obj_values{gene_symbol_link} =
+        sprintf $source_to_url{ $obj_values{gene_symbol_source} },
+        $obj_values{ensembl_id};
     }
-    elsif($obj_values{gene_symbol_source} eq 'NCBI'){
-      $obj_values{gene_symbol_link} = sprintf $source_to_url{$obj_values{gene_symbol_source}}, $obj_values{ncbi_gene_id};
+    elsif ( $obj_values{gene_symbol_source} eq 'NCBI' ) {
+      $obj_values{gene_symbol_link} =
+        sprintf $source_to_url{ $obj_values{gene_symbol_source} },
+        $obj_values{ncbi_gene_id};
     }
-  }
-  
-  $obj_values{evidence} = _create_evidence($tax_lookup, $prediction, $query_suffix);
-  
-  if($prediction->{"ensembl_$suffix"}){
-    $obj_values{reciprocal} = sprintf '/tools/hcop/#!/?qtax_id=%s&ttax_id=%s&qtype=ensembl&q=%s&submit=submit', $prediction->{"taxon_$suffix"}, $prediction->{"taxon_$query_suffix"}, $prediction->{"ensembl_$suffix"} 
-  }
-  elsif($prediction->{"entrez_$suffix"}){
-   $obj_values{reciprocal} = sprintf '/tools/hcop/#!/?qtax_id=%s&ttax_id=%s&qtype=egene&q=%s&submit=submit', $prediction->{"taxon_$suffix"}, $prediction->{"taxon_$query_suffix"}, $prediction->{"entrez_$suffix"}  
   }
 
-  foreach my $key (keys %obj_values){
+  $obj_values{evidence} =
+    _create_evidence( $tax_lookup, $prediction, $query_suffix );
+
+  if ( $prediction->{"ensembl_$suffix"} ) {
+    $obj_values{reciprocal} =
+      sprintf
+      '/tools/hcop/#!/?qtax_id=%s&ttax_id=%s&qtype=ensembl&q=%s&submit=submit',
+      $prediction->{"taxon_$suffix"}, $prediction->{"taxon_$query_suffix"},
+      $prediction->{"ensembl_$suffix"};
+  }
+  elsif ( $prediction->{"entrez_$suffix"} ) {
+    $obj_values{reciprocal} =
+      sprintf
+      '/tools/hcop/#!/?qtax_id=%s&ttax_id=%s&qtype=egene&q=%s&submit=submit',
+      $prediction->{"taxon_$suffix"}, $prediction->{"taxon_$query_suffix"},
+      $prediction->{"entrez_$suffix"};
+  }
+
+  foreach my $key ( keys %obj_values ) {
     delete $obj_values{$key} unless $obj_values{$key};
   }
 
   return $class->$orig(%obj_values);
 };
-
 
 sub BUILD {
   my $self = shift;

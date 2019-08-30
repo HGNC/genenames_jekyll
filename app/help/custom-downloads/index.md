@@ -1,12 +1,13 @@
 ---
-layout:     default
-title:      Custom downloads help
-date:       2016-07-14
-mod_date:   Thursday, July 14, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: Custom downloads help
+date: 2016-07-14
+mod_date: Thursday, July 14, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
+
 <p>The <a href="/download/custom">HGNC Custom Downloads</a> application serves as a front end for a MySQL database and provides a web-based interface which allows users to select columns of data for output, execute limited SQL queries, and save searches for future reference.</p>
 
 <h2>Overview</h2>
@@ -368,7 +369,7 @@ published:  true
     <a name="gd_pubmed_ids"></a>Pubmed IDs <small>(text)</small>
   </h3>
   <div>
-    <p>Identifier that links to published articles relevant to the entry in the NCBI's <a href="https://www.ncbi.nlm.nih.gov/pubmed">PubMed database</a>. This field may contains multiple values as a comma delimited list.</p>
+    <p>Identifier that links to published articles relevant to the entry in the NCBI's <a href="https://www.ncbi.nlm.nih.gov/pubmed">PubMed database</a>. This field may contain multiple values as a comma delimited list.</p>
   </div>
 </div>
 
@@ -377,7 +378,7 @@ published:  true
     <a name="gd_pub_refseq_ids"></a>RefSeq IDs <small>(varchar(50))</small>
   </h3>
   <div>
-    <p>The Reference Sequence (RefSeq) identifier for that entry, provided by the NCBI. As we do not aim to curate all variants of a gene only one selected RefSeq is displayed per gene report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses. In the HTML results page this ID links to the RefSeq page for that entry. This field may contains multiple values as a comma delimited list.</p>
+    <p>The Reference Sequence (RefSeq) identifier for that entry, provided by the NCBI. As we do not aim to curate all variants of a gene only one selected RefSeq is displayed per gene report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses. In the HTML results page this ID links to the RefSeq page for that entry. This field may contain multiple values as a comma delimited list.</p>
   </div>
 </div>
 
@@ -407,7 +408,7 @@ published:  true
     <a name="md_mgd_id"></a>Mouse Genome Database ID <small>(varchar(50))</small>
   </h3>
   <div>
-    <p><a href="http://www.informatics.jax.org/">MGI</a> identifier. In the HTML results page this ID links to the MGI Report for that gene. This field may contains multiple values as a comma delimited list.</p>
+    <p><a href="http://www.informatics.jax.org/">MGI</a> identifier. In the HTML results page this ID links to the MGI Report for that gene. This field may contain multiple values as a comma delimited list.</p>
   </div>
 </div>
 
@@ -416,7 +417,7 @@ published:  true
     <a name="md_rgd_id"></a>Rat Genome Database ID <small>(varchar(50))</small>
   </h3>
   <div>
-    <p><a href="http://rgd.mcw.edu/">RGD</a> identifier. In the HTML results page this ID links to the RGD Report for that gene. This field may contains multiple values as a comma delimited list.</p>
+    <p><a href="http://rgd.mcw.edu/">RGD</a> identifier. In the HTML results page this ID links to the RGD Report for that gene. This field may contain multiple values as a comma delimited list.</p>
   </div>
 </div>
 
@@ -434,7 +435,7 @@ published:  true
     <a name="md_mim_id"></a>
   </h3>
   <div>
-    <p>Identifier provided by <a href="http://www.omim.org/">Online Mendelian Inheritance in Man</a> (OMIM). This database is described as a catalog of human genes and genetic disorders containing textual information and links to additional related resources. In the HTML results page this ID links to the OMIM page for that entry. This field may contains multiple values as a comma delimited list.</p>
+    <p>Identifier provided by <a href="http://www.omim.org/">Online Mendelian Inheritance in Man</a> (OMIM). This database is described as a catalog of human genes and genetic disorders containing textual information and links to additional related resources. In the HTML results page this ID links to the OMIM page for that entry. This field may contain multiple values as a comma delimited list.</p>
   </div>
 </div>
 
@@ -443,7 +444,7 @@ published:  true
     <a name="md_refseq_id"></a>RefSeq <small>(varchar(50))</small>
   </h3>
   <div>
-    <p>The Reference Sequence (<a href="https://www.ncbi.nlm.nih.gov/refseq/">RefSeq</a>) identifier for that entry, provided by the NCBI. As we do not aim to curate all variants of a gene only one mapped RefSeq is displayed per gene report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses. In the HTML results page this ID links to the RefSeq page for that entry. This field may contains multiple values as a comma delimited list.</p>
+    <p>The Reference Sequence (<a href="https://www.ncbi.nlm.nih.gov/refseq/">RefSeq</a>) identifier for that entry, provided by the NCBI. As we do not aim to curate all variants of a gene only one mapped RefSeq is displayed per gene report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses. In the HTML results page this ID links to the RefSeq page for that entry. This field may contain multiple values as a comma delimited list.</p>
   </div>
 </div>
 
@@ -452,7 +453,7 @@ published:  true
     <a name="md_prot_id"></a>UniProt ID <small>(varchar(50))</small>
   </h3>
   <div>
-    <p>The UniProt identifier, provided by the <a href="https://www.ebi.ac.uk/">EBI</a>. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases. In the HTML results page this ID links to the <a href="http://www.uniprot.org">UniProt</a> page for that entry. This field may contains multiple values as a comma delimited list.</p>
+    <p>The UniProt identifier, provided by the <a href="https://www.ebi.ac.uk/">EBI</a>. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases. In the HTML results page this ID links to the <a href="http://www.uniprot.org">UniProt</a> page for that entry. This field may contain multiple values as a comma delimited list.</p>
   </div>
 </div>
 
@@ -483,6 +484,25 @@ published:  true
   </div>
 </div>
 
+<div id="md_lncipedia" class="attribute">
+  <h3>
+    <a name="md_lncipedia"></a>LNCipedia <small>(varchar(15))</small>
+  </h3>
+  <div>
+    <p>LNCipedia is a public database for long non-coding RNA (lncRNA) sequence and annotation.</p>
+    <p>LNCipedia IDs that are return via the custom downloads tool are derived from the current build of the <a href="https://lncipedia.org/">LNCipedia</a> database</p>
+  </div>
+</div>
+
+<div id="md_gtrnadb" class="attribute">
+  <h3>
+    <a name="md_gtrnadb"></a>GtRNAdb <small>(varchar(20))</small>
+  </h3>
+  <div>
+    <p>GtRNAdb contains tRNA gene predictions made by tRNAscan-SE on complete or nearly complete genomes.</p>
+    <p>GtRNAdb IDs that are return via the custom downloads tool are derived from the current build of the <a href="http://gtrnadb.ucsc.edu/">GtRNAdb</a> database</p>
+  </div>
+</div>
 
 <h2><a name="patternmatching"></a>Pattern matching</h2>
 <p>SQL syntax can be used within the <strong>WHERE</strong> box to limit the data returned to a particular set. The main operators are <strong>=, LIKE, SIMILAR TO and ~</strong>. Negative versions of each of these operators can also be obtained (see below).</p>
@@ -538,4 +558,5 @@ published:  true
 Examples:
 
 The whole opsin group (opsins and rhodopsin):
+
 <ul><li><a href="/download/custom?col=gd_hgnc_id&col=gd_app_sym&col=gd_app_name&col=gd_status&col=gd_prev_sym&col=gd_aliases&col=gd_pub_chrom_map&col=gd_pub_acc_ids&col=gd_pub_refseq_ids&status=Approved&status=Entry%20Withdrawn&hgnc_dbtag=on&order_by=gd_app_sym_sort&format=text&where=gd_app_sym%20LIKE%20%27OPN%25%27%20or%20gd_app_sym%20=%20%27RHO%27"><tt>gd_app_sym LIKE 'OPN%' or gd_app_sym = 'RHO'</tt></a></li></ul>

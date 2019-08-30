@@ -1,14 +1,14 @@
 ---
-layout:     default
-title:      HCOP help
-date:       2016-07-20
-mod_date:   Tuesday, June 19, 2018
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: HCOP help
+date: 2016-07-20
+mod_date: Tuesday, June 19, 2018
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
-The **HGNC Comparison of Orthology Predictions (HCOP)** search is a tool that integrates and displays the orthology assertions predicted for a specified human gene, or set of human genes, by [eggNOG][1], [Ensembl Compara][2], [HGNC][3], [HomoloGene][4], [Inparanoid][5], [NCBI Gene Orthology][33], [OMA][6], [OrthoDB][7], [OrthoMCL][8], [Panther][9], [PhylomeDB][10], [PomBase][32], [TreeFam][11] and [ZFIN][12]. An indication of the reliability of a prediction is provided by the number of databases which concur. HCOP was originally designed to show orthology predictions between human and mouse, but has been expanded to include data from chimp, macaque, rat, dog, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, _C. elegans_, _Drosophila_ and _S. cerevisiae,_ meaning that there are currently 18 genomes available for comparison in HCOP.
+The **HGNC Comparison of Orthology Predictions (HCOP)** search is a tool that integrates and displays the orthology assertions predicted for a specified human gene, or set of human genes, by [eggNOG][1], [Ensembl Compara][2], [HGNC][3], [HomoloGene][4], [Inparanoid][5], [NCBI Gene Orthology][31], [OMA][6], [OrthoDB][7], [OrthoMCL][8], [Panther][9], [PhylomeDB][10], [PomBase][32], [TreeFam][11] and [ZFIN][12]. An indication of the reliability of a prediction is provided by the number of databases which concur. HCOP was originally designed to show orthology predictions between human and mouse, but has been expanded to include data from chimp, macaque, rat, dog, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, _C. elegans_, _Drosophila_ and _S. cerevisiae,_ meaning that there are currently 18 genomes available for comparison in HCOP.
 
 ## Using the search
 
@@ -56,14 +56,14 @@ For each ortholog gene you will also see a section labelled 'Assertion derived f
 
 The data behind HCOP is stored in a MySQL database to allow for rapid querying. Each orthology assignment is stored as a pair of genes, with mapped database identifiers and basic gene data as well as a list of associated databases that support that assertion. The data in HCOP is updated weekly by running a pipeline that first works out if we have new data from any of our orthology sources and then updates the data as required. We currently import **gene data** from:
 
-*   Ensembl
-*   HGNC
-*   MGI
-*   NCBI Gene
-*   PomBase
-*   RGD
-*   Xenbase &amp;
-*   ZFIN
+- Ensembl
+- HGNC
+- MGI
+- NCBI Gene
+- PomBase
+- RGD
+- Xenbase &amp;
+- ZFIN
 
 These data are used to ensure that we have the current approved gene symbols, names, locus types and location information from the appropriate nomenclature or model organism database. For those species without a nomenclature committee (currently this applies to chimp, macaque, dog, horse, cow, pig, opossum and platypus) or where a nomenclature resource exists but gene data are not available (anole lizard) in a form we can use in our pipeline we take this information from the NCBI Gene database or from Ensembl if the gene in question can not be mapped to an NCBI Gene identifier.
 
@@ -85,7 +85,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>Ensembl</td>
-      <td>Release 92</td>
+      <td>Release 96</td>
       <td>All species</td>
     </tr>
     <tr>
@@ -105,12 +105,12 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>OMA</td>
-      <td>Release December 2017</td>
+      <td>Release December 2018</td>
       <td>All species</td>
     </tr>
     <tr>
       <td>OrthoDB</td>
-      <td>Version 9.1</td>
+      <td>Version 10</td>
       <td>Human, chimp, macaque, mouse, rat, dog, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, C. elegans and fruitfly</td>
     </tr>
     <tr>
@@ -125,7 +125,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>Panther</td>
-      <td>Version 13.1</td>
+      <td>Version 14.1</td>
       <td>All species except cat</td>
     </tr>
     <tr>
@@ -153,7 +153,135 @@ These data are used to ensure that we have the current approved gene symbols, na
 
 For versioned orthology sources the pipeline used for updating HCOP will detect that the version of the data has changed and update the data accordingly. For those ortholog sources where no data version is specified the data will be updated each time the HCOP pipeline is run (currently weekly), so that HCOP will never be more than one week out of sync with the data source.
 
-If there is an orthology source that you would like to see in HCOP please contact us via our [feedback form][31] and we will see if it is possible for it to be incorporated.
+If there is an orthology source that you would like to see in HCOP please contact us via our [feedback form][30] and we will see if it is possible for it to be incorporated.
+
+## Linking to a HCOP result
+
+It is now possible to go directly to an HCOP result using a URL with set parameters; this enables you to add links to our HCOP results within your own web applications. Use the following URL template:
+
+> https://www.genenames.org/tools/hcop/#!/?q=<strong>&lt;query&gt;</strong>&qtype=<strong>&lt;query type&gt;</strong>&qtax_id=<strong>&lt;query NCBI taxon ID&gt;</strong>&ttax_id=<strong>&lt;target species NCBI taxon ID&gt;</strong>&submit=true
+>
+> e.g. Probable chimp and macaque orthologs of a human gene with the approved symbol of BRCA2.  
+> [https://www.genenames.org/tools/hcop/#!/?q=BRCA2&qtype=symbol&qtax_id=9606&ttax_id=9598&ttax_id=9544&submit=true][33]
+>
+> **or**
+>
+> Probable human orthologs of the chimp gene with the Ensembl gene ID of ENSPTRG00000005766.  
+> [https://www.genenames.org/tools/hcop/#!/?q=ENSPTRG00000005766&qtype=ensembl&qtax_id=9598&ttax_id=9606&submit=true][34]
+
+Below is a table that will help you to fill in the ‘query type’ and taxon IDs. If the qtax_id is not human (9606) then only one ttax_id can be used and must be 9606.
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Species</th>
+      <th>NCBI taxon ID</th>
+      <th>Allowed query types for species</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Human</td>
+      <td>9606</td>
+      <td>symbol, name, ensembl (i.e Ensembl gene ID), egene (i.e NCBI gene ID), hgnc (i.e HGNC ID)</td>
+    </tr>
+    <tr>
+      <td>Chimp</td>
+      <td>9598</td>
+      <td>ensembl, egene</td>
+    </tr>
+    <tr>
+      <td>Macaque</td>
+      <td>9544</td>
+      <td>ensembl, egene</td>
+    </tr>
+    <tr>
+      <td>Mouse</td>
+      <td>10090</td>
+      <td>symbol, name, ensembl, egene, mgi (i.e MGI ID)</td>
+    </tr>
+    <tr>
+      <td>Rat</td>
+      <td>10116</td>
+      <td>symbol, name, ensembl, egene, rgd (i.e RGD ID)</td>
+    </tr>
+    <tr>
+      <td>Dog</td>
+      <td>9615</td>
+      <td>ensembl, egene</td>
+    </tr>
+    <tr>
+      <td>Cat</td>
+      <td>9685</td>
+      <td>ensembl, egene</td>
+    </tr>
+    <tr>
+      <td>Horse</td>
+      <td>9796</td>
+      <td>ensembl, egene</td>
+    </tr>
+    <tr>
+      <td>Cow</td>
+      <td>9913</td>
+      <td>symbol, name, ensembl, egene</td>
+    </tr>
+    <tr>
+      <td>Pig</td>
+      <td>9823</td>
+      <td>ensembl, egene</td>
+    </tr>
+    <tr>
+      <td>Opossum</td>
+      <td>13616</td>
+      <td>ensembl, egene</td>
+    </tr>
+    <tr>
+      <td>Platypus</td>
+      <td>9258</td>
+      <td>ensembl, egene</td>
+    </tr>
+    <tr>
+      <td>Chicken</td>
+      <td>9031</td>
+      <td>symbol, name, ensembl, egene</td>
+    </tr>
+    <tr>
+      <td>Anole lizard</td>
+      <td>28377</td>
+      <td>ensembl, egene</td>
+    </tr>
+    <tr>
+      <td>Xenopus</td>
+      <td>8364</td>
+      <td>symbol, name, ensembl, egene, xenbase (i.e XENBASE ID)</td>
+    </tr>
+    <tr>
+      <td>Zebrafish</td>
+      <td>7955</td>
+      <td>symbol, name, ensembl, egene, zfin (i.e ZFIN ID)</td>
+    </tr>
+    <tr>
+      <td>C.elegans</td>
+      <td>6239</td>
+      <td>symbol, name, ensembl, egene</td>
+    </tr>
+    <tr>
+      <td>Fruitfly</td>
+      <td>7227</td>
+      <td>symbol, name, ensembl, egene, flybase (i.e FlyBase ID)</td>
+    </tr>
+    <tr>
+      <td>S.cerevisiae</td>
+      <td>4932</td>
+      <td>symbol, name, ensembl, egene, sgd (i.e SGD ID)</td>
+    </tr>
+    <tr>
+      <td>S.pombe</td>
+      <td>284812</td>
+      <td>ensembl, pombase (i.e PomBase ID)</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Using the Bulk downloads tool
 
@@ -165,26 +293,26 @@ The files containing all species ortholog data have an additional column at the 
 
 If you use this tool or the '[Bulk Downloads][14]' in published work please reference:
 
-*   Wright MW, Eyre TA, Lush MJ, Povey S and Bruford EA. **HCOP: The HGNC Comparison of Orthology Predictions Search Tool.** Mamm Genome. 2005 Nov; 16(11):827-828. PMID:[16284797][15] [**PDF**][16]
-*   Eyre TA, Wright MW, Lush MJ and Bruford EA. **HCOP: a searchable database of human orthology predictions.** Brief Bioinform. 2007 Jan;8(1):2-5. PMID:[16951416][17]
-*   Seal RL, Gordon SM, Lush MJ, Wright MW, Bruford EA. **genenames.org: the HGNC resources in 2011.** Nucleic Acids Res. 2011 Jan;39(Database issue):D519-9. PMID: [20929869][18] [**PDF**][19]
+- Wright MW, Eyre TA, Lush MJ, Povey S and Bruford EA. **HCOP: The HGNC Comparison of Orthology Predictions Search Tool.** Mamm Genome. 2005 Nov; 16(11):827-828. PMID:[16284797][15] [**PDF**][16]
+- Eyre TA, Wright MW, Lush MJ and Bruford EA. **HCOP: a searchable database of human orthology predictions.** Brief Bioinform. 2007 Jan;8(1):2-5. PMID:[16951416][17]
+- Seal RL, Gordon SM, Lush MJ, Wright MW, Bruford EA. **genenames.org: the HGNC resources in 2011.** Nucleic Acids Res. 2011 Jan;39(Database issue):D519-9. PMID: [20929869][18] [**PDF**][19]
 
 ## Image credits
 
 Images used in HCOP are either used with permission from the image owner, or are in the public domain.
 
-*   Species images are taken from Ensembl, see [here][20] for more details.
-*   The [MGI][21] logo is used with their permission
-*   The [RGD][22] logo is used with their permission
-*   The [ZFIN][23] logo is used with their permission
-*   The [Ensembl][24] logo is used with their permission
-*   The Homologene and NCBI logos are used with permission of the [NCBI][25]
-*   The [Inparanoid][26] logo is used with their permission
-*   The [OMA][27] logo is used with their permission
-*   The [OrthoDB][28] logo is used with their permission
-*   The [Panther][29] logo is used with their permission
-*   The [PomBase][32] logo is used with their permission
-*   The [Treefam][30] logo is used with their permission
+- Species images are taken from Ensembl, see [here][20] for more details.
+- The [MGI][21] logo is used with their permission
+- The [RGD][22] logo is used with their permission
+- The [ZFIN][23] logo is used with their permission
+- The [Ensembl][24] logo is used with their permission
+- The Homologene and NCBI logos are used with permission of the [NCBI][25]
+- The [Inparanoid][26] logo is used with their permission
+- The [OMA][6] logo is used with their permission
+- The [OrthoDB][27] logo is used with their permission
+- The [Panther][28] logo is used with their permission
+- The [PomBase][32] logo is used with their permission
+- The [Treefam][29] logo is used with their permission
 
 [1]: http://eggnog.embl.de/version_4.0.beta/
 [2]: https://www.ensembl.org/info/genome/compara/index.html
@@ -212,10 +340,11 @@ Images used in HCOP are either used with permission from the image owner, or are
 [24]: https://www.ensembl.org/index.html
 [25]: https://www.ncbi.nlm.nih.gov/
 [26]: http://inparanoid.sbc.su.se/cgi-bin/index.cgi
-[27]: http://omabrowser.org/cgi-bin/gateway.pl
-[28]: http://orthodb.org
-[29]: http://www.pantherdb.org/
-[30]: http://www.treefam.org/
-[31]: /contact/feedback/
+[27]: http://orthodb.org
+[28]: http://www.pantherdb.org/
+[29]: http://www.treefam.org/
+[30]: /contact/feedback/
+[31]: https://www.ncbi.nlm.nih.gov/books/NBK3841/#EntrezGene.General_Gene_Information
 [32]: https://www.pombase.org/
-[33]: https://www.ncbi.nlm.nih.gov/books/NBK3841/#EntrezGene.General_Gene_Information
+[33]: https://www.genenames.org/tools/hcop/#!/?q=BRCA2&qtype=symbol&qtax_id=9606&ttax_id=9598&ttax_id=9544&submit=true
+[34]: https://www.genenames.org/tools/hcop/#!/?q=ENSPTRG00000005766&qtype=ensembl&qtax_id=9598&ttax_id=9606&submit=true

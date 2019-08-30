@@ -1,12 +1,13 @@
 ---
-layout:     default
-title:      REST web-service help
-date:       2016-06-14
-mod_date:   Tuesday, June 14, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: REST web-service help
+date: 2016-06-14
+mod_date: Tuesday, June 14, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
+
 <p>The genenames.org REST web-service is a convenient and quick way of searching and fetching data from our database within a script/program. Users may request results as either XML or JSON making our data easier to parse.</p>
 
 <h2>Making a request</h2>
@@ -20,86 +21,89 @@ published:  true
 <pre style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">JSON output</span>
 
 {
- <span style="color: #093;">"lastModified"</span>: <span style="color: #093;">"2013-12-05T10:09:20.58Z"</span>,
- <span style="color: #093;">"numDoc"</span>: <span style="color: #06f;">38760</span>,
- <span style="color: #093;">"responseHeader"</span>: {
- <span style="color: #093;">"QTime"</span>: <span style="color: #06f;">5</span>,
- <span style="color: #093;">"status"</span>: <span style="color: #06f;">0</span>
- },
- <span style="color: #093;">"searchableFields"</span>: [
- <span style="color: #093;">"vega_id"</span>,
- <span style="color: #093;">"locus_group"</span>,
- <span style="color: #093;">"alias_symbol"</span>,
- <span style="color: #093;">"prev_name"</span>,
- <span style="color: #093;">"refseq_accession"</span>,
- <span style="color: #093;">"hgnc_id"</span>,
- <span style="color: #093;">"entrez_id"</span>,
- <span style="color: #093;">"symbol"</span>,
- <span style="color: #093;">"name"</span>,
- <span style="color: #093;">"mgd_id"</span>,
- <span style="color: #093;">"prev_symbol"</span>,
- <span style="color: #093;">"alias_name"</span>,
- <span style="color: #093;">"status"</span>,
- <span style="color: #093;">"locus_type"</span>,
- <span style="color: #093;">"rgd_id"</span>,
- <span style="color: #093;">"ensembl_gene_id"</span>,
- <span style="color: #093;">"ucsc_id"</span>,
- <span style="color: #093;">"uniprot_ids"</span>,
- <span style="color: #093;">"ena"</span>,
- <span style="color: #093;">"ccds_id"</span>
- ],
- <span style="color: #093;">"storedFields"</span>: [
- <span style="color: #093;">"gene_family"</span>,
- <span style="color: #093;">"vega_id"</span>,
- <span style="color: #093;">"locus_group"</span>,
- <span style="color: #093;">"alias_symbol"</span>,
- <span style="color: #093;">"_version_"</span>,
- <span style="color: #093;">"uuid"</span>,
- <span style="color: #093;">"prev_name"</span>,
- <span style="color: #093;">"refseq_accession"</span>,
- <span style="color: #093;">"mirbase"</span>,
- <span style="color: #093;">"lsdb"</span>,
- <span style="color: #093;">"gene_family_id"</span>,
- <span style="color: #093;">"homeodb"</span>,
- <span style="color: #093;">"hgnc_id"</span>,
- <span style="color: #093;">"cosmic"</span>,
- <span style="color: #093;">"entrez_id"</span>,
- <span style="color: #093;">"symbol"</span>,
- <span style="color: #093;">"location"</span>,
- <span style="color: #093;">"name"</span>,
- <span style="color: #093;">"mgd_id"</span>,
- <span style="color: #093;">"snornabase"</span>,
- <span style="color: #093;">"prev_symbol"</span>,
- <span style="color: #093;">"bioparadigms_slc"</span>,
- <span style="color: #093;">"orphanet"</span>,
- <span style="color: #093;">"alias_name"</span>,
- <span style="color: #093;">"date_approved_reserved"</span>,
- <span style="color: #093;">"status"</span>,
- <span style="color: #093;">"pseudogene.org"</span>,
- <span style="color: #093;">"horde_id"</span>,
- <span style="color: #093;">"merops"</span>,
- <span style="color: #093;">"locus_type"</span>,
- <span style="color: #093;">"imgt"</span>,
- <span style="color: #093;">"iuphar"</span>,
- <span style="color: #093;">"rgd_id"</span>,
- <span style="color: #093;">"kznf_gene_catalog"</span>,
- <span style="color: #093;">"ensembl_gene_id"</span>,
- <span style="color: #093;">"mamit-trnadb"</span>,
- <span style="color: #093;">"omim_id"</span>,
- <span style="color: #093;">"date_name_changed"</span>,
- <span style="color: #093;">"cd"</span>,
- <span style="color: #093;">"date_modified"</span>,
- <span style="color: #093;">"ucsc_id"</span>,
- <span style="color: #093;">"lncrnadb"</span>,
- <span style="color: #093;">"enzyme_id"</span>,
- <span style="color: #093;">"uniprot_ids"</span>,
- <span style="color: #093;">"intermediate_filament_db"</span>,
- <span style="color: #093;">"ena"</span>,
- <span style="color: #093;">"ccds_id"</span>,
- <span style="color: #093;">"pubmed_id"</span>,
- <span style="color: #093;">"date_symbol_changed"</span>
- ]
+<span style="color: #093;">"lastModified"</span>: <span style="color: #093;">"2013-12-05T10:09:20.58Z"</span>,
+<span style="color: #093;">"numDoc"</span>: <span style="color: #06f;">38760</span>,
+<span style="color: #093;">"responseHeader"</span>: {
+<span style="color: #093;">"QTime"</span>: <span style="color: #06f;">5</span>,
+<span style="color: #093;">"status"</span>: <span style="color: #06f;">0</span>
+},
+<span style="color: #093;">"searchableFields"</span>: [
+<span style="color: #093;">"vega_id"</span>,
+<span style="color: #093;">"locus_group"</span>,
+<span style="color: #093;">"alias_symbol"</span>,
+<span style="color: #093;">"prev_name"</span>,
+<span style="color: #093;">"refseq_accession"</span>,
+<span style="color: #093;">"hgnc_id"</span>,
+<span style="color: #093;">"entrez_id"</span>,
+<span style="color: #093;">"symbol"</span>,
+<span style="color: #093;">"name"</span>,
+<span style="color: #093;">"mgd_id"</span>,
+<span style="color: #093;">"prev_symbol"</span>,
+<span style="color: #093;">"alias_name"</span>,
+<span style="color: #093;">"status"</span>,
+<span style="color: #093;">"locus_type"</span>,
+<span style="color: #093;">"rgd_id"</span>,
+<span style="color: #093;">"ensembl_gene_id"</span>,
+<span style="color: #093;">"ucsc_id"</span>,
+<span style="color: #093;">"uniprot_ids"</span>,
+<span style="color: #093;">"ena"</span>,
+<span style="color: #093;">"ccds_id"</span>
+],
+<span style="color: #093;">"storedFields"</span>: [
+<span style="color: #093;">"gene_family"</span>,
+<span style="color: #093;">"vega_id"</span>,
+<span style="color: #093;">"locus_group"</span>,
+<span style="color: #093;">"alias_symbol"</span>,
+<span style="color: #093;">"_version_"</span>,
+<span style="color: #093;">"uuid"</span>,
+<span style="color: #093;">"prev_name"</span>,
+<span style="color: #093;">"refseq_accession"</span>,
+<span style="color: #093;">"mirbase"</span>,
+<span style="color: #093;">"lsdb"</span>,
+<span style="color: #093;">"gene_family_id"</span>,
+<span style="color: #093;">"homeodb"</span>,
+<span style="color: #093;">"hgnc_id"</span>,
+<span style="color: #093;">"cosmic"</span>,
+<span style="color: #093;">"entrez_id"</span>,
+<span style="color: #093;">"symbol"</span>,
+<span style="color: #093;">"location"</span>,
+<span style="color: #093;">"name"</span>,
+<span style="color: #093;">"mgd_id"</span>,
+<span style="color: #093;">"snornabase"</span>,
+<span style="color: #093;">"prev_symbol"</span>,
+<span style="color: #093;">"bioparadigms_slc"</span>,
+<span style="color: #093;">"orphanet"</span>,
+<span style="color: #093;">"alias_name"</span>,
+<span style="color: #093;">"date_approved_reserved"</span>,
+<span style="color: #093;">"status"</span>,
+<span style="color: #093;">"pseudogene.org"</span>,
+<span style="color: #093;">"horde_id"</span>,
+<span style="color: #093;">"merops"</span>,
+<span style="color: #093;">"locus_type"</span>,
+<span style="color: #093;">"imgt"</span>,
+<span style="color: #093;">"iuphar"</span>,
+<span style="color: #093;">"rgd_id"</span>,
+<span style="color: #093;">"kznf_gene_catalog"</span>,
+<span style="color: #093;">"ensembl_gene_id"</span>,
+<span style="color: #093;">"gtrnadb"</span>,
+<span style="color: #093;">"mamit-trnadb"</span>,
+<span style="color: #093;">"omim_id"</span>,
+<span style="color: #093;">"date_name_changed"</span>,
+<span style="color: #093;">"cd"</span>,
+<span style="color: #093;">"date_modified"</span>,
+<span style="color: #093;">"lncipedia"</span>,
+<span style="color: #093;">"ucsc_id"</span>,
+<span style="color: #093;">"lncrnadb"</span>,
+<span style="color: #093;">"enzyme_id"</span>,
+<span style="color: #093;">"uniprot_ids"</span>,
+<span style="color: #093;">"intermediate_filament_db"</span>,
+<span style="color: #093;">"ena"</span>,
+<span style="color: #093;">"ccds_id"</span>,
+<span style="color: #093;">"pubmed_id"</span>,
+<span style="color: #093;">"date_symbol_changed"</span>
+]
 }
+
 </pre>
 
 <pre style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">XML output</span>
@@ -172,11 +176,13 @@ published:  true
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>rgd_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>kznf_gene_catalog<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ensembl_gene_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>gtrnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>mamit-trnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>omim_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>date_name_changed<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>cd<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>date_modified<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>lncipedia<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ucsc_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>lncrnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>enzyme_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
@@ -201,70 +207,71 @@ published:  true
 <pre style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">JSON output</span>
 
 {
- <span style="color: #093;">"responseHeader"</span>:{
- <span style="color: #093;">"status"</span>:<span style="color: #06f;">0</span>,
- <span style="color: #093;">"QTime"</span>:<span style="color: #06f;">0</span>
- },
- <span style="color: #093;">"response"</span>:{
- <span style="color: #093;">"numFound"</span>:<span style="color: #06f;">1</span>,
- <span style="color: #093;">"start"</span>:<span style="color: #06f;">0</span>,
- <span style="color: #093;">"docs"</span>:[
- {
- <span style="color: #093;">"hgnc_id"</span>:<span style="color: #093;">"HGNC:13089"</span>,
- <span style="color: #093;">"symbol"</span>:<span style="color: #093;">"ZNF3"</span>,
- <span style="color: #093;">"name"</span>:<span style="color: #093;">"zinc finger protein 3"</span>,
- <span style="color: #093;">"status"</span>:<span style="color: #093;">"Approved"</span>,
- <span style="color: #093;">"locus_type"</span>:<span style="color: #093;">"gene with protein product"</span>,
- <span style="color: #093;">"prev_name"</span>:[
- <span style="color: #093;">"zinc finger protein 3 (A8-51)"</span>
- ],
- <span style="color: #093;">"alias_symbol"</span>:[
- <span style="color: #093;">"A8-51"</span>,
- <span style="color: #093;">"KOX25"</span>,
- <span style="color: #093;">"PP838"</span>,
- <span style="color: #093;">"FLJ20216"</span>,
- <span style="color: #093;">"HF.12"</span>,
- <span style="color: #093;">"Zfp113"</span>
- ],
- <span style="color: #093;">"location"</span>:<span style="color: #093;">"7q22.1"</span>,
- <span style="color: #093;">"date_approved_reserved"</span>:<span style="color: #093;">"1989-05-31T00:00:00Z"</span>,
- <span style="color: #093;">"date_modified"</span>:<span style="color: #093;">"2013-01-08T00:00:00Z"</span>,
- <span style="color: #093;">"date_name_changed"</span>:<span style="color: #093;">"2006-05-05T00:00:00Z"</span>,
- <span style="color: #093;">"ena"</span>:[
- <span style="color: #093;">"AF027136"</span>
- ],
- <span style="color: #093;">"entrez_id"</span>:<span style="color: #093;">"7551"</span>,
- <span style="color: #093;">"mgd_id"</span>:[
- <span style="color: #093;">"MGI:1929116"</span>
- ],
- <span style="color: #093;">"kznf_gene_catalog"</span>:<span style="color: #06f;">460</span>,
- <span style="color: #093;">"cosmic"</span>:<span style="color: #093;">"ZNF3"</span>,
- <span style="color: #093;">"refseq_accession"</span>:[
- <span style="color: #093;">"NM_017715"</span>
- ],
- <span style="color: #093;">"gene_family"</span>:[
- <span style="color: #093;">"Zinc fingers, C2H2-type"</span>
- ],
- <span style="color: #093;">"ensembl_gene_id"</span>:<span style="color: #093;">"ENSG00000166526"</span>,
- <span style="color: #093;">"ccds_id"</span>:[
- <span style="color: #093;">"CCDS43618"</span>,
- <span style="color: #093;">"CCDS43619"</span>
- ],
- <span style="color: #093;">"locus_group"</span>:<span style="color: #093;">"protein-coding gene"</span>,
- <span style="color: #093;">"omim_id"</span>:<span style="color: #06f;">194510</span>,
- <span style="color: #093;">"uniprot_ids"</span>:[
- <span style="color: #093;">"P17036"</span>
- ],
- <span style="color: #093;">"ucsc_id"</span>:<span style="color: #093;">"uc003usr"</span>,
- <span style="color: #093;">"rgd_id"</span>:[
- <span style="color: #093;">"RGD:6489147"</span>
- ],
- <span style="color: #093;">"uuid"</span>:<span style="color: #093;">"9b6b4a19-a70f-4950-9a98-2431423a2a79"</span>,
- <span style="color: #093;">"_version_"</span>:<span style="color: #06f;">1453576064268763138</span>
- }
- ]
- }
+<span style="color: #093;">"responseHeader"</span>:{
+<span style="color: #093;">"status"</span>:<span style="color: #06f;">0</span>,
+<span style="color: #093;">"QTime"</span>:<span style="color: #06f;">0</span>
+},
+<span style="color: #093;">"response"</span>:{
+<span style="color: #093;">"numFound"</span>:<span style="color: #06f;">1</span>,
+<span style="color: #093;">"start"</span>:<span style="color: #06f;">0</span>,
+<span style="color: #093;">"docs"</span>:[
+{
+<span style="color: #093;">"hgnc*id"</span>:<span style="color: #093;">"HGNC:13089"</span>,
+<span style="color: #093;">"symbol"</span>:<span style="color: #093;">"ZNF3"</span>,
+<span style="color: #093;">"name"</span>:<span style="color: #093;">"zinc finger protein 3"</span>,
+<span style="color: #093;">"status"</span>:<span style="color: #093;">"Approved"</span>,
+<span style="color: #093;">"locus_type"</span>:<span style="color: #093;">"gene with protein product"</span>,
+<span style="color: #093;">"prev_name"</span>:[
+<span style="color: #093;">"zinc finger protein 3 (A8-51)"</span>
+],
+<span style="color: #093;">"alias_symbol"</span>:[
+<span style="color: #093;">"A8-51"</span>,
+<span style="color: #093;">"KOX25"</span>,
+<span style="color: #093;">"PP838"</span>,
+<span style="color: #093;">"FLJ20216"</span>,
+<span style="color: #093;">"HF.12"</span>,
+<span style="color: #093;">"Zfp113"</span>
+],
+<span style="color: #093;">"location"</span>:<span style="color: #093;">"7q22.1"</span>,
+<span style="color: #093;">"date_approved_reserved"</span>:<span style="color: #093;">"1989-05-31T00:00:00Z"</span>,
+<span style="color: #093;">"date_modified"</span>:<span style="color: #093;">"2013-01-08T00:00:00Z"</span>,
+<span style="color: #093;">"date_name_changed"</span>:<span style="color: #093;">"2006-05-05T00:00:00Z"</span>,
+<span style="color: #093;">"ena"</span>:[
+<span style="color: #093;">"AF027136"</span>
+],
+<span style="color: #093;">"entrez_id"</span>:<span style="color: #093;">"7551"</span>,
+<span style="color: #093;">"mgd_id"</span>:[
+<span style="color: #093;">"MGI:1929116"</span>
+],
+<span style="color: #093;">"kznf_gene_catalog"</span>:<span style="color: #06f;">460</span>,
+<span style="color: #093;">"cosmic"</span>:<span style="color: #093;">"ZNF3"</span>,
+<span style="color: #093;">"refseq_accession"</span>:[
+<span style="color: #093;">"NM_017715"</span>
+],
+<span style="color: #093;">"gene_family"</span>:[
+<span style="color: #093;">"Zinc fingers, C2H2-type"</span>
+],
+<span style="color: #093;">"ensembl_gene_id"</span>:<span style="color: #093;">"ENSG00000166526"</span>,
+<span style="color: #093;">"ccds_id"</span>:[
+<span style="color: #093;">"CCDS43618"</span>,
+<span style="color: #093;">"CCDS43619"</span>
+],
+<span style="color: #093;">"locus_group"</span>:<span style="color: #093;">"protein-coding gene"</span>,
+<span style="color: #093;">"omim_id"</span>:<span style="color: #06f;">194510</span>,
+<span style="color: #093;">"uniprot_ids"</span>:[
+<span style="color: #093;">"P17036"</span>
+],
+<span style="color: #093;">"ucsc_id"</span>:<span style="color: #093;">"uc003usr"</span>,
+<span style="color: #093;">"rgd_id"</span>:[
+<span style="color: #093;">"RGD:6489147"</span>
+],
+<span style="color: #093;">"uuid"</span>:<span style="color: #093;">"9b6b4a19-a70f-4950-9a98-2431423a2a79"</span>,
+<span style="color: #093;">"\_version*"</span>:<span style="color: #06f;">1453576064268763138</span>
 }
+]
+}
+}
+
 </pre>
 
 <pre style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">XML output</span>
@@ -380,28 +387,29 @@ published:  true
  <pre style="background: rgba(238,238,238,0.92); color: #000;"><strong>JSON output</strong>
 
 {
- <span style="color: #093;">"responseHeader"</span>:{
- <span style="color: #093;">"status"</span>:<span style="color: #06f;">0</span>,
- <span style="color: #093;">"QTime"</span>:<span style="color: #06f;">1</span>
- },
- <span style="color: #093;">"response"</span>:{
- <span style="color: #093;">"numFound"</span>:<span style="color: #06f;">2</span>,
- <span style="color: #093;">"start"</span>:<span style="color: #06f;">0</span>,
- <span style="color: #093;">"maxScore"</span>:<span style="color: #06f;">5.930616</span>,
- <span style="color: #093;">"docs"</span>:[
- {
- <span style="color: #093;">"hgnc_id"</span>:<span style="color: #093;">"HGNC:7110</span>",
- <span style="color: #093;">"symbol"</span>:<span style="color: #093;">"MKNK1"</span>,
- <span style="color: #093;">"score"</span>:<span style="color: #06f;">5.930616</span>
- },
- {
- <span style="color: #093;">"hgnc_id"</span>:<span style="color: #093;">"HGNC:7111"</span>,
- <span style="color: #093;">"symbol"</span>:<span style="color: #093;">"MKNK2"</span>,
- <span style="color: #093;">"score"</span>:<span style="color: #06f;">5.930616</span>
- }
- ]
- }
+<span style="color: #093;">"responseHeader"</span>:{
+<span style="color: #093;">"status"</span>:<span style="color: #06f;">0</span>,
+<span style="color: #093;">"QTime"</span>:<span style="color: #06f;">1</span>
+},
+<span style="color: #093;">"response"</span>:{
+<span style="color: #093;">"numFound"</span>:<span style="color: #06f;">2</span>,
+<span style="color: #093;">"start"</span>:<span style="color: #06f;">0</span>,
+<span style="color: #093;">"maxScore"</span>:<span style="color: #06f;">5.930616</span>,
+<span style="color: #093;">"docs"</span>:[
+{
+<span style="color: #093;">"hgnc_id"</span>:<span style="color: #093;">"HGNC:7110</span>",
+<span style="color: #093;">"symbol"</span>:<span style="color: #093;">"MKNK1"</span>,
+<span style="color: #093;">"score"</span>:<span style="color: #06f;">5.930616</span>
+},
+{
+<span style="color: #093;">"hgnc_id"</span>:<span style="color: #093;">"HGNC:7111"</span>,
+<span style="color: #093;">"symbol"</span>:<span style="color: #093;">"MKNK2"</span>,
+<span style="color: #093;">"score"</span>:<span style="color: #06f;">5.930616</span>
 }
+]
+}
+}
+
 </pre>
 
 <pre style="background: rgba(238,238,238,0.92); color: #000;"><strong>XML output</strong>
@@ -635,6 +643,11 @@ published:  true
  <dd>/data/genegroup/#!/group/&lt;ID&gt;</dd>
  <dd></dd>
  <dd></dd>
+ <dt><strong>gtrnadb (string)</strong></dt>
+ <dd>The <a href="http://gtrnadb.ucsc.edu/">GtRNAdb</a> ID to which the gene belongs. This will only appear if the gene is a tRNA.</dd>
+ <dd>http://gtrnadb.ucsc.edu/genomes/eukaryota/Hsapi38/genes/&lt;gtrnadb&gt;.html</dd>
+ <dd></dd>
+ <dd></dd>
  <dt><strong>hgnc_id (string)</strong></dt>
  <dd>See <a href="#hgnc_id">hgnc_id</a> within the searchable fields for the definition</dd>
  <dd>/data/gene-symbol-report/#!/hgnc_id/&lt;HGNC ID&gt;</dd>
@@ -668,6 +681,11 @@ published:  true
  <dt><strong>kznf_gene_catalog (int)</strong></dt>
  <dd>ID used to link to the <a href="http://znf.igb.uiuc.edu/human/">Human KZNF Gene Catalog</a></dd>
  <dd><a href="http://znf.igb.uiuc.edu/human/"></a>http://znf.igb.uiuc.edu/human/action/exploreView?type=locus&amp;id=&lt;ID&gt;</dd>
+ <dd></dd>
+ <dd></dd>
+ <dt><strong>lncipedia (string)</strong></dt>
+ <dd>The <a href="https://lncipedia.org/">LNCipedia</a> ID to which the gene belongs. This will only appear if the gene is a long non-coding RNA.</dd>
+ <dd>https://lncipedia.org/db/gene/&lt;lncipedia&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>lncrnadb (string)</strong></dt>
@@ -832,6 +850,14 @@ published:  true
 <h2>Examples</h2>
 <p>The REST service can be used by many clients and many programming languages. Below you will find several examples of using the REST service which we hope will help you develop your own program/script. It is important to check the response code to see if the request was successful (ie response code 200).</p>
 
+<h3>Query our REST API with prewriten code by the HGNC</h3>
+<p>We have created a perl script which will return tab separated tabular data containing HGNC gene information for each gene ID specified in the user provided file. The script is call <a href="https://github.com/HGNC/get-gene-info">get-gene-info</a> and is available from <a href="https://github.com/HGNC/get-gene-info">our github repo</a>. The script utilises the HGNC REST service and allows the user to retrieve any data that is displayed within our gene symbol reports</p>
+<p>This code will help many people that are wanting to use our REST API however if you think that this tool does not suit your needs, the code itself is a good starting point for developing your own as it queries the REST API in batches so that the REST service is not bombarded with requests.</p>
+<p>A video on how to download and install the get-gene-info can be seen below</p>
+<div class="youtube-container">
+<iframe src="https://www.youtube-nocookie.com/embed/Zrn5l6fTVH0?cc_load_policy=1&rel=0&vq=hd1080" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
 <h3>Command line requests</h3>
 <p>Command line examples of downloading data from the REST service using <a href="http://curl.haxx.se">curl</a> and <a href="http://www.gnu.org/software/wget/">wget</a>.</p>
 <pre style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #06f; font-style: italic;"># Retrieve REST service information as JSON using curl</span>
@@ -855,7 +881,7 @@ wget -qO- --header=<span style="color: #093;">'Accept:text/xml'</span> <a href="
 <span style="color: #00f;">use</span> JSON;<br>use Encode;
 <span style="color: #00f;">use</span> Data::Dumper;
 
-<span style="font-weight: bold;">my</span> $http = HTTP::Tiny<span style="color: #00f;">-&gt;</span>new();
+<span style="font-weight: bold;">my</span> \$http = HTTP::Tiny<span style="color: #00f;">-&gt;</span>new();
 
 <span style="font-weight: bold;">my</span> $server = <span style="color: #093;">'http://rest.genenames.org'</span>;
 <span style="font-weight: bold;">my</span> $request_type= <span style="color: #093;">'/search'</span>;
@@ -863,18 +889,19 @@ wget -qO- --header=<span style="color: #093;">'Accept:text/xml'</span> <a href="
  <span style="color: #093;">'+AND+'</span> .
  <span style="color: #093;">'locus_type:%22gene%20with%20protein%20product%22'</span>;
 <span style="font-weight: bold;">my</span> $response = $http<span style="color: #00f;">-&gt;</span>get($server.$request_type.$query, {
- <span style="color: #6782d3;">headers </span>=&gt; { <span style="color: #093;">'Accept'</span><span style="color: #00f;"> =&gt;</span> <span style="color: #093;">'application/json'</span> }
+<span style="color: #6782d3;">headers </span>=&gt; { <span style="color: #093;">'Accept'</span><span style="color: #00f;"> =&gt;</span> <span style="color: #093;">'application/json'</span> }
 });
 
 <span style="color: #00f;">die</span> <span style="color: #093;">"Failed!<span style="color: #6782d3;">\n</span>"</span> <span style="color: #00f;">if</span> $response<span style="color: #00f;">-&gt;</span>{<span style="color: #6782d3;">status</span>} <span style="color: #33f; font-weight: bold;">ne</span> <span style="color: #093;">'200'</span>;
 <span style="font-weight: bold;">my</span> $json_bytes = encode(<span style="color: #093;">'UTF-8'</span>, $response<span style="color: #00f;">-&gt;</span>{<span style="color: #6782d3;">content</span>});
 <span style="font-weight: bold;">my</span> $result = decode_json($json_bytes);
 <span style="font-weight: bold;">my</span> $statement = <span style="color: #093;">q{There are %d genes that contain the phrase }</span> .
- <span style="color: #093;">q{"MAP kinase interacting" }</span> .
- <span style="color: #093;">q{within the approved name which have the locus type}</span> .
- <span style="color: #093;">q{"gene with protein product"}</span>;
+<span style="color: #093;">q{"MAP kinase interacting" }</span> .
+<span style="color: #093;">q{within the approved name which have the locus type}</span> .
+<span style="color: #093;">q{"gene with protein product"}</span>;
 
 <span style="color: #33f; font-weight: bold;">printf</span> $statement, $result<span style="color: #00f;">-&gt;</span>{<span style="color: #6782d3;">response</span>}<span style="color: #00f;">-&gt;</span>{<span style="color: #6782d3;">numFound</span>};
+
 </pre>
 
 <h3>Python requests</h3>
@@ -885,12 +912,12 @@ wget -qO- --header=<span style="color: #093;">'Accept:text/xml'</span> <a href="
 <span style="color: #00f;">import</span> json
 
 <span style="color: #00f;">try</span>:
- <span style="color: #00f;">from</span> urlparse <span style="color: #00f;">import</span> urlparse
+<span style="color: #00f;">from</span> urlparse <span style="color: #00f;">import</span> urlparse
 <span style="color: #00f;">except</span> <span style="color: #33f; font-weight: bold;">ImportError</span>:
- <span style="color: #00f;">from</span> urllib.parse <span style="color: #00f;">import</span> urlparse
+<span style="color: #00f;">from</span> urllib.parse <span style="color: #00f;">import</span> urlparse
 
 headers <span style="color: #00f;">=</span> {
- <span style="color: #093;">'Accept'</span>: <span style="color: #093;">'application/json'</span>,
+<span style="color: #093;">'Accept'</span>: <span style="color: #093;">'application/json'</span>,
 }
 
 uri <span style="color: #00f;">=</span> <span style="color: #093;">'http://rest.genenames.org'</span>
@@ -903,19 +930,20 @@ body <span style="color: #00f;">=</span> <span style="color: #093;">''</span>
 h <span style="color: #00f;">=</span> http.Http()
 
 response, content <span style="color: #00f;">=</span> h.request(
- target.geturl(),
- method,
- body,
- headers)
+target.geturl(),
+method,
+body,
+headers)
 
 <span style="color: #00f;">if</span> response[<span style="color: #093;">'status'</span>] <span style="color: #00f;">==</span> <span style="color: #093;">'200'</span>:
- <span style="color: #06f; font-style: italic;"># assume that content is a json reply</span>
- <span style="color: #06f; font-style: italic;"># parse content with the json module </span>
- data <span style="color: #00f;">=</span> json.loads(content)
- <span style="color: #00f;">print</span> <span style="color: #093;">'Symbol:'</span> <span style="color: #00f;">+</span> data[<span style="color: #093;">'response'</span>][<span style="color: #093;">'docs'</span>][<span style="color: #06f;">0</span>][<span style="color: #093;">'symbol'</span>]
- 
+<span style="color: #06f; font-style: italic;"># assume that content is a json reply</span>
+<span style="color: #06f; font-style: italic;"># parse content with the json module </span>
+data <span style="color: #00f;">=</span> json.loads(content)
+<span style="color: #00f;">print</span> <span style="color: #093;">'Symbol:'</span> <span style="color: #00f;">+</span> data[<span style="color: #093;">'response'</span>][<span style="color: #093;">'docs'</span>][<span style="color: #06f;">0</span>][<span style="color: #093;">'symbol'</span>]
+
 <span style="color: #00f;">else</span>:
- <span style="color: #00f;">print</span> <span style="color: #093;">'Error detected: '</span> <span style="color: #00f;">+</span> response[<span style="color: #093;">'status'</span>]
+<span style="color: #00f;">print</span> <span style="color: #093;">'Error detected: '</span> <span style="color: #00f;">+</span> response[<span style="color: #093;">'status'</span>]
+
 </pre>
 
 <h3>Ruby requests</h3>
@@ -927,22 +955,23 @@ response, content <span style="color: #00f;">=</span> h.request(
 <span style="color: #00f;">require</span> <span style="color: #093;">'rubygems'</span>
 <span style="color: #00f;">require</span> <span style="color: #093;">'json'</span>
 <span style="color: #00f;">require</span> <span style="color: #093;">'pp'</span>
- 
+
 server<span style="color: #00f;">=</span><span style="color: #093;">'http://rest.genenames.org'</span>
 get_path <span style="color: #00f;">=</span> <span style="color: #093;">'/fetch/symbol/braf'</span>
- 
+
 url <span style="color: #00f;">=</span> <span style="color: #33f; font-weight: bold;">URI</span>.parse(server)
 http <span style="color: #00f;">=</span> <span style="color: #33f; font-weight: bold;">Net</span>::<span style="color: #33f; font-weight: bold;">HTTP</span>.<span style="color: #00f;">new</span>(url.host, url.port)
- 
+
 request <span style="color: #00f;">=</span> <span style="color: #33f; font-weight: bold;">Net</span>::<span style="color: #33f; font-weight: bold;">HTTP</span>::<span style="color: #33f; font-weight: bold;">Get</span>.<span style="color: #00f;">new</span>(get_path, {<span style="color: #093;">'Accept'</span> =&gt; <span style="color: #093;">'application/json'</span>})
 response <span style="color: #00f;">=</span> http.request(request)
- 
+
 <span style="color: #00f;">if</span> response.code <span style="color: #00f;">!=</span> <span style="color: #093;">"200"</span>
- puts <span style="color: #093;">"Invalid response: #{response.code}"</span>
- puts response.body
- exit
+puts <span style="color: #093;">"Invalid response: #{response.code}"</span>
+puts response.body
+exit
 <span style="color: #00f;">end</span>
 
 result <span style="color: #00f;">=</span> <span style="color: #33f; font-weight: bold;">JSON</span>.parse(response.body)
 pp result
+
 </pre>

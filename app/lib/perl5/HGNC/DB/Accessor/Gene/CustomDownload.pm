@@ -77,8 +77,8 @@ sub _build_sql {
       $sql =~ s/gd_hgnc_id/CONCAT('HGNC:', gd_hgnc_id) AS gd_hgnc_id/g;
     }
 
-    $sql =~ s/family\.id/group_concat(family.id SEPARATOR '|') AS id/g;
-    $sql =~ s/family\.name/group_concat(family.name SEPARATOR '|') AS name/g;
+    $sql =~ s/family\.id/group_concat(family.id SEPARATOR '|') AS 'family.id'/g;
+    $sql =~ s/family\.name/group_concat(family.name SEPARATOR '|') AS 'family.name'/g;
 
     $sql .= q{ left outer join gene_has_family on pub_hgnc.gd_hgnc_id = gene_has_family.hgnc_id};
     $sql .= q{ left outer join family_new family on gene_has_family.family_id = family.id};

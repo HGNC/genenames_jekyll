@@ -1,13 +1,14 @@
 ---
-layout:     default
-no_toc:     true
-title:      Multi-symbol checker help
-date:       2016-06-14
-mod_date:   Tuesday, June 14, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+no_toc: true
+title: Multi-symbol checker help
+date: 2016-06-14
+mod_date: Tuesday, June 14, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
+
 <p>The <a href="/tools/multi-symbol-checker">multi-symbol checker</a> tool allows the user to type, paste or upload a list of symbols into a search field to check if the symbols are HGNC approved symbols. The results include a ‘match type’ column that shows how each submitted symbol matches the returned HGNC symbol. The user is able to click on the approved symbol to be taken to the relevant Symbol Report to access more information about the gene.</p>
 <p>Please note that <a href="/tools/multi-symbol-checker">multi-symbol checker</a> can only be used for searching lists of gene symbols, not gene names.</p>
 <h2>Step 1</h2>
@@ -34,8 +35,14 @@ published:  true
 <ul>
  <li><strong>Approved symbol</strong> - the input is the same as an approved symbol (note this search is case insensitive).</li>
  <li><strong>Synonym</strong> - the input has been added by an HGNC editor as a synonym of the approved symbol.</li>
- <li><strong>Previous symbol</strong>- the input was previously an approved gene symbol, but the gene has since been updated with the approved symbol shown.</li>
+ <li><strong>Previous symbol</strong> - the input was previously an approved gene symbol, but the gene has since been updated with the approved symbol shown.</li>
  <li><strong>Entry withdrawn</strong> - the input was an approved symbol for a gene that has since been withdrawn.</li>
  <li><strong>Unmatched</strong> - the input does not match or map to any HGNC approved gene symbol. Note that there must be an exact character match between the input and matched term. For example, OCT7 will match as a synonym of POU3F2 but OCT-7 will not.</li>
 </ul>
 <p>To view more information on a result, click on the approved symbol to be taken to the Symbol Report for that particular gene.  Please note this is only possible if the results are returned in the HTML table format.</p>
+
+<h2>Video tutorial</h2>
+
+<div class="youtube-container">
+<iframe src="https://www.youtube-nocookie.com/embed/YFxEuoDvOtg?cc_load_policy=1&rel=0&vq=hd1080" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
