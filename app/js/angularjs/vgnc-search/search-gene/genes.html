@@ -15,21 +15,26 @@
         <applied-facets class="applied-filters"
                         filters="vm.data.filters"
                         query="vm.params.query"
-                        search-title="'Gene reports'">
+                        search-title="'Gene reports'"
+												url="vm.data.pageData.url">
         </applied-facets>
 
-				<species-facets class="facets"
-											facets="vm.data.facets"
-											start="vm.params.start"
-											rows="vm.params.rows"
-											query="vm.params.query">
-				</species-facets>	
         <locus-group-facets class="facets"
                       facets="vm.data.facets"
                       start="vm.params.start"
                       rows="vm.params.rows"
-                      query="vm.params.query">
+                      query="vm.params.query"
+											url="vm.data.pageData.url">
         </locus-group-facets>
+				
+				<species-facets class="facets"
+											facets="vm.data.facets"
+											start="vm.params.start"
+											rows="vm.params.rows"
+											query="vm.params.query"
+											url="vm.data.pageData.url">
+				</species-facets>	
+				
         <items-per-page class="items-per-page" on-update="vm.updateRows(option)" query="vm.params"></items-per-page>
       </div>
       <div class="col-sm-results">

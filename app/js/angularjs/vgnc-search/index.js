@@ -20,10 +20,16 @@ angular.module('hgnc.search').config(searchConfig);
 import Search from './search.service';
 angular.module('hgnc.search').service('Search', Search);
 
+import SearchAll from './search-all/all.component';
+angular.module('hgnc.search').component('searchAll', SearchAll);
+
 import SearchGene from './search-gene/gene.component';
 angular.module('hgnc.search').component('searchGene', SearchGene);
 
-import AppliedFacets from './../search/applied-facets/applied-facets.component';
+import SearchGroup from './search-group/group.component';
+angular.module('hgnc.search').component('searchGroup', SearchGroup);
+
+import AppliedFacets from './applied-facets/applied-facets.component';
 angular.module('hgnc.search').component('appliedFacets', AppliedFacets);
 
 import FilterControl from './../search/filter-control/filter-control.component';

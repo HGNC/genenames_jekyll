@@ -4,7 +4,8 @@ const SpeciesFacets = {
 		facets: '<',
 		start: '<',
 		rows: '<',
-		query: '<'
+		query: '<',
+    url: '<'
 	},
 };
 
