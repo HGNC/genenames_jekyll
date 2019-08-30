@@ -1,7 +1,7 @@
 class FooterCtrl {
-  constructor(){
+  constructor() {
     'ngInject';
-    
+
     this.dataListIsCollapsed = true;
     this.toolsListIsCollapsed = true;
     this.aboutListIsCollapsed = true;

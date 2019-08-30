@@ -1,5 +1,5 @@
 class ARecogSelfCtrl {
-  constructor($location){
+  constructor($location) {
     'ngInject';
 
     this._$location = $location;
@@ -10,22 +10,23 @@ class ARecogSelfCtrl {
     this.$onInit = () => this.init();
   }
 
-  init(){
+  init() {
     this.fullHref = this.href;
     this.external = false;
     this.self = false;
-    if(this.fullHref && this.fullHref.substr(0,4) !== 'http'){
+    if (this.fullHref && this.fullHref.substr(0, 4) !== 'http') {
       const host = this._$location.host();
       let port = '';
-      if(this._$location.port() !== 80){
-        port = ':'+this._$location.port();
+      if (this._$location.port() !== 80) {
+        port = ':' + this._$location.port();
       }
-      this.fullHref = this._$location.protocol() + '://' + host + port + this.href;
+      this.fullHref =
+        this._$location.protocol() + '://' + host + port + this.href;
     } else {
       this.external = true;
     }
 
-    if(this.fullHref === this._$location.absUrl()){
+    if (this.fullHref === this._$location.absUrl()) {
       this.self = true;
     }
   }

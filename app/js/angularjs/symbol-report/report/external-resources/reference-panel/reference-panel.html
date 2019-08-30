@@ -3,12 +3,28 @@
     <a role="button" href="" ng-click="$ctrl.togglePanel();" class="title">
       References
     </a>
-    <a href="/help/symbol-report/index.html#references" class="clickable" ng-click="$event.preventDefault();$ctrl.openHelp({event: $event, title: 'Symbol report help'})"><i class="fa fa-question-circle"></i></a>
-    <a role="button" href="" ng-click="$ctrl.togglePanel();" class="pull-right title">
-      <i class="fa ng-scope fa-caret-square-o-up" ng-class="{'fa-caret-square-o-up': $ctrl.panelOpen, 'fa-caret-square-o-down': !$ctrl.panelOpen}"></i>
+    <a
+      href="/help/symbol-report/index.html#references"
+      class="clickable"
+      ng-click="$event.preventDefault();$ctrl.openHelp({event: $event, title: 'Symbol report help'})"
+      ><i class="fa fa-question-circle"></i
+    ></a>
+    <a
+      role="button"
+      href=""
+      ng-click="$ctrl.togglePanel();"
+      class="pull-right title"
+    >
+      <i
+        class="far ng-scope fa-caret-square-up"
+        ng-class="{'fa-caret-square-up': $ctrl.panelOpen, 'fa-caret-square-down': !$ctrl.panelOpen}"
+      ></i>
     </a>
   </div>
   <div class="panel-body" ng-show="$ctrl.panelOpen">
-    <pubmedalizer class="pubmed" data-pubmed-ids="$ctrl.referenceData.pubmed_ids"></pubmedalizer>
+    <pubmedalizer
+      class="pubmed"
+      data-pubmed-ids="$ctrl.referenceData.pubmed_ids"
+    ></pubmedalizer>
   </div>
 </div>

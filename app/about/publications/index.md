@@ -13,6 +13,7 @@ published:  true
 <tbody>
 <tr>
 <td style="text-align: center;"><strong><a data-ng-anchor="#recent">Recent</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#2017">2017</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2016">2016</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2015">2015</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2014">2014</a></strong></td>
@@ -27,11 +28,21 @@ published:  true
 </tbody>
 </table>
 <h2><a id="recent"></a>Recent Publications</h2>
-<p>Pujar S, O'Leary NA, Farrell CM, Loveland JE, Mudge JM, Wallin C, Girón CG, Diekhans M, Barnes I, Bennett R, Berry AE, Cox E, Davidson C, Goldfarb T, Gonzalez JM, Hunt T, Jackson J, Joardar V, Kay MP, Kodali VK, Martin FJ, McAndrews M, McGarvey KM, Murphy M, Rajput B, Rangwala SH, Riddick LD, Seal RL, Suner MM, Webb D, Zhu S, Aken BL, Bruford EA, Bult CJ, Frankish A, Murphy T, Pruitt KD. <strong>Consensus coding sequence (CCDS) database: a standardized set of human and mouse protein-coding regions supported by expert curation.</strong> Nucleic Acids Res. Epub 2016 Oct 30. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/29126148">29126148</a> DOI:<a href="https://doi.org/10.1093/nar/gkx1031">10.1093/nar/gkx1031</a></p>
 
+<p>The RNAcentral Consortium (inc. Bruford, E and Seal, R). <strong>RNAcentral: a hub of information for non-coding RNA sequences.</strong> Nucleic Acids Res. Epub 2018 Nov 5. PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/30395267">30395267</a> DOI: <a href="https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gky1034/5160993">10.1093/nar/gky1034</a></p>
+
+<p>Perbal B, Tweedie S, Bruford E. <strong>The official unified nomenclature adopted by the HGNC calls for the use of the acronyms, CCN1-6, and discontinuation in the use of CYR61, CTGF, NOV and WISP 1-3 respectively.</strong> J Cell Commun Signal. 2018 Nov 5. PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/30393824">30393824</a> DOI: <a href="https://link.springer.com/article/10.1007%2Fs12079-018-0491-1">10.1007/s12079-018-0491-1</a></p>
+
+<p>Braschi B, Denny P, Gray K, Jones T, Seal R, Tweedie S, Yates B, Bruford E. <strong>Genenames.org: the HGNC and VGNC resources in 2019.</strong> Nucleic Acids Res. Epub 2018 Oct 10. PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/30304474">30304474</a> DOI: <a href="https://doi.org/10.1093/nar/gky930">10.1093/nar/gky930</a></p>
+
+<p>Pujar S, O'Leary NA, Farrell CM, Loveland JE, Mudge JM, Wallin C, Girón CG, Diekhans M, Barnes I, Bennett R, Berry AE, Cox E, Davidson C, Goldfarb T, Gonzalez JM, Hunt T, Jackson J, Joardar V, Kay MP, Kodali VK, Martin FJ, McAndrews M, McGarvey KM, Murphy M, Rajput B, Rangwala SH, Riddick LD, Seal RL, Suner MM, Webb D, Zhu S, Aken BL, Bruford EA, Bult CJ, Frankish A, Murphy T, Pruitt KD. <strong>Consensus coding sequence (CCDS) database: a standardized set of human and mouse protein-coding regions supported by expert curation.</strong> Nucleic Acids Res. 2018 Jan 4;46(D1):D221-D228. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/29126148">29126148</a> DOI:<a href="https://doi.org/10.1093/nar/gkx1031">10.1093/nar/gkx1031</a></p>
+
+
+<h2><a id="2017"></a>2017</h2>
 <p>de Castro F, Seal R, Maggi R. <strong>ANOS1: a unified nomenclature for Kallmann syndrome 1 gene (KAL1) and anosmin-1.</strong> Brief Funct Genomics (2017) 16 (4): 205-210 [Epub ahead of print] PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/27899353">27899353</a> DOI:<a href="https://doi.org/10.1093/bfgp/elw037">10.1093/bfgp/elw037</a></p>
 
 <p>Yates B, Braschi B, Gray K, Seal R, Tweedie S, Bruford E. <strong>Genenames.org: the HGNC and VGNC resources in 2017.</strong> Nucleic Acids Res. 2017 Jan 4; 45(D1):D619-625. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/27799471">27799471</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5210531/">PMC5210531</a></p>
+
 
 <h2><a id="2016"></a>2016</h2>
 <p>Gladyshev VN, Arnér ES, Berry MJ, Brigelius-Flohé R, Bruford EA, Burk RF, Carlson BA, Castellano S, Chavatte L, Conrad M, Copeland PR, Diamond AM, Driscoll DM, Ferreiro A, Flohé L, Green FR, Guigó R, Handy DE, Hatfield DL, Hesketh J, Hoffmann PR, Holmgren A, Hondal RJ, Howard MT, Huang K, Kim HY, Kim IY, Köhrle J, Krol A, Kryukov GV, Lee BJ, Lee BC, Lei XG, Liu Q, Lescure A, Lobanov AV, Loscalzo J, Maiorino M, Mariotti M, Prabhu KS, Rayman MP, Rozovsky S, Salinas G, Schmidt EE, Schomburg L, Schweizer U, Simonović M, Sunde RA, Tsuji PA, Tweedie S, Ursini F, Whanger PD, Zhang Y. <strong>Selenoprotein Gene Nomenclature.</strong> J Biol Chem. 2016 Nov 11;291(46):24036-24040. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/27645994">27645994</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5104929/">PMC5104929</a></p>

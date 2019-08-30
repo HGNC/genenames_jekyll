@@ -1,28 +1,35 @@
 ---
-layout:     default
-no_toc:     true
-title:      Meetings attended by the HGNC team
-date:       2016-05-12
-mod_date:   Thursday, May 12, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+no_toc: true
+title: Meetings attended by the HGNC team
+date: 2016-05-12
+mod_date: Thursday, May 12, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 <h2>Future meetings</h2>
 <ul>
-<li><a href="https://coursesandconferences.wellcomegenomecampus.org/events/item.aspx?e=731">Genome Informatics 2018</a> (Hinxton, UK) 17-20 September 2018</li>
-<li>Livestock Genomics Meeting 2018 (Hinxton, UK) 21-22 September 2018</li>
+    <li><a href="https://questfororthologs.org/meetings#quest_for_orthologs_6">Quest for Orthologs 6</a> (Okazaki, Japan) 31 July-2 August 2019</li>
 </ul>
-
 
 <h2>Members of the HGNC team have attended the following meetings:</h2>
 
+<h3>2019</h3>
+<ul>
+    <li><a href="http://www.intlpag.org/2019/">International Plant & Animal Genome (PAG) XXVII</a> (San Diego, USA) 12-16 January 2019</li>
+    <li><a href="https://www.biocuration2019.org/">12th International Biocuration Conference</a> (Cambridge, UK) 7-10 April 2019</li>
+</ul>
 <h3>2018</h3>
 <ul>
     <li><a href="http://www.intlpag.org/">International Plant &amp; Animal Genome (PAG) XXVI</a> (San Diego, USA) 13-17 January 2018</li>
     <li><a href="https://rnauk2018.wixsite.com/rnauk2018">RNA UK 2018</a> (Lake Windermere, UK) 26-28 January 2018</li>
     <li><a href="https://2018.jsconf.is/">JSConf Iceland</a> (Reykjavik, Iceland) 1-2 March 2018</li>
+    <li><a href="https://coursesandconferences.wellcomegenomecampus.org/events/item.aspx?e=731">Genome Informatics 2018</a> (Hinxton, UK) 17-20 September 2018</li>
+    <li>Livestock Genomics Meeting 2018 (Hinxton, UK) 21-22 September 2018</li>
+    <li><a href="https://www.embo-embl-symposia.org/symposia/2018/EES18-10/index.html?gclid=EAIaIQobChMI7rT9t6qX3AIVowrTCh0XtAMFEAAYASAAEgLeivD_BwE">The Complex Life of RNA</a> (Heidelberg, Germany) 3-6 October 2018</li>
+    <li><a href="http://www.ashg.org/2018meeting/">ASHG 2018</a> (San Diego, USA) 16-20 October 2018</li>
 </ul>
 <h3>2017</h3>
 <ul>

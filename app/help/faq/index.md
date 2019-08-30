@@ -1,11 +1,11 @@
 ---
-layout:     default
-title:      Frequently asked questions
-date:       2016-06-14
-mod_date:   Tuesday, June 14, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: Frequently asked questions
+date: 2016-06-14
+mod_date: Tuesday, June 14, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 <h2>General</h2>
@@ -160,3 +160,10 @@ published:  true
 <p>
     Most types of punctuation marks are not permitted in symbols as they can cause difficulty in searches of electronic databases. Use of hyphens is restricted to certain groups of genes, such as components of the major histocompatibility complex (e.g. <em>HLA-DPA1</em>).
 </p>
+<h2>Download problems</h2>
+<h3>Excel is corrupting some of my gene symbols. How can I stop this from occuring?</h3>
+<p>Microsoft Excel (and some other spreadsheet programs) used with default settings automatically converts some gene symbols from text format into a date, such as the SEPT* and MARCH* gene symbols. This has been discussed as an issue within journal articles such as <a href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-016-1044-7">Mark Ziemann's paper in 2016</a> and was also reported in the <a href="https://www.bbc.co.uk/news/technology-37176926">British media</a> as being a major issue.</p>
+<p>The video below shows how to import gene symbol data (CSV or tab separated) into Excel so that you can avoid introducing these errors. The video uses Excel 365 for Mac but the same procedure can be done on Windows versions and previous Excel versions.</p>
+<div class="youtube-container">
+<iframe src="https://www.youtube-nocookie.com/embed/SppKiKIdCkI?cc_load_policy=1&rel=0&vq=hd1080" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>

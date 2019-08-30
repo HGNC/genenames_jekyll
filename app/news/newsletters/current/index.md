@@ -1,9 +1,9 @@
 ---
 layout:     current-newsletter
-date:       2016-07-05
-season:     spring
-mod_date:   Tuesday, July 5, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
+date:       2018-11-07
+season:     autumn
+mod_date:   Wednesday, November 7, 2018
+author:     Ruth Seal
+editor:     Ruth Seal
 published:  true
 ---

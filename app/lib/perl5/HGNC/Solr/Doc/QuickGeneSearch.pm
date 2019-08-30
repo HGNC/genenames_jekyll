@@ -75,6 +75,10 @@ around BUILDARGS => sub {
     {
       label => 'Locus type',
       value => ucfirst($doc->{locus_type})
+    },
+    {
+      label => 'Status',
+      value => $doc->{status}
     }
   ];
 

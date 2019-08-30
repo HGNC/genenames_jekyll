@@ -10,7 +10,9 @@ export default class SymbolReportCtrl {
     this.headTitle = 'Gene symbol report | HUGO Gene Nomenclature Committee';
     this.data = undefined;
     this.spin = true;
+    this.hcopComplete = false;
     this.hgncID = 0;
+    this.errorMessage = undefined;
 
     this._$scope.$on('$locationChangeSuccess', (event) => {
       this.data = undefined;
@@ -70,19 +72,23 @@ export default class SymbolReportCtrl {
 
   getHCOP(hgncID){
     if(this.hgncID !== hgncID){
+      this.hcopComplete = false;
       this.spin = true;
+      this.hcopData = undefined;
       this._SymbolReport.getHCOP(hgncID)
                        .then((data) => {
                          this.hgncID = hgncID;
                          this.spin = false;
                          this.hcopData = data;
+                         this.hcopComplete = true;
                          if (! this.hcopData) {
-                           throw 'No results found!';
+                           throw 'No HCOP results were found.';
                          }
                        })
                        .catch((error) => {
                          this.spin = false;
-                         this._$window.alert('Failed: ' + error);
+                         this.errorMessage = error;
+                         //this._$window.alert('Failed: ' + error);
                        });
     }
   }

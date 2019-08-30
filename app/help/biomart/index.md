@@ -1,12 +1,13 @@
 ---
-layout:     default
-title:      BioMart help
-date:       2016-07-19
-mod_date:   Tuesday, July 19, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: BioMart help
+date: 2016-07-19
+mod_date: Tuesday, July 19, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
+
 <p>
   The <a href="http://biomart.genenames.org">HGNC BioMart</a> application allows users to create customised data tables without the need for any programming knowledge by interacting with a form to filter the data and select the columns/attributes they want within the table. This page details how to interact with the BioMart Mart form and provides definitions of the filters and attributes.
 </p>
@@ -890,3 +891,7 @@ published:  true
  </div>
  </dd>
 </dl>
+<h2>Example of how to use BioMart</h2>
+<div class="youtube-container">
+<iframe src="https://www.youtube-nocookie.com/embed/YcLnR9kYqUs?cc_load_policy=1&rel=0&vq=hd1080" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>

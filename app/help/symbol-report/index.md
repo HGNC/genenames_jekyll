@@ -1,11 +1,11 @@
 ---
-layout:     default
-title:      Symbol report help
-date:       2016-03-02
-mod_date:   Friday, March 4, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: Symbol report help
+date: 2016-03-02
+mod_date: Friday, March 4, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 <p>
@@ -130,6 +130,21 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     Links to HGNC-curated gene group pages. Each link is to the relevant gene group the gene has been assigned to, according to either sequence similarity or information from publications, specialist advisors for that group or other databases. Groups may be either structural or functional; note that a gene may belong to more than one group.
   </p>
 </div>
+
+<div id="cur_notes">
+  <h3><a name="cur_notes"></a>Curator notes</h3>
+  <p>
+    This field contains additional information related to this entry that has been manually added by an HGNC curator.
+  </p>
+</div>
+
+<div id="status">
+  <h3><a name="status"></a>Symbol status</h3>
+  <p>
+    Status of the symbol report, which can be either "Approved" or "Entry Withdrawn".
+  </p>
+</div>
+
 <div id="hcop">
   <h3><a name="hcop"></a>HCOP</h3>
   <p>
@@ -160,6 +175,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <li><a href="http://www.bioparadigms.org/slc/intro.htm" title="BioParadigms SLC tables">BioParadigms SLC tables</a> provides the latest up-to-date information on the SLC families and their members.</li>
     <li><a href="https://lncipedia.org/">LNCipedia</a> - a comprehensive compendium of human long non-coding RNAs.</li>
     <li><a href="http://www.lncrnadb.org/">ncRNAdb</a> - a database that provides comprehensive annotations of eukaryotic long non-coding RNAs.</li>
+    <li><a href="http://gtrnadb.ucsc.edu">GtRNAdb</a> - a database that contains tRNA gene predictions made by tRNAscan-SE on complete or nearly complete genomes.</li>
   </ol>
 </div>
 <div id="homologs">
@@ -239,7 +255,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <li><a href="http://www.genatlas.org/">GENATLAS</a> - links to the GENATLAS: GENE database pages. These pages contain information relevant to gene mapping, gene products and genetic diseases.</li>
     <li><a href="http://www.genecards.org/">GeneCards</a> - provides concise genomic related information on human genes.</li>
     <li><a href="http://www.gopubmed.org/">GOPubMed</a> - links to a search of the GOPubMed literature search engine with the approved symbol for the gene. GOPubMed provides several different results display options, including listing references by year, MeSH term, GO term or researcher.</li>
-    <li><a href="http://www.h-invitational.jp/hinv/ahg-db/index.jsp">H-InvDB</a> - links to the Locus view page of the H-Invitational Database. The H-InvDB contains gene annotation models and information on gene expression, gene products and related diseases.</li>
+    <!-- <li><a href="http://www.h-invitational.jp/hinv/ahg-db/index.jsp">H-InvDB</a> - links to the Locus view page of the H-Invitational Database. The H-InvDB contains gene annotation models and information on gene expression, gene products and related diseases.</li> -->
     <li><a href="https://www.ebi.ac.uk/QuickGO/">QuickGO</a> - links to a list of all Gene Ontology (GO) terms annotated for the gene product. GO terms are controlled vocabulary terms that describe the gene product characteristics. GO terms are mapped via QuickGO to the UniProt protein accession.</li>
     <li><a href="http://www.wikigenes.org/">WikiGenes</a> - gene-based pages that combine information curated by scientists in a "wiki" format with sentences mined automatically from the literature.</li>
   </ol>

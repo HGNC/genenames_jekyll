@@ -39,3 +39,16 @@ window.addEventListener("load", function(){
     "position": "bottom"
   });
 });
+
+jQuery(document).ready(function(){
+  jQuery('.dropdown-submenu a.menu-label').on("click", function(e){
+    jQuery('.dropdown-submenu ul').hide();
+    jQuery(this).next('ul').show();
+    e.stopPropagation();
+    e.preventDefault();
+  });
+
+  jQuery('.dropdown-toggle').on('click', function(e){
+    jQuery('.dropdown-submenu ul').hide();
+  });
+});

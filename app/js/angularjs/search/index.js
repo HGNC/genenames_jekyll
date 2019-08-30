@@ -46,7 +46,10 @@ angular.module('hgnc.search').component('filterControl', FilterControl);
 import ItemsPerPage from './items-per-page/items-per-page.component';
 angular.module('hgnc.search').component('itemsPerPage', ItemsPerPage);
 
-import LocusGroupFacets from './locus-group-facets/locus-group-facets.component';
+import StatusFacets from './gene-facets/status-facets/status-facets.component';
+angular.module('hgnc.search').component('statusFacets', StatusFacets);
+
+import LocusGroupFacets from './gene-facets/locus-group-facets/locus-group-facets.component';
 angular.module('hgnc.search').component('locusGroupFacets', LocusGroupFacets);
 
 import NotFound from './not-found/not-found.component';
