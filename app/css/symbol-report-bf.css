@@ -1,10 +1,10 @@
-@import 'node_modules/bootstrap/dist/css/bootstrap.css';
+@import "node_modules/bootstrap/dist/css/bootstrap.css";
 /* @import "node_modules/font-awesome/css/font-awesome.css"; */
-@import 'node_modules/@fortawesome/fontawesome-free/css/all.css';
-@import '/css/jquery.cookiebar.css';
-@import '/css/genenames.css';
-@import '/css/firefox.css';
-@import '/css/hcop-bf.css';
+@import "node_modules/@fortawesome/fontawesome-free/css/all.css";
+@import "/css/jquery.cookiebar.css";
+@import "/css/genenames.css";
+@import "/css/firefox.css";
+@import "/css/hcop-bf.css";
 
 .nav,
 .pagination,
@@ -174,11 +174,11 @@ tag.ambiguous {
 }
 
 .flex-item:after {
-  content: '\;';
+  content: "\;";
 }
 
 .flex-item:last-child:after {
-  content: '';
+  content: "";
 }
 
 .hgnc-table .names:before {
@@ -308,7 +308,7 @@ tag.ambiguous {
     position: relative;
     top: 1px;
     display: inline-block;
-    font-family: 'Glyphicons Halflings';
+    font-family: "Glyphicons Halflings";
     font-style: normal;
     font-weight: 400;
     line-height: 1;
@@ -316,16 +316,16 @@ tag.ambiguous {
     -moz-osx-font-smoothing: grayscale;
   }
   .nav-tabs-responsive > li.prev > a:after {
-    content: '\e079';
+    content: "\e079";
   }
   .nav-tabs-responsive > li.next > a:after {
-    content: '\e080';
+    content: "\e080";
   }
   .nav-tabs-responsive > li.dropdown > a > .caret {
     display: none;
   }
   .nav-tabs-responsive > li.dropdown > a:after {
-    content: '\e114';
+    content: "\e114";
   }
   .nav-tabs-responsive > li.dropdown.active > a:after {
     display: none;
@@ -402,6 +402,11 @@ tag.ambiguous {
 .row {
   margin-right: -8px;
   margin-left: -8px;
+}
+
+footer .row {
+  margin-right: -15px;
+  margin-left: -15px;
 }
 
 .title-bar {
