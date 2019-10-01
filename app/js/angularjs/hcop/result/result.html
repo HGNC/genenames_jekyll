@@ -102,9 +102,7 @@
               ></a>
               <a
                 ng-if="ctrl.hcop.tax_id === '7955'"
-                ng-href="http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID={{
-                  ctrl.hcop.mod_id
-                }}"
+                ng-href="http://zfin.org/{{ ctrl.hcop.mod_id }}"
                 ng-bind="ctrl.hcop.mod_id"
                 class="hgnc-icon hgnc-icon-zfin"
                 external-to-tab
