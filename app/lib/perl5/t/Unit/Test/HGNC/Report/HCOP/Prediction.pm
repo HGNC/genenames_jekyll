@@ -227,8 +227,7 @@ sub test_TO_JSON {
       },
       {
         source => 'ZFIN',
-        url =>
-'http://zfin.org/cgi-bin/webdriver?MIval=aa-orthoviewdetailed.apg&abbrev=tbr1&userid=GUEST&OID=1'
+        url => 'http://zfin.org/1'
       },
       {
         source => 'Inparanoid',

@@ -65,7 +65,7 @@ published: true
     <li>Chicken: <a href="http://www.agnc.msstate.edu/">http://www.agnc.msstate.edu/</a></li>
     <li>Anolis lizard: <a href="http://lizardbase.org/pages/agnc.html">http://lizardbase.org/pages/agnc.html</a></li>
     <li><em>Xenopus</em>: <a href="http://www.xenbase.org/gene/static/geneNomenclature.jsp">http://www.xenbase.org/gene/static/geneNomenclature.jsp</a></li>
-    <li>Zebrafish: <a href="https://wiki.zfin.org/display/general/ZFIN+Zebrafish+Nomenclature+Guidelines">https://wiki.zfin.org/display/general/ZFIN+Zebrafish+Nomenclature+Guidelines</a></li>
+    <li>Zebrafish: <a href="https://wiki.zfin.org/display/general/ZFIN+Zebrafish+Nomenclature+Conventions">https://wiki.zfin.org/display/general/ZFIN+Zebrafish+Nomenclature+Conventions</a></li>
     <li><em>Drosophila</em>: <a href="http://flybase.org/static_pages/docs/nomenclature/nomenclature3.html">http://flybase.org/static_pages/docs/nomenclature/nomenclature3.html</a></li>
     <li><em>C. elegans</em>: <a href="http://wiki.wormbase.org/index.php/Nomenclature">http://wiki.wormbase.org/index.php/Nomenclature</a></li>
     <li><em>Arabidopsis</em>: <a href="http://www.arabidopsis.org/portals/nomenclature/guidelines.jsp">http://www.arabidopsis.org/portals/nomenclature/guidelines.jsp</a></li>

@@ -518,7 +518,7 @@ sub _build_expected_results {
           {
             species_name     => "Zebrafish",
             reciprocal       => "/tools/hcop/#!/?qtax_id=7955&ttax_id=9606&qtype=ensembl&q=ENSDARG00000017661&submit=submit",
-            gene_symbol_link => "http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID=ZDB-GENE-040805-1",
+            gene_symbol_link => "http://zfin.org/ZDB-GENE-040805-1",
             locus_type       => "protein_coding",
             evidence         => [
               {
@@ -547,7 +547,7 @@ sub _build_expected_results {
               },
               {
                 source => "ZFIN",
-                url    => "http://zfin.org/cgi-bin/webdriver?MIval=aa-orthoviewdetailed.apg&abbrev=tbr1&userid=GUEST&OID=ZDB-GENE-040805-1"
+                url    => "http://zfin.org/ZDB-GENE-040805-1"
               },
               {
                 source => "OrthoDB",
@@ -574,7 +574,7 @@ sub _build_expected_results {
           {
             species_name     => "Zebrafish",
             reciprocal       => "/tools/hcop/#!/?qtax_id=7955&ttax_id=9606&qtype=ensembl&q=ENSDARG00000054533&submit=submit",
-            gene_symbol_link => "http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID=ZDB-GENE-050102-2",
+            gene_symbol_link => "http://zfin.org/ZDB-GENE-050102-2",
             locus_type       => "protein_coding",
             evidence         => [
               {
@@ -598,7 +598,7 @@ sub _build_expected_results {
           {
             species_name     => "Zebrafish",
             reciprocal       => "/tools/hcop/#!/?qtax_id=7955&ttax_id=9606&qtype=ensembl&q=ENSDARG00000096415&submit=submit",
-            gene_symbol_link => "http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID=ZDB-GENE-990415-41",
+            gene_symbol_link => "http://zfin.org/ZDB-GENE-990415-41",
             locus_type       => "protein_coding",
             evidence         => [
               {
@@ -622,7 +622,7 @@ sub _build_expected_results {
           {
             species_name     => "Zebrafish",
             reciprocal       => "/tools/hcop/#!/?qtax_id=7955&ttax_id=9606&qtype=ensembl&q=ENSDARG00000059406&submit=submit",
-            gene_symbol_link => "http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID=ZDB-GENE-090826-2",
+            gene_symbol_link => "http://zfin.org/ZDB-GENE-090826-2",
             locus_type       => "protein_coding",
             evidence         => [
               {
