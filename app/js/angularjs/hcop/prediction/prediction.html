@@ -114,9 +114,7 @@
           ></a>
           <a
             ng-if="ctrl.prediction.tax_id === '7955'"
-            ng-href="http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID={{
-              ctrl.prediction.mod_id
-            }}"
+            ng-href="http://zfin.org/{{ ctrl.prediction.mod_id }}"
             ng-bind="ctrl.prediction.mod_id"
             class="hgnc-icon hgnc-icon-zfin"
             external-to-tab

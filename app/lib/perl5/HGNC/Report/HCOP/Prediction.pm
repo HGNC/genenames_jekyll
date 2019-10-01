@@ -258,8 +258,7 @@ sub _create_evidence {
     oma     => 'http://omabrowser.org/cgi-bin/gateway.pl?f=DisplayGroup&p1=%s',
     orthodb => 'https://www.orthodb.org/?query=%s',
     panther => 'http://www.pantherdb.org/genes/gene.do?acc=%s',
-    zfin =>
-'http://zfin.org/cgi-bin/webdriver?MIval=aa-orthoviewdetailed.apg&abbrev=tbr1&userid=GUEST&OID=%s',
+    zfin => 'http://zfin.org/%s',
     inparanoid =>
 'http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=%s&idtype=proteinid&all_or_selection=selection&specieslist=%s&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection',
     treefam => 'http://www.treefam.org/family/%s#tabview=tab1',
@@ -437,8 +436,7 @@ around BUILDARGS => sub {
       'Ensembl' => 'https://www.ensembl.org/id/%s',
       'NCBI'    => 'https://www.ncbi.nlm.nih.gov/gene/%d',
       'RGD'     => 'http://rgd.mcw.edu/tools/genes/genes_view.cgi?id=%s',
-      'ZFIN' =>
-        'http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID=%s',
+      'ZFIN'    => 'http://zfin.org/%s',
       'CGNC' => 'http://birdgenenames.org/cgnc/GeneReport?id=%s',
       'XENBASE' =>
 'http://www.xenbase.org/gene/showgene.do?method=displayGeneSummary&geneId=%s',
