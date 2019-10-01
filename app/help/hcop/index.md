@@ -85,7 +85,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>Ensembl</td>
-      <td>Release 96</td>
+      <td>Release 98</td>
       <td>All species</td>
     </tr>
     <tr>
