@@ -7,7 +7,8 @@
     </a>
   </li>
   <li ng-repeat="filter in $ctrl.filters">
-    <a ng-href="{{ $ctrl.url }}?query={{ $ctrl.query }}">
+    <!-- a ng-href="{{ $ctrl.url }}?query={{ $ctrl.query }}" -->
+    <a ng-click="$ctrl.remove(filter)" class="link">
       <span ng-bind="filter.value"></span>
       <span class="facet-count"><i class="fa fa-trash"></i></span>
     </a>

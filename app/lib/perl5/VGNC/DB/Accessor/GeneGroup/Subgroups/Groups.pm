@@ -14,6 +14,8 @@ has group => (
   required => 1,
 );
 
+with 'VGNC::DB::Accessor';
+
 sub _build_subgroups {
 	my $self = shift;
 	my @subs;

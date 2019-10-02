@@ -4,7 +4,7 @@ import 'bootstrap';
 import './../main';
 import appConfig  from './config/app.config';
 import './config/app.templates';
-import './components';
+import './vgnc-components';
 import './vgnc-symbol-report';
 
 require('./../../css/vgnc-symbol-report-bf.css');

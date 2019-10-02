@@ -4,7 +4,7 @@ use Modern::Perl '2010'; #strict warnings and 5.10 features are switched on
 use Moose::Role;
 use VGNC::DB::Connection;
 use namespace::autoclean;
-use HGNC::DB::Accessor;
+
 
 has db_connection => (
   isa      => 'VGNC::DB::Connection',

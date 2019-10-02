@@ -18,13 +18,13 @@ const ggModule = angular.module('hgnc.genegroup', [
 import Genegroup from './genegroup.service';
 angular.module('hgnc.genegroup').service('Genegroup', Genegroup);
 
-import GGIndex from './../genegroup/gg-index/index.component';
+import GGIndex from './gg-index/index.component';
 angular.module('hgnc.genegroup').component('ggIndex', GGIndex);
 
-import GGReport from './../genegroup/report/report.component';
+import GGReport from './report/report.component';
 angular.module('hgnc.genegroup').component('ggReport', GGReport);
 
-import GGError from './../genegroup/error/error.component';
+import GGError from './error/error.component';
 angular.module('hgnc.genegroup').component('ggError', GGError);
 
 import ggConfig from './../genegroup/genegroup.config';
@@ -46,10 +46,10 @@ angular.module('hgnc.genegroup').run(function($transitions, $trace) {
 import GenesInNode from './report/genes-in-node/genes-in-node.component';
 angular.module('hgnc.genegroup').component('genesInNode', GenesInNode);
 
-import GenesInBranch from './../genegroup/report/genes-in-branch/genes-in-branch.component';
+import GenesInBranch from './report/genes-in-branch/genes-in-branch.component';
 angular.module('hgnc.genegroup').component('genesInBranch', GenesInBranch);
 
-import PfamDomDraw from './../genegroup/report/pfam-dom-draw/pfam-dom-draw.component';
+import PfamDomDraw from './report/pfam-dom-draw/pfam-dom-draw.component';
 angular.module('hgnc.genegroup').component('domDraw', PfamDomDraw);
 
 import Hag from './report/hag/hag.component';

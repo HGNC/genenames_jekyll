@@ -66,10 +66,10 @@ around BUILDARGS => sub {
   $args{type} = $doc->{document_type};
   if ($doc->{document_type} eq 'gene'){
 		if ($images){
-			$args{image} = $images->{$doc->{taxon_id}};
+      $args{image} = "/img/species-" . $doc->{taxon_id}->[0] ."-thumbnail.png";
 		} 
-    $args{gene_symbol} = $doc->{symbol}->[0];
-    $args{gene_name} = $doc->{name}->[0];
+    $args{gene_symbol} = $doc->{gene_symbol}->[0];
+    $args{gene_name} = $doc->{gene_name}->[0];
     $args{url} = sprintf '/data/gene-symbol-report/#!/vgnc_id/%s', $doc->{vgnc_id}->[0];
     $args{display} = [
       {
@@ -86,7 +86,7 @@ around BUILDARGS => sub {
       },
 			{
 	      label => 'Species',
-	      value => ucfirst($doc->{species})
+	      value => ucfirst($doc->{species}->[0])
 	    }
     ];
   }
@@ -145,7 +145,7 @@ around BUILDARGS => sub {
         when ('alias_symbol'){
           $highlights{'Gene symbol alias'} = $hl->{$uuid}->{$key};
         }
-        when ('name'){
+        when ('gene_name'){
           $highlights{'Gene name'} = $hl->{$uuid}->{$key};
         }
         when ('prev_name'){
@@ -154,7 +154,7 @@ around BUILDARGS => sub {
         when ('prev_symbol'){
           $highlights{'Previous gene symbol'} = $hl->{$uuid}->{$key};
         }
-        when ('symbol'){
+        when ('gene_symbol'){
           $highlights{'Gene symbol'} = $hl->{$uuid}->{$key};
         }
         when ('vgnc_id'){

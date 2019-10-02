@@ -47,49 +47,13 @@ sub _facet_set {
   }
   $facets->{category_set} = \@new_cats;
 	
-  my $species_template = [
-  	{
-    	name  => 'Black snub-nosed monkey',
-    	count => 0
-  	},
-  	{
-    	name  => 'Bonobo',
-    	count => 0
-  	},
-  	{
-    	name  => 'Capuchin',
-    	count => 0
-  	},
-    {
-      name  => 'Chimpanzee',
-      count => 0					
-    },
-    {
-      name  => 'Crab-eating macaque',
-      count => 0
-    },
-    {
-      name  => 'Cow',
-      count => 0
-    },
-    {
-      name  => 'Dog',
-      count => 0
-    },
-  	{
-    	name  => 'Golden snub-nosed monkey',
-    	count => 0
-  	},
-    {
-      name  => 'Horse',
-      count => 0
-    },
-  	{
-    	name  => "Ma's night monkey",
-    	count => 0
-  	}
-  ];
+  my $species_template = [];
 	
+  foreach my $sp (sort (keys %species)) {
+    push @{$species_template}, { name => ucfirst($sp), count => 0 }; 
+  }
+  
+  
   foreach my $doc_type (@{$species_template}){ 
     if (exists $species{lc $doc_type->{name}}){
 				
@@ -99,7 +63,7 @@ sub _facet_set {
 			}		
     }
   }
-	
+  
 	$facets->{displaySpecies} = \@new_species;
 	
   my $facet_template = [

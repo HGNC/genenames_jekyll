@@ -40,6 +40,10 @@
   color: #41924b;
 }
 
+.search-result .search-info {
+  clear: right;
+}
+
 .label-group {
   background-color: #41924b;
 }

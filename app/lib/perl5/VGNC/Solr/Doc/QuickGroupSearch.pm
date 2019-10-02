@@ -50,7 +50,7 @@ around BUILDARGS => sub {
   my %args;
   my $uuid = $doc->{uuid};
   $args{title} = $doc->{group_name};
-  $args{url} = sprintf '/data/genegroup/#!/groups/%s', $doc->{group_id};
+  $args{url} = sprintf '/data/genegroup/#!/group/%s', $doc->{group_id};
   $args{display} = [
     {
       label => 'Page type',

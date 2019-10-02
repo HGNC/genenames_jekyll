@@ -15,7 +15,7 @@ class FooterCtrl {
 let Footer = {
   controller: FooterCtrl,
   controllerAs: 'vm',
-  templateUrl: 'vgnc-components/footer/footer.html'
+  templateUrl: 'components/footer/footer.html'
 };
 
 export default Footer;
