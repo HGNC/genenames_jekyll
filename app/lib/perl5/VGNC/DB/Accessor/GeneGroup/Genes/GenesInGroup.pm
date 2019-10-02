@@ -12,6 +12,8 @@ has group => (
   required => 1,
 );
 
+with 'VGNC::DB::Accessor';
+
 sub _build_genes {
   my $self = shift;
 	my @objs;

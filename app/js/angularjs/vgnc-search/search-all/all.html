@@ -13,6 +13,7 @@
     <div ng-if="vm.data.pageData.num_found != 0">
       <div class="col-sm-facets collapse" id="collapseFilters">
         <page-facets class="facets"
+                     filters="vm.data.filters"
                      facets="vm.data.facets"
                      start="vm.params.start"
                      rows="vm.params.rows"
@@ -24,14 +25,17 @@
 											start="vm.params.start"
 											rows="vm.params.rows"
 											query="vm.params.query"
-											url="vm.data.pageData.url">
+                      filters="vm.data.filters"
+                      url="vm.data.pageData.url">
 				</species-facets>
         
         <locus-group-facets class="facets"
                       facets="vm.data.facets"
                       start="vm.params.start"
                       rows="vm.params.rows"
-                      query="vm.params.query">
+                      query="vm.params.query"
+                      filters="vm.data.filters"
+                      url="vm.data.pageData.url">
         </locus-group-facets>
 
         <items-per-page class="items-per-page" on-update="vm.updateRows(option)" query="vm.params"></items-per-page>
@@ -42,6 +46,5 @@
         <search-paginator page-data="vm.data.pageData" class="search-paginator"></search-paginator>
       </div>
     </div> 
-
   </div>
 </div>

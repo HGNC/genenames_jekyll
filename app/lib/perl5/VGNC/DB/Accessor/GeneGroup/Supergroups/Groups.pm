@@ -14,6 +14,8 @@ has group => (
 
 extends 'HGNC::DB::Accessor::GeneGroup::Supergroups::Groups';
 
+with 'VGNC::DB::Accessor';
+
 sub _build_supergroups {
   my $self = shift;
 	my @sups;

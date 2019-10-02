@@ -3,7 +3,7 @@ import 'bootstrap';
 import angular from 'angular';
 import appConfig  from './config/app.config';
 import './config/app.templates';
-import './components';
+import './vgnc-components';
 import './services';
 import './vgnc-search';
 import './../main';
