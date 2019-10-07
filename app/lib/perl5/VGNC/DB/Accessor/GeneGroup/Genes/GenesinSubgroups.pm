@@ -9,7 +9,6 @@ extends 'HGNC::DB::Accessor::GeneGroup::Genes::GenesInSubgroups';
 
 with 'VGNC::DB::Accessor';
 
-
 sub _build_genes {
   my $self = shift;
 	my $schema = $self->db_connection->schema; 
