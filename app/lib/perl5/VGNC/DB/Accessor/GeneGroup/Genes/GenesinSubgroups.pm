@@ -12,36 +12,71 @@ with 'VGNC::DB::Accessor';
 
 sub _build_genes {
   my $self = shift;
-	my $schema = $self->db_connection->schema;
-	my $group = $schema->resultset('GeneFamily')->search({
-		'me.id' => $self->id
+	my $schema = $self->db_connection->schema; 
+  my @ids = $schema->resultset('HierarchyClosure')->search({
+    'me.parent_fam_id' => $self->id,
+    'me.child_fam_id' => { '!=' => $self->id }
+  },{  
+  })->all; 
+  
+  my $id_set = [ map { $_->child_fam_id } @ids ];  
+  
+	my @geneFamily = $schema->resultset('GeneHasFamily')->search({
+		'me.family_id' => { '-in' => $id_set }
 	}, {
-		prefetch => [
-			{'family_genes' => 'gene' },
-			{'subfamilies' => { 'child_family' => {'family_genes' => 'gene'}}},
-		]
-	})->first;
+		prefetch =>  [
+      { 'gene' => [
+          { 'gene_locus_type' => 'locus_type' },
+          { 'locations' => { 'location' => 'chr' } },
+          'prev_symbols',
+          'alt_symbols'
+        ],
+       },
+      'family'
+    ] 
+	})->all;
 	
   my @genes;
-	foreach my $subfamily ($group->subfamilies){
-		foreach my $child_fam ($subfamily->child_family){
-			foreach my $fam_genes ( $child_fam->family_genes) {	
-				my $gene_row = $fam_genes->gene;
-    		my $gene = {
-      		hgncID         => $gene_row->assigned_id,
-      		approvedSymbol => $gene_row->assigned_symbol,
-      		approvedName   => $gene_row->assigned_name,
-      		chromosome     => '1',
-      		locusType      => '1',
-      		customSort     => '',
-      		groupName     => $child_fam->name,
-      		groupID       => $child_fam->id
-    		};
-    		push @genes, $gene;
-			}
-		}
-  }
 
+  foreach my $gene_family_row ( @geneFamily) { 
+    my $gene = {
+      hgncID          => $gene_family_row->gene->assigned_id,
+      approvedSymbol  => $gene_family_row->gene->assigned_symbol,
+      approvedName    => $gene_family_row->gene->assigned_name,
+      chromosome      => '-',
+      locusType       => $gene_family_row->gene->gene_locus_type->locus_type->type,
+      customSort      => $gene_family_row->custom_sort,
+      groupName       => $gene_family_row->family->name,
+      groupID         => $gene_family_row->family->id
+    };
+    
+    my (@prev_syms, @alt_syms);
+        
+    if ( $gene_family_row->gene->prev_symbols){
+		  foreach my $prev ($gene_family_row->gene->prev_symbols){
+        my $syn_data = {
+          symbol => $prev->alt_symbol->symbol
+        };
+        $syn_data->{highlight} = \1 if $prev->alt_symbol->symbol eq $gene_family_row->custom_sort;
+        push @prev_syms, $syn_data; 
+      }
+      $gene->{previousSymbols} = \@prev_syms  if scalar @prev_syms;     
+    }
+    
+    if ($gene_family_row->gene->alt_symbols) {
+      foreach my $alt ($gene_family_row->gene->alt_symbols){ 
+        my $syn_data = {
+          symbol => $alt->alt_symbol->symbol
+        };
+        $syn_data->{highlight} = \1 if $alt->alt_symbol->symbol eq $gene_family_row->custom_sort;
+        push @alt_syms, $syn_data; 
+      }
+      $gene->{synonymSymbols} = \@alt_syms if scalar @alt_syms;
+    }
+ 
+    $gene->{chromosome} = $gene_family_row->gene->locations->first->location->chr->display_name if $gene_family_row->gene->locations;
+    push @genes, $gene;
+	}
 
   my @sorted_genes;
   foreach my $gene (sort { ncmp($a->{groupName}, $b->{groupName}) || ncmp($a->{customSort}, $b->{customSort})} @genes) {
@@ -53,6 +88,5 @@ sub _build_genes {
   }
   return undef;
 }
-
 
 __PACKAGE__->meta->make_immutable;
