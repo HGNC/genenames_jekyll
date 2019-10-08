@@ -33,7 +33,7 @@ sub _build_genes {
 			img 						=> '/img/species-' . $gene->taxon_id . '-thumbnail.png'
     );
 		
-    $obj{chromosome} = $gene->locations->first->location->chr->display_name    if $gene->locations;
+    $obj{chromosome} = $gene->locations->first->location->chr->display_name if $gene->locations;
 	
 		my @prevs;
 		foreach my $prev ($gene->prev_symbols){

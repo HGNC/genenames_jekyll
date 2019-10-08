@@ -2,6 +2,7 @@ package VGNC::DB::Accessor::GeneGroup::GroupConnections;
 
 use Modern::Perl '2010'; #strict warnings and 5.10 features are switched on
 use Moose;
+use Sort::Naturally qw(ncmp);
 use namespace::autoclean;
 
 extends 'HGNC::DB::Accessor::GeneGroup::GroupConnections';
@@ -119,8 +120,14 @@ sub _build_connections {
         push @result, $level;
       }
     }
+    
+    my @sorted_result;
+    foreach my $temp_level (@result){
+    	my @sorted = sort { ncmp($a->{name}, $b->{name})} @$temp_level;
+      push @sorted_result, \@sorted;
+    }
 
-    return \@result if scalar @result;
+    return \@sorted_result if scalar @sorted_result;
     return undef;
   }
 }
