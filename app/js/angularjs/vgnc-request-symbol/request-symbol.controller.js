@@ -49,6 +49,7 @@ class vgncRequestSymbolCtrl extends RequestSymbolCtrl{
       title: 'Thank you for your gene symbol request',
       content: content
     }); 
+  }
 }
 
 export default vgncRequestSymbolCtrl;
