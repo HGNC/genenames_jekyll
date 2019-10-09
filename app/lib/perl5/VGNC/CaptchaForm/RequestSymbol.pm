@@ -1,0 +1,72 @@
+package VGNC::CaptchaForm::RequestSymbol;
+
+use Modern::Perl '2010';
+use Moose;
+use HGNC::Mailer;
+use Email::Valid;
+use namespace::autoclean;
+
+extends 'HGNC::CaptchaForm::RequestSymbol';
+
+sub BUILD {
+  my $self = shift;
+  unless($self->errors || $self->is_test) {
+    my $message_template = join("\n",
+      q(First name: %s),
+      q(Surname: %s),
+      q(Consent: %s),
+      q(Email: %s),
+      q(Affiliation: %s),
+      q(Species: %s),
+      q(Proposed gene symbol: %s),
+      q(Proposed gene name/description: %s),
+      q(Other names used (aliases/synonyms): %s),
+      q(Chromosomal location: %s),
+      q(Entrez Gene ID/Ensembl Gene ID: %s),
+      q(Sequence accession IDs: %s),
+      q(Publication status: %s),
+      qq(PMIDs/manuscript details:\n%s\n),
+      qq(DNA sequence:\n%s\n),
+      qq(Protein sequence:\n%s\n),
+      qq(Additional information:\n%s)
+    );
+    my $message = sprintf $message_template,
+                          $self->first_name,
+                          $self->group_name,
+                          $self->consent,
+                          $self->email,
+                          $self->affiliation,
+                          $self->species,
+                          $self->symbol,
+                          $self->gene_name,
+                          $self->alias,
+                          $self->chrm,
+                          $self->ext_gene_id,
+                          $self->seq_acc_id,
+                          $self->pub_status,
+                          $self->pub_info,
+                          $self->dna_seq,
+                          $self->prot_seq,
+                          $self->comments;
+    my $subject = sprintf 'Gene symbol request: %s', $self->symbol;
+    HGNC::Mailer->new(
+      to      => 'vgnc@genenames.org',
+      #to      => 'kris@ebi.ac.uk',
+      from    => $self->email,
+      subject => $subject,
+      message => $message
+    )->send;
+  }
+  if ($self->is_test){
+    my @errors = grep {! m/^Recaptcha/} @{$self->errors};
+    if(scalar @errors){
+      $self->{errors} = \@errors;
+    }
+    else {
+      $self->{errors} = undef;
+      $self->clear_errors;
+    }
+  }
+}
+
+__PACKAGE__->meta->make_immutable;
