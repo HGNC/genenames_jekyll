@@ -28,8 +28,6 @@ sub BUILD {
 	},{ 
 		prefetch => [ 'gene_ortholog']
 	})->first;
-
-	warn $gene->assigned_symbol;
 	
 	my $hgnc; $schema->storage->debug(1);
 	if ( $gene->gene_ortholog ) {
@@ -43,10 +41,8 @@ sub BUILD {
 		$hgnc = $schema->resultset('Hgnc')->search({ hgnc_symbol => $gene->assigned_symbol})->single;
 	}
 	
-	warn $hgnc;
-	
 	my @genes; 
-	if ($hgnc ) { $schema->storage->debug(1);
+	if ($hgnc ) {
 	my $hgnc_id = $hgnc->hgnc_id;
 		@genes = $schema->resultset('Gene')->search({
 			assigned_id => { '!=' => $gene->assigned_id },

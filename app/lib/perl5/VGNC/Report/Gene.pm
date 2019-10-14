@@ -65,6 +65,20 @@ has name => (
 	}
 );
 
+has alias_names => (
+	is => 'ro',
+	isa => 'Maybe[ArrayRef]',
+	builder => '_set_alias_names',
+  lazy => 1
+);
+
+has alias_symbols => (
+	is =>'ro',
+	isa => 'Maybe[ArrayRef]',
+	builder => '_set_alias_symbols',
+  lazy => 1
+);
+
 has prev_names => (
 	is =>'ro',
 	isa => 'Maybe[ArrayRef]',
@@ -164,7 +178,7 @@ sub _set_previous_names {
 	my $self = shift;
 	my @names;
 	my @prev_names = $self->db_result->prev_names;
-	if (scalar @prev_names > 0) {
+	if (scalar @prev_names > 0) { 
 		foreach (@prev_names) {
 			push @names, $_->alt_name->name;
 		}
@@ -177,12 +191,42 @@ sub _set_previous_names {
 sub _set_previous_symbols {
 	my $self = shift;
 	my @symbols;
+  warn $self;
+  warn $self->db_result;
 	my @prev_symbols = $self->db_result->prev_symbols;
 	if (scalar @prev_symbols > 0) {
 		foreach (@prev_symbols) {
 			push @symbols, $_->alt_symbol->symbol;
 		}
 		return \@symbols;
+	} else {
+		return undef;
+	}
+}
+
+sub _set_alias_symbols {
+	my $self = shift;
+	my @symbols;
+	my @alias_symbols = $self->db_result->alias_symbols;
+  if (scalar @alias_symbols > 0) {
+		foreach (@alias_symbols) {
+			push @symbols, $_->alt_symbol->symbol;
+		}
+		return \@symbols;
+	} else {
+		return undef;
+	}
+}
+
+sub _set_alias_names {
+	my $self = shift;
+	my @names;
+	my @alias_names = $self->db_result->alias_names;
+	if (scalar @alias_names > 0) { 
+		foreach (@alias_names) {
+			push @names, $_->alt_name->name;
+		}
+		return \@names;
 	} else {
 		return undef;
 	}
@@ -196,6 +240,9 @@ sub TO_JSON {
 
 sub BUILD {
   my $self = shift;
+
+  $self->alias_symbols;
+  $self->alias_names;
 	$self->{img} = "/img/species-". $self->db_result->get_column('tax_id')  ."-thumbnail.png";
 	$self->{external_resources} = VGNC::Report::Gene::ExternalResources->new(db_result => $self->db_result);
 }

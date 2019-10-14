@@ -26,7 +26,7 @@ __PACKAGE__->add_columns(
 __PACKAGE__->set_primary_key('id');
 
 __PACKAGE__->add_unique_constraint(
-  unique_name => [qw/name/]
+  unique_name => [qw/name nomenclature_type_id/]
 );
 
 __PACKAGE__->has_many(

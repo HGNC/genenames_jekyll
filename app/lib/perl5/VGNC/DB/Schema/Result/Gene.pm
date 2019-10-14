@@ -78,6 +78,17 @@ __PACKAGE__->has_one(
   {'foreign.id' => 'self.status_id' } 
 );
 
+
+__PACKAGE__->has_many(
+  'alias_names',
+  'VGNC::DB::Schema::Result::GeneHasAltName',
+  { 'foreign.genefam_id' => 'self.genefam_id'},
+	{ where => { 'nomenclature_type.type' => 'alias_name'},
+	  prefetch => {'alt_name' => 'nomenclature_type'},
+		order_by => { -desc => 'me.id' }
+	}
+);
+
 __PACKAGE__->has_many(
   'alias_symbols',
   'VGNC::DB::Schema::Result::GeneHasAltSymbol',
@@ -92,6 +103,12 @@ __PACKAGE__->has_many(
   'alt_names' =>
   'VGNC::DB::Schema::Result::GeneHasAltName',
   {'foreign.genefam_id' => 'self.genefam_id'},
+);
+
+__PACKAGE__->has_many(
+  'alt_symbols' =>
+  'VGNC::DB::Schema::Result::GeneHasAltSymbol',
+  {'foreign.genefam_id' => 'self.genefam_id'}
 );
 
 __PACKAGE__->has_many(
@@ -117,12 +134,6 @@ __PACKAGE__->has_many(
 	  prefetch => {'alt_name' => 'nomenclature_type'},
 		order_by => { -desc => 'me.id' }
 	}
-);
-
-__PACKAGE__->has_many(
-  'alt_symbols' =>
-  'VGNC::DB::Schema::Result::GeneHasAltSymbol',
-  {'foreign.genefam_id' => 'self.genefam_id'}
 );
 
 __PACKAGE__->has_many(

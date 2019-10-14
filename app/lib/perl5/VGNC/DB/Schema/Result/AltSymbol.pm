@@ -26,7 +26,7 @@ __PACKAGE__->add_columns(
 __PACKAGE__->set_primary_key('id');
 
 __PACKAGE__->add_unique_constraint(
-  unique_symbol => [qw/symbol/]
+  unique_symbol => [qw/symbol nomenclature_type_id/]
 );
 
 __PACKAGE__->has_many(
@@ -47,6 +47,15 @@ __PACKAGE__->might_have(
   { 'foreign.id' => 'self.nomenclature_type_id' },
 	{ 
 		'where' => { 'foreign.type' => 'previous_symbol' },
+	}
+);
+
+__PACKAGE__->might_have(
+  type_alias_symbol => 
+  'VGNC::DB::Schema::Result::NomenclatureType',
+  { 'foreign.id' => 'self.nomenclature_type_id' },
+	{ 
+		'where' => { 'foreign.type' => 'alias_symbol' },
 	}
 );
 

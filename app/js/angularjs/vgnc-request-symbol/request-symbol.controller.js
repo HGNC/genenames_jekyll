@@ -37,8 +37,8 @@ class vgncRequestSymbolCtrl extends RequestSymbolCtrl{
   setSpecies() {
     const temp = this._RequestSymbol.species;
     this._RequestSymbol.species()
-    .then((data) => {
-      this.speciesList = data;
+    .then((response) => {
+      this.speciesList = response.data;
     });
   }
   

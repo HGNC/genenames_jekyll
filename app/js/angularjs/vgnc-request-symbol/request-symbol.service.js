@@ -22,7 +22,7 @@ RequestSymbol.prototype.species = function(params) {
     headers : {
      'Content-Type': 'application/x-www-form-urlencoded'
     },
-  }).then((res) => { return res.data; } ).catch((err) => this._$q.reject(err)); 
+  }).then((res) => res).catch((err) => this._$q.reject(err)); 
 }
 
 export default RequestSymbol;
