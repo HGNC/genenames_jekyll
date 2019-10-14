@@ -54,10 +54,6 @@ sub _build_report {
 		],
 	})->first;
 	
-	
-	my $xrefs = $gene->xrefs;
-	$schema->storage->debug(0);
-	
 	if ($gene) { 
 		return VGNC::Report::Gene->new(
 			db_result => $gene
