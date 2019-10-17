@@ -72,5 +72,4 @@ __PACKAGE__->belongs_to(
   { 'foreign.id' => 'self.assigned_to' }
 );
 
-
 1;

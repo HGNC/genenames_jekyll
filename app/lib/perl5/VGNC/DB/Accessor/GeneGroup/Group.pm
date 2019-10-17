@@ -67,18 +67,17 @@ sub _build_group {
 		$row->{groupName} = $group->name;
     		
     $row->{genes} = VGNC::DB::Accessor::GeneGroup::Genes::GenesInGroup->new(
-      id            => $self->id,
-			group					=> $group
+      id            => $self->id
     )->genes;
 
 		$row->{subGroups} = VGNC::DB::Accessor::GeneGroup::Subgroups::Groups->new(
       id            => $self->id,
-      group 				=> $group
+      group         => $group
     )->subgroups;
-		
-		$row->{superGroups} = VGNC::DB::Accessor::GeneGroup::Supergroups::Groups->new(
+
+    $row->{superGroups} = VGNC::DB::Accessor::GeneGroup::Supergroups::Groups->new(
       id            => $self->id,
-      group 				=> $group
+      group         => $group
     )->supergroups;
     
     $row->{recursiveGeneCount} = VGNC::DB::Accessor::GeneGroup::Genes::DistinctGenesInGroupAndSubgroupsCount->new(

@@ -9,15 +9,19 @@ use utf8;
 use open qw(:std :utf8);
 use JSON;
 use HTTP::Date;
-use HGNC::DB::Accessor::GeneGroup::Genes::AllGenes;
+use VGNC::DB::Accessor::GeneGroup::Genes::AllGenes;
 
 my $r = Apache2::RequestUtil->request;
 my $req = Apache2::Request->new($r);
 my $format = $req->param('format') || 'text';
 my @attr2common_name = (
   {
-    text_label => 'HGNC ID',
-    db_label   => 'hgncID'
+    text_label => 'Taxon ID',
+    db_label   => 'taxonID'
+  },
+  {
+    text_label => 'VGNC ID',
+    db_label   => 'vgncID'
   },
   {
     text_label => 'Approved symbol',
@@ -56,10 +60,6 @@ my @attr2common_name = (
     db_label   => 'ensemblGeneID'
   },
   {
-    text_label => 'Vega gene ID',
-    db_label   => 'vegaGeneID'
-  },
-  {
     text_label => 'Group ID',
     db_label   => 'groupID'
   },
@@ -69,7 +69,7 @@ my @attr2common_name = (
   }
 );
 
-my $genes = HGNC::DB::Accessor::GeneGroup::Genes::AllGenes->new->genes;
+my $genes = VGNC::DB::Accessor::GeneGroup::Genes::AllGenes->new->genes;
 
 if ($format eq 'json'){
   my @for_json;
@@ -79,9 +79,6 @@ if ($format eq 'json'){
       if($gene_obj->{$attr->{db_label}}){
         if($attr->{db_label} eq 'groupID' || $attr->{db_label} eq 'ncbiGeneID'){
           $record{$attr->{db_label}} = int($gene_obj->{$attr->{db_label}});
-        }
-        elsif($attr->{db_label} eq 'hgncID'){
-          $record{$attr->{db_label}} = sprintf 'HGNC:%d', $gene_obj->{$attr->{db_label}};
         }
         else {
           $record{$attr->{db_label}} = $gene_obj->{$attr->{db_label}} if $gene_obj->{$attr->{db_label}};
@@ -111,9 +108,6 @@ else{
       my $d = $gene_obj->{$attr->{db_label}} || '';
       if (ref($d) eq 'ARRAY'){
         $d = join ', ', @$d;
-      }
-      else{
-        $d = "HGNC:$d" if $attr->{db_label} eq 'hgncID';
       }
       push @data_row, $d;
     }
