@@ -46,7 +46,9 @@ sub _build_genes {
       locusType       => $gene_family_row->gene->gene_locus_type->locus_type->type,
       customSort      => $gene_family_row->custom_sort,
       groupName       => $gene_family_row->family->name,
-      groupID         => $gene_family_row->family->id
+      groupID         => $gene_family_row->family->id,
+      species         => $gene_family_row->gene->gene_species->species->display_name,
+      img             => '/img/species-' . $gene_family_row->gene->taxon_id . '-thumbnail.png'
     };
     
     my (@prev_syms, @alt_syms);

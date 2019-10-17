@@ -7,56 +7,81 @@ use namespace::autoclean;
 
 extends 'HGNC::DB::Accessor::GeneGroup::Genes::GenesInGroup';
 
-has group => (
-  is => 'ro',
-  required => 1,
-);
-
 with 'VGNC::DB::Accessor';
 
 sub _build_genes {
   my $self = shift;
-	my @objs;
-	
-	foreach my $family_gene ($self->group->family_genes){
-		my $gene = $family_gene->gene;
+  my @objs;
+  my $id = $self->id;
+  my $schema = $self->db_connection->schema;
+  
+  my @family_genes = $schema->resultset('GeneHasFamily')->search({
+    'me.family_id' => $id,
+    'external_db.db_name'  => {'-in' => [qw/ensembl_gene ncbi_gene/] }
+  },{
+    prefetch => [
+      {'gene' =>[
+          'gene_status',
+          {'gene_locus_type' => 'locus_type' },
+          {'xrefs' => {'xref' => 'external_db'}},
+          {'prev_symbols' => 'alt_symbol'},
+          {'alias_symbols' => 'alt_symbol'},
+          {'locations' => {'location' => 'chr'}},
+        ]
+      },
+      'family'
+    ],
+    order_by => [{ '-asc' => 'family.name' }, 'me.custom_sort']
+  })->all;
+  
+  foreach my $family_gene (@family_genes){
+    my $gene = $family_gene->gene;
     my %obj = (
+      taxonID         => $gene->taxon_id,
       vgncID         	=> $gene->assigned_id,
       approvedSymbol	=> $gene->assigned_symbol,
       approvedName   	=> $gene->assigned_name,
       status         	=> $gene->gene_status->display,
       locusType     	=> $gene->gene_locus_type->locus_type->type,
-      groupName     	=> 	$self->group->name,
-      groupID       	=> 	$self->id,
-      customSort     	=> '',
-			species 				=> $gene->gene_species->species->display_name,
-			img 						=> '/img/species-' . $gene->taxon_id . '-thumbnail.png'
+      groupName     	=> $family_gene->family->name,
+      groupID       	=> $self->id,
+      customSort     	=> $family_gene->custom_sort,
+      species 				=> $gene->gene_species->species->display_name,
+      img 						=> '/img/species-' . $gene->taxon_id . '-thumbnail.png'
     );
-		
+
     $obj{chromosome} = $gene->locations->first->location->chr->display_name if $gene->locations;
-	
-		my @prevs;
-		foreach my $prev ($gene->prev_symbols){
-			my $prev_data = {
-				symbol => $prev->alt_symbol->symbol
-			};
+
+    my @prevs;
+    foreach my $prev ($gene->prev_symbols){
+      my $prev_data = {
+        symbol => $prev->alt_symbol->symbol
+      };
       $prev_data->{highlight} = \1 if $prev->alt_symbol->symbol eq $obj{customSort};
-			push @prevs, $prev_data;
-		}	
-		$obj{previousSymbols} = \@prevs if scalar @prevs;	
-		
-		my @syns;
-		foreach my $alias ($gene->alias_symbols){
-			my $syn_data = {
-				symbol => $alias->alt_symbol->symbol
-			};
-			push @syns, $syn_data;
-		}	
-		$obj{synoyms} = \@syns if scalar @syns;	
-	
-	  push @objs, \%obj;
-	}	
-	
+      push @prevs, $prev_data;
+    }	
+    $obj{previousSymbols} = \@prevs if scalar @prevs;	
+    
+    my @syns;
+    foreach my $alias ($gene->alias_symbols){
+      my $syn_data = {
+        symbol => $alias->alt_symbol->symbol
+      };
+      push @syns, $syn_data;
+    }	
+    $obj{synoyms} = \@syns if scalar @syns;	
+    
+    foreach my $gx ($gene->xrefs){
+      if ($gx->xref->external_db->db_name eq 'ncbi_gene'){
+        $obj{ncbiGeneID} = $gx->xref->xref;
+      } elsif ($gx->xref->external_db->db_name eq 'ensembl_gene'){
+        $obj{ensemblGeneID} = $gx->xref->xref;
+      }          
+    }
+    
+    push @objs, \%obj;
+  }	
+  
   if(scalar @objs){
     my @genes = sort { ncmp($a->{customSort}, $b->{customSort})} @objs;
     return \@genes;

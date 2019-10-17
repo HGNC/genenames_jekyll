@@ -9,8 +9,8 @@ use utf8;
 use open qw(:std :utf8);
 use JSON;
 use HTTP::Date;
-use HGNC::DB::Accessor::GeneGroup::Genes::GenesInGroupAndSubgroups;
-use HGNC::DB::Accessor::GeneGroup::Genes::GenesInGroup;
+use VGNC::DB::Accessor::GeneGroup::Genes::GenesInGroupAndSubgroups;
+use VGNC::DB::Accessor::GeneGroup::Genes::GenesInGroup;
 
 my $r = Apache2::RequestUtil->request;
 my $req = Apache2::Request->new($r);
@@ -19,8 +19,12 @@ my $format = $req->param('format') || 'text';
 my $type = $req->param('type') || 'node';
 my @attr2common_name = (
   {
-    text_label => 'HGNC ID',
-    db_label   => 'hgncID'
+    text_label => 'Taxon ID',
+    db_label   => 'taxonID'
+  },
+  {
+    text_label => 'VGNC ID',
+    db_label   => 'vgncID'
   },
   {
     text_label => 'Approved symbol',
@@ -59,10 +63,6 @@ my @attr2common_name = (
     db_label   => 'ensemblGeneID'
   },
   {
-    text_label => 'Vega gene ID',
-    db_label   => 'vegaGeneID'
-  },
-  {
     text_label => 'Group ID',
     db_label   => 'groupID'
   },
@@ -75,10 +75,10 @@ my @attr2common_name = (
 my $genes;
 eval {
   if ($type eq 'branch'){
-    $genes = HGNC::DB::Accessor::GeneGroup::Genes::GenesInGroupAndSubgroups->new(id => $id)->genes;
+    $genes = VGNC::DB::Accessor::GeneGroup::Genes::GenesInGroupAndSubgroups->new(id => $id)->genes;
   }
-  else {
-    $genes = HGNC::DB::Accessor::GeneGroup::Genes::GenesInGroup->new(id => $id)->genes;
+  else { 
+    $genes = VGNC::DB::Accessor::GeneGroup::Genes::GenesInGroup->new(id => $id)->genes;
     foreach my $gene (@$genes){
       if(exists $gene->{previousSymbols}){
         my @prev_syms;
@@ -118,9 +118,6 @@ if ($format eq 'json'){
         if($attr->{db_label} eq 'groupID' || $attr->{db_label} eq 'ncbiGeneID'){
           $record{$attr->{db_label}} = int($gene_obj->{$attr->{db_label}});
         }
-        elsif($attr->{db_label} eq 'hgncID'){
-          $record{$attr->{db_label}} = sprintf 'HGNC:%d', $gene_obj->{$attr->{db_label}};
-        }
         else {
           $record{$attr->{db_label}} = $gene_obj->{$attr->{db_label}} if $gene_obj->{$attr->{db_label}};
         }
@@ -148,7 +145,6 @@ else{
     my @data_row;
     foreach my $attr (@attr2common_name){
       my $d = $gene_obj->{$attr->{db_label}} || '';
-      $d = "HGNC:$d" if $attr->{db_label} eq 'hgncID';
       if (ref $d eq 'ARRAY'){
         my @val;
         foreach my $el (@$d){
