@@ -64,7 +64,8 @@ sub _build_sql {
               md_lncipedia as derived_lncipedia_gene,
               md_rna_central_ids as derived_rna_central_id,
               md_gtrnadb as derived_gtrnadb_gene,
-              GROUP_CONCAT(comment.note SEPARATOR '|') as comments
+              GROUP_CONCAT(comment.note SEPARATOR '|') as comments,
+              gd_stable_symbol as stable_symbol
       from pub_hgnc
       left outer join (
         gene_has_family inner join family_new on gene_has_family.family_id = family_new.id
