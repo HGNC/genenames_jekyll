@@ -113,6 +113,12 @@ has external_resources => (
   isa => 'Maybe[HGNC::Report::Gene::ExternalResources]'
 );
 
+has stable_symbol => (
+  is      => 'ro',
+  isa     => 'Bool',
+  default => 0
+);
+
 sub TO_JSON {
   my %this = %{ shift() };
   delete $this{db_result};
@@ -156,11 +162,18 @@ sub BUILD {
       if $self->db_result->{$key};
   }
   foreach my $key (
-    qw(ambiguous locus_group status locus_type date_approved date_name_changed date_modified name chromosome_location)
-    )
+    qw(locus_group status locus_type date_approved date_name_changed date_modified name chromosome_location)
+  )
   {
     $self->{$key} = $self->db_result->{$key} if $self->db_result->{$key};
   }
+
+  foreach my $key (
+    qw(stable_symbol ambiguous)
+  ) {
+    $self->{$key} = int($self->db_result->{$key}) if $self->db_result->{$key};
+  }
+
   $self->{hgnc_id} = 'HGNC:' . $self->db_result->{hgnc_id}
     if $self->db_result->{hgnc_id};
 

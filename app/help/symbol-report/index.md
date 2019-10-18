@@ -21,6 +21,9 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <tag label="'Ambiguous symbol'" style="background-color: #7f9ed3; padding: 2px; padding-bottom: 5px; border-radius: .25em;"><span class="label"><i class="fa fa-tag"></i> Ambiguous locus type</span></tag> - This tag is shown when the locus type is uncertain.
   </p>
   <p>
+    <tag label="'Stable symbol'" style="background-color: #7f9ed3; padding: 2px; padding-bottom: 5px; border-radius: .25em;"><span class="label"><i class="fa fa-tag"></i> Stable symbol</span></tag> - This tag is shown for a symbol that has been reviewed and should not be subject to future change.
+  </p>
+  <p>
     <tag label="'Curated'" style="background-color: #fde9b2; padding: 2px; padding-bottom: 5px; border-radius: .25em;"><span class="label" style="color: #454545"><i class="fa fa-tag"></i> Curated</span></tag> - Where links to external resources have been manually curated by a member of the HGNC.
   </p>
   <p>
