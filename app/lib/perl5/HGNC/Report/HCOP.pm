@@ -204,7 +204,7 @@ around BUILDARGS => sub {
       'NCBI'    => 'https://www.ncbi.nlm.nih.gov/gene/%d',
       'RGD'     => 'http://rgd.mcw.edu/tools/genes/genes_view.cgi?id=%s',
       'ZFIN' =>
-        'http://zfin.org/cgi-bin/webdriver?MIval=aa-markerview.apg&OID=%s',
+        'http://zfin.org/%s',
       'CGNC' => 'http://birdgenenames.org/cgnc/GeneReport?id=%s',
       'XENBASE' =>
 'http://www.xenbase.org/gene/showgene.do?method=displayGeneSummary&geneId=%s',

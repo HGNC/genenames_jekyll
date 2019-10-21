@@ -63,7 +63,8 @@ sub _build_sql {
             md_lncipedia as derived_lncipedia_gene,
             md_rna_central_ids as derived_rna_central_id,
             md_gtrnadb as derived_gtrnadb_gene,
-            curator_notes.comments
+            curator_notes.comments,
+            gd_stable_symbol as stable_symbol
     from pub_hgnc
     left outer join (
       select pub_hgnc.gd_hgnc_id as hgnc_id,

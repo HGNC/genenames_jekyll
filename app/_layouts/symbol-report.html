@@ -32,8 +32,14 @@
             <tag
               label="'Ambiguous'"
               tooltip-text="'The locus type of this gene is ambiguous.'"
-              ng-if="vm.data.ambiguous === '1'"
+              ng-if="vm.data.ambiguous === 1"
               class="ambiguous"
+            ></tag>
+            <tag
+              label="'Stable symbol'"
+              tooltip-text="'This gene symbol has been reviewed and is considered by the HGNC to be stable.'"
+              ng-if="vm.data.stable_symbol === 1"
+              class="stable"
             ></tag>
             <a class="clickable help" title="Help" href="/help/symbol-report"
               ><i class="fa fa-question-circle"></i
