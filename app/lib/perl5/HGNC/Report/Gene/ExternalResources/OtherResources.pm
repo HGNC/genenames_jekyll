@@ -92,7 +92,9 @@ sub BUILD {
     unless not defined $self->db_result->{locus_type}
     && $self->db_result->{locus_type} =~ m/RNA/;
 
-  push @resources,
+  
+  if ($self->db_result->{hgnc_id}){
+    push @resources,
     [
     HGNC::Report::Gene::ExternalResource->new(
       id => sprintf( 'Search via HGNC:%s', $self->db_result->{hgnc_id} ),
@@ -103,8 +105,19 @@ sub BUILD {
       source => 'Link only',
       type   => 'GeneCards'
     )
-    ]
-    if $self->db_result->{hgnc_id};
+    ];
+    push @resources, [
+      HGNC::Report::Gene::ExternalResource->new(
+        id => sprintf( 'Search via HGNC:%s', $self->db_result->{hgnc_id} ),
+        url =>
+          sprintf(
+          'https://monarchinitiative.org/HGNC:%s',
+          $self->db_result->{hgnc_id} ),
+        source => 'Link only',
+        type   => 'Monarch'
+      )
+    ];
+  }
 
   push @resources,
     [
