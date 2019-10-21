@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: default-vgnc
 title: Symbol report help
 date: 2016-03-02
 mod_date: Friday, March 4, 2016

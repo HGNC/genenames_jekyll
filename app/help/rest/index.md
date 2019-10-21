@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: default-vgnc
 title: REST web-service help
 date: 2016-06-14
 mod_date: Tuesday, June 14, 2016

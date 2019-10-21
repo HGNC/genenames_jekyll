@@ -1,5 +1,5 @@
 ---
-layout:     default
+layout:     default-vgnc
 title:      Request symbol help
 date:       2016-06-14
 mod_date:   Tuesday, June 14, 2016
@@ -7,8 +7,6 @@ author:     Kristian Gray
 editor:     Kristian Gray
 published:  true
 ---
-
-HGNC no longer assign symbols in phenotypic series, this activity has been passed to OMIM, so please contact them with your request using the "contact us" button at [OMIM.org][1].
 
 ## Contact details
 
@@ -20,9 +18,9 @@ All pre-publication information that is not already in the public domain is trea
 
 ## Proposed Gene Symbol
 
-1.  Search [HGNC][3], [MGD][4], [NCBI Gene][5], [Ensembl][6] and [OMIM][7] to ensure gene/phenotype is not already there.
+1.  Search [VGNC][3], [HGNC][14], [MGD][4], [NCBI Gene][5], [Ensembl][6] and [OMIM][7] to ensure gene/phenotype is not already there.
 2.  Formulate possible combinations of letters for the gene symbol. This should be an acronym or abbreviation of the gene name, and begin with the same letter as the gene name. It should be composed of Latin letters and Arabic numbers, with no punctuation. Consult [Guidelines for Human Gene Nomenclature][8].
-3.  Check [HGNC][3] and [MGD][9] to see which combinations are available.
+3.  Check [VGNC][3], [HGNC][14] and [MGD][9] to see which combinations are available.
 4.  Check proposed symbol is not in common use elsewhere for a gene in any species, or widely used in publications or any other contexts. Searches of [NCBI Gene][5] should help to identify such problems.
 5.  [Request a symbol][10] to propose a symbol to HGNC for approval.
 
@@ -32,15 +30,15 @@ Please supply us with background information to enable us to decide if the propo
 
 ## Sequences
 
-Please copy and past your cDNA and/or protein sequences in the boxes provided (fasta format is preferable). If your sequence(s) do not fit in the boxes provided please send them as an email attachment to [hgnc@genenames.org][11].
+Please copy and past your cDNA and/or protein sequences in the boxes provided (fasta format is preferable). If your sequence(s) do not fit in the boxes provided please send them as an email attachment to [vgnc@genenames.org][11].
 
 ## Additional Information
 
-A space is provided for any additional information which you think should be considered in deciding on an approved gene symbol e.g. [Enzyme ID][12], [OMIM ID][1]. If a gene symbol is required in both human and mouse please supply that information and it will then be forwarded to the [Mouse Genomic Nomenclature Committee (MGNC)][13] in addition to being reviewed by the HUGO Gene Nomenclature Committee. Wherever possible we try to use the same or closely related symbols for orthologous genes in human and mouse, and this is generally extended to the human homologs of genes in other vertebrate species. It is therefore very useful if the submitters can supply the names of closely related genes in other species.
+A space is provided for any additional information which you think should be considered in deciding on an approved gene symbol e.g. [Enzyme ID][12]. Wherever possible we try to use the same or closely related symbols for orthologous genes in human and other vertebrate species. It is therefore very useful if the submitters can supply the names of closely related genes in other species.
 
 ### Confidentiality
 
-All submissions and resulting discussions with HGNC are treated confidentially. Unless otherwise agreed relevant data will be entered into public databases as soon as the symbol is approved.
+All submissions and resulting discussions with VGNC are treated confidentially. Unless otherwise agreed relevant data will be entered into public databases as soon as the symbol is approved.
 
 [1]: http://www.omim.org/
 [2]: https://www.ncbi.nlm.nih.gov/sites/entrez?db=pubmed
@@ -49,9 +47,10 @@ All submissions and resulting discussions with HGNC are treated confidentially. 
 [5]: https://www.ncbi.nlm.nih.gov/gene
 [6]: https://www.ensembl.org/Homo_sapiens/index.html
 [7]: http://www.omim.org/
-[8]: /about/guidelines
+[8]: https://www.genenames.org/about/guidelines
 [9]: http://www.informatics.jax.org/
 [10]: /contact/request
-[11]: mailto:hgnc@genenames.org
+[11]: mailto:vgnc@genenames.org
 [12]: http://expasy.org/enzyme/
 [13]: http://www.informatics.jax.org/mgihome/nomen/index.shtml
+[14]: https://www.genenames.org/tools/search/#!/
