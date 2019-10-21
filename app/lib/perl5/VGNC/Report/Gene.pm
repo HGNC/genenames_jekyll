@@ -191,8 +191,6 @@ sub _set_previous_names {
 sub _set_previous_symbols {
 	my $self = shift;
 	my @symbols;
-  warn $self;
-  warn $self->db_result;
 	my @prev_symbols = $self->db_result->prev_symbols;
 	if (scalar @prev_symbols > 0) {
 		foreach (@prev_symbols) {

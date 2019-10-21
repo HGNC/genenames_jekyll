@@ -63,7 +63,7 @@ published:  true
  <dd><span>Other names used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report/#alias_names" target="_blank">Alias names</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_alias_name:%22cytochrome P450, family 5, subfamily A member 1%22">cytochrome P450, family 5, subfamily A member 1</a></dd>
  
  <dt>gene_alias_symbol</dt>
- <dd><span>Other symbols used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_alias_symbol:CYP5A1">CYP5A1</a></dd>
+ <dd><span>Other symbols used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_alias_symbol:%22CYP5A1%22">CYP5A1</a></dd>
  
  <dt>gene_name</dt>
  <dd>VGNC approved name for the gene. Equates to the "<a href="/help/symbol-report/#app_name" target="_blank">Approved name</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_name:%22zinc%20finger%20protein%20536%22">zinc finger protein 536</a></dd>
@@ -81,10 +81,10 @@ published:  true
  <dd><a href="/help/symbol-report/#vgnc_id" target="_blank">VGNC ID</a>.&nbsp;<span>A unique ID created by the VGNC for every approved symbol</span> e.g. <a href="/tools/search/#!/all?query=vgnc_id:1097">VGNC:1097</a></dd>
  
  <dt>locus_group</dt>
- <dd>A group name for a set of related locus types as defined by the VGNC e.g. <a href="/tools/search/#!/genes?query=locus_group:%22pseudogene%22">pseudogene</a>.</dd>
+ <dd>A group name for a set of related locus types as defined by the VGNC e.g. <a href="/tools/search/#!/all?query=locus_group:%22pseudogene%22">pseudogene</a>.</dd>
  
  <dt>locus_type</dt>
- <dd>The <a href="/help/symbol-report/#locus_type" target="_blank">locus type</a> as set by the VGNC e.g.<a href="/tools/search/#!/genes?query=locus_type:%22gene%20with%20protein%20product%22">gene with protein product</a></dd>
+ <dd>The <a href="/help/symbol-report/#locus_type" target="_blank">locus type</a> as set by the VGNC e.g.<a href="/tools/search/#!/all?query=locus_type:%22gene%20with%20protein%20product%22">gene with protein product</a></dd>
  
  <dt>root_symbol</dt>
  <dd>The <a href="/help/genegroup/#group_name_root" target="_blank">common root gene symbol</a> associated to a group if a common root symbol exists.</dd>
