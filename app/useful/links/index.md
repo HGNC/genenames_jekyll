@@ -218,7 +218,7 @@ published: true
 - [HUGE](http://www.kazusa.or.jp/huge/) database of Human Unidentified Gene-Encoded large proteins
 - [Human Proteinpedia](http://www.humanproteinpedia.org/) a community portal for sharing and integration of human protein data
 - [HUPO](http://www.hupo.org/) Human Proteome Organisation
-- [InterPro](http://www.ebi.ac.uk/interpro/index.html) database of protein families, domains and functional sites
+- [InterPro](https://www.ebi.ac.uk/interpro/) database of protein families, domains and functional sites
 - [IUPHAR](http://www.iuphar.org/) the International Union of Basic and Clinical Pharmacology
 - [MEROPS](http://merops.sanger.ac.uk/) a peptidase database
 - [NCBI Protein](http://www.ncbi.nlm.nih.gov/protein) database

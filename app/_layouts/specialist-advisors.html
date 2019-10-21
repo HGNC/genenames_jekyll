@@ -46,7 +46,9 @@
                   filter="{ groupName: '/filters/group' }"
                   rowspan="{[{ row.advisors.length }]}"
                 >
-                  <a ng-href="">{[{ row.groupName }]}</a>
+                  <a ng-href="/data/genegroup/#!/group/{[{row.groupID}]}"
+                    >{[{ row.groupName }]}</a
+                  >
                 </td>
                 <!-- filter="{ advisors: 'text'}" sortable="'advisors'" -->
                 <td
