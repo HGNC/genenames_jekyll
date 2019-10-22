@@ -11,5 +11,8 @@ requires 'Mail::Send';
 requires 'Email::Valid';
 requires 'Encoding::FixLatin';
 requires 'Throwable::Error';
+requires 'Params::ValidationCompiler', '== 0.28';
+requires 'Time::HiRes', '== 1.9728';
 requires 'DBIx::Class';
+requires 'DateTime::Format::Builder', '== 0.81';
 requires 'DBIx::Class::TimeStamp';
