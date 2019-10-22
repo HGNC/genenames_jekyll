@@ -9,10 +9,7 @@
     "angular-file-saver": "1.1.3",
     "angular-route": "1.6.1",
     "angular-sanitize": "1.6.1",
-<<<<<<< HEAD
-=======
     "angular-no-captcha": "git+https://github.com/hgnc/angular-no-captcha",
->>>>>>> master
     "angular-spinner": "0.8.1",
     "angular-ui-bootstrap": "2.4.0",
     "bootstrap": "3.3.7",
@@ -22,11 +19,7 @@
     "jquery.customSelect": "0.5.2",
     "jquery.raphael.spinner": "git+https://github.com/hgnc/jquery.raphael.spinner",
     "malihu-custom-scrollbar-plugin": "git+https://github.com/hgnc/malihu-custom-scrollbar-plugin#3.x",
-<<<<<<< HEAD
-    "marked-terminal": "^3.2.0",
-=======
     "ng-showdown": "^1.1.0",
->>>>>>> master
     "ng-table": "git+https://github.com/hgnc/ng-table#master",
     "ng-table-export": "git+https://github.com/hgnc/ng-table-export#master",
     "ngQueue": "git+https://github.com/hgnc/ngQueue",
@@ -72,16 +65,9 @@
     "karma-firefox-launcher": "^1.1.0",
     "karma-jasmine": "^2.0.1",
     "karma-ng-html2js-preprocessor": "^1.0.0",
-<<<<<<< HEAD
-    "karma-spec-reporter": "0.0.26",
-    "lodash": "^4.17.4",
-    "marked": "^0.4.0",
-    "merge-stream": "^1.0.1",
-=======
     "karma-spec-reporter": "0.0.32",
     "lodash": "^4.17.11",
     "marked": "^0.6.1",
->>>>>>> master
     "path": "^0.12.7",
     "pump": "^3.0.0",
     "vinyl-buffer": "^1.0.1",
