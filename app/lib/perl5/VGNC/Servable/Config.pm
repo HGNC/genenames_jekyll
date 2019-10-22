@@ -25,20 +25,21 @@ $VGNC::Servable::Config = {
       'user'   => 'root',
       'passwd' => 'root',
       'port'   => 3306,
-			'schema_type' => 'VGNC::DB::Schema'			
+      'schema_type' => 'VGNC::DB::Schema'			
     }
   },
   'ves-hx-bd.ebi.ac.uk' => {
     'solr' => {
       'host' => 'http://ves-oy-d6.ebi.ac.uk',
       'port' =>  8080,
-      'db_suffix' => '-beta'
+      'db_suffix' => '-vgnc-dev'
     },
     'db'             => {
       'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
       'passwd' => 'grtUDX51',
-      'port'   => 4433
+      'port'   => 4433,
+      'schema_type' => 'VGNC::DB::Schema'    
     }
   },
   'ves-hx-d5.ebi.ac.uk' => {
