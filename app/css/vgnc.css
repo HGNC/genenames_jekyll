@@ -69,3 +69,21 @@ header > .navbar {
 figure {
   border: 1px solid #41924b;
 }
+
+@media (min-width: 992px) {
+  .footer-logo-block {
+    width: 100%;
+    text-align: center;
+  }
+  .footerlogoshref img {
+    margin-right: 48px;
+  }
+  
+  .footerlogoshref.wt img {
+    margin-right: 48px;
+  }
+
+  .footerlogoshref.hgnc img {
+    margin-right: 10px;
+  }
+}
