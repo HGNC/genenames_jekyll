@@ -47,7 +47,7 @@ sub TO_JSON { return { %{ shift() } }; }
 around BUILDARGS => sub {
   my $orig  = shift;
   my $class = shift;
-  my ($doc, $hl, $images) = @_;
+  my ($doc, $hl) = @_;
 	
   unless (exists $doc->{uuid}){
     my $msg = 'Parameters missing: $doc';
@@ -68,8 +68,8 @@ around BUILDARGS => sub {
   
   $args{gene_symbol} = $doc->{symbol};
   $args{gene_name} = $doc->{name};
-	if ($images){
-		$args{image} = "/img/species-" . $doc->{taxon_id} ."-thumbnail.png"; #$images->{$doc->{taxon_id}};
+	if ($doc->{taxon_id}){
+		$args{image} = "/img/species-" . $doc->{taxon_id} ."-thumbnail.png";
 	} 
   $args{url} = sprintf '/data/gene-symbol-report/#!/vgnc_id/%s', $doc->{vgnc_id};
   $args{display} = [

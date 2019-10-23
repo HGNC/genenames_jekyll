@@ -5,7 +5,7 @@ use Moose;
 use namespace::autoclean;
 use VGNC::Solr::Doc::QuickAllSearch;
 
-extends 'HGNC::REST::Accessor::Solr::SearchAll';
+use Data::Dumper;
 
 has facets => (
   isa => 'Maybe[HashRef]',
@@ -13,7 +13,38 @@ has facets => (
   trigger => \&_facet_set,
 );
 
+has filters => (
+  isa => 'Maybe[ArrayRef]',
+  is => 'ro',
+  required => 1,
+);
+
+has query => (
+  isa => 'Maybe[Str]',
+  is  => 'rw',
+  required => 1,
+  trigger => \&_query_trigger,
+);
+
+
 with 'VGNC::REST::Accessor::Solr';
+
+sub _query_trigger {
+  my ($self, $query) = @_;
+  return '' unless $query;
+  foreach my $key (qw(group_name group_alias gene_alias_name gene_name gene_prev_name page_title)){
+    $query = _expand_text_query($query, $key);
+  }
+  if($query !~ m/[":]/){
+    $query = _expand_keyword_query($query);
+  }
+  
+  $self->{query} = $query;
+}
+
+sub _build_url {
+  return '/tools/search/#!/all';
+}
 
 sub _facet_set { 
   my ( $self, $facets ) = @_;
@@ -21,9 +52,28 @@ sub _facet_set {
   my %types =  @{$facets->{locus_type}};
   my %groups = @{$facets->{locus_group}};
 	my %species = @{$facets->{species}};
-
-  my (@new_cats, @new_facets, @new_species);
+  my %stats = @{$facets->{symbol_status}};
+  
+  my (@new_statuses, @new_cats, @new_groups, @new_species);
 	
+  my $status_template = [
+    {
+      name => 'Approved',
+      count => 0
+    },
+    {
+      name => 'Entry Withdrawn',
+      count => 0
+    }
+  ];
+  foreach my $status (@{$status_template}){
+    if (exists $stats{lc $status->{name}}){
+      $status->{count} = $stats{lc $status->{name}};
+      push @new_statuses, $status;
+    }
+  }
+  $facets->{status_set} = \@new_statuses;
+  
   my $category_template = [
     {
       name  => 'Gene',
@@ -32,11 +82,7 @@ sub _facet_set {
     {
       name  => 'Group',
       count => 0
-    },
-    {
-      name  => 'Site',
-      count => 0
-    },
+    }
   ];
 	
   foreach my $doc_type (@{$category_template}){
@@ -66,7 +112,7 @@ sub _facet_set {
   
 	$facets->{displaySpecies} = \@new_species;
 	
-  my $facet_template = [
+  my $locus_template = [
     {
       name  => 'Protein-coding gene',
       count => 0,
@@ -206,7 +252,7 @@ sub _facet_set {
     },
   ];
 
-  foreach my $group (@{$facet_template}){
+  foreach my $group (@{$locus_template}){
     if (exists $groups{lc $group->{name}}){
       $group->{count} = $groups{lc $group->{name}};
       my @new_types;
@@ -225,10 +271,10 @@ sub _facet_set {
       else {
         $group->{types} = undef;
       }
-      push @new_facets, $group;
+      push @new_groups, $group;
     }
   }
-  $facets->{locus_set} = \@new_facets;
+  $facets->{locus_set} = \@new_groups;
   $self->{facets} = $facets;
 }
 
@@ -236,26 +282,30 @@ sub _facet_set {
 sub _build_solr_url {
   my $self = shift;
   my $search_url = sprintf(
-    '%s:%d/solr/all%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=document_type&facet.field=locus_group&facet.field=locus_type&facet.field=species&facet.mincount=1&start=%d&rows=%d',
+    '%s:%d/solr/all%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=document_type&facet.field=locus_group&facet.field=locus_type&facet.field=species&facet.field=symbol_status&facet.mincount=1&start=%d&rows=%d',
     $self->server_config->{solr}->{host},
     $self->server_config->{solr}->{port},
     $self->server_config->{solr}->{db_suffix},
     $self->query,
     $self->start,
     $self->rows
-  );	
-	warn $search_url;
+  );
+  if($self->filters){
+    foreach my $filter (@{$self->filters}){
+      $search_url .= sprintf "&fq=%s:%s", $filter->{key}, $filter->{value};
+      $filter->{value} =~ s/%22//g;
+    }
+  }	
   return $search_url;
 }
 
 sub BUILD {
   my $self = shift;
-
   $self->facets($self->solr_result->{facet_counts}->{facet_fields});
   
   my @docs;
   foreach my $doc (@{$self->solr_result->{response}->{docs}}){    
-    push @docs, VGNC::Solr::Doc::QuickAllSearch->new($doc, $self->solr_result->{highlighting}, $self->images );
+    push @docs, VGNC::Solr::Doc::QuickAllSearch->new($doc, $self->solr_result->{highlighting});
   }
   
   $self->documents(\@docs);
