@@ -13,11 +13,25 @@ my $query = $req->param('query') || '';
 $query =~ s/"/%22/g;
 my $start = $req->param('start') || 0;
 my $rows = $req->param('rows') || 10;
+my $filters;
+if($req->param('filter')){
+  $filters = [];
+  my @filters = $req->param('filter');
+  foreach my $filter (@filters){
+    $filter =~ s/"/%22/g;
+    my ($facet_key, $facet_value) = split m/:/, $filter;
+    push @$filters, {
+      key   => $facet_key,
+      value => $facet_value
+    };
+  }
+}
 
 my $search = VGNC::REST::Accessor::Solr::SearchAll->new(
   query => $query,
   start => $start,
-  rows  => $rows
+  rows  => $rows,
+  filters     => $filters
 );
 
 my $json = JSON->new;

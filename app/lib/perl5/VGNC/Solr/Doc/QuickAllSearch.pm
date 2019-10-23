@@ -45,9 +45,9 @@ sub TO_JSON { return { %{ shift() } }; }
 around BUILDARGS => sub {
   my $orig  = shift;
   my $class = shift;
-  my ($doc, $hl, $images) = @_;
+  my ($doc, $hl) = @_;
 
-  unless (exists $doc->{uuid}){
+  unless (exists $doc->{uuid}){ 
     my $msg = 'Parameters missing: $doc';
     HGNC::Exception::IncompleteParameters->throw({
       message => $msg,
@@ -65,7 +65,7 @@ around BUILDARGS => sub {
   my $uuid = $doc->{uuid};
   $args{type} = $doc->{document_type};
   if ($doc->{document_type} eq 'gene'){
-		if ($images){
+		if ($doc->{taxon_id}){
       $args{image} = "/img/species-" . $doc->{taxon_id}->[0] ."-thumbnail.png";
 		} 
     $args{gene_symbol} = $doc->{gene_symbol}->[0];
@@ -139,19 +139,19 @@ around BUILDARGS => sub {
         when ('group_name'){
           $highlights{'Group name'} = $hl->{$uuid}->{$key};
         }
-        when ('alias_name'){
+        when ('gene_alias_name'){
           $highlights{'Gene name alias'} = $hl->{$uuid}->{$key};
         }
-        when ('alias_symbol'){
+        when ('gene_alias_symbol'){
           $highlights{'Gene symbol alias'} = $hl->{$uuid}->{$key};
         }
         when ('gene_name'){
           $highlights{'Gene name'} = $hl->{$uuid}->{$key};
         }
-        when ('prev_name'){
+        when ('gene_prev_name'){
           $highlights{'Previous gene name'} = $hl->{$uuid}->{$key};
         }
-        when ('prev_symbol'){
+        when ('gene_prev_symbol'){
           $highlights{'Previous gene symbol'} = $hl->{$uuid}->{$key};
         }
         when ('gene_symbol'){

@@ -5,7 +5,6 @@ Search.prototype.createURL = function() {
 		'/all': '/cgi-bin/search/vgnc-all',
 		'/genes': '/cgi-bin/search/vgnc-gene',
 		'/groups': '/cgi-bin/search/vgnc-group',
-		'/site': '/cgi-bin/search/site'
 	};
 
 	let searchURL = ajaxURL[this._Location.path()] || ajaxURL['/all'];
@@ -27,6 +26,76 @@ Search.prototype.createURL = function() {
 		searchURL = searchURL + '?' + params.join('&');
 	}
 	return searchURL;
+}
+
+Search.prototype.getResults = function(url) {
+  url = url || this.createURL(); console.log(url);
+  const getSearchResultsComplete = (response) => {
+    for (let i = 0; i < response.data.documents.length; i++) {
+      let j;
+      if(response.data.documents[i].type === 'gene'){
+        for (j = 0; j < response.data.documents[i].display.length; j++){
+          if(response.data.documents[i].display[j].label === 'VGNC ID'){
+            response.data.documents[i].url = '/data/gene-symbol-report/#!/vgnc_id/';
+            response.data.documents[i].url += response.data.documents[i].display[j].value;
+            break;
+          }
+        }
+      }
+      if(response.data.documents[i].type === 'group'){
+        for (j = 0; j < response.data.documents[i].display.length; j++){
+          if(
+            response.data.documents[i].display[j].label === 'VGNC Group ID' ||
+            response.data.documents[i].display[j].label === 'VGNC Group ID'
+          ){
+            response.data.documents[i].url = '/data/genegroup/#!/group/';
+            response.data.documents[i].url += response.data.documents[i].display[j].value;
+            break;
+          }
+        }
+
+      }
+    }
+    const data = {};
+    if (response.data.documents) {
+      data.documents = response.data.documents;
+    }
+    if (response.data.facets) {
+      data.facets = response.data.facets;
+    }
+    let facet = '';
+    if (response.data.filters) {
+      data.filters = response.data.filters;
+      data.filters.forEach(filter => {
+        facet += `&filter=${filter.key}%3A%22${filter.value}%22`;  
+      });
+    }
+    
+    data.pageData = {
+      page: response.data.page,
+      query: response.data.query,
+      rows_in_page: response.data.rows_in_page,
+      rows: response.data.rows,
+      total_pages: response.data.total_pages,
+      num_found: response.data.num_found,
+      previous_page: response.data.previous_page,
+      url: response.data.url,
+      start_row: response.data.start_row,
+      filter: facet
+    };
+    response.data = data;
+    return response.data;
+  };
+
+  const getSearchResultsFailed = (error) => {
+    this._$exceptionHandler('XHR Failed for getSearchResult.' + error.data);
+    this._$q.reject(error);
+  };
+
+  return this._$http.get(url)
+              .then(getSearchResultsComplete)
+              .catch(getSearchResultsFailed);
+  
 }
 
 export default Search;

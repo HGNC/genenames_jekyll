@@ -9,8 +9,8 @@ editor: Kristian Gray
 published: true
 ---
 
-<p>The Scientific Advisory Board (SAB) for the Vertebrate Gene Nomenclature Committee is constituted to provide advice and input on science and strategy. Members of the committee initially serve for a two or three year period, and are listed below.</p>
-<h2>VGNC SAB (2018)</h2>
+<p>As a subproject of the HGNC, the VGNC take advice from the Scientific Advisory Board (SAB) for the HGNC, which is constituted to provide advice and input on science and strategy across the whole project. Members of the committee initially serve for a two or three year period, and are listed below.</p>
+<h2>HGNC SAB (2019)</h2>
 
 <ul>
 <li><a href="https://www.cuh.nhs.uk/clinical-genetics/meet-clinical-genetics-team/consultants/dr-helen-firth">Helen Firth</a> (Chair)(2014-)<br/>Cambridge University Hospitals Trust, UK</li>

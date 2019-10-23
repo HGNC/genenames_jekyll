@@ -20,8 +20,28 @@ sub _facet_set {
   my %types =  @{$facets->{locus_type}};
   my %groups = @{$facets->{locus_group}};
 	my %species = @{$facets->{species}};
+  my %stats = @{$facets->{status}};
 
-  my (@new_facets, @new_species);
+  my (@new_facets, @new_species, @new_statuses);
+  
+  my $status_template = [
+    {
+      name => 'Approved',
+      count => 0
+    },
+    {
+      name => 'Entry Withdrawn',
+      count => 0
+    }
+  ];
+  foreach my $status (@{$status_template}){
+    if (exists $stats{lc $status->{name}}){
+      $status->{count} = $stats{lc $status->{name}};
+      push @new_statuses, $status;
+    }
+  }
+  $facets->{status_set} = \@new_statuses;
+  
 	
   my $species_template = [];
 	
@@ -212,7 +232,7 @@ sub _build_solr_url {
   my $self = shift;
   
   my $search_url = sprintf(
-    '%s:%d/solr/symbols%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=species&facet.field=locus_type&facet.field=locus_group&facet.mincount=1&start=%d&rows=%d',
+    '%s:%d/solr/symbols%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=species&facet.field=status&facet.field=locus_type&facet.field=locus_group&facet.mincount=1&start=%d&rows=%d',
     $self->server_config->{solr}->{host},
     $self->server_config->{solr}->{port},
     $self->server_config->{solr}->{db_suffix},
@@ -235,7 +255,7 @@ sub BUILD {
  
   my @docs; 
   foreach my $doc (@{$self->solr_result->{response}->{docs}}){
-    push @docs, VGNC::Solr::Doc::QuickGeneSearch->new($doc, $self->solr_result->{highlighting}, $self->images);
+    push @docs, VGNC::Solr::Doc::QuickGeneSearch->new($doc, $self->solr_result->{highlighting});
   }
 
   $self->documents(\@docs);

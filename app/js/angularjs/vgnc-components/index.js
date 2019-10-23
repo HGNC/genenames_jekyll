@@ -5,7 +5,7 @@ import 'angular-ui-bootstrap';
 const requires = ['ui.bootstrap'];
 let compMod = angular.module('hgnc.components', requires);
 
-import SearchBar from './../components/search-bar/search-bar.component';
+import SearchBar from './search-bar/search-bar.component';
 compMod.component('searchBar', SearchBar);
 
 import Footer from './footer/footer.component';
