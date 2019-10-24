@@ -6,6 +6,7 @@ use VGNC::Report::Gene::ExternalResources::GeneResources;
 use HGNC::Report::Gene::ExternalResources::NucleotideResources;
 use VGNC::Report::Gene::ExternalResources::ProteinResources;
 use VGNC::Report::Gene::ExternalResources::HomologResources;
+use VGNC::Report::Gene::ExternalResources::ReferenceResources;
 
 sub TO_JSON {
   my %this = %{ shift() };
@@ -77,14 +78,14 @@ sub BUILD {
     db_result => $self->db_result
   )->species;
 
+  $self->{references} = VGNC::Report::Gene::ExternalResources::ReferenceResources->new(
+    db_result => $self->db_result
+  )->pubmed_ids;
+
 =cut
   $self->{clinical} = VGNC::Report::Gene::ExternalResources::ClinicalResources->new(
     db_result => $self->db_result
   )->resources;
-
-  $self->{references} = VGNC::Report::Gene::ExternalResources::ReferenceResources->new(
-    db_result => $self->db_result
-  )->pubmed_ids;
 
   $self->{specialists} = VGNC::Report::Gene::ExternalResources::SpecialistResources->new(
     db_result => $self->db_result
