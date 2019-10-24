@@ -139,9 +139,7 @@ has vgnc_id => (
 sub _set_chr {
 	my $self = shift; 
 	my $chr = '-'; 
-  warn 'HERE';
 	my @loc = $self->db_result->locations;  
-  warn scalar @loc;
 	if (scalar @loc > 0){
 		return $loc[0]->location->chr->display_name;
 	}  else {
@@ -243,6 +241,7 @@ sub BUILD {
 
   $self->alias_symbols;
   $self->alias_names;
+  $self->chromosome_location;
 	$self->{img} = "/img/species-". $self->db_result->get_column('tax_id')  ."-thumbnail.png";
 	$self->{external_resources} = VGNC::Report::Gene::ExternalResources->new(db_result => $self->db_result);
 }
