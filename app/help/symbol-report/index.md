@@ -9,25 +9,13 @@ published: true
 ---
 
 <p>
-Each gene with an approved HGNC symbol has its own Symbol Report that contains our manually curated data and links to many other external biomedical resources.  The HGNC "core data" is displayed at the top of the page in a separate box and presents the approved nomenclature, the unique HGNC ID number, synonyms, previous nomenclature, locus type, chromosomal location, gene group and a HCOP orthology prediction link. The table below the HGNC "core data" provides links to external resources such as homologs in other species (i.e mouse and rat), nucleotide resources, gene resources, protein resources, clinical resources, publications and other database links.
+Each gene with an approved VGNC symbol has its own Symbol Report that contains our manually curated data and links to other external biomedical resources.  The VGNC "core data" is displayed at the top of the page in a separate box and presents the approved nomenclature, the unique VGNC ID number, synonyms, previous nomenclature, locus type, chromosomal location and gene group. The table below the VGNC "core data" provides links to external resources such as homologs in other species, gene resources, protein resources, and publications.
 </p>
 
 <h2>Tags</h2>
 <div id="symbols">
   <p>
-    <tag label="'Placeholder symbol'" style="background-color: #7f9ed3; padding: 2px; padding-bottom: 5px; border-radius: .25em;"><span class="label"><i class="fa fa-tag"></i> Placeholder symbol</span></tag> - If you have functional data about this gene or its product(s) please <a href="/about/feedback">contact us</a>.
-  </p>
-  <p>
-    <tag label="'Ambiguous symbol'" style="background-color: #7f9ed3; padding: 2px; padding-bottom: 5px; border-radius: .25em;"><span class="label"><i class="fa fa-tag"></i> Ambiguous locus type</span></tag> - This tag is shown when the locus type is uncertain.
-  </p>
-  <p>
-    <tag label="'Stable symbol'" style="background-color: #7f9ed3; padding: 2px; padding-bottom: 5px; border-radius: .25em;"><span class="label"><i class="fa fa-tag"></i> Stable symbol</span></tag> - This tag is shown for a symbol that has been reviewed and should not be subject to future change.
-  </p>
-  <p>
-    <tag label="'Curated'" style="background-color: #fde9b2; padding: 2px; padding-bottom: 5px; border-radius: .25em;"><span class="label" style="color: #454545"><i class="fa fa-tag"></i> Curated</span></tag> - Where links to external resources have been manually curated by a member of the HGNC.
-  </p>
-  <p>
-    <tag label="'VGNC ortholog'" style="background-color: #E4EFD8; border: 1px solid #628f4d; padding: 2px; padding-bottom: 5px; border-radius: .25em;"><span class="label" style="color: #628f4d"><i class="fa fa-tag"></i> VGNC</span></tag> - Derived homology by the HGNC as part of the Vertebrate Gene Nomenclature Committee (VGNC) project.
+    <tag label="'Curated'" style="background-color: #fde9b2; padding: 2px; padding-bottom: 5px; border-radius: .25em;"><span class="label" style="color: #454545"><i class="fa fa-tag"></i> Curated</span></tag> - Where links to external resources have been manually curated by a member of the VGNC.
   </p>
 </div>
 
@@ -43,21 +31,37 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <a name="app_sym"></a>Approved symbol
   </h3>
   <p>
-    The official gene symbol approved by the HGNC, which is typically a short form of the gene name. Symbols are approved in accordance with the Guidelines for Human Gene Nomenclature (please refer to our <a href="/about/guidelines">guidelines</a> page).
+    The official gene symbol approved by the VGNC, which is typically a short form of the gene name. Symbols are approved in accordance with the Guidelines for Human Gene Nomenclature (please refer to the <a href="https://www.genenames.org/about/guidelines">guidelines</a> page on the HGNC website).
   </p>
 </div>
 <div id="app_name">
   <h3><a name="app_name"></a>Approved name</h3>
   <p>
-    The full gene name approved by the HGNC; corresponds to the approved symbol above.
+    The full gene name approved by the VGNC; corresponds to the approved symbol above.
   </p>
 </div>
-<div id="hgnc_id">
+<div id="vgnc_id">
   <h3>
-    <a name="hgnc_id"></a>HGNC ID
+    <a name="vgnc_id"></a>VGNC ID
   </h3>
   <p>
-    A unique ID provided by the HGNC for each gene with an approved symbol. IDs are of the format HGNC:n, where n is a unique number. HGNC IDs remain stable even if a name or symbol changes.
+    A unique ID provided by the VGNC for each gene with an approved symbol. IDs are of the format VGNC:n, where n is a unique number. VGNC IDs remain stable even if a name or symbol changes.
+  </p>
+</div>
+<div id="display_species">
+  <h3>
+    <a name="display_species"></a>Species
+  </h3>
+  <p>
+   The Genbank common name for the species this gene belongs to as assigned by the <a href="http://www.ncbi.nlm.nih.gov/Taxonomy/taxonomyhome.html">NCBI</a>.
+  </p>
+</div>
+<div id="taxon_id">
+  <h3>
+    <a name="taxon_id"></a>Taxonomy ID
+  </h3>
+  <p>
+   The taxonomy identitifier for this species this gene belongs to. This taxon ID is taken from the <a href="http://www.ncbi.nlm.nih.gov/Taxonomy/taxonomyhome.html/">NCBI taxonomy browser</a>.
   </p>
 </div>
 <div id="prev_syms">
@@ -65,7 +69,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <a name="prev_syms"></a>Previous symbols
   </h3>
   <p>
-    This field displays any symbols that were previously HGNC-approved nomenclature.
+    This field displays any symbols that were previously VGNC-approved nomenclature.
   </p>
 </div>
 <div id="prev_names">
@@ -73,7 +77,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <a name="prev_names"></a>Previous names
   </h3>
   <p>
-    This field displays any names that were previously HGNC-approved nomenclature.
+    This field displays any names that were previously VGNC-approved nomenclature.
   </p>
 </div>
 <div id="alias_syms">
@@ -91,7 +95,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
 <div id="locus_type">
   <h3><a name="locus_type"></a>Locus type</h3>
   <p>
-    Specifies the genetic class of each gene entry. All HGNC locus types are listed below:
+    Specifies the genetic class of each gene entry. All VGNC locus types are listed below:
   </p>
   <ul>
     <li><strong>gene with protein product</strong> - protein-coding genes (the protein may be predicted and of unknown function) (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001217">SO:0001217</a>)</li>
@@ -130,14 +134,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
 <div id="gene_group">
   <h3><a name="gene_group"></a>Gene groups</h3>
   <p>
-    Links to HGNC-curated gene group pages. Each link is to the relevant gene group the gene has been assigned to, according to either sequence similarity or information from publications, specialist advisors for that group or other databases. Groups may be either structural or functional; note that a gene may belong to more than one group.
-  </p>
-</div>
-
-<div id="cur_notes">
-  <h3><a name="cur_notes"></a>Curator notes</h3>
-  <p>
-    This field contains additional information related to this entry that has been manually added by an HGNC curator.
+    Links to VGNC-curated gene group pages. Each link is to the relevant gene group the gene has been assigned to, according to either sequence similarity or information from publications, specialist advisors for that group or other databases. Groups may be either structural or functional; note that a gene may belong to more than one group.
   </p>
 </div>
 
@@ -148,59 +145,15 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
   </p>
 </div>
 
-<div id="hcop">
-  <h3><a name="hcop"></a>HCOP</h3>
-  <p>
-    A link to orthology search results for the gene in question from the HGNC Comparison of Orthology Predictions tool (<a href="/cgi-bin/hcop">HCOP</a>).
-  </p>
-</div>
 <h2>All other symbol report data fields</h2>
-<div id="spec_db">
-  <h3><a name="spec_db"></a>Specialist resources</h3>
-  <p>
-    This section only appears on Symbol Reports if the gene in question is listed in an external database which is specific to certain classes of genes. A full list is provided here:
-  </p>
-  <ol>
-    <li><a href="http://www.hcdm.org/">CD</a> - Human Cell Differentiation Antigens</li>
-    <li><a href="http://expasy.org/enzyme/">Enzyme Commission (EC)</a> - a repository of information relative to the nomenclature of enzymes</li>
-    <li><a href="http://homeodb.zoo.ox.ac.uk/">HomeoDB</a> - a database of homeobox gene diversity</li>
-    <li><a href="http://genome.weizmann.ac.il/horde/">HORDE</a> - Human Olfactory Receptor Data Exploratorium</li>
-    <li><a href="http://www.interfil.org/index.php">Human Intermediate Filament Database</a> - information on intermediate filament genes</li>
-    <li><a href="http://www.imgt.org/IMGT_GENE-DB/GENElect?livret=0">IMGT/GENE-DB</a> - immunoglobulin and T cell receptor gene nomenclature database hosted at the <a href="http://www.imgt.org/">ImMunoGeneTics information system</a></li>
-    <li><a href="http://www.guidetopharmacology.org/">IUPHAR/BPS Guide to PHARMACOLOGY</a> - An expert-driven guide to pharmacological targets and the substances that act on them.</li>
-    <li><a href="http://www.kazusa.or.jp/huge/">KIAA/HUGE</a> - a database of Human Unidentified Gene-Encoded Large Proteins analysed by the Kazusa Human cDNA project</li>
-    <li><a href="http://znf.igb.uiuc.edu/human/">KZNF Gene Catalog</a> - a database of hand-annotated models of all kruppel-type (C<sub>2</sub>H<sub>2</sub>) zinc finger genes and pseudogenes in the human genome</li>
-    <li><a href="http://mamit-trna.u-strasbg.fr/">Mamit-tRNAdb</a> - a compilation of mammalian mitochondrial tRNAs genes</li>
-    <li><a href="http://merops.sanger.ac.uk/">MEROPS</a> - an information resource for peptidases</li>
-    <li><a href="http://www.mirbase.org/">miRBase</a> - a searchable database of published miRNA sequences and annotation</li>
-    <li><a href="http://www.pseudogene.org/">Pseudogene.org</a> - a database of identified pseudogenes</li>
-    <li><a href="https://www-snorna.biotoul.fr/">snoRNABase</a> - a comprehensive database of human snoRNAs</li>
-    <li><a href="http://www.bioparadigms.org/slc/intro.htm" title="BioParadigms SLC tables">BioParadigms SLC tables</a> provides the latest up-to-date information on the SLC families and their members.</li>
-    <li><a href="https://lncipedia.org/">LNCipedia</a> - a comprehensive compendium of human long non-coding RNAs.</li>
-    <li><a href="http://www.lncrnadb.org/">ncRNAdb</a> - a database that provides comprehensive annotations of eukaryotic long non-coding RNAs.</li>
-    <li><a href="http://gtrnadb.ucsc.edu">GtRNAdb</a> - a database that contains tRNA gene predictions made by tRNAscan-SE on complete or nearly complete genomes.</li>
-  </ol>
-</div>
 <div id="homologs">
   <h3><a name="homologs"></a>Orthologs from selected species</h3>
   <p>
      This section contains links to orthologs of the gene in selected species. The table contains the following:
   </p>
   <ol>
-    <li>mouse orthologs that link to the <a href="http://www.informatics.jax.org/">Mouse Genome Informatics</a> resource. Mouse gene symbols are approved by the <a name="mgnc"></a>Mouse Genomic Nomenclature Committee (<a href="http://www.informatics.jax.org/mgihome/nomen/">MGNC</a>).</li>
-    <li>rat ortholog that link to the <a href="http://rgd.mcw.edu/">Rat Genome Database</a>. Rat gene symbols are approved by the Rat Genome and Nomenclature Committee (<a href="http://rgd.mcw.edu/nomen/nomen.shtml">RGNC</a>).</li>
-    <li>Other vertebrate orthologs named by the <a href="https//vertebrate.genenames.org">Vertebrate Gene Nomenclature Committee (VGNC)</a>. VGNC is responsible for assigning standardized names to genes in vertebrate species that currently lack a nomenclature committee.</li>
-  </ol>
-</div>
-<div id="sequences">
-  <h3><a name="sequences"></a>Nucleotide resources</h3>
-  <p>
-    A list of links to nucleotide sequences associated with the gene. Links are to the following nucleotide resources:
-  </p>
-  <ol>
-    <li><a href="https://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>/<a href="https://www.ebi.ac.uk/ena/">ENA</a>/<a href="http://www.ddbj.nig.ac.jp/">DDBJ</a> sequence accession records. Links are to sequence accessions curated by members of the HGNC. Note that representative accessions are curated; a full list is not provided for each gene. The user is given a choice of all three sequence databases links at which they may view the sequence accession.</li>
-    <li><a href="https://www.ncbi.nlm.nih.gov/RefSeq/">RefSeq</a> the Reference Sequence (RefSeq) identifier for that entry, provided by the NCBI. As we do not aim to curate all variants of a gene only one selected RefSeq is displayed per gene report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses.</li>
-    <li><a href="https://www.ncbi.nlm.nih.gov/CCDS/CcdsBrowse.cgi">CCDS</a> the consensus CDS (CCDS) sequence for the gene. The CCDS project is a collaborative effort to identify a core set of human and mouse protein coding regions that are consistently annotated and of high quality. The long term goal is to support convergence towards a standard set of gene annotations.</li>
+    <li>Human orthologs that link to the <a href="http://www.genenames.org/">HGNC</a> resource. Human gene symbols are approved by the <a name="hgnc"></a>HUGO Genomic Nomenclature Committee (<a href="http://www.informatics.jax.org/mgihome/nomen/">HGNC</a>).</li>
+    <li>Other vertebrate orthologs named by the <a href="https//vertebrate.genenames.org">Vertebrate Gene Nomenclature Committee (VGNC)</a>.</li>
   </ol>
 </div>
 <div id="gene">
@@ -211,7 +164,6 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
   <ol>
     <li>The <a href="https://www.ncbi.nlm.nih.gov/gene/">NCBI Gene</a> page at the NCBI provides curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. There is also a link to the gene annotation at the <a href="https://www.ncbi.nlm.nih.gov/projects/sviewer/">NCBI Sequence Viewer</a>, the graphical display for the NCBI Nucleotide and Protein databases.</li>
     <li>The <a href="https://www.ensembl.org/">Ensembl</a> Gene View displays data associated at the gene level such as orthologs, paralogs, regulatory regions and splice variants. There is a link to the gene annotation at the <a href="https://www.ensembl.org/index.html">Ensembl Genome Browser</a>.</li>
-    <li>The <a href="http://genome.ucsc.edu/">UCSC</a> gene page provides information on the gene model and links to related tools and databases. There is also a link to the annotation at the <a href="http://genome.ucsc.edu/cgi-bin/hgGateway">UCSC Genome Browser</a>.</li>
   </ol>
 </div>
 <div id="protein">
@@ -226,40 +178,10 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <li>The <a href="http://www.reactome.org/ReactomeGWT/entrypoint.html">Reactome</a> protein-level page mapped to the displayed UniProt protein accession. Reactome is an manually curated and peer-reviewed pathway database.</li>
   </ol>
 </div>
-<div id="clinical">
-  <h3><a name="clinical"></a>Clinical resources</h3>
-  <p>
-    Provides links to associated phenotypes, diseases and mutations associated with the gene. If the gene has no links to related clinical resources this section is not shown. Possible links are as follows:
-  </p>
-  <ol>
-    <li><a href="http://www.omim.org/">OMIM</a> - links to the Online Mendelian Inheritance in Man page for the gene. OMIM is described as a catalog of human genes and genetic phenotypes containing textual information, and links to MEDLINE, sequence records in the Entrez system, and additional related resources.</li>
-    <li><a href="http://www.hgvs.org/dblist/glsdb.html">LSDB</a> - links to Locus Specific Mutation Databases. These databases list both published and unpublished mutations reported on a gene-by-gene basis. The full name of the database is provided for each link.</li>
-    <li><a href="https://ghr.nlm.nih.gov/">Genetics Home Reference</a> - provides consumer-friendly information about the effects of genetic variation on human health.</li>
-    <li><a href="http://www.orpha.net/">Orphanet</a> - the portal for rare diseases and orphan drugs. Links go to a gene-based page with all associated rare diseases listed.</li>
-    <li><a href="https://decipher.sanger.ac.uk/">Decipher</a> - a database of submicroscopic chromosomal imbalance. Links are to gene-level pages with associated mutations and syndromes listed.</li>
-    <li><a href="http://www.sanger.ac.uk/genetics/CGP/cosmic/">COSMIC</a> - the catalogue of somatic mutations in cancer. Gene-level COSMIC reports list all curated references, clinical studies and samples with mutations in cancer.</li>
-    <li><a href="http://www.lrg-sequence.org/">LRG</a> - a link to a Locus Reference Genomic (LRG) record that contains stable genomic and transcript reference sequences for reporting variants with clinical implications. LRGs are manually curated, have permanent identifiers and core content that never changes.</li>
-    <li><a href="https://www.ncbi.nlm.nih.gov/gtr">Genetic Testing Registry</a> - the Genetic Testing Registry (GTR) provides a central location for voluntary submission of genetic test information by providers. The scope includes the test's purpose, methodology, validity, evidence of the test's usefulness, and laboratory contacts and credentials.</li>
-  </ol>
-</div>
 <div id="references">
   <h3><a name="references"></a>References</h3>
   <p>
     Displays the title, (first) author, journal information and links to <a href="https://www.ncbi.nlm.nih.gov/pubmed/">PubMed</a> and <a href="http://europepmc.org">Europe PubMed Central</a>. The abstract and full list of authors can also be viewed by clicking on the '+' icon next to the links. This section aims to reference a limited number of key papers that describe the gene and/or its products, or are particularly relevant to its nomenclature and/or function; it does not aim to be an exhaustive bibliography.
   </p>
 </div>
-<div id="other_db">
-  <h3><a name="other_db"></a>Other resources</h3>
-  <p>
-    Links to other external resources that provide useful information on the gene. The links are only present for databases that have entries specific to the gene in question. Here is a list of these resources:
-  </p>
-  <ol>
-    <li><a href="http://www.biogps.org/">BioGPS</a> - A customizable and extensible portal for aggregating gene and protein information.</li>
-    <li><a href="http://www.genatlas.org/">GENATLAS</a> - links to the GENATLAS: GENE database pages. These pages contain information relevant to gene mapping, gene products and genetic diseases.</li>
-    <li><a href="http://www.genecards.org/">GeneCards</a> - provides concise genomic related information on human genes.</li>
-    <li><a href="http://www.gopubmed.org/">GOPubMed</a> - links to a search of the GOPubMed literature search engine with the approved symbol for the gene. GOPubMed provides several different results display options, including listing references by year, MeSH term, GO term or researcher.</li>
-    <!-- <li><a href="http://www.h-invitational.jp/hinv/ahg-db/index.jsp">H-InvDB</a> - links to the Locus view page of the H-Invitational Database. The H-InvDB contains gene annotation models and information on gene expression, gene products and related diseases.</li> -->
-    <li><a href="https://www.ebi.ac.uk/QuickGO/">QuickGO</a> - links to a list of all Gene Ontology (GO) terms annotated for the gene product. GO terms are controlled vocabulary terms that describe the gene product characteristics. GO terms are mapped via QuickGO to the UniProt protein accession.</li>
-    <li><a href="http://www.wikigenes.org/">WikiGenes</a> - gene-based pages that combine information curated by scientists in a "wiki" format with sentences mined automatically from the literature.</li>
-  </ol>
-</div>
+

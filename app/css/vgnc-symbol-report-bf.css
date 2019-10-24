@@ -15,4 +15,5 @@ img.symbol-species {
 
 .hgnc-table {
 	float: left;
+  width: 100%;
 }

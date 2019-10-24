@@ -139,7 +139,9 @@ has vgnc_id => (
 sub _set_chr {
 	my $self = shift; 
 	my $chr = '-'; 
+  warn 'HERE';
 	my @loc = $self->db_result->locations;  
+  warn scalar @loc;
 	if (scalar @loc > 0){
 		return $loc[0]->location->chr->display_name;
 	}  else {
