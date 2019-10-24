@@ -6,7 +6,62 @@ use HGNC::Mailer;
 use Email::Valid;
 use namespace::autoclean;
 
-extends 'HGNC::CaptchaForm::Feedback';
+has email => (
+  isa => 'Maybe[Str]',
+  is => 'ro',
+  required => 1,
+  trigger => \&_test_email,
+);
+
+has newsletter => (
+  isa => 'Maybe[Str]',
+  is => 'ro',
+  default  => 'no'
+);
+
+has consent => (
+  isa => 'Maybe[Str]',
+  is => 'ro',
+  default  => 'None'
+);
+
+has feedback => (
+  isa     => 'Maybe[Str]',
+  is      => 'ro',  
+  required => 1,
+  trigger => \&_test_feedback,
+);
+
+has name => (
+  isa      => 'Maybe[Str]',
+  is       => 'ro',
+  default  => ''
+);
+
+has is_test => (
+  isa      => 'Maybe[Bool]',
+  is => 'ro',
+  default => 0
+);
+
+with 'HGNC::CaptchaForm';
+
+sub _test_email {
+  my ($self, $email) = @_;
+  if($email){
+    unless (Email::Valid->address($email)){
+      $self->_add_error('Email', "$email is an invalid email address");
+    }
+  }
+  else {
+    $self->_add_error('Email', 'Not provided');
+  }
+}
+
+sub _test_feedback {
+  my ($self, $feedback) = @_;
+  $self->_add_error('Feedback', 'Not provided') unless $feedback =~ m/(.*\w.*)/s;
+}
 
 sub BUILD {
   my $self = shift;

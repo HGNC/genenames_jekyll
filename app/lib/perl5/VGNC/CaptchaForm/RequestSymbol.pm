@@ -4,9 +4,154 @@ use Modern::Perl '2010';
 use Moose;
 use HGNC::Mailer;
 use Email::Valid;
+
 use namespace::autoclean;
 
-extends 'HGNC::CaptchaForm::RequestSymbol';
+
+has group_name => (
+  isa      => 'Maybe[Str]',
+  is       => 'rw',
+  default  => '',
+  lazy     => 1
+);
+
+has first_name => (
+  isa      => 'Maybe[Str]',
+  is       => 'rw',
+  default  => '',
+  lazy     => 1
+);
+
+has email => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  trigger => \&_test_email,
+  default  => ''
+);
+
+has affiliation => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  default  => ''
+);
+
+has pub_status => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  default  => ''
+);
+
+has consent => (
+  isa => 'Maybe[Str]',
+  is => 'ro',
+  default  => 'None'
+);
+
+has pub_info => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  default  => ''
+);
+
+has symbol => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  trigger => \&_test_symbol,
+  default  => ''
+);
+
+has gene_name => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  default  => ''
+);
+
+has species => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  default  => ''
+);
+
+has chrm => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  default  => ''
+);
+
+has alias => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  default  => ''
+);
+
+has ext_gene_id => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  default  => ''
+);
+
+has seq_acc_id => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  default  => ''
+);
+
+has dna_seq => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  default  => ''
+);
+
+has prot_seq => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  default  => ''
+);
+
+has comments => (
+  isa => 'Maybe[Str]',
+  is => 'rw',
+  lazy => 1,
+  default  => ''
+);
+
+has is_test => (
+  isa      => 'Maybe[Bool]',
+  is => 'ro',
+  default => 0
+);
+
+with 'HGNC::CaptchaForm';
+
+sub _test_email {
+  my ($self, $email) = @_;
+  if($email){
+    unless (Email::Valid->address($email)){
+      $self->_add_error('Email', "$email is an invalid email address");
+    }
+  }
+  else {
+    $self->_add_error('Email', 'Not provided');
+  }
+}
+
+sub _test_symbol {
+  my ($self, $symbol) = @_;
+  $self->_add_error('Proposed gene symbol', 'Not provided') unless $symbol =~ m/(.*\w.*)/s;
+}
 
 sub BUILD {
   my $self = shift;
