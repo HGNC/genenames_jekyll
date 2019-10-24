@@ -2,12 +2,12 @@ package VGNC::DB::Accessor::Homologs::VgncHomologsByVgncId;
 
 use Modern::Perl '2010';
 use Moose;
-use HGNC::DB::Accessor::Result::Homolog::Vgnc;
+use VGNC::DB::Accessor::Result::Homolog::Vgnc;
 use namespace::autoclean;
 
 has homologs => (
   is => 'ro',
-  isa => 'Maybe[ArrayRef[HGNC::DB::Accessor::Result::Homolog::Vgnc]]',
+  isa => 'Maybe[ArrayRef[VGNC::DB::Accessor::Result::Homolog::Vgnc]]',
 );
 
 has vgnc_id => (
@@ -21,7 +21,7 @@ with 'VGNC::DB::Accessor';
 sub BUILD {
 	my $self = shift;
 	my $schema = $self->db_connection->schema;
-	my @homologs;
+	my (@homologs, $hgnc);
 	
 	my $gene = $schema->resultset('Gene')->search({
   	assigned_id => $self->vgnc_id,
@@ -29,22 +29,21 @@ sub BUILD {
 		prefetch => [ 'gene_ortholog']
 	})->first;
 	
-	my $hgnc; $schema->storage->debug(1);
 	if ( $gene->gene_ortholog ) {
-		$hgnc = $schema->resultset('Hgnc')->search({ hgnc_symbol =>  $gene->gene_ortholog->db_id_a})->single;
+		$hgnc = $schema->resultset('Hgnc')->search({ hgnc_id =>  $gene->gene_ortholog->db_id_a})->single;
 	} elsif ($gene->xrefs > 0){ 
 		my @hgnc_xrefs =  $gene->xrefs->search_related('xref', {'external_db.db_name' => 'hgnc_ortholog'}, {prefetch => 'external_db'});
 		if (scalar @hgnc_xrefs > 0){ 
-			$hgnc =  $schema->resultset('Hgnc')->search({ hgnc_symbol => $hgnc_xrefs[0]->xref })->single;
+			$hgnc =  $schema->resultset('Hgnc')->search({ hgnc_id => $hgnc_xrefs[0]->xref })->single;
 		}
 	} else {
 		$hgnc = $schema->resultset('Hgnc')->search({ hgnc_symbol => $gene->assigned_symbol})->single;
 	}
-	
+
 	my @genes; 
-	if ($hgnc ) {
-	my $hgnc_id = $hgnc->hgnc_id;
-		@genes = $schema->resultset('Gene')->search({
+	if ($hgnc ) { 
+ 	  my $hgnc_id = $hgnc->hgnc_id;
+    @genes = $schema->resultset('Gene')->search({
 			assigned_id => { '!=' => $gene->assigned_id },
 			-or => [			
 				'gene_ortholog.db_id_a' => $hgnc_id,
@@ -71,12 +70,14 @@ sub BUILD {
   foreach my $gene (@genes){
 		my $latin_species = $gene->gene_species->species->ensembl_species_name;
 		$latin_species =~s/_/ /g;	
- 	 	my $species = $gene->gene_species->species->display_name . " (" . ucfirst $latin_species . ")";
-    push @homologs, HGNC::DB::Accessor::Result::Homolog::Vgnc->new(
+ 	 	my $species = $gene->gene_species->species->display_name;
+    my $species_latin =   "(" . ucfirst $latin_species . ")";
+    push @homologs, VGNC::DB::Accessor::Result::Homolog::Vgnc->new(
       vgnc_id => $gene->assigned_id,
       hgnc_id => $self->vgnc_id,
       symbol  => $gene->assigned_symbol,
-      species => $species
+      species => $species,
+      speciesLatin => $species_latin
     );
   }
 	
