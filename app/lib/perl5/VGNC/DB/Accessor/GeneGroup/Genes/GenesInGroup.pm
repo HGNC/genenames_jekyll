@@ -31,7 +31,7 @@ sub _build_genes {
       },
       'family'
     ],
-    order_by => [{ '-asc' => 'family.name' }, 'me.custom_sort']
+    order_by => [{ '-asc' => 'gene.assigned_symbol' }, 'me.custom_sort']
   })->all;
   
   foreach my $family_gene (@family_genes){
