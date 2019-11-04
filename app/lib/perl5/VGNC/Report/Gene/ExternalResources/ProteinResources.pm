@@ -37,7 +37,7 @@ sub BUILD {
     	push @arr, HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://www.uniprot.org/uniprot/$value", source => 'UniProt', type => 'UniProt/Swiss-Prot', links => [
       	{
         	type => 'InterPro',
-        	url  => sprintf('https://www.ebi.ac.uk/interpro/ISearch?query=%s', $value),
+        	url  => sprintf('https://www.ebi.ac.uk/interpro/protein/UniProt/%s', $value),
       	},
       	{
         	type => 'PDBe',

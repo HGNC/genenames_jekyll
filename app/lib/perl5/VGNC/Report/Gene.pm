@@ -65,6 +65,15 @@ has name => (
 	}
 );
 
+has status => (
+  is => 'ro',
+  isa => 'Str',
+	default => sub {
+		my $self = shift;
+		return $self->db_result->get_column('status');
+	}
+);
+
 has alias_names => (
 	is => 'ro',
 	isa => 'Maybe[ArrayRef]',

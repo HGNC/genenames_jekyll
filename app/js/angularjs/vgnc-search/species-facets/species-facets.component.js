@@ -1,4 +1,4 @@
-import FacetsCtrl from './..//facets/facets.controller';
+import FacetsCtrl from './../facets/facets.controller';
 
 const SpeciesFacets = {
 	templateUrl: 'vgnc-search/species-facets/species-facets.html',

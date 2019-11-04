@@ -40,7 +40,7 @@ angular.module('hgnc.symbolReport').component('proteinPanel', ProteinPanel);
 import ReferencePanel from './../symbol-report/report/external-resources/reference-panel/reference-panel.component';
 angular.module('hgnc.symbolReport').component('referencePanel', ReferencePanel);
 
-import SpecialistPanel from './../symbol-report/report/external-resources/specialist-panel/specialist-panel.component';
+import SpecialistPanel from './report/external-resources/specialist-panel/specialist-panel.component';
 angular.module('hgnc.symbolReport').component('specialistPanel', SpecialistPanel);
 
 import HomologPanel from './report/external-resources/homolog-panel/homolog-panel.component';

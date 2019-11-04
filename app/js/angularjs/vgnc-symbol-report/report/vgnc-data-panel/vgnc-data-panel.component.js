@@ -14,6 +14,7 @@ class HGNCDataPanelCtrl{
       ['name',                'Approved name',        'app_name'],
       ['locus_type',          'Locus type',           'locus_type'],
       ['vgnc_id',             'VGNC ID',              'vgnc_id'],
+      ['status',              'Symbol status',        'status'],
 			['taxon_id',            'Taxonomy ID',             'taxon_id'],
 			['display_species',     'Species',              'display_species'],			
       ['prev_symbols',        'Previous symbols',     'prev_syms'],

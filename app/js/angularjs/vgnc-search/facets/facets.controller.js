@@ -6,6 +6,11 @@ export default class FacetsCtrl {
     }
   
     add(filter) {
+      if (typeof(this.query) == "undefined"){
+        this.query = '';
+      }
+      const query = this.query || "";
+
       let url = `${this.url}?query=${this.query}&rows=${this.rows}&start=${this.start}`;
       if(this.filters) {
         this.filters.forEach(f => {

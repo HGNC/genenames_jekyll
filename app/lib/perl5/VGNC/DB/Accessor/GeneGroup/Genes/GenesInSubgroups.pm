@@ -27,8 +27,6 @@ sub _build_genes {
       { 'gene' => [
           { 'gene_locus_type' => 'locus_type' },
           { 'locations' => { 'location' => 'chr' } },
-          'prev_symbols',
-          'alt_symbols'
         ],
        },
       'family'
@@ -58,21 +56,25 @@ sub _build_genes {
         my $syn_data = {
           symbol => $prev->alt_symbol->symbol
         };
-        $syn_data->{highlight} = \1 if $prev->alt_symbol->symbol eq $gene_family_row->custom_sort;
+        if ($gene_family_row->custom_sort){
+          $syn_data->{highlight} = \1 if $prev->alt_symbol->symbol eq $gene_family_row->custom_sort;
+        }
         push @prev_syms, $syn_data; 
       }
       $gene->{previousSymbols} = \@prev_syms  if scalar @prev_syms;     
     }
     
-    if ($gene_family_row->gene->alt_symbols) {
-      foreach my $alt ($gene_family_row->gene->alt_symbols){ 
+    if ($gene_family_row->gene->alias_symbols) {
+      foreach my $alt ($gene_family_row->gene->alias_symbols){
         my $syn_data = {
           symbol => $alt->alt_symbol->symbol
         };
-        $syn_data->{highlight} = \1 if $alt->alt_symbol->symbol eq $gene_family_row->custom_sort;
+        if ($gene_family_row->custom_sort){
+          $syn_data->{highlight} = \1 if $alt->alt_symbol->symbol eq $gene_family_row->custom_sort;
+        }
         push @alt_syms, $syn_data; 
       }
-      $gene->{synonymSymbols} = \@alt_syms if scalar @alt_syms;
+      $gene->{synonyms} = \@alt_syms if scalar @alt_syms;
     }
  
     $gene->{chromosome} = $gene_family_row->gene->locations->first->location->chr->display_name if $gene_family_row->gene->locations;
@@ -80,9 +82,10 @@ sub _build_genes {
 	}
 
   my @sorted_genes;
-  foreach my $gene (sort { ncmp($a->{groupName}, $b->{groupName}) || ncmp($a->{customSort}, $b->{customSort})} @genes) {
+  foreach my $gene (sort { ncmp($a->{approvedSymbol}, $b->{approvedSymbol}) || ncmp($a->{groupName}, $b->{groupName}) || ncmp($a->{customSort}, $b->{customSort})} @genes) {
     push @sorted_genes, $gene;
   }
+  
 
   if(scalar @sorted_genes){
     return \@sorted_genes;

@@ -41,8 +41,6 @@ sub _build_genes {
           'gene_status',
           {'gene_locus_type' => 'locus_type' },
           {'xrefs' => {'xref' => 'external_db'}},
-          {'prev_symbols' => 'alt_symbol'},
-          {'alias_symbols' => 'alt_symbol'},
           {'locations' => {'location' => 'chr'}},
         ]
       },
