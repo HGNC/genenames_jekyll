@@ -7,6 +7,7 @@ use HGNC::Report::Gene::ExternalResources::NucleotideResources;
 use VGNC::Report::Gene::ExternalResources::ProteinResources;
 use VGNC::Report::Gene::ExternalResources::HomologResources;
 use VGNC::Report::Gene::ExternalResources::ReferenceResources;
+use VGNC::Report::Gene::ExternalResources::SpecialistResources;
 
 sub TO_JSON {
   my %this = %{ shift() };
@@ -77,6 +78,10 @@ sub BUILD {
   $self->{homologs} = VGNC::Report::Gene::ExternalResources::HomologResources->new(
     db_result => $self->db_result
   )->species;
+  
+  $self->{specialists} = VGNC::Report::Gene::ExternalResources::SpecialistResources->new(
+    db_result => $self->db_result
+  )->resources;
 
   $self->{references} = VGNC::Report::Gene::ExternalResources::ReferenceResources->new(
     db_result => $self->db_result
@@ -87,9 +92,6 @@ sub BUILD {
     db_result => $self->db_result
   )->resources;
 
-  $self->{specialists} = VGNC::Report::Gene::ExternalResources::SpecialistResources->new(
-    db_result => $self->db_result
-  )->resources;
 
   $self->{others} = VGNC::Report::Gene::ExternalResources::OtherResources->new(
     db_result => $self->db_result

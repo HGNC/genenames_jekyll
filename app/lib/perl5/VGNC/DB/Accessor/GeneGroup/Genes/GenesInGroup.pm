@@ -24,8 +24,6 @@ sub _build_genes {
           'gene_status',
           {'gene_locus_type' => 'locus_type' },
           {'xrefs' => {'xref' => 'external_db'}},
-          {'prev_symbols' => 'alt_symbol'},
-          {'alias_symbols' => 'alt_symbol'},
           {'locations' => {'location' => 'chr'}},
         ]
       },
@@ -57,7 +55,9 @@ sub _build_genes {
       my $prev_data = {
         symbol => $prev->alt_symbol->symbol
       };
-      $prev_data->{highlight} = \1 if $prev->alt_symbol->symbol eq $obj{customSort};
+      if ($obj{customSort}){
+        $prev_data->{highlight} = \1 if $prev->alt_symbol->symbol eq $obj{customSort};
+     }
       push @prevs, $prev_data;
     }	
     $obj{previousSymbols} = \@prevs if scalar @prevs;	
@@ -69,7 +69,7 @@ sub _build_genes {
       };
       push @syns, $syn_data;
     }	
-    $obj{synoyms} = \@syns if scalar @syns;	
+    $obj{synonyms} = \@syns if scalar @syns;	
     
     foreach my $gx ($gene->xrefs){
       if ($gx->xref->external_db->db_name eq 'ncbi_gene'){

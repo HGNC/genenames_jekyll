@@ -4,7 +4,7 @@
   </div>
   <div class="panel-body">
 		<img class="symbol-species" ng-src="{{ctrl.hgncData.img}}" ></img>
-    <div class="hgnc-table">
+    <div class="hgnc-table sp-table">
       <div ng-repeat="section in ctrl.data">
         <div class="section col-xs-12">
           <div class="th">{{ctrl.labelEven = ctrl.data[$index].label}} <a href="{{ ctrl.data[$index].helpURL }}" class="clickable" ng-click="$event.preventDefault();ctrl.openHelp({event: $event, title: 'Symbol report help'})"><i class="fa fa-question-circle"></i></a></div>

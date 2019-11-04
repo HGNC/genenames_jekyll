@@ -34,6 +34,7 @@ sub _build_report {
 			species.ensembl_species_name
 			locus_type.type
 			locus_group.name
+      gene_status.display
 		/],
 		as => [qw/
 			genefam_id
@@ -45,8 +46,10 @@ sub _build_report {
 			latin_spp
 			locus_type
 			locus_group
+      status
 		/],
 		prefetch => [
+      'gene_status',
 			{ gene_species => 'species' },
 			{ alt_symbols => { 'alt_symbol' => 'type_prev_symbol'}},
 			{ gene_locus_type => { 'locus_type' => 'locus_group' }},

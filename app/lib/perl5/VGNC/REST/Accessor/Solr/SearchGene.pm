@@ -46,6 +46,7 @@ sub _facet_set {
   my $species_template = [];
 	
   foreach my $sp (sort (keys %species)) {
+    $sp = "Vervet-AGM" if $sp =~/ervet/;
     push @{$species_template}, { name => ucfirst($sp), count => 0 }; 
   }
   
@@ -230,7 +231,7 @@ sub _facet_set {
 
 sub _build_solr_url {
   my $self = shift;
-  
+
   my $search_url = sprintf(
     '%s:%d/solr/symbols%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=species&facet.field=status&facet.field=locus_type&facet.field=locus_group&facet.mincount=1&start=%d&rows=%d',
     $self->server_config->{solr}->{host},

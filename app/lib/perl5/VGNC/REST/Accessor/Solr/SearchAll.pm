@@ -96,6 +96,7 @@ sub _facet_set {
   my $species_template = [];
 	
   foreach my $sp (sort (keys %species)) {
+    $sp = "Vervet-AGM" if $sp =~/ervet/;
     push @{$species_template}, { name => ucfirst($sp), count => 0 }; 
   }
   

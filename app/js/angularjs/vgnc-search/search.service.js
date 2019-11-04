@@ -29,7 +29,7 @@ Search.prototype.createURL = function() {
 }
 
 Search.prototype.getResults = function(url) {
-  url = url || this.createURL(); console.log(url);
+  url = url || this.createURL(); 
   const getSearchResultsComplete = (response) => {
     for (let i = 0; i < response.data.documents.length; i++) {
       let j;

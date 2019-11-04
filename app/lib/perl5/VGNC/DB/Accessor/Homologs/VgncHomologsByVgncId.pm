@@ -28,17 +28,20 @@ sub BUILD {
 	},{ 
 		prefetch => [ 'gene_ortholog']
 	})->first;
-	
-	if ( $gene->gene_ortholog ) {
-		$hgnc = $schema->resultset('Hgnc')->search({ hgnc_id =>  $gene->gene_ortholog->db_id_a})->single;
-	} elsif ($gene->xrefs > 0){ 
-		my @hgnc_xrefs =  $gene->xrefs->search_related('xref', {'external_db.db_name' => 'hgnc_ortholog'}, {prefetch => 'external_db'});
-		if (scalar @hgnc_xrefs > 0){ 
-			$hgnc =  $schema->resultset('Hgnc')->search({ hgnc_id => $hgnc_xrefs[0]->xref })->single;
-		}
-	} else {
-		$hgnc = $schema->resultset('Hgnc')->search({ hgnc_symbol => $gene->assigned_symbol})->single;
+	 
+	my @hgnc_xrefs =  $gene->xrefs->search_related('xref', {'external_db.db_name' => 'hgnc_ortholog'}, {prefetch => 'external_db'});
+	if (scalar @hgnc_xrefs > 0){ 
+	  $hgnc =  $schema->resultset('Hgnc')->search({ hgnc_id => $hgnc_xrefs[0]->xref })->single;
 	}
+	
+  if (!$hgnc){
+    if ( $gene->gene_ortholog ) {
+		  $hgnc = $schema->resultset('Hgnc')->search({ hgnc_id =>  $gene->gene_ortholog->db_id_a})->single;
+    }
+    else {
+		$hgnc = $schema->resultset('Hgnc')->search({ hgnc_symbol => $gene->assigned_symbol})->single;
+	  } 
+  }
 
 	my @genes; 
 	if ($hgnc ) { 
