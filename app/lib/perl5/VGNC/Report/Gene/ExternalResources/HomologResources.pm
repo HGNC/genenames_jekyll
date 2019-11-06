@@ -61,18 +61,19 @@ sub BUILD {
   
   my @hgncs;
   my $human_homologs = VGNC::DB::Accessor::Homologs::HgncHomologsByVgncId->new('vgnc_id' => $self->db_result->get_column('vgnc_id'));
-  foreach my $orth (@{$human_homologs->homologs}){
-    push @hgncs, VGNC::Report::Gene::ExternalResource::HomologResource->new(
-      species => 'Human',
-      speciesLatin => '(Homo sapiens)',
-      id      => $orth->hgnc_id,
-      url     => 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/'. $orth->hgnc_id,
-      symbol  => $orth->symbol,
-      type    => 'HGNC',
-      source  => 'HGNC'
-    );
+  if ($huamn_homologs){
+    foreach my $orth (@{$human_homologs->homologs}){
+      push @hgncs, VGNC::Report::Gene::ExternalResource::HomologResource->new(
+        species => 'Human',
+        speciesLatin => '(Homo sapiens)',
+        id      => $orth->hgnc_id,
+        url     => 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/'. $orth->hgnc_id,
+        symbol  => $orth->symbol,
+        type    => 'HGNC',
+        source  => 'HGNC'
+      );
+    }
   }
-
   if (scalar @hgncs){
     my @s = sort { ncmp($a->{symbol}, $b->{symbol})} @hgncs;
     unshift @species, \@s;
