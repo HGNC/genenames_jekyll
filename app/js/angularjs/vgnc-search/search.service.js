@@ -4,6 +4,7 @@ Search.prototype.createURL = function() {
 	const ajaxURL = {
 		'/all': '/cgi-bin/search/vgnc-all',
 		'/genes': '/cgi-bin/search/vgnc-gene',
+    '/vgncGenes': '/cgi-bin/search/vgnc-gene',
 		'/groups': '/cgi-bin/search/vgnc-group',
 	};
 
