@@ -1,11 +1,11 @@
 ---
-layout:     default
-title:      Request symbol help
-date:       2016-06-14
-mod_date:   Tuesday, June 14, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: Request symbol help
+date: 2016-06-14
+mod_date: Tuesday, June 14, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 HGNC no longer assign symbols in phenotypic series, this activity has been passed to OMIM, so please contact them with your request using the "contact us" button at [OMIM.org][1].
@@ -32,7 +32,7 @@ Please supply us with background information to enable us to decide if the propo
 
 ## Sequences
 
-Please copy and past your cDNA and/or protein sequences in the boxes provided (fasta format is preferable). If your sequence(s) do not fit in the boxes provided please send them as an email attachment to [hgnc@genenames.org][11].
+Please copy and paste your cDNA and/or protein sequences in the boxes provided (fasta format is preferable). If your sequence(s) do not fit in the boxes provided please send them as an email attachment to [hgnc@genenames.org][11].
 
 ## Additional Information
 
