@@ -61,7 +61,7 @@ sub BUILD {
   
   my @hgncs;
   my $human_homologs = VGNC::DB::Accessor::Homologs::HgncHomologsByVgncId->new('vgnc_id' => $self->db_result->get_column('vgnc_id'));
-  if ($human_homologs){
+  if ($human_homologs && $human_homologs->homologs){
     foreach my $orth (@{$human_homologs->homologs}){
       push @hgncs, VGNC::Report::Gene::ExternalResource::HomologResource->new(
         species => 'Human',
