@@ -1,11 +1,11 @@
 ---
-layout:     default
-title:      Search help
-date:       2016-07-20
-mod_date:   Wednesday, July 20, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: Search help
+date: 2016-07-20
+mod_date: Wednesday, July 20, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 <p>Our search options allow users to search all of our active gene symbol reports, gene group reports and static web pages quickly and with ease. The search server utilises Apache Solr which offers a powerful full-text search, hit highlighting and faceted searching. Faceted searching allows you to search for a particular keyword and then filter the results by record/page type, locus group and locus type.</p>
@@ -117,7 +117,7 @@ published:  true
  <dd><span>Status of the symbol report, which can be either "Approved" or "Entry Withdrawn"</span> e.g. <a href="/tools/search/#!/all?query=symbol_status:Approved">Approved</a></dd>
  
  <dt>ucsc_id</dt>
- <dd><a href="http://genome.cse.ucsc.edu">UCSC</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ucsc_id:%22uc001rgp.1%22">uc001rgp.1</a></dd>
+ <dd><a href="http://genome.cse.ucsc.edu">UCSC</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ucsc_id:%22uc002qsd.5%22">uc002qsd.5</a></dd>
  
  <dt>uniprot_id</dt>
  <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="/help/symbol-report/#protein" target="_blank">Protein resource</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=uniprot_id:P00568">P00568</a></dd>
@@ -126,13 +126,7 @@ published:  true
  <dd><a href="http://vega.sanger.ac.uk">Vega</a> gene ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=vega_id:OTTHUMG00000020722">OTTHUMG00000020722</a></dd>
 </dl>
 
-
-
-
-
-
-
-<h3>"Symbol search" fields</h3>
+<h3>"Gene search" fields</h3>
 <dl class="group-spaced">
  
  <dt>alias_name</dt>
@@ -200,37 +194,19 @@ published:  true
 <dl class="group-spaced">
 
  <dt>group_alias</dt>
- <dd><span>Other names used to refer to this</span> group as seen within the gene group reports under the "<a href="/help/genegroup/#also_known_as" target="_blank">Also known as</a>" field e.g. <a href="/tools/search/#!/genes?query=group_alias:LPAAT">LPAAT</a></dd>
+ <dd><span>Other names used to refer to this</span> group as seen within the gene group reports under the "<a href="/help/genegroup/#also_known_as" target="_blank">Also known as</a>" field e.g. <a href="/tools/search/#!/groups?query=group_alias:LPAAT">LPAAT</a></dd>
 
  <dt>group_id</dt>
- <dd>The HGNC gene group ID which can be seen in the URL for a gene group page after the word "group" e.g. <a href="/tools/search/#!/genes?query=group_id:46">46</a></dd>
+ <dd>The HGNC gene group ID which can be seen in the URL for a gene group page after the word "group" e.g. <a href="/tools/search/#!/groups?query=group_id:46">46</a></dd>
 
  <dt>group_name</dt>
- <dd>The <a href="/help/genegroup/#group_name_root" target="_blank">gene group name</a> as set by the HGNC and seen at the top of the gene group reports e.g. <a href="/tools/search/#!/genes?query=group_name:%221-acylglycerol-3-phosphate O-acyltransferases%22">1-acylglycerol-3-phosphate O-acyltransferases</a></dd>
-
- <dt>gene_alias_name</dt>
- <dd><span>Other names used to refer to</span> a gene associated with the group and seen in the "<a href="/help/symbol-report/#alias_names" target="_blank">Alias names</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_alias_name:%22lysophosphatidic acid acyltransferase, beta%22">lysophosphatidic acid acyltransferase, beta</a></dd>
-
- <dt>gene_alias_symbol</dt>
- <dd><span>Other symbols used to refer to</span> a&nbsp;gene associated with the group and seen in the "<a href="/help/symbol-report/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_alias_symbol:MAG1">MAG1</a></dd>
-
- <dt>gene_name</dt>
- <dd>HGNC approved name for a gene&nbsp;associated with the group and equates to the "<a href="/help/symbol-report/#app_name" target="_blank">Approved name</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_name:%22zinc%20finger%20protein%20536%22">zinc finger protein 536</a></dd>
-
- <dt>gene_prev_name</dt>
- <dd><span>Gene names previously approved by the HGNC for genes associated</span> with the gene group and equates to the "<a href="/help/symbol-report/#prev_names" target="_blank">Previous names</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_prev_name:%22Berardinelli-Seip congenital lipodystrophy%22">Berardinelli-Seip congenital lipodystrophy</a></dd>
-
- <dt>gene_prev_symbol</dt>
- <dd><span>Gene symbols previously approved by the HGNC for genes associated</span> with the gene group and equates to the "<a href="/help/symbol-report/#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_prev_symbol:BSCL">BSCL</a></dd>
-
- <dt>gene_symbol</dt>
- <dd>The HGNC approved gene symbol for a gene associated to the gene group and equates to the "<a href="/help/symbol-report/#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/genes?query=gene_symbol:AGPAT1">AGPAT1</a></dd>
+ <dd>The <a href="/help/genegroup/#group_name_root" target="_blank">gene group name</a> as set by the HGNC and seen at the top of the gene group reports e.g. <a href="/tools/search/#!/groups?query=group_name:%221-acylglycerol-3-phosphate O-acyltransferases%22">1-acylglycerol-3-phosphate O-acyltransferases</a></dd>
 
  <dt>hgnc_id</dt>
- <dd><a href="/help/symbol-report/#hgnc_id" target="_blank">HGNC ID</a>. <span>A unique ID created by the HGNC for every approved symbol</span> e.g. <a href="/tools/search/#!/genes?query=hgnc_id:324">HGNC:324</a></dd>
+ <dd><a href="/help/symbol-report/#hgnc_id" target="_blank">HGNC ID</a>. <span>A unique ID created by the HGNC for every approved symbol</span> e.g. <a href="/tools/search/#!/groups?query=hgnc_id:324">HGNC:324</a></dd>
 
  <dt>root_symbol</dt>
- <dd>The <a href="/help/genegroup/#group_name_root" target="_blank">common root gene symbol</a> associated to a group if a common root symbol exists e.g. <a href="/tools/search/#!/genes?query=root_symbol:AGPAT">AGPAT</a></dd>
+ <dd>The <a href="/help/genegroup/#group_name_root" target="_blank">common root gene symbol</a> associated to a group if a common root symbol exists e.g. <a href="/tools/search/#!/groups?query=root_symbol:AGPAT">AGPAT</a></dd>
 </dl>
 
 <h3>"Site search" fields</h3>
