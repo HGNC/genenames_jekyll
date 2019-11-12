@@ -30,7 +30,7 @@ Please supply us with background information to enable us to decide if the propo
 
 ## Sequences
 
-Please copy and past your cDNA and/or protein sequences in the boxes provided (fasta format is preferable). If your sequence(s) do not fit in the boxes provided please send them as an email attachment to [vgnc@genenames.org][11].
+Please copy and paste your cDNA and/or protein sequences in the boxes provided (fasta format is preferable). If your sequence(s) do not fit in the boxes provided please send them as an email attachment to [vgnc@genenames.org][11].
 
 ## Additional Information
 
