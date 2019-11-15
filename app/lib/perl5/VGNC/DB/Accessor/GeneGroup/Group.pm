@@ -128,6 +128,22 @@ sub _build_group {
         ]}
       })->first;
       
+      
+      my @pubs = $schema->resultset('FamilyXref')->search({
+        family_id => $self->id,
+        'external_db.db_name' => 'pubmed'
+      },{
+        prefetch => { xref => 'external_db'}
+      })->all;
+
+      if (scalar @pubs > 0){
+        my @pubmed;
+        foreach my $fam_xref (@pubs) {
+          push @pubmed, $fam_xref->xref->xref;
+        } 
+        $row->{pubmedIDs} = join ',', @pubmed;
+      }
+      
       if ($gene){ 
         $row->{typical_gene} = $gene->gene->assigned_symbol;
         $row->{typical_gene_species} = $gene->gene->gene_species->species->display_name;

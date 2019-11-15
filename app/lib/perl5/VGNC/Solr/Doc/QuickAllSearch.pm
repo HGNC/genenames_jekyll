@@ -172,7 +172,7 @@ around BUILDARGS => sub {
         when ('vega_id'){
           $highlights{'VEGA gene ID'} = $hl->{$uuid}->{$key};
         }
-        when ('entrez_id'){
+        when ('ncbi_gene_id'){
           $highlights{'NCBI gene ID'} = $hl->{$uuid}->{$key};
         }
         when ('locus_group'){

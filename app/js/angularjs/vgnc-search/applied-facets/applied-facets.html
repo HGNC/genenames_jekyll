@@ -1,5 +1,5 @@
-<span ng-if ="$ctrl.searchTitle || $ctrl.filters " class="settings-header">Applied filters</span>
-<ul class="list-unstyled">
+<span ng-if="$ctrl.searchTitle || $ctrl.filters" class="settings-header">Applied filters</span>
+<ul class="list-unstyled" ng-if="$ctrl.searchTitle || $ctrl.filters">
   <li ng-if="$ctrl.searchTitle">
     <a ng-href="/tools/search/#!/all?query={{ $ctrl.query }}">
       <span ng-bind="$ctrl.searchTitle"></span>

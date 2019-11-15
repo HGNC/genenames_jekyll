@@ -104,7 +104,7 @@ around BUILDARGS => sub {
         when ('ensembl_gene_id'){
           $highlights{'Ensembl gene ID'} = $hl->{$uuid}->{$key};
         }
-        when ('entrez_id'){
+        when ('ncbi_gene_id'){
           $highlights{'NCBI gene ID'} = $hl->{$uuid}->{$key};
         }
         when ('gene_group_id'){

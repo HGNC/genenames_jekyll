@@ -19,10 +19,11 @@ All pre-publication information that is not already in the public domain is trea
 ## Proposed Gene Symbol
 
 1.  Search [VGNC][3], [HGNC][14], [MGD][4], [NCBI Gene][5], [Ensembl][6] and [OMIM][7] to ensure gene/phenotype is not already there.
-2.  Formulate possible combinations of letters for the gene symbol. This should be an acronym or abbreviation of the gene name, and begin with the same letter as the gene name. It should be composed of Latin letters and Arabic numbers, with no punctuation. Consult [Guidelines for Human Gene Nomenclature][8].
-3.  Check [VGNC][3], [HGNC][14] and [MGD][9] to see which combinations are available.
-4.  Check proposed symbol is not in common use elsewhere for a gene in any species, or widely used in publications or any other contexts. Searches of [NCBI Gene][5] should help to identify such problems.
-5.  [Request a symbol][10] to propose a symbol to HGNC for approval.
+2.  Where there is a human ortholog we will assign nomenclature to reflect this.
+3.  Formulate possible combinations of letters for the gene symbol. This should be an acronym or abbreviation of the gene name, and begin with the same letter as the gene name. It should be composed of Latin letters and Arabic numbers, with no punctuation. Consult [Guidelines for Human Gene Nomenclature][8].
+4.  Check [VGNC][3], [HGNC][14] and [MGD][9] to see which combinations are available.
+5.  Check proposed symbol is not in common use elsewhere for a gene in any species, or widely used in publications or any other contexts. Searches of [NCBI Gene][5] should help to identify such problems.
+6.  [Request a symbol][10] to propose a symbol to VGNC for approval.
 
 Please supply us with background information to enable us to decide if the proposed symbol is appropriate.
 
