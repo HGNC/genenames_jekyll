@@ -140,7 +140,7 @@ published:  true
  
 </dl>
 
-<h3>"Gene group search" fields</h3>
+<h3>"Search Gene groups" fields</h3>
 <dl class="group-spaced">
 
  <dt>group_alias</dt>

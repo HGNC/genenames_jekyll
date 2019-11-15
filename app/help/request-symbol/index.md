@@ -1,5 +1,4 @@
 ---
-<<<<<<< HEAD
 layout:     default-vgnc
 title:      Request symbol help
 date:       2016-06-14
