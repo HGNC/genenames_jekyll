@@ -28,5 +28,5 @@ published:  true
   <li>Safari</li>
   <li>Chrome</li>
 </ul>
-<p>We recommend <a href="https://www.google.com/chrome/" title="Get chrome">Chrome</a> for browsing www.genenames.org.</p>
+<p>We recommend <a href="https://www.google.com/chrome/" title="Get chrome">Chrome</a> for browsing www.vertebrate.genenames.org.</p>
 <p>If you are using IE 9 or less you will need to update your browser. Visit <a href="http://browsehappy.com/" target="_self">Browse happy</a> for an independent run through of modern browsers.</p>

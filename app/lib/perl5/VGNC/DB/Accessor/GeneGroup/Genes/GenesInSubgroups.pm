@@ -56,7 +56,7 @@ sub _build_genes {
         my $syn_data = {
           symbol => $prev->alt_symbol->symbol
         };
-        if ($gene_family_row->custom_sort){
+        if ($gene_family_row->custom_sort && $prev->alt_symbol->symbol){
           $syn_data->{highlight} = \1 if $prev->alt_symbol->symbol eq $gene_family_row->custom_sort;
         }
         push @prev_syms, $syn_data; 
@@ -69,7 +69,7 @@ sub _build_genes {
         my $syn_data = {
           symbol => $alt->alt_symbol->symbol
         };
-        if ($gene_family_row->custom_sort){
+        if ($gene_family_row->custom_sort && $alt->alt_symbol->symbol){ 
           $syn_data->{highlight} = \1 if $alt->alt_symbol->symbol eq $gene_family_row->custom_sort;
         }
         push @alt_syms, $syn_data; 

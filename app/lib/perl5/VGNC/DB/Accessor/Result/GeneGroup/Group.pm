@@ -40,8 +40,8 @@ around 'BUILDARGS' => sub {
         $genegroup->{description}->{sourceURL} = $url if $url;
       }
       $genegroup->{description}->{go} = $row->{deoksc_go} if $row->{desc_go};
-    }
-    $genegroup->{typicalGene} = $row->{typical_gene} if $row->{typical_gene}; 
+    } 
+    $genegroup->{typicalGene} = $row->{typical_gene} if $row->{typical_gene};  
     if ($row->{md_prot_id}){ 
       my @accs = split (m/,[ ]?/, $row->{md_prot_id});
       $genegroup->{typicalUniProt} = $accs[0];
@@ -54,6 +54,7 @@ around 'BUILDARGS' => sub {
     $genegroup->{recursiveGeneCount} = $row->{recursiveGeneCount};
     $genegroup->{advisors} = $row->{advisors};
     $genegroup->{resources} = $row->{resources};
+    $genegroup->{pubmedIDs} = $row->{pubmedIDs} if $row->{pubmedIDs}; 
     return $class->$orig($genegroup);
   }
   else {

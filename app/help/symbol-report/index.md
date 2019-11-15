@@ -108,7 +108,6 @@ Each gene with an approved VGNC symbol has its own Symbol Report that contains o
     <li><strong>RNA, small cytoplasmic</strong> - non-protein coding genes that encode small cytoplasmic RNAs (scRNAs) (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001266">SO:0001266</a>)</li>
     <li><strong>RNA, transfer</strong> - non-protein coding genes that encode transfer RNAs (tRNAs) (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001272">SO:0001272</a>)</li>
     <li><strong>RNA, small misc</strong> - non-protein coding genes that encode miscellaneous types of small ncRNAs, such as vault (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0000404">SO:0000404</a>) and Y (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0000405">SO:0000405</a>) RNA genes</li>
-    <li><strong>phenotype only</strong> - mapped phenotypes where the causative gene has not been identified (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0001500">SO:0001500</a>)</li>
     <li><strong>pseudogene</strong> - genomic DNA sequences that are similar to protein-coding genes but do not encode a functional protein (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0000336">SO:0000336</a>)</li>
     <li><strong>complex locus constituent</strong> - transcriptional unit that is part of a named complex locus</li>
     <li><strong>endogenous retrovirus</strong> - integrated retroviral elements that are transmitted through the germline (<a href="http://www.sequenceontology.org/browser/current_svn/term/SO:0000100">SO:0000100</a>)</li>
@@ -146,6 +145,25 @@ Each gene with an approved VGNC symbol has its own Symbol Report that contains o
 </div>
 
 <h2>All other symbol report data fields</h2>
+<div id="spec_db">
+  <h3><a name="spec_db"></a>Specialist resources</h3>
+  <p>
+    This section only appears on Symbol Reports if the gene in question is listed in an external database which is specific to certain classes of   genes. A full list is provided here:
+  </p>
+  <ol>
+    <li><a href="http://genome.weizmann.ac.il/horde/">HORDE</a> - Human Olfactory Receptor Data Exploratorium</li>
+  </ol>
+</div>
+<div id="gene">
+  <h3><a name="gene"></a>Gene resources</h3>
+  <p>
+    Provides links to external pages dedicated to information on the gene and to genome browsers. Links are to the following pages:
+  </p>
+  <ol>
+    <li>The <a href="https://www.ncbi.nlm.nih.gov/gene/">NCBI Gene</a> page at the NCBI provides curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. There is also a link to the gene annotation at the <a href="https://www.ncbi.nlm.nih.gov/projects/sviewer/">NCBI Sequence Viewer</a>, the graphical display for the NCBI Nucleotide and Protein databases.</li>
+    <li>The <a href="https://www.ensembl.org/">Ensembl</a> Gene View displays data associated at the gene level such as orthologs, paralogs, regulatory regions and splice variants. There is a link to the gene annotation at the <a href="https://www.ensembl.org/index.html">Ensembl Genome Browser</a>.</li>
+  </ol>
+</div>
 <div id="homologs">
   <h3><a name="homologs"></a>Orthologs from selected species</h3>
   <p>
