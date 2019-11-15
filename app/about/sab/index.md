@@ -3,13 +3,14 @@ layout: default-vgnc
 no_toc: true
 title: Scientific Advisory Board
 date: 2015-06-26
-mod_date: Thursday, May 12, 2016
+mod_date: Thursday, Nov t, 2019
 author: Kristian Gray
 editor: Kristian Gray
 published: true
 ---
 
 <p>As a subproject of the HGNC, the VGNC take advice from the Scientific Advisory Board (SAB) for the HGNC, which is constituted to provide advice and input on science and strategy across the whole project. Members of the committee initially serve for a two or three year period, and are listed below.</p>
+
 <h2>HGNC SAB (2019)</h2>
 
 <ul>
