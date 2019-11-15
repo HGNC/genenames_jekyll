@@ -91,14 +91,13 @@ published:  true
  
  <dt>symbol_status</dt>
  <dd><span>Status of the symbol report, which can be either "Approved" or "Entry Withdrawn"</span> e.g. <a href="/tools/search/#!/all?query=symbol_status:Approved">Approved</a></dd>
-
+ 
  <dt>uniprot_id</dt>
  <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="/help/symbol-report/#protein" target="_blank">Protein resource</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=uniprot_id:A5PJU9">A5PJU9</a></dd>
 </dl>
 
 
-
-<h3>"Symbol search" fields</h3>
+<h3>"Gene search" fields</h3>
 <dl class="group-spaced">
  
  <dt>alias_name</dt>
