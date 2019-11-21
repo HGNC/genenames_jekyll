@@ -4,6 +4,14 @@ use Modern::Perl '2010';
 use Moose;
 use namespace::autoclean;
 
+has genes => (
+  is  => 'ro',
+  isa => 'Maybe[ArrayRef]',
+  lazy => 1,
+  init_arg => undef,
+  builder => '_build_genes'
+);
+
 with 'VGNC::DB::Accessor';
 
 sub _build_genes {
