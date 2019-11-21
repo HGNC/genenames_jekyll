@@ -15,6 +15,6 @@ The VGNC uses a software pipeline based on the HGNC Consensus Orthology Predicti
 <p>
 The VGNC initially began with naming chimpanzee and expanded to horse, cow and dog and then added cat and macaque. We also have gene nomenclature data for specific gene families for several other species. Please see our  <a href="/about/species-list">"Species List"</a> page for a complete list of the species we cover.
 </p>
-<p>> The VGNC naming process will be extended to other species in due course. Our criteria for choosing further vertebrate species are the quality of the genome assembly and annotation, the perceived value as a research organism and the level of support from the scientific community. Please contact us at <a href="mailto:vgnc@genenames.org">vgnc@genenames.org</a> with suggestions on which species should be our next choices for gene naming.
+<p>The VGNC naming process will be extended to other species in due course. Our criteria for choosing further vertebrate species are the quality of the genome assembly and annotation, the perceived value as a research organism and the level of support from the scientific community. Please contact us at <a href="mailto:vgnc@genenames.org">vgnc@genenames.org</a> with suggestions on which species should be our next choices for gene naming.
 </p>
 
