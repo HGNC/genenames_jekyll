@@ -77,12 +77,12 @@ published:  true
   <dt>date_modified</dt>
   <dd>Date the entry was last modified.</dd>
 
-  <dt>entrez_id</dt>
-  <dd><a href="https://www.ncbi.nlm.nih.gov/gene">NCBI gene</a> ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
-
   <dt>ensembl_gene_id</dt>
   <dd><a href="https://www.ensembl.org/">Ensembl</a> gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
 
+  <dt>ncbi_id</dt>
+  <dd><a href="https://www.ncbi.nlm.nih.gov/gene">NCBI gene</a> ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+  
   <dt>uniprot_ids</dt>
   <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="/help/symbol-report#protein" target="_blank">Protein resource</a>" section of the gene symbol report.</dd>
 
