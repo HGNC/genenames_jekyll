@@ -46,78 +46,84 @@ $VGNC::Servable::Config = {
     'solr' => {
       'host' => 'http://ves-oy-d6.ebi.ac.uk',
       'port' =>  8080,
-      'db_suffix' => '-beta'
+      'db_suffix' => '-vgnc-dev'
     },
     'db'             => {
       'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
       'passwd' => 'grtUDX51',
-      'port'   => 4433
+      'port'   => 4433,
+      'schema_type' => 'VGNC::DB::Schema'  
     }
   },
   'ves-hx-d4.ebi.ac.uk' => {
     'solr' => {
       'host' => 'http://ves-oy-d6.ebi.ac.uk',
       'port' =>  8080,
-      'db_suffix' => '-beta'
+      'db_suffix' => '-vgnc-dev'
     },
     'db'             => {
       'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
       'passwd' => 'grtUDX51',
-      'port'   => 4433
+      'port'   => 4433,
+      'schema_type' => 'VGNC::DB::Schema'  
     }
   },
   'ves-oy-d4.ebi.ac.uk' => {
     'solr' => {
       'host' => 'http://ves-oy-d6.ebi.ac.uk',
       'port' =>  8080,
-      'db_suffix' => '-beta'
+      'db_suffix' => '-vgnc-dev'
     },
     'db'             => {
       'host'   => 'fb1-mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
       'passwd' => 'grtUDX51',
-      'port'   => 4433
+      'port'   => 4433,
+      'schema_type' => 'VGNC::DB::Schema'  
     }
   },
   'ves-oy-d5.ebi.ac.uk' => {
     'solr' => {
       'host' => 'http://ves-oy-d6.ebi.ac.uk',
       'port' =>  8080,
-      'db_suffix' => '-beta'
+      'db_suffix' => '-vgnc-dev'
     },
     'db'             => {
       'host'   => 'fb1-mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
       'passwd' => 'grtUDX51',
-      'port'   => 4433
+      'port'   => 4433,
+      'schema_type' => 'VGNC::DB::Schema'  
     }
   },
   'ves-pg-d4.ebi.ac.uk' => {
     'solr' => {
       'host' => 'http://ves-pg-d6.ebi.ac.uk',
       'port' =>  8080,
-      'db_suffix' => '-beta'
+      'db_suffix' => '-vgnc-dev'
     },
     'db'             => {
       'host'   => 'pg-mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
       'passwd' => 'grtUDX51',
-      'port'   => 4433
+      'port'   => 4433,
+      'schema_type' => 'VGNC::DB::Schema'  
     }
   },
   'ves-pg-d5.ebi.ac.uk' => {
     'solr' => {
       'host' => 'http://ves-pg-d6.ebi.ac.uk',
       'port' =>  8080,
-      'db_suffix' => '-beta'
+      'db_suffix' => '-vgnc-dev'
     },
     'db'             => {
       'host'   => 'pg-mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
       'passwd' => 'grtUDX51',
-      'port'   => 4433
+      'port'   => 4433,
+      'schema_type' => 'VGNC::DB::Schema'  
     }
   }
 };
