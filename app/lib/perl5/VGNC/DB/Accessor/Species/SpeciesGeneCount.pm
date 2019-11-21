@@ -48,7 +48,7 @@ sub _build_species_count {
     as => [qw/taxon_id display_name ensembl_name type count/], 
     prefetch => ['gene_status', { 'gene_species' => 'species'}],
     group_by => 'me.taxon_id',
-    order_by => { -asc => 'species.display_name' } 
+    order_by => [{ -desc => 'count'},{-asc => 'species.display_name'}] 
   })->all; 
     
   my @species;
