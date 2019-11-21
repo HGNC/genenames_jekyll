@@ -81,7 +81,7 @@ published:  true
  <dd>The <a href="/help/symbol-report/#locus_type" target="_blank">locus type</a> as set by the VGNC e.g.<a href="/tools/search/#!/all?query=locus_type:%22gene%20with%20protein%20product%22">gene with protein product</a></dd>
  
  <dt>ncbi_gene_id</dt>
- <dd><a href="https://www.ncbi.nlm.nih.gov/gene">NCBI gene</a> ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ncbi_gene)id:101082021">101082021</a></dd>
+ <dd><a href="https://www.ncbi.nlm.nih.gov/gene">NCBI gene</a> ID. Found within the "<a href="/help/symbol-report/#gene" target="_blank">Gene resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ncbi_gene_id:101082021">101082021</a></dd>
  
  <dt>root_symbol</dt>
  <dd>The <a href="/help/genegroup/#group_name_root" target="_blank">common root gene symbol</a> associated to a group if a common root symbol exists.</dd>
