@@ -40,8 +40,8 @@ sub BUILD {
           species => 'Human',
           speciesLatin => '( Homo sapiens)'
         );  
+        $seen{$hgnc->hgnc_id} = 1;
       }
-      $seen{$hgnc->hgnc_id} = 1;
     }
   }
   
