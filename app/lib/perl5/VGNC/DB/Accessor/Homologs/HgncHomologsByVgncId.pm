@@ -29,22 +29,19 @@ sub BUILD {
 		prefetch => 'gene_ortholog'
 	})->first;
 
-  if ($gene->xrefs > 0){
-		my @hgnc_xrefs =  $gene->xrefs->search_related('xref', {'external_db.db_name' => 'hgnc_ortholog'}, {prefetch => 'external_db'});   
-    foreach my $xref (@hgnc_xrefs){
-      $hgnc =  $schema->resultset('Hgnc')->search({ hgnc_id => $xref->xref })->single;
-      if ($hgnc && !$seen{$hgnc->id}){
-        push @homologs,  VGNC::DB::Accessor::Result::Homolog::Hgnc->new(
-          hgnc_id => $hgnc->hgnc_id,
-          symbol  => $hgnc->hgnc_symbol,
-          species => 'Human',
-          speciesLatin => '( Homo sapiens)'
-        );  
-        $seen{$hgnc->hgnc_id} = 1;
-      }
+	my @hgnc_xrefs =  $gene->xrefs->search_related('xref', {'external_db.db_name' => 'hgnc_ortholog'}, {prefetch => 'external_db'});   
+  foreach my $xref (@hgnc_xrefs){
+    $hgnc =  $schema->resultset('Hgnc')->search({ hgnc_id => $xref->xref })->single;
+    if ($hgnc && !$seen{$hgnc->id}){
+      push @homologs,  VGNC::DB::Accessor::Result::Homolog::Hgnc->new(
+        hgnc_id => $hgnc->hgnc_id,
+        symbol  => $hgnc->hgnc_symbol,
+        species => 'Human',
+        speciesLatin => '( Homo sapiens)'
+      );  
+      $seen{$hgnc->hgnc_id} = 1;
     }
   }
-  
   
   if ( $gene->gene_ortholog && scalar keys %seen == 0 ) {
     $hgnc = $schema->resultset('Hgnc')->search({ hgnc_id =>  $gene->gene_ortholog->db_id_a})->single;
