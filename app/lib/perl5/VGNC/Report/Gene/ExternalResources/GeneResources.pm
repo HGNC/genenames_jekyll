@@ -29,11 +29,12 @@ sub BUILD {
 
   my @resources; 
 	my $sp = $self->db_result->get_column('latin_spp');
-	
-	my $ens_xref = $self->db_result->xrefs->search_related('xref', {'external_db.db_name' => 'ensembl_gene'}, { prefetch => 'external_db' }); 
-  if($ens_xref != 0){	
-		my $value = $ens_xref->first->xref;
-		my $curated = $ens_xref->first->search_related('gene_xrefs', {'genefam_id' => $self->db_result->get_column('genefam_id')})->first->curated == 1 ? 'HGNC' : 'Ensembl';
+	my @xrefs = $self->db_result->xrefs; 
+
+  my @ens_xref = grep {$_->xref->external_db->db_name eq 'ensembl_gene'} @xrefs;
+  if(scalar @ens_xref > 0){
+		my $value = $ens_xref[0]->xref->xref;
+		my $curated = $ens_xref[0]->curated == 1 ? 'HGNC' : 'Ensembl';
     push @resources, [VGNC::Report::Gene::ExternalResource->new(id => $value, url => "https://www.ensembl.org/$sp/Gene/Summary?g=$value", source => $curated, type => 'Ensembl', links => [
       {
         type => 'Ensembl region in detail',
@@ -46,18 +47,17 @@ sub BUILD {
     ])];
   }
 
-	my $ncbi_xref = $self->db_result->xrefs->search_related('xref', {'external_db.db_name' => 'ncbi_gene'}, { prefetch => 'external_db' }); 
-	if($ncbi_xref != 0){
-		my $value = $ncbi_xref->first->xref;
-		my $curated = $ncbi_xref->first->search_related('gene_xrefs', {'genefam_id' => $self->db_result->get_column('genefam_id')})->first->curated == 1 ? 'HGNC' : 'NCBI';
+  my @ncbi_xref = grep {$_->xref->external_db->db_name eq 'ncbi_gene'} @xrefs; 
+	if(scalar @ncbi_xref > 0){
+		my $value = $ncbi_xref[0]->xref->xref;
+		my $curated = $ncbi_xref[0]->curated == 1 ? 'HGNC' : 'NCBI';
     push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://view.ncbi.nlm.nih.gov/gene/$value", source => $curated, type => 'NCBI Gene')];		
 	}
  
- 
-	my $bgd_xref = $self->db_result->xrefs->search_related('xref', {'external_db.db_name' => 'bgd_gene'}, { prefetch => 'external_db' }); 
-	if($bgd_xref != 0){
-		my $value = $bgd_xref->first->xref;
-		my $curated = $bgd_xref->first->search_related('gene_xrefs', {'genefam_id' => $self->db_result->get_column('genefam_id')})->first->curated == 1 ? 'HGNC' : 'BGD';
+	my @bgd_xref = grep {$_->xref->external_db->db_name eq 'bgd_gene'} @xrefs; 
+	if (scalar @bgd_xref > 0){
+		my $value = $bgd_xref[0]->xref->xref;
+		my $curated = $bgd_xref[0]->curated == 1 ? 'HGNC' : 'BGD';
     push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://bovinegenome.org/genepages/btau40/genes/$value", source => $curated, type => 'BGD Gene')];		
 	}
   $self->{resources} = \@resources if scalar @resources;
