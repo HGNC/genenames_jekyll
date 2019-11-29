@@ -27,13 +27,12 @@ sub TO_JSON {
 sub BUILD {
   my $self = shift;
   my @resources;
-	
-	my @uniprot_xrefs = $self->db_result->xrefs->search_related('xref', {'external_db.db_name' => 'uniprot_protein'}, { prefetch => 'external_db' })->all; 
-
+	my @xrefs = $self->db_result->xrefs; 
+  my @uniprot_xrefs = grep {$_->xref->external_db->db_name eq 'uniprot_protein'} @xrefs;  
 	if (scalar @uniprot_xrefs != 0) {
 		my @arr;
   	foreach my $gene_xref (@uniprot_xrefs){
-			my $value = $gene_xref->xref;
+			my $value = $gene_xref->xref->xref;
     	push @arr, HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://www.uniprot.org/uniprot/$value", source => 'UniProt', type => 'UniProt/Swiss-Prot', links => [
       	{
         	type => 'InterPro',

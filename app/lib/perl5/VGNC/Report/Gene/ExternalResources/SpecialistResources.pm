@@ -27,15 +27,14 @@ sub TO_JSON {
 sub BUILD {
   my $self = shift;
   my @resources;
+  my @xrefs = $self->db_result->xrefs; 
   
-	my @horde_xrefs = $self->db_result->xrefs->search_related('xref', {'external_db.db_name' => 'horde'}, { prefetch => 'external_db' })->all; 
-  
-  
+	my @horde_xrefs =grep {$_->xref->external_db->db_name eq 'horde'} @xrefs; 
 	if (scalar @horde_xrefs != 0) {
 		my @arr;
   	foreach my $gene_xref (@horde_xrefs){
-			my $value = $gene_xref->xref;
-      my $url_template = $gene_xref->external_db->external_link_template;
+			my $value = $gene_xref->xref->xref;
+      my $url_template = $gene_xref->xref->external_db->external_link_template;
       my $sp =  $self->db_result->get_column('species');
       $sp = 'Chimp' if $sp =~/chimpanzee/;
       $url_template =~s/###ID###/$value/;

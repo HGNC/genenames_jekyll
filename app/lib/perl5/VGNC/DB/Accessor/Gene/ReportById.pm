@@ -20,7 +20,7 @@ has report => (
 sub _build_report {
   my $self = shift;
 	my $schema = $self->db_connection->schema;
-		
+	$schema->storage->debug(1);	
 	my $gene = $schema->resultset('Gene')->search({
 		'assigned_id' => 'VGNC:' . $self->id
 	},{
@@ -56,7 +56,7 @@ sub _build_report {
 			{ xrefs => {'xref' => 'external_db'}}
 		],
 	})->first;
-	
+		#$schema->storage->debug(0);	
 	if ($gene) { 
 		return VGNC::Report::Gene->new(
 			db_result => $gene
