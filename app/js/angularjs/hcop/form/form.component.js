@@ -1,5 +1,5 @@
-import $ from 'jquery';
-import angular from 'angular';
+import $ from "jquery";
+import angular from "angular";
 
 class HCOPFormCtrl {
   constructor(
@@ -14,7 +14,7 @@ class HCOPFormCtrl {
     Modernizr,
     HCOPFileSaver
   ) {
-    'ngInject';
+    "ngInject";
 
     this._$scope = $scope;
     this._$window = $window;
@@ -31,121 +31,121 @@ class HCOPFormCtrl {
 
     this.querySpecies = [
       {
-        name: 'Human',
+        name: "Human",
         value: 9606,
         filter: true,
         disabled: true
       },
       {
-        name: 'Chimp',
+        name: "Chimp",
         value: 9598,
         filter: true,
         disabled: false
       },
       {
-        name: 'Macaque',
+        name: "Macaque",
         value: 9544,
         filter: true,
         disabled: false
       },
       {
-        name: 'Mouse',
+        name: "Mouse",
         value: 10090,
         filter: true,
         disabled: false
       },
       {
-        name: 'Rat',
+        name: "Rat",
         value: 10116,
         filter: true,
         disabled: false
       },
       {
-        name: 'Dog',
+        name: "Dog",
         value: 9615,
         filter: true,
         disabled: false
       },
       {
-        name: 'Cat',
+        name: "Cat",
         value: 9685,
         filter: true,
         disabled: false
       },
       {
-        name: 'Horse',
+        name: "Horse",
         value: 9796,
         filter: true,
         disabled: false
       },
       {
-        name: 'Cow',
+        name: "Cow",
         value: 9913,
         filter: true,
         disabled: false
       },
       {
-        name: 'Opossum',
+        name: "Opossum",
         value: 13616,
         filter: true,
         disabled: false
       },
       {
-        name: 'Pig',
+        name: "Pig",
         value: 9823,
         filter: true,
         disabled: false
       },
       {
-        name: 'Platypus',
+        name: "Platypus",
         value: 9258,
         filter: true,
         disabled: false
       },
       {
-        name: 'Chicken',
+        name: "Chicken",
         value: 9031,
         filter: true,
         disabled: false
       },
       {
-        name: 'Anole lizard',
+        name: "Anole lizard",
         value: 28377,
         filter: true,
         disabled: false
       },
       {
-        name: 'Xenopus',
+        name: "Xenopus",
         value: 8364,
         filter: true,
         disabled: false
       },
       {
-        name: 'Zebrafish',
+        name: "Zebrafish",
         value: 7955,
         filter: true,
         disabled: false
       },
       {
-        name: 'C.elegans',
+        name: "C.elegans",
         value: 6239,
         filter: true,
         disabled: false
       },
       {
-        name: 'Fruitfly',
+        name: "Fruitfly",
         value: 7227,
         filter: true,
         disabled: false
       },
       {
-        name: 'S.cerevisiae',
+        name: "S.cerevisiae",
         value: 4932,
         filter: true,
         disabled: false
       },
       {
-        name: 'S.pombe',
+        name: "S.pombe",
         value: 284812,
         filter: true,
         disabled: false
@@ -154,114 +154,114 @@ class HCOPFormCtrl {
 
     this.resources = [
       {
-        name: 'EggNOG',
-        icon: '/img/eggnog_favicon.png',
-        logo: '/img/eggnog_logo.png',
-        value: 'eggnog',
+        name: "EggNOG",
+        icon: "/img/eggnog_favicon.png",
+        logo: "/img/eggnog_logo.png",
+        value: "eggnog",
         filter: false,
         disabled: true
       },
       {
-        name: 'Ensembl',
-        icon: '/img/ensembl_favicon.png',
-        logo: '/img/ensembl_logo.png',
-        value: 'ensembl',
+        name: "Ensembl",
+        icon: "/img/ensembl_favicon.png",
+        logo: "/img/ensembl_logo.png",
+        value: "ensembl",
         filter: false,
         disabled: true
       },
       {
-        name: 'HGNC',
-        icon: '/img/hgnc_favicon.png',
-        logo: '/img/hgnc_logo.png',
-        value: 'hgnc',
+        name: "HGNC",
+        icon: "/img/hgnc_favicon.png",
+        logo: "/img/hgnc_logo.png",
+        value: "hgnc",
         filter: false,
         disabled: true
       },
       {
-        name: 'HomoloGene',
-        icon: '/img/homologene_favicon.png',
-        logo: '/img/homologene_logo.png',
-        value: 'homologene',
+        name: "HomoloGene",
+        icon: "/img/homologene_favicon.png",
+        logo: "/img/homologene_logo.png",
+        value: "homologene",
         filter: false,
         disabled: true
       },
       {
-        name: 'Inparanoid',
-        icon: '/img/inparanoid_favicon.png',
-        logo: '/img/inparanoid_logo.png',
-        value: 'inparanoid',
+        name: "Inparanoid",
+        icon: "/img/inparanoid_favicon.png",
+        logo: "/img/inparanoid_logo.png",
+        value: "inparanoid",
         filter: false,
         disabled: true
       },
       {
-        name: 'OMA',
-        icon: '/img/oma_favicon.png',
-        logo: '/img/oma_logo.png',
-        value: 'oma',
+        name: "OMA",
+        icon: "/img/oma_favicon.png",
+        logo: "/img/oma_logo.png",
+        value: "oma",
         filter: false,
         disabled: true
       },
       {
-        name: 'OrthoDB',
-        icon: '/img/orthodb_favicon.png',
-        logo: '/img/orthodb_logo.png',
-        value: 'orthodb',
+        name: "OrthoDB",
+        icon: "/img/orthodb_favicon.png",
+        logo: "/img/orthodb_logo.png",
+        value: "orthodb",
         filter: false,
         disabled: true
       },
       {
-        name: 'OrthoMCL',
-        icon: '/img/orthomcl_favicon.png',
-        logo: '/img/orthomcl_logo.png',
-        value: 'orthomcl',
+        name: "OrthoMCL",
+        icon: "/img/orthomcl_favicon.png",
+        logo: "/img/orthomcl_logo.png",
+        value: "orthomcl",
         filter: false,
         disabled: true
       },
       {
-        name: 'NCBI',
-        icon: '/img/ncbi_favicon.png',
-        logo: '/img/ncbi_logo.png',
-        value: 'ncbi',
+        name: "NCBI",
+        icon: "/img/ncbi_favicon.png",
+        logo: "/img/ncbi_logo.png",
+        value: "ncbi",
         filter: false,
         disabled: true
       },
       {
-        name: 'Panther',
-        icon: '/img/panther_favicon.png',
-        logo: '/img/panther_logo.png',
-        value: 'panther',
+        name: "Panther",
+        icon: "/img/panther_favicon.png",
+        logo: "/img/panther_logo.png",
+        value: "panther",
         filter: false,
         disabled: true
       },
       {
-        name: 'PomBase',
-        icon: '/img/pombase_favicon.png',
-        logo: '/img/pombase_logo.png',
-        value: 'pombase',
+        name: "PomBase",
+        icon: "/img/pombase_favicon.png",
+        logo: "/img/pombase_logo.png",
+        value: "pombase",
         filter: false,
         disabled: true
       },
       {
-        name: 'PhylomeDB',
-        icon: '/img/phylomedb_favicon.png',
-        logo: '/img/phylomedb_logo.png',
-        value: 'phylomedb',
+        name: "PhylomeDB",
+        icon: "/img/phylomedb_favicon.png",
+        logo: "/img/phylomedb_logo.png",
+        value: "phylomedb",
         filter: false,
         disabled: true
       },
       {
-        name: 'Treefam',
-        icon: '/img/treefam_favicon.png',
-        logo: '/img/treefam_logo.png',
-        value: 'treefam',
+        name: "Treefam",
+        icon: "/img/treefam_favicon.png",
+        logo: "/img/treefam_logo.png",
+        value: "treefam",
         filter: false,
         disabled: true
       },
       {
-        name: 'ZFIN',
-        icon: '/img/zfin_favicon.png',
-        logo: '/img/zfin_logo.png',
-        value: 'zfin',
+        name: "ZFIN",
+        icon: "/img/zfin_favicon.png",
+        logo: "/img/zfin_logo.png",
+        value: "zfin",
         filter: false,
         disabled: true
       }
@@ -269,111 +269,111 @@ class HCOPFormCtrl {
 
     this.queryTypesArchive = {
       9606: [
-        { value: 'symbol', name: 'Approved symbol(s)' },
-        { value: 'name', name: 'Approved name contains' },
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' },
-        { value: 'hgnc', name: 'HGNC ID(s)' }
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "hgnc", name: "HGNC ID(s)" }
       ], //Human
       9598: [
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' }
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" }
       ], //Chimp
       9544: [
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' }
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" }
       ], //Macaque
       10090: [
-        { value: 'symbol', name: 'Approved symbol(s)' },
-        { value: 'name', name: 'Approved name contains' },
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' },
-        { value: 'mgi', name: 'MGI ID(s)' }
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "mgi", name: "MGI ID(s)" }
       ], //Mouse
       10116: [
-        { value: 'symbol', name: 'Approved symbol(s)' },
-        { value: 'name', name: 'Approved name contains' },
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' },
-        { value: 'rgd', name: 'RGD ID(s)' }
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "rgd", name: "RGD ID(s)" }
       ], //Rat
       9615: [
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' }
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" }
       ], //Dog
       9685: [
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' }
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" }
       ], //Cat
       9796: [
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' }
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" }
       ], //Horse
       9913: [
-        { value: 'symbol', name: 'Approved symbol(s)' },
-        { value: 'name', name: 'Approved name contains' },
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' }
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" }
       ], //Cow
       9823: [
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' }
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" }
       ], //Pig
       13616: [
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' }
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" }
       ], //Opossum
       9258: [
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' }
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" }
       ], //Platypus
       9031: [
-        { value: 'symbol', name: 'Approved symbol(s)' },
-        { value: 'name', name: 'Approved name contains' },
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' }
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" }
       ], //Chicken
       28377: [
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' }
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" }
       ], //Anole lizard
       8364: [
-        { value: 'symbol', name: 'Approved symbol(s)' },
-        { value: 'name', name: 'Approved name contains' },
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' },
-        { value: 'xenbase', name: 'XENBASE ID(s)' }
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "xenbase", name: "XENBASE ID(s)" }
       ], //Xenopus
       7955: [
-        { value: 'symbol', name: 'Approved symbol(s)' },
-        { value: 'name', name: 'Approved name contains' },
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' },
-        { value: 'zfin', name: 'ZFIN ID(s)' }
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "zfin", name: "ZFIN ID(s)" }
       ], //Zebrafish
       6239: [
-        { value: 'symbol', name: 'Approved symbol(s)' },
-        { value: 'name', name: 'Approved name contains' },
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' }
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" }
       ], //Nematode
       7227: [
-        { value: 'symbol', name: 'Approved symbol(s)' },
-        { value: 'name', name: 'Approved name contains' },
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' },
-        { value: 'flybase', name: 'FlyBase ID(s)' }
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "flybase", name: "FlyBase ID(s)" }
       ], //Fruitfly
       4932: [
-        { value: 'symbol', name: 'Approved symbol(s)' },
-        { value: 'name', name: 'Approved name contains' },
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'egene', name: 'NCBI Gene ID(s)' },
-        { value: 'sgd', name: 'SGD ID(s)' }
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "sgd", name: "SGD ID(s)" }
       ], //Yeast
       284812: [
-        { value: 'ensembl', name: 'Ensembl Gene ID(s)' },
-        { value: 'pombase', name: 'PomBase ID(s)' }
+        { value: "ensembl", name: "Ensembl Gene ID(s)" },
+        { value: "pombase", name: "PomBase ID(s)" }
       ] //s.pombe
     };
 
@@ -404,9 +404,9 @@ class HCOPFormCtrl {
     this.queryType = this.queryTypesArchive[this.queryTaxID.value][0];
     this.selectedAllComparitors = true;
     this.selectedAllResources = true;
-    this.outputType = 'html';
+    this.outputType = "html";
     this.queries = [];
-    this.tTaxIDs = ['all'];
+    this.tTaxIDs = ["all"];
     this.ignoreQtypeDefaults = false;
 
     this.reportQueue = $queueFactory(6, true);
@@ -420,7 +420,7 @@ class HCOPFormCtrl {
     $scope.$watch(
       () => this._$location.search(),
       (a, b) => {
-        if (a.hasOwnProperty('q') && JSON.stringify(a) !== JSON.stringify(b)) {
+        if (a.hasOwnProperty("q") && JSON.stringify(a) !== JSON.stringify(b)) {
           this.querySpeciesSpecificOptions(this.queryTaxID);
           this.parseURLQuery();
         }
@@ -514,7 +514,7 @@ class HCOPFormCtrl {
 
   onSubmit() {
     this._$location.replace();
-    this._$location.url('');
+    this._$location.url("");
     this.send();
   }
 
@@ -525,7 +525,7 @@ class HCOPFormCtrl {
     const symbols = {};
     for (let i = 0; i < this.queries.length; i++) {
       if (this.queries[i].match(/\*|%|_/)) {
-        if (this.queryType.value === 'symbol') {
+        if (this.queryType.value === "symbol") {
           symbols[this.queries[i]] = { index: i, data: undefined };
           params = {
             query: this.queries[i],
@@ -552,7 +552,7 @@ class HCOPFormCtrl {
                 })
                 .catch(error => {
                   const err = ctrl._$sce.trustAsHtml(
-                    error.data.replace(/%25/g, '*')
+                    error.data.replace(/%25/g, "*")
                   );
                   ctrl.dataset[query] = { data: { error: err } };
                 });
@@ -562,11 +562,14 @@ class HCOPFormCtrl {
           );
         } else {
           const err = this._$sce.trustAsHtml(
-            'Wildcards cannot be used if the query type is not a an approved symbol'
+            "Wildcards cannot be used if the query type is not a an approved symbol"
           );
           this.dataset[this.queries[i]] = { data: { error: err } };
         }
       } else {
+        if (this.dataset[this.queries[i]]) {
+          continue;
+        }
         this.dataset[this.queries[i]] = { index: counter, data: undefined };
         counter++;
         params = {
@@ -603,7 +606,7 @@ class HCOPFormCtrl {
     this.splitQuery();
     this.tTaxIDs = [9606];
     this._$location.replace();
-    this._$location.url('');
+    this._$location.url("");
     this.send();
     this.querySpeciesSpecificOptions(this.queryTaxID);
   }
@@ -612,8 +615,8 @@ class HCOPFormCtrl {
     this.queries = [];
     if (this.query) {
       $("input[type='file']").val(null);
-      let queryStr = this.query.replace(/^\s+|\s+$/gm, '');
-      this.queries = queryStr.replace(/,\s*|\s+/g, ' ').split(' ');
+      let queryStr = this.query.replace(/^\s+|\s+$/gm, "");
+      this.queries = queryStr.replace(/,\s*|\s+/g, " ").split(" ");
     }
   }
 
@@ -688,13 +691,13 @@ class HCOPFormCtrl {
 
   fileChanged(files) {
     const reader = new this._$window.FileReader();
-    reader.addEventListener('load', event => {
+    reader.addEventListener("load", event => {
       // The file's text will be printed here
       let queryStr = event.target.result;
       if (!queryStr) return;
-      queryStr = queryStr.replace(/^\s+|\s+$/gm, '');
+      queryStr = queryStr.replace(/^\s+|\s+$/gm, "");
       this._$scope.$apply(() => {
-        this.queries = queryStr.replace(/,\s*|\s+/g, ' ').split(' ');
+        this.queries = queryStr.replace(/,\s*|\s+/g, " ").split(" ");
       });
     });
     reader.readAsText(files[0]);
@@ -702,8 +705,8 @@ class HCOPFormCtrl {
 }
 
 const Form = {
-  templateUrl: 'hcop/form/form.html',
-  controllerAs: 'ctrl',
+  templateUrl: "hcop/form/form.html",
+  controllerAs: "ctrl",
   controller: HCOPFormCtrl
 };
 
