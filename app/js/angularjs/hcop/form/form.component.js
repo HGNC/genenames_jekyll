@@ -25,6 +25,7 @@ class HCOPFormCtrl {
     this._HCOPService = HCOP;
     this._HCOPFileSaver = HCOPFileSaver;
 
+    this.complete = { isComplete: false };
     this.browser = {
       supportsFileReading: Modernizr.filereader
     };
@@ -496,18 +497,27 @@ class HCOPFormCtrl {
     const ctrl = this;
     ctrl.reportQueue.enqueue(
       function(params) {
-        let thisDataSet = this;
+        let thisDataSet = this.dataset;
+        let thisComplete = this.complete;
         return ctrl._HCOPService
           .getResult(params)
           .then(response => {
             thisDataSet[params.query].data = response;
+            Object.values(thisDataSet).every(value => {
+              thisComplete.isComplete =
+                typeof value.data !== "undefined" ? true : false;
+              return thisComplete.isComplete;
+            });
           })
           .catch(error => {
             const err = ctrl._$sce.trustAsHtml(error.data);
             thisDataSet[params.query].data = { error: err };
           });
       },
-      this.dataset,
+      {
+        dataset: this.dataset,
+        complete: this.complete
+      },
       [params]
     );
   }
@@ -520,6 +530,7 @@ class HCOPFormCtrl {
 
   send() {
     this.dataset = {};
+    this.complete.isComplete = false;
     let counter = 0;
     let params;
     const symbols = {};
