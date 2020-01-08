@@ -20,55 +20,68 @@ my $type = $req->param('type') || 'node';
 my @attr2common_name = (
   {
     text_label => 'HGNC ID',
-    db_label   => 'hgncID'
+    db_label   => 'hgncID',
+    json_label   => 'hgncID'
   },
   {
     text_label => 'Approved symbol',
-    db_label   => 'approvedSymbol'
+    db_label   => 'approvedSymbol',
+    json_label   => 'approvedSymbol'
   },
   {
     text_label => 'Approved name',
-    db_label   => 'approvedName'
+    db_label   => 'approvedName',
+    json_label   => 'approvedName'
   },
   {
     text_label => 'Status',
-    db_label   => 'status'
+    db_label   => 'status',
+    json_label   => 'status'
   },
   {
     text_label => 'Locus type',
-    db_label   => 'locusType'
+    db_label   => 'locusType',
+    json_label   => 'locusType'
   },
   {
     text_label => 'Previous symbols',
-    db_label   => 'previousSymbols'
+    db_label   => 'previousSymbols',
+    json_label   => 'previousSymbols'
   },
   {
-    text_label => 'Synonyms',
-    db_label   => 'synonyms'
+    text_label => 'Alias symbols',
+    db_label   => 'synonyms',
+    json_label   => 'aliases'
   },
   {
     text_label => 'Chromosome',
-    db_label   => 'chromosome'
+    db_label   => 'chromosome',
+    json_label   => 'chromosome'
   },
   {
     text_label => 'NCBI Gene ID',
-    db_label   => 'ncbiGeneID'
+    db_label   => 'ncbiGeneID',
+    json_label   => 'ncbiGeneID'
   },
   {
     text_label => 'Ensembl gene ID',
-    db_label   => 'ensemblGeneID'
+    db_label   => 'ensemblGeneID',
+    json_label   => 'ensemblGeneID'
   },
   {
     text_label => 'Vega gene ID',
-    db_label   => 'vegaGeneID'
+    db_label   => 'vegaGeneID',
+    json_label   => 'vegaGeneID'
   },
   {
     text_label => 'Group ID',
-    db_label   => 'groupID'
+    db_label   => 'groupID',
+    json_label   => 'groupID'
   },
   {
     text_label => 'Group name',
-    db_label   => 'groupName'
+    db_label   => 'groupName',
+    json_label   => 'groupName'
   }
 );
 
@@ -116,13 +129,13 @@ if ($format eq 'json'){
     foreach my $attr (@attr2common_name){
       if($gene_obj->{$attr->{db_label}}){
         if($attr->{db_label} eq 'groupID' || $attr->{db_label} eq 'ncbiGeneID'){
-          $record{$attr->{db_label}} = int($gene_obj->{$attr->{db_label}});
+          $record{$attr->{json_label}} = int($gene_obj->{$attr->{db_label}});
         }
         elsif($attr->{db_label} eq 'hgncID'){
-          $record{$attr->{db_label}} = sprintf 'HGNC:%d', $gene_obj->{$attr->{db_label}};
+          $record{$attr->{json_label}} = sprintf 'HGNC:%d', $gene_obj->{$attr->{db_label}};
         }
         else {
-          $record{$attr->{db_label}} = $gene_obj->{$attr->{db_label}} if $gene_obj->{$attr->{db_label}};
+          $record{$attr->{json_label}} = $gene_obj->{$attr->{db_label}} if $gene_obj->{$attr->{db_label}};
         }
         
       }
