@@ -1,11 +1,11 @@
 ---
-layout:     default-vgnc
-title:      Gene groups help
-date:       2016-07-21
-mod_date:   Thurday, July 21, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: Gene groups help
+date: 2016-07-21
+mod_date: Thurday, July 21, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 ## Introduction
@@ -53,11 +53,12 @@ Many of our gene group pages contain a description of the group. These are often
 
 ### Example gene mapped domains graphic
 
+
 Where gene group members share a particular protein domain we often show a graphical display of the protein domain structure for an example gene group member, which is sourced from [Pfam](http://pfam.xfam.org/) via [UniProt](http://www.uniprot.org/) ID.  In Fig. 3 the domain structure is shown for the product of the marmoset [CYP1A1](/data/gene-symbol-report/#!/vgnc_id/VGNC:81810) gene. Hovering over a domain within the graphic will reveal a label containing the domain name, description and Pfam family ID, while clicking on a domain takes the user through to the Pfam description page for that domain.
 
 ### Genes within the group
 
-VGNC Symbol Reports for each gene within a group can be accessed by clicking on the Approved Symbol. By default the table of group members is sorted by Approved Symbol, but where the group shares a root symbol the members can be sorted by that symbol even where it is a synonym or previous symbol, the symbol used for sorting is highlighted in green to make this clear.
+VGNC Symbol Reports for each gene within a group can be accessed by clicking on the Approved Symbol. By default the table of group members is sorted by Approved Symbol, but where the group shares a root symbol the members can be sorted by that symbol even where it is an alias or previous symbol, the symbol used for sorting is highlighted in green to make this clear.
 
 
 ### Gene group downloads

@@ -9,7 +9,7 @@ published: true
 ---
 
 <p>
-Each gene with an approved VGNC symbol has its own Symbol Report that contains our manually curated data and links to other external biomedical resources.  The VGNC "core data" is displayed at the top of the page in a separate box and presents the approved nomenclature, the unique VGNC ID number, synonyms, previous nomenclature, locus type, chromosomal location and gene group. The table below the VGNC "core data" provides links to external resources such as homologs in other species, gene resources, protein resources, and publications.
+Each gene with an approved VGNC symbol has its own Symbol Report that contains our manually curated data and links to other external biomedical resources.  The VGNC "core data" is displayed at the top of the page in a separate box and presents the approved nomenclature, the unique VGNC ID number, aliases, previous nomenclature, locus type, chromosomal location and gene group. The table below the VGNC "core data" provides links to external resources such as homologs in other species, gene resources, protein resources, and publications.
 </p>
 
 <h2>Tags</h2>
@@ -160,7 +160,7 @@ Each gene with an approved VGNC symbol has its own Symbol Report that contains o
     Provides links to external pages dedicated to information on the gene and to genome browsers. Links are to the following pages:
   </p>
   <ol>
-    <li>The <a href="https://www.ncbi.nlm.nih.gov/gene/">NCBI Gene</a> page at the NCBI provides curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. There is also a link to the gene annotation at the <a href="https://www.ncbi.nlm.nih.gov/projects/sviewer/">NCBI Sequence Viewer</a>, the graphical display for the NCBI Nucleotide and Protein databases.</li>
+    <li>The <a href="https://www.ncbi.nlm.nih.gov/gene/">NCBI Gene</a> page at the NCBI provides curated sequence and descriptive information about genetic loci including official nomenclature, aliases, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. There is also a link to the gene annotation at the <a href="https://www.ncbi.nlm.nih.gov/projects/sviewer/">NCBI Sequence Viewer</a>, the graphical display for the NCBI Nucleotide and Protein databases.</li>
     <li>The <a href="https://www.ensembl.org/">Ensembl</a> Gene View displays data associated at the gene level such as orthologs, paralogs, regulatory regions and splice variants. There is a link to the gene annotation at the <a href="https://www.ensembl.org/index.html">Ensembl Genome Browser</a>.</li>
   </ol>
 </div>
@@ -180,7 +180,7 @@ Each gene with an approved VGNC symbol has its own Symbol Report that contains o
     Provides links to external pages dedicated to information on the gene and to genome browsers. Links are to the following pages:
   </p>
   <ol>
-    <li>The <a href="https://www.ncbi.nlm.nih.gov/gene/">NCBI Gene</a> page at the NCBI provides curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. There is also a link to the gene annotation at the <a href="https://www.ncbi.nlm.nih.gov/projects/sviewer/">NCBI Sequence Viewer</a>, the graphical display for the NCBI Nucleotide and Protein databases.</li>
+    <li>The <a href="https://www.ncbi.nlm.nih.gov/gene/">NCBI Gene</a> page at the NCBI provides curated sequence and descriptive information about genetic loci including official nomenclature, aliases, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. There is also a link to the gene annotation at the <a href="https://www.ncbi.nlm.nih.gov/projects/sviewer/">NCBI Sequence Viewer</a>, the graphical display for the NCBI Nucleotide and Protein databases.</li>
     <li>The <a href="https://www.ensembl.org/">Ensembl</a> Gene View displays data associated at the gene level such as orthologs, paralogs, regulatory regions and splice variants. There is a link to the gene annotation at the <a href="https://www.ensembl.org/index.html">Ensembl Genome Browser</a>.</li>
   </ol>
 </div>

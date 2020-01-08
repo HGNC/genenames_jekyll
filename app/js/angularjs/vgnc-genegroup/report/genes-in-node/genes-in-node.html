@@ -27,7 +27,7 @@
       <div class="indent" ng-bind="row.approvedName"></div>
     </td>
     <td title="'Previous symbols'" data-th="Previous symbols"><div class="indent" ng-if="row.previousSymbols"><span ng-repeat="sym in row.previousSymbols"><span ng-bind="sym.symbol" ng-class="{'sorted-by-value': sym.highlight}"></span><span ng-if="! $last">,<br/></span></span></div></td>
-    <td title="'Synonyms'" data-th="Synonyms"><div class="indent" ng-if="row.synonyms"><span ng-repeat="sym in row.synonyms"><span ng-bind="sym.symbol" ng-class="{'sorted-by-value': sym.highlight}"></span><span ng-if="! $last">,<br/></span></span></div></td>
+    <td title="'Aliases'" data-th="Aliases"><div class="indent" ng-if="row.synonyms"><span ng-repeat="sym in row.synonyms"><span ng-bind="sym.symbol" ng-class="{'sorted-by-value': sym.highlight}"></span><span ng-if="! $last">,<br/></span></span></div></td>
     <td title="'Chromosome'" data-th="Chromosome">
       <span class="indent" ng-bind="row.chromosome" ng-if="row.chromosome"></span>
     </td>
