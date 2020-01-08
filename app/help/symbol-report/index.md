@@ -9,7 +9,7 @@ published: true
 ---
 
 <p>
-Each gene with an approved HGNC symbol has its own Symbol Report that contains our manually curated data and links to many other external biomedical resources.  The HGNC "core data" is displayed at the top of the page in a separate box and presents the approved nomenclature, the unique HGNC ID number, synonyms, previous nomenclature, locus type, chromosomal location, gene group and a HCOP orthology prediction link. The table below the HGNC "core data" provides links to external resources such as homologs in other species (i.e mouse and rat), nucleotide resources, gene resources, protein resources, clinical resources, publications and other database links.
+Each gene with an approved HGNC symbol has its own Symbol Report that contains our manually curated data and links to many other external biomedical resources.  The HGNC "core data" is displayed at the top of the page in a separate box and presents the approved nomenclature, the unique HGNC ID number, aliases, previous nomenclature, locus type, chromosomal location, gene group and a HCOP orthology prediction link. The table below the HGNC "core data" provides links to external resources such as homologs in other species (i.e mouse and rat), nucleotide resources, gene resources, protein resources, clinical resources, publications and other database links.
 </p>
 
 <h2>Tags</h2>
@@ -209,7 +209,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     Provides links to external pages dedicated to information on the gene and to genome browsers. Links are to the following pages:
   </p>
   <ol>
-    <li>The <a href="https://www.ncbi.nlm.nih.gov/gene/">NCBI Gene</a> page at the NCBI provides curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. There is also a link to the gene annotation at the <a href="https://www.ncbi.nlm.nih.gov/projects/sviewer/">NCBI Sequence Viewer</a>, the graphical display for the NCBI Nucleotide and Protein databases.</li>
+    <li>The <a href="https://www.ncbi.nlm.nih.gov/gene/">NCBI Gene</a> page at the NCBI provides curated sequence and descriptive information about genetic loci including official nomenclature, aliases, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. There is also a link to the gene annotation at the <a href="https://www.ncbi.nlm.nih.gov/projects/sviewer/">NCBI Sequence Viewer</a>, the graphical display for the NCBI Nucleotide and Protein databases.</li>
     <li>The <a href="https://www.ensembl.org/">Ensembl</a> Gene View displays data associated at the gene level such as orthologs, paralogs, regulatory regions and splice variants. There is a link to the gene annotation at the <a href="https://www.ensembl.org/index.html">Ensembl Genome Browser</a>.</li>
     <li>The <a href="http://genome.ucsc.edu/">UCSC</a> gene page provides information on the gene model and links to related tools and databases. There is also a link to the annotation at the <a href="http://genome.ucsc.edu/cgi-bin/hgGateway">UCSC Genome Browser</a>.</li>
   </ol>
