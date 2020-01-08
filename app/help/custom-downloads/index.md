@@ -192,7 +192,7 @@ published: true
 
 <div id="gd_aliases" class="attribute">
   <h3>
-    <a name="gd_aliases"></a>Synonyms <small>(text)</small>
+    <a name="gd_aliases"></a>Alias symbols <small>(text)</small>
   </h3>
   <div>
     <p>Other symbols used to refer to this gene. This field can contain multiple values as a comma delimited list.</p>
@@ -201,7 +201,7 @@ published: true
 
 <div id="gd_name_aliases" class="attribute">
   <h3>
-    <a name="gd_name_aliases"></a>Name Synonyms <small>(text)</small>
+    <a name="gd_name_aliases"></a>Alias names <small>(text)</small>
   </h3>
   <div>
     <p>Other names used to refer to this gene. This field can contain multiple values as a comma delimited list.</p>
@@ -276,7 +276,7 @@ published: true
     <a name="gd_pub_eg_id"></a>NCBI Gene ID <small>(int)</small>
   </h3>
   <div>
-    <p><a href="https://www.ncbi.nlm.nih.gov/gene">Gene</a> at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. In the HTML results page this ID links to the NCBI Gene page for that gene.</p>
+    <p><a href="https://www.ncbi.nlm.nih.gov/gene">Gene</a> at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, aliases, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. In the HTML results page this ID links to the NCBI Gene page for that gene.</p>
   </div>
 </div>
 
@@ -426,7 +426,7 @@ published: true
     <a name="md_eg_id"></a>NCBI Gene ID <small>(int)</small>
   </h3>
   <div>
-    <p><a href="https://www.ncbi.nlm.nih.gov/gene">Gene</a> at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, synonyms, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. In the HTML results page this ID links to the Entrez Gene page for that gene. Entrez Gene has replaced LocusLink.</p>
+    <p><a href="https://www.ncbi.nlm.nih.gov/gene">Gene</a> at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, aliases, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. In the HTML results page this ID links to the Entrez Gene page for that gene. Entrez Gene has replaced LocusLink.</p>
   </div>
 </div>
 
