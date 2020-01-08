@@ -18,7 +18,7 @@ my $case = $req->param('case') || 'insensitive';
 my %filters = ();
 $filters{'Approved symbol'} = $req->param('approved')  eq 'true' ? 1 : 0 if $req->param('approved');
 $filters{'Previous symbol'} = $req->param('previous')  eq 'true' ? 1 : 0 if $req->param('previous');
-$filters{'Synonyms'}        = $req->param('synonyms')  eq 'true' ? 1 : 0 if $req->param('synonyms');
+$filters{'Alias symbol'}    = $req->param('synonyms')  eq 'true' ? 1 : 0 if $req->param('synonyms');
 $filters{'Entry withdrawn'} = $req->param('withdrawn') eq 'true' ? 1 : 0 if $req->param('withdrawn');
 $filters{'Unmatched'}       = $req->param('unmatched') eq 'true' ? 1 : 0 if $req->param('unmatched');
 
