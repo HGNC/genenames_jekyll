@@ -117,9 +117,9 @@ published: true
 
 <h2>HGNC Symbol Reports</h2>
 
-<h3>What is a synonym?</h3>
+<h3>What is an alias symbol/name?</h3>
 <p>
-    This is a symbol or name by which a gene has been alternatively referred to in the literature or databases, or which groups it into a known gene family. Synonyms are recorded along with the approved symbols and names as part of the gene entry to facilitate database searching. Databases that contain both approved symbols and synonyms include:
+    This is a symbol or name by which a gene has been alternatively referred to in the literature or databases, or which groups it into a known gene family. Aliases are recorded along with the approved symbols and names as part of the gene entry to facilitate database searching. Databases that contain both approved symbols and aliases include:
 </p>
 <ul>
     <li><a href="/tools/search">HGNC Database</a></li>

@@ -95,7 +95,7 @@ sub _build_genes {
           if ( $data->{$alias} ) {
             push @{ $data->{$alias} }, {
               hgncId         => $row->{gd_hgnc_id},
-              matchType      => 'Synonyms',
+              matchType      => 'Alias symbol',
               approvedSymbol => $row->{gd_app_sym},
               approvedName   => $row->{gd_app_name},
               location        => $row->{gd_pub_chrom_map}
@@ -104,7 +104,7 @@ sub _build_genes {
           else{
             $data->{$alias} = [{
               hgncId         => $row->{gd_hgnc_id},
-              matchType      => 'Synonyms',
+              matchType      => 'Alias symbol',
               approvedSymbol => $row->{gd_app_sym},
               approvedName   => $row->{gd_app_name},
               location        => $row->{gd_pub_chrom_map}
