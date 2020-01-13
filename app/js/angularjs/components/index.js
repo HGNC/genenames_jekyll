@@ -1,45 +1,46 @@
-import angular from 'angular';
-import 'angular-ui-bootstrap';
+import angular from "angular";
+import "angular-ui-bootstrap";
 
+const requires = ["ui.bootstrap"];
+let compMod = angular.module("hgnc.components", requires);
 
-const requires = ['ui.bootstrap'];
-let compMod = angular.module('hgnc.components', requires);
+import SearchBar from "./search-bar/search-bar.component";
+compMod.component("searchBar", SearchBar);
 
-import SearchBar from './search-bar/search-bar.component';
-compMod.component('searchBar', SearchBar);
+import Footer from "./footer/footer.component";
+compMod.component("hgncFooter", Footer);
 
-import Footer from './footer/footer.component';
-compMod.component('hgncFooter', Footer);
+import ARecogSelf from "./anchors/a-recog-self.component";
+compMod.component("aRecogSelf", ARecogSelf);
 
-import ARecogSelf from './anchors/a-recog-self.component';
-compMod.component('aRecogSelf', ARecogSelf);
+import ExternalToTab from "./anchors/a-external-to-tab.directive";
+compMod.directive("externalToTab", ExternalToTab);
 
-import ExternalToTab from './anchors/a-external-to-tab.directive';
-compMod.directive('externalToTab', ExternalToTab);
+import NgAnchor from "./anchors/ng-anchor-link.directive";
+compMod.directive("ngAnchor", NgAnchor);
 
-import NgAnchor from './anchors/ng-anchor-link.directive';
-compMod.directive('ngAnchor', NgAnchor);
+import VStore from "./variable-store.directive";
+compMod.directive("vstore", VStore);
 
-import VStore from './variable-store.directive';
-compMod.directive('vstore', VStore);
+import AutoFillSync from "./auto-fill-sync.directive";
+compMod.directive("autoFillSync", AutoFillSync);
 
-import ModalCtrl from './modal/modal.controller';
-compMod.controller('ModalCtrl', ModalCtrl);
+import ModalCtrl from "./modal/modal.controller";
+compMod.controller("ModalCtrl", ModalCtrl);
 
-import Modal from './modal/modal.service';
-compMod.service('Modal', Modal);
+import Modal from "./modal/modal.service";
+compMod.service("Modal", Modal);
 
-import HelpModalCtrl from './help-modal/help-modal.controller';
-compMod.controller('HelpModalCtrl', HelpModalCtrl);
+import HelpModalCtrl from "./help-modal/help-modal.controller";
+compMod.controller("HelpModalCtrl", HelpModalCtrl);
 
-import HelpModal from './help-modal/help-modal.service';
-compMod.service('HelpModal', HelpModal);
+import HelpModal from "./help-modal/help-modal.service";
+compMod.service("HelpModal", HelpModal);
 
-import GetDBLastUpdated from './db-last-updated/db-last-updated.service';
-compMod.service('GetDBLastUpdated', GetDBLastUpdated);
+import GetDBLastUpdated from "./db-last-updated/db-last-updated.service";
+compMod.service("GetDBLastUpdated", GetDBLastUpdated);
 
-import DBLastUpdated from './db-last-updated/db-last-updated.component';
-compMod.component('dbLastUpdated', DBLastUpdated);
-
+import DBLastUpdated from "./db-last-updated/db-last-updated.component";
+compMod.component("dbLastUpdated", DBLastUpdated);
 
 export default compMod;
