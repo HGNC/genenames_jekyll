@@ -93,6 +93,7 @@ sub sqlt_deploy_hook {
 
   $sqlt_table->add_index( name => 'h_ens_idx', fields => [qw/ensembl_id/] );
   $sqlt_table->add_index( name => 'h_eg_idx', fields => [qw/entrez_gene_id/] );
+  $sqlt_table->add_index( name => 'h_sym_idx', fields => [qw/hgnc_symbol/] );
 }
 
 sub update_sym_human_only {
