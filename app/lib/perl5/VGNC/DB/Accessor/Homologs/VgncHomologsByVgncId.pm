@@ -46,23 +46,35 @@ sub BUILD {
 	my @genes; 
 	if ($hgnc ) { 
  	  my $hgnc_id = $hgnc->hgnc_id;
-    @genes = $schema->resultset('Gene')->search({
-			assigned_id => { '!=' => $gene->assigned_id },
-			-or => [			
-				'gene_ortholog.db_id_a' => $hgnc_id,
-				-and => [ 
-					'xref.xref' => $hgnc_id,
-					'external_db.db_name' => 'hgnc_ortholog'
-					],
-				'assigned_symbol' => $gene->assigned_symbol 
-				]
-		},{
-			prefetch => [ 
-				{'gene_species' => 'species'},
-				{ 'xrefs' => { 'xref' => 'external_db'}},
-				'gene_ortholog'
-			]
-		})->all;
+    my @genes1 = $schema->resultset('Gene')->search({
+      assigned_symbol => $gene->assigned_symbol,
+      assigned_id => { '!=' => $gene->assigned_id }
+    },{
+      prefetch => { 'gene_species' => 'species'}
+    })->all;
+    
+    my @genes2 = $schema->resultset('Gene')->search({
+      'gene_ortholog.db_id_a' => $hgnc_id,
+       assigned_symbol=> { '!=' => $gene->assigned_symbol }
+    },{
+      prefetch => [ 
+      'gene_ortholog',
+      { 'gene_species' => 'species'}
+      ]
+    })->all;
+    
+    my @genes3 = $schema->resultset('Gene')->search({
+      'xref.xref' => $hgnc_id,
+      'external_db.db_name' => 'hgnc_ortholog',
+      assigned_symbol=> { '!=' => $gene->assigned_symbol }
+    },{
+      prefetch => [
+        {'xrefs' => { 'xref' => 'external_db'}},
+        { 'gene_species' => 'species'}
+      ]
+    })->all;
+        
+    @genes = (@genes1, @genes2, @genes3);    
 	} else {
 		@genes = $schema->resultset('Gene')->search({
 			assigned_id => { '!=' => $gene->assigned_id },
@@ -71,9 +83,10 @@ sub BUILD {
 	}
 
   foreach my $gene (@genes){
-		my $latin_species = $gene->gene_species->species->ensembl_species_name;
+    my $sp = $gene->gene_species->species;
+		my $latin_species = $sp->ensembl_species_name;
 		$latin_species =~s/_/ /g;	
- 	 	my $species = $gene->gene_species->species->display_name;
+ 	 	my $species = $sp->display_name;
     my $species_latin =   "(" . ucfirst $latin_species . ")";
     push @homologs, VGNC::DB::Accessor::Result::Homolog::Vgnc->new(
       vgnc_id => $gene->assigned_id,
