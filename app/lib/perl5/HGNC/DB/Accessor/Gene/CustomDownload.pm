@@ -58,7 +58,6 @@ with 'HGNC::DB::Accessor';
 
 sub _build_data {
   my $self = shift;
-  $self->db_connection->dbh->do(q{set session sort_buffer_size=512*1024;});
   my $sth = $self->db_connection->dbh->prepare($self->sql);
   $sth->execute;
   my @data;
@@ -66,7 +65,6 @@ sub _build_data {
     push @data, $row;
   }
   $sth->finish;
-  $self->db_connection->dbh->do(q{set session sort_buffer_size=256*1024;});
   return \@data;
 }
 
@@ -77,11 +75,21 @@ sub _build_sql {
       $sql =~ s/gd_hgnc_id/CONCAT('HGNC:', gd_hgnc_id) AS gd_hgnc_id/g;
     }
 
-    $sql =~ s/family\.id/group_concat(family.id SEPARATOR '|') AS 'family.id'/g;
-    $sql =~ s/family\.name/group_concat(family.name SEPARATOR '|') AS 'family.name'/g;
 
-    $sql .= q{ left outer join gene_has_family on pub_hgnc.gd_hgnc_id = gene_has_family.hgnc_id};
-    $sql .= q{ left outer join family_new family on gene_has_family.family_id = family.id};
+    if($sql =~ m/family\./){
+      $sql =~ s/family\.id/family.fid AS 'family.id'/g;
+      $sql =~ s/family\.name/family.name AS 'family.name'/g;
+      $sql .= q{ left outer join (
+        select ghf.hgnc_id,
+              group_concat(family_new.id SEPARATOR '|') AS 'fid',
+              group_concat(family_new.name SEPARATOR '|') AS 'name'
+        from family_new, gene_has_family ghf
+        where family_new.id = ghf.family_id
+        group by ghf.hgnc_id
+      ) family on family.hgnc_id = pub_hgnc.gd_hgnc_id};
+    }
+    
+    
 
     my $where_used = 0;
     my $use_and = 0;
@@ -155,10 +163,6 @@ sub _build_sql {
     }
     # MySQL does not support ILIKE so to make old URL's backwards compatible
     $sql =~ s{ ILIKE }{ LIKE }g;
-
-    my @group = grep {!/^family/} @{$self->attrs};
-    my $grouping_clause = sprintf ' GROUP BY %s', join( ', ', @group);
-    $sql .= $grouping_clause;
 
     ####################################################################
     # Adding ORDER BY                                                  #
