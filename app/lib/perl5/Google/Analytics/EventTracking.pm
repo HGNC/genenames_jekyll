@@ -66,7 +66,7 @@ has measurement_protocol => (
 sub report {
   my $self = shift;
   unless($self->measurement_protocol->send( 'event', $self->ga_args )){
-    warn sprintf "Could not GA track request: %s\n", $self->query_type;
+    warn sprintf "Could not GA track request: %s\n", $self->page_name;
   }
 }
 
