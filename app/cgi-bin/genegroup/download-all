@@ -10,6 +10,7 @@ use open qw(:std :utf8);
 use JSON;
 use HTTP::Date;
 use HGNC::DB::Accessor::GeneGroup::Genes::AllGenes;
+use Google::Analytics::EventTracking;
 
 my $r = Apache2::RequestUtil->request;
 my $req = Apache2::Request->new($r);
@@ -104,6 +105,16 @@ if ($format eq 'json'){
     }
     push @for_json, \%record;
   }
+  my $ga = Google::Analytics::EventTracking->new({
+    tid => 'UA-33040314-5',
+    proxy => 'http://www-proxy.ebi.ac.uk:3128',
+    page_name => 'Download All Groups',
+    page_url => '/cgi-bin/genegroup/download-all',
+    event_category => 'Download',
+    event_action => 'Get',
+    event_label => 'Download All Groups - JSON'
+  });
+  $ga->report;
   my $json = JSON->new;
   $r->content_type('application/json; charset=UTF-8');
   $r->err_headers_out->add('Pragma' => 'no-cache');
@@ -133,6 +144,16 @@ else{
     $data .= join "\t", @data_row;
     $data .= "\n";
   }
+  my $ga = Google::Analytics::EventTracking->new({
+    tid => 'UA-33040314-5',
+    proxy => 'http://www-proxy.ebi.ac.uk:3128',
+    page_name => 'Download All Groups',
+    page_url => '/cgi-bin/genegroup/download-all',
+    event_category => 'Download',
+    event_action => 'Get',
+    event_label => 'Download All Groups - TXT'
+  });
+  $ga->report;
   $r->content_type('text/plain; charset=UTF-8');
   $r->err_headers_out->add('Pragma' => 'no-cache');
   $r->err_headers_out->add('Expires' => HTTP::Date::time2str(time));
