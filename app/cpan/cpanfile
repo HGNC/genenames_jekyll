@@ -11,4 +11,5 @@ requires 'Mail::Send';
 requires 'Email::Valid';
 requires 'Encoding::FixLatin';
 requires 'Throwable::Error';
+requires 'Time::HiRes', '== 1.9728';
 requires 'Furl';
