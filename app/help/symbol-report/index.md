@@ -133,27 +133,25 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     Links to HGNC-curated gene group pages. Each link is to the relevant gene group the gene has been assigned to, according to either sequence similarity or information from publications, specialist advisors for that group or other databases. Groups may be either structural or functional; note that a gene may belong to more than one group.
   </p>
 </div>
-
 <div id="cur_notes">
   <h3><a name="cur_notes"></a>Curator notes</h3>
   <p>
     This field contains additional information related to this entry that has been manually added by an HGNC curator.
   </p>
 </div>
-
 <div id="status">
   <h3><a name="status"></a>Symbol status</h3>
   <p>
     Status of the symbol report, which can be either "Approved" or "Entry Withdrawn".
   </p>
 </div>
-
 <div id="hcop">
   <h3><a name="hcop"></a>HCOP</h3>
   <p>
     A link to orthology search results for the gene in question from the HGNC Comparison of Orthology Predictions tool (<a href="/cgi-bin/hcop">HCOP</a>).
   </p>
 </div>
+
 <h2>All other symbol report data fields</h2>
 <div id="spec_db">
   <h3><a name="spec_db"></a>Specialist resources</h3>
@@ -212,6 +210,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <li>The <a href="https://www.ncbi.nlm.nih.gov/gene/">NCBI Gene</a> page at the NCBI provides curated sequence and descriptive information about genetic loci including official nomenclature, aliases, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. There is also a link to the gene annotation at the <a href="https://www.ncbi.nlm.nih.gov/projects/sviewer/">NCBI Sequence Viewer</a>, the graphical display for the NCBI Nucleotide and Protein databases.</li>
     <li>The <a href="https://www.ensembl.org/">Ensembl</a> Gene View displays data associated at the gene level such as orthologs, paralogs, regulatory regions and splice variants. There is a link to the gene annotation at the <a href="https://www.ensembl.org/index.html">Ensembl Genome Browser</a>.</li>
     <li>The <a href="http://genome.ucsc.edu/">UCSC</a> gene page provides information on the gene model and links to related tools and databases. There is also a link to the annotation at the <a href="http://genome.ucsc.edu/cgi-bin/hgGateway">UCSC Genome Browser</a>.</li>
+    <li>The primary mission of the <a href="https://www.alliancegenome.org/">Alliance of Genome Resources</a> (AGR) is to develop and maintain sustainable genome information resources that facilitate the use of diverse model organisms in understanding the genetic and genomic basis of human biology, health and disease. The HGNC will link to the Human gene page at the AGR via HGNC ID if such a page exists.</li>
   </ol>
 </div>
 <div id="protein">
