@@ -504,6 +504,16 @@ published: true
   </div>
 </div>
 
+<div id="md_agr" class="attribute">
+  <h3>
+    <a name="md_agr"></a>AGR HGNC ID <small>(varchar(20))</small>
+  </h3>
+  <div>
+    <p>The primary mission of the <a href="https://www.alliancegenome.org">Alliance of Genome Resources</a> is to develop and maintain sustainable genome information resources that facilitate the use of diverse model organisms in understanding the genetic and genomic basis of human biology, health and disease.</p>
+    <p>AGR HGNC IDs that are return via the custom downloads tool are derived from the current build of the <a href="https://www.alliancegenome.org">Alliance of Genome Resources</a> database and can be used to link to the AGR's Human gene page.</p> 
+  </div>
+</div>
+
 <h2><a name="patternmatching"></a>Pattern matching</h2>
 <p>SQL syntax can be used within the <strong>WHERE</strong> box to limit the data returned to a particular set. The main operators are <strong>=, LIKE, SIMILAR TO and ~</strong>. Negative versions of each of these operators can also be obtained (see below).</p>
 
