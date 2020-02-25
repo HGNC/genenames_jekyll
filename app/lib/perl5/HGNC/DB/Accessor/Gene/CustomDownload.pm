@@ -74,6 +74,7 @@ sub _build_sql {
     if ($self->prefix) {
       $sql =~ s/gd_hgnc_id/CONCAT('HGNC:', gd_hgnc_id) AS gd_hgnc_id/g;
     }
+    $sql =~ s/md_agr/CONCAT('HGNC:', md_agr) AS md_agr/g;
 
 
     if($sql =~ m/family\./){
