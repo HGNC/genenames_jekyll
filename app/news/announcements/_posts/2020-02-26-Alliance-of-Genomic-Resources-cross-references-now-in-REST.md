@@ -14,4 +14,6 @@ The Alliance of Genomic Resources uses our HGNC ID as a unique identifier for th
 
 ### Future additions
 
+<img class="announcement" src="/img/announcements/AGR-in-Symbol-Report-2020-02-26.png" alt="AGR link within Symbol Report" title="AGR link within Symbol Report">
+
 In a couple of days (Friday 28th Feb 2020) we shall be adding the Alliance of Genomic Resources links to our gene symbol reports and adding the cross reference ID to our [Custom downloads](https://www.genenames.org/download/custom) tool and the download files found on our [Statistic and downloads](https://www.genenames.org/download/statistics-and-files) pages. Soon after we will also add the AGR cross reference IDs to our [BioMart](https://biomart.genenames.org/) server.
