@@ -857,7 +857,7 @@ published: true
 <h2>Examples</h2>
 <p>The REST service can be used by many clients and many programming languages. Below you will find several examples of using the REST service which we hope will help you develop your own program/script. It is important to check the response code to see if the request was successful (ie response code 200).</p>
 
-<h3>Query our REST API with prewriten code by the HGNC</h3>
+<h3>Query our REST API with prewritten code by the HGNC</h3>
 <p>We have created a perl script which will return tab separated tabular data containing HGNC gene information for each gene ID specified in the user provided file. The script is call <a href="https://github.com/HGNC/get-gene-info">get-gene-info</a> and is available from <a href="https://github.com/HGNC/get-gene-info">our github repo</a>. The script utilises the HGNC REST service and allows the user to retrieve any data that is displayed within our gene symbol reports</p>
 <p>This code will help many people that are wanting to use our REST API however if you think that this tool does not suit your needs, the code itself is a good starting point for developing your own as it queries the REST API in batches so that the REST service is not bombarded with requests.</p>
 <p>A video on how to download and install the get-gene-info can be seen below</p>
