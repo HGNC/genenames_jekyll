@@ -86,6 +86,7 @@ published: true
 <span style="color: #093;">"kznf_gene_catalog"</span>,
 <span style="color: #093;">"ensembl_gene_id"</span>,
 <span style="color: #093;">"gtrnadb"</span>,
+<span style="color: #093;">"agr"</span>,
 <span style="color: #093;">"mamit-trnadb"</span>,
 <span style="color: #093;">"omim_id"</span>,
 <span style="color: #093;">"date_name_changed"</span>,
@@ -177,6 +178,7 @@ published: true
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>kznf_gene_catalog<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ensembl_gene_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>gtrnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>agr<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>mamit-trnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>omim_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>date_name_changed<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
@@ -569,6 +571,11 @@ published: true
 <p>The definition list below shows all the fields that could possibly be returned within a <strong>fetch</strong> request and an example of a linking URL that would use the data within the field. Results of a <strong>search</strong> request will only contain hgnc_id, symbol and score fields per document.</p>
 
 <dl class="group-spaced">
+ <dt><strong>agr (string)</strong></dt>
+ <dd>The <a href="https://www.alliancegenome.org/">Alliance of Genomic Resources</a> HGNC ID for the Human gene page within the resource. Use this ID to link to the resource as seen in the example below</dd>
+ <dd>https://www.alliancegenome.org/gene/&lt;AGR HGNC ID&gt;</dd>
+ <dd></dd>
+ <dd></dd>
  <dt><strong>alias_name (string array)</strong></dt>
  <dd>See <a href="#alias_name">alias_name</a> within the searchable fields for the definition</dd>
  <dd></dd>
