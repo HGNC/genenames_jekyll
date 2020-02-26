@@ -22,3 +22,7 @@ table.table-post td {
   padding: 1rem;
   border: 1px solid;
 }
+
+img.announcement {
+  width: 100%;
+}
