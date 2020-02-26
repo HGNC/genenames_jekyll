@@ -2,7 +2,7 @@
 layout: default
 title: REST web-service help
 date: 2016-06-14
-mod_date: Tuesday, June 14, 2016
+mod_date: Wednesday, Febuary 26, 2020
 author: Kristian Gray
 editor: Kristian Gray
 published: true
@@ -86,6 +86,7 @@ published: true
 <span style="color: #093;">"kznf_gene_catalog"</span>,
 <span style="color: #093;">"ensembl_gene_id"</span>,
 <span style="color: #093;">"gtrnadb"</span>,
+<span style="color: #093;">"agr"</span>,
 <span style="color: #093;">"mamit-trnadb"</span>,
 <span style="color: #093;">"omim_id"</span>,
 <span style="color: #093;">"date_name_changed"</span>,
@@ -177,6 +178,7 @@ published: true
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>kznf_gene_catalog<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ensembl_gene_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>gtrnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>agr<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>mamit-trnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>omim_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>date_name_changed<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
@@ -569,6 +571,11 @@ published: true
 <p>The definition list below shows all the fields that could possibly be returned within a <strong>fetch</strong> request and an example of a linking URL that would use the data within the field. Results of a <strong>search</strong> request will only contain hgnc_id, symbol and score fields per document.</p>
 
 <dl class="group-spaced">
+ <dt><strong>agr (string)</strong></dt>
+ <dd>The <a href="https://www.alliancegenome.org/">Alliance of Genomic Resources</a> HGNC ID for the Human gene page within the resource. Use this ID to link to the resource as seen in the example below</dd>
+ <dd>https://www.alliancegenome.org/gene/&lt;AGR HGNC ID&gt;</dd>
+ <dd></dd>
+ <dd></dd>
  <dt><strong>alias_name (string array)</strong></dt>
  <dd>See <a href="#alias_name">alias_name</a> within the searchable fields for the definition</dd>
  <dd></dd>
@@ -850,7 +857,7 @@ published: true
 <h2>Examples</h2>
 <p>The REST service can be used by many clients and many programming languages. Below you will find several examples of using the REST service which we hope will help you develop your own program/script. It is important to check the response code to see if the request was successful (ie response code 200).</p>
 
-<h3>Query our REST API with prewriten code by the HGNC</h3>
+<h3>Query our REST API with prewritten code by the HGNC</h3>
 <p>We have created a perl script which will return tab separated tabular data containing HGNC gene information for each gene ID specified in the user provided file. The script is call <a href="https://github.com/HGNC/get-gene-info">get-gene-info</a> and is available from <a href="https://github.com/HGNC/get-gene-info">our github repo</a>. The script utilises the HGNC REST service and allows the user to retrieve any data that is displayed within our gene symbol reports</p>
 <p>This code will help many people that are wanting to use our REST API however if you think that this tool does not suit your needs, the code itself is a good starting point for developing your own as it queries the REST API in batches so that the REST service is not bombarded with requests.</p>
 <p>A video on how to download and install the get-gene-info can be seen below</p>
