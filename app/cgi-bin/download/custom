@@ -68,7 +68,8 @@ my $labels = {
   'md_mgd_id'           => 'Mouse genome database ID(supplied by MGI)',
   'md_rgd_id'           => 'Rat genome database ID(supplied by RGD)',
   'md_lncipedia'        => 'LNCipedia ID (supplied by LNCipedia)',
-  'md_gtrnadb'          => 'GtRNAdb ID (supplied by GtRNAdb)'
+  'md_gtrnadb'          => 'GtRNAdb ID (supplied by GtRNAdb)',
+  'md_agr'              => 'AGR HGNC ID (supplied by Alliance of Genomic Resources)'
 };
 my $ga = Google::Analytics::EventTracking->new({
   tid => 'UA-33040314-5',
