@@ -77,7 +77,12 @@ const formFields = {
       { name: "Mouse genome database ID", source: "MGI", value: "md_mgd_id" },
       { name: "Rat genome database ID", source: "RGD", value: "md_rgd_id" },
       { name: "LNCipedia", source: "LNCipedia", value: "md_lncipedia" },
-      { name: "GtRNAdb", source: "GtRNAdb", value: "md_gtrnadb" }
+      { name: "GtRNAdb", source: "GtRNAdb", value: "md_gtrnadb" },
+      {
+        name: "AGR HGNC ID",
+        source: "Alliance of Genome Resources",
+        value: "md_agr"
+      }
     ]
   },
   ORDER_BY: [
@@ -120,7 +125,11 @@ const formFields = {
     { name: "Mouse genome database ID (supplied by MGI)", value: "md_mgd_id" },
     { name: "Rat genome database ID (supplied by RGD)", value: "md_rgd_id" },
     { name: "LNCipedia ID (supplied by LNCipedia)", value: "md_lncipedia" },
-    { name: "GtRNAdb ID (supplied by GtRNAdb)", value: "md_gtrnadb" }
+    { name: "GtRNAdb ID (supplied by GtRNAdb)", value: "md_gtrnadb" },
+    {
+      name: "AGR HGNC ID (supplied by Alliance of Genomic Resources)",
+      value: "md_agr"
+    }
   ],
   OUTPUT: ["Text", "Make URL for text"]
 };
