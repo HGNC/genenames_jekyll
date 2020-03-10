@@ -60,6 +60,7 @@ class PredictionCtrl {
       PhylomeDB:  '/img/phylomedb_favicon.png',
       PomBase:    '/img/pombase_favicon.png',
       Treefam:    '/img/treefam_favicon.png',
+      WORMBASE:   '/img/wormbase_favicon.png',
       ZFIN:       '/img/zfin_favicon.png'
     };
 

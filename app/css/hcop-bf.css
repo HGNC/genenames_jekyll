@@ -121,6 +121,10 @@ form.hcop-form {
   content: url(/img/sgd_icon.png);
 }
 
+.hcop-result .hgnc-icon-wormbase::before {
+  content: url(/img/wormbase_icon.png);
+}
+
 .hcop-result .hgnc-icon-xenbase::before {
   content: url(/img/xenbase_icon.png);
 }

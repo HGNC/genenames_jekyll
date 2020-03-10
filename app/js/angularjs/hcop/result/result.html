@@ -101,6 +101,15 @@
                 external-to-tab
               ></a>
               <a
+                ng-if="ctrl.hcop.tax_id === '6239'"
+                ng-href="https://wormbase.org/species/c_elegans/gene/{{
+                  ctrl.hcop.mod_id
+                }}"
+                ng-bind="ctrl.hcop.mod_id"
+                class="hgnc-icon hgnc-icon-wormbase"
+                external-to-tab
+              ></a>
+              <a
                 ng-if="ctrl.hcop.tax_id === '7955'"
                 ng-href="http://zfin.org/{{ ctrl.hcop.mod_id }}"
                 ng-bind="ctrl.hcop.mod_id"
