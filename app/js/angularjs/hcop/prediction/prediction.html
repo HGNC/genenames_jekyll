@@ -129,6 +129,15 @@
             external-to-tab
           ></a>
           <a
+            ng-if="ctrl.prediction.tax_id === '6239'"
+            ng-href="https://wormbase.org/species/c_elegans/gene/{{
+              ctrl.prediction.mod_id
+            }}"
+            ng-bind="ctrl.prediction.mod_id"
+            class="hgnc-icon hgnc-icon-wormbase"
+            external-to-tab
+          ></a>
+          <a
             ng-if="ctrl.prediction.tax_id === '4932'"
             ng-href="http://www.yeastgenome.org/cgi-bin/locus.fpl?dbid={{
               ctrl.prediction.mod_id

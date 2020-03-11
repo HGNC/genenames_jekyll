@@ -234,6 +234,7 @@ sub _taxon_lookup {
     8364   => 'XENBASE',
     4932   => 'SGD',
     7227   => 'FLYBASE',
+    6239   => 'WORMBASE',
     284812 => 'POMBASE'
   );
 
@@ -442,6 +443,7 @@ around BUILDARGS => sub {
 'http://www.xenbase.org/gene/showgene.do?method=displayGeneSummary&geneId=%s',
       'MGI'     => 'http://www.informatics.jax.org/marker/%s',
       'POMBASE' => 'https://www.pombase.org/gene/%s',
+      'WORMBASE' => 'https://wormbase.org/species/c_elegans/gene/%s',      
       'VGNC' =>
         'https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/%s'
     );
@@ -451,6 +453,7 @@ around BUILDARGS => sub {
       || $obj_values{gene_symbol_source} eq 'ZFIN'
       || $obj_values{gene_symbol_source} eq 'CGNC'
       || $obj_values{gene_symbol_source} eq 'XENBASE'
+      || $obj_values{gene_symbol_source} eq 'WORMBASE'
       || $obj_values{gene_symbol_source} eq 'POMBASE' )
     {
       $obj_values{gene_symbol_link} =
