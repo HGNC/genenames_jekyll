@@ -26,6 +26,12 @@ has q_type => (
   trigger => \&_set_query_type
 );
 
+has query => (
+  is => 'rw',
+  isa => 'Str',
+  init_arg => undef,
+);
+
 has q_tax_id => (
   is => 'rw',
   isa => 'Int',
@@ -92,6 +98,7 @@ sub _set_query_type {
     hgnc     symbol   egene  mgi
     name     ensembl  rgd    sgd
     xenbase  flybase  zfin   pombase
+    wormbase
   );
   
   if ( grep { $_ eq $query_type } @types ){   
@@ -120,6 +127,7 @@ sub _validate_query_string {
     sgd     =>  ['SGD ID(s)', [4932] ],
     flybase =>  ['FlyBase ID(s)', [7227] ],           
     ensembl =>  ['Ensembl Gene ID(s)', ['All'] ],
+    wormbase =>  ['WormBase ID(s)', [6239] ],
     pombase =>  ['PomBase ID(s)', [284812] ]                
   );
   my $valid;
@@ -183,6 +191,7 @@ sub _validate_query_string {
     'bgd'     => 'BGD:\d+\s*',
     'zfin'    => 'ZFIN:\d+\s*',
     'xenbase' => 'XENBASE:\d+\s*',
+    'wormbase' => 'WBGene\d+\s*',
     'pombase' => 'PomBase:\w+\s*' 
   ); 
   
@@ -210,6 +219,7 @@ sub _validate_query_string {
 
   $self->problematic_ids(\%problematic_ids);
   $query_string =~ s/MGI:|RGD:|HGNC:|SGD:|XENBASE:|ZFIN:|CGNC:|BGD:|PomBase://g;
+  $self->query($query_string);
   return $query_string; 
 }
 

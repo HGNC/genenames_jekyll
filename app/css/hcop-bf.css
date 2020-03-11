@@ -137,6 +137,10 @@ form.hcop-form {
   content: url(/img/pombase_icon.png);
 }
 
+.hcop-result .hgnc-icon-wormbase::before {
+  content: url(/img/wormbase_icon.png);
+}
+
 .ortho-resource-link:hover {
   text-decoration: none;
 }

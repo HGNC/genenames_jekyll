@@ -79,6 +79,7 @@ sub _build_sql {
     sgd     => ['db_id', " = '$query'"],
     xenbase => ['db_id', "= '$query'"],
     flybase => ['db_id', "= '$query'"],
+    wormbase => ['db_id', "= '$query'"],
     zfin    => ['db_id', "= '$query'"],
   );
   
