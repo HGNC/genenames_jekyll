@@ -26,6 +26,7 @@ eval{
       t_tax_ids => \@t_tax_ids,
       q => $q,
       q_type => $q_type,
+      query => $q
     }
   );
 };
@@ -39,7 +40,7 @@ my $report;
 if ($input->q_tax_id == 9606){
   $report = HGNC::DB::Accessor::HCOP::ReportByHuman->new(
     query_type => $input->q_type,
-    query_value => $input->q,
+    query_value => $input->query,
     target_taxons => $input->t_tax_ids
   );
 }
@@ -47,7 +48,7 @@ else {
   $report = HGNC::DB::Accessor::HCOP::ReciprocalReport->new(
     query_type => $input->q_type,
     query_taxon => $input->q_tax_id,
-    query_value => $input->q,
+    query_value => $input->query,
     target_taxons => $input->t_tax_ids
   );
 }
