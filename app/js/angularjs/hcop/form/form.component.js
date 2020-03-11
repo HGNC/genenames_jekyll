@@ -356,7 +356,8 @@ class HCOPFormCtrl {
         { value: "symbol", name: "Approved symbol(s)" },
         { value: "name", name: "Approved name contains" },
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
-        { value: "egene", name: "NCBI Gene ID(s)" }
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "wormbase", name: "WormBase ID(s)" }
       ], //Nematode
       7227: [
         { value: "symbol", name: "Approved symbol(s)" },
