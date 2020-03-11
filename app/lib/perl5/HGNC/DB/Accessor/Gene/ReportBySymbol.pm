@@ -64,6 +64,7 @@ sub _build_sql {
               md_lncipedia as derived_lncipedia_gene,
               md_rna_central_ids as derived_rna_central_id,
               md_gtrnadb as derived_gtrnadb_gene,
+              md_agr as derived_agr_hgnc_id,
               GROUP_CONCAT(comment.note SEPARATOR '|') as comments,
               gd_stable_symbol as stable_symbol
       from pub_hgnc

@@ -6,6 +6,7 @@ use Apache2::Request;
 use JSON qw( decode_json encode_json );
 use bytes;
 use HGNC::DB::Accessor::Gene::CustomDownload;
+use Google::Analytics::EventTracking;
 
 my $r        = Apache2::RequestUtil->request;
 my $req      = Apache2::Request->new($r);
@@ -67,9 +68,19 @@ my $labels = {
   'md_mgd_id'           => 'Mouse genome database ID(supplied by MGI)',
   'md_rgd_id'           => 'Rat genome database ID(supplied by RGD)',
   'md_lncipedia'        => 'LNCipedia ID (supplied by LNCipedia)',
-  'md_gtrnadb'          => 'GtRNAdb ID (supplied by GtRNAdb)'
+  'md_gtrnadb'          => 'GtRNAdb ID (supplied by GtRNAdb)',
+  'md_agr'              => 'AGR HGNC ID (supplied by Alliance of Genomic Resources)'
 };
-
+my $ga = Google::Analytics::EventTracking->new({
+  tid => 'UA-33040314-5',
+  proxy => 'http://www-proxy.ebi.ac.uk:3128',
+  page_name => 'Custom Download',
+  page_url => '/cgi-bin/download/custom',
+  event_category => 'Download',
+  event_action => 'Get',
+  event_label => 'Custom Download'
+});
+$ga->report;
 $r->content_type('text/plain; charset=UTF-8');
 my @header;
 foreach my $attr (@attrs) {

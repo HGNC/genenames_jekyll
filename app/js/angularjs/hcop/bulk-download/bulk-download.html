@@ -6,7 +6,13 @@
   <div class="row">
     <field-set class="col-xs-12">
       <legend>
-        Bulk Downloads <i class="fa fa-question-circle clickable" popover-trigger="outsideClick" uib-popover-template="'bulk-help.html'" popover-placement="right"></i>
+        Bulk Downloads
+        <i
+          class="fa fa-question-circle clickable"
+          popover-trigger="outsideClick"
+          uib-popover-template="'bulk-help.html'"
+          popover-placement="right"
+        ></i>
       </legend>
       <div class="row">
         <div class="col-xs-12">
@@ -37,7 +43,14 @@
               <option value="fifteen">15 column</option>
             </select>
             tab delimited text file
-            <button class="btn btn-default btn-xs" type="submit" ng-click="ctrl.downloadComparisons()">Download</button>
+            <button
+              id="hcop-dl-comp"
+              class="btn btn-default btn-xs"
+              type="submit"
+              ng-click="ctrl.downloadComparisons()"
+            >
+              Download
+            </button>
           </form>
         </div>
       </div>
@@ -51,7 +64,14 @@
               <option value="sixteen">16 column</option>
             </select>
             tab delimited text file
-            <button class="btn btn-default btn-xs" type="submit" ng-click="ctrl.downloadAll()">Download</button>
+            <button
+              id="hcop-dl-all"
+              class="btn btn-default btn-xs"
+              type="submit"
+              ng-click="ctrl.downloadAll()"
+            >
+              Download
+            </button>
           </form>
         </div>
       </div>
