@@ -62,6 +62,8 @@ The data behind HCOP is stored in a MySQL database to allow for rapid querying. 
 - NCBI Gene
 - PomBase
 - RGD
+- SGD
+- WormBase
 - Xenbase &amp;
 - ZFIN
 
@@ -85,7 +87,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>Ensembl</td>
-      <td>Release 98</td>
+      <td>Release 99</td>
       <td>All species</td>
     </tr>
     <tr>
@@ -105,13 +107,13 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>OMA</td>
-      <td>Release December 2018</td>
+      <td>Release January 2020</td>
       <td>All species</td>
     </tr>
     <tr>
       <td>OrthoDB</td>
-      <td>Version 10</td>
-      <td>Human, chimp, macaque, mouse, rat, dog, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, C. elegans and fruitfly</td>
+      <td>Version 10,1</td>
+      <td>Human, chimp, macaque, mouse, rat, dog, cat, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, C. elegans and fruitfly</td>
     </tr>
     <tr>
       <td>OrthoMCL</td>
@@ -125,8 +127,8 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>Panther</td>
-      <td>Version 14.1</td>
-      <td>All species except cat</td>
+      <td>Version 15</td>
+      <td>All species</td>
     </tr>
     <tr>
       <td>PhylomeDB</td>
@@ -263,7 +265,7 @@ Below is a table that will help you to fill in the ‘query type’ and taxon ID
     <tr>
       <td>C.elegans</td>
       <td>6239</td>
-      <td>symbol, name, ensembl, egene</td>
+      <td>symbol, name, ensembl, egene, wormbase (i.e WormBase ID)</td>
     </tr>
     <tr>
       <td>Fruitfly</td>
@@ -313,6 +315,7 @@ Images used in HCOP are either used with permission from the image owner, or are
 - The [Panther][28] logo is used with their permission
 - The [PomBase][32] logo is used with their permission
 - The [Treefam][29] logo is used with their permission
+- The [WormBase][35] logo is used with their permission
 
 [1]: http://eggnog.embl.de/version_4.0.beta/
 [2]: https://www.ensembl.org/info/genome/compara/index.html
@@ -348,3 +351,4 @@ Images used in HCOP are either used with permission from the image owner, or are
 [32]: https://www.pombase.org/
 [33]: https://www.genenames.org/tools/hcop/#!/?q=BRCA2&qtype=symbol&qtax_id=9606&ttax_id=9598&ttax_id=9544&submit=true
 [34]: https://www.genenames.org/tools/hcop/#!/?q=ENSPTRG00000005766&qtype=ensembl&qtax_id=9598&ttax_id=9606&submit=true
+[35]: https://wormbase.org

@@ -91,7 +91,8 @@ sub _build_sql {
     xenbase => [ 'db_id',   "= '$query'" ],
     flybase => [ 'db_id',   "= '$query'" ],
     zfin    => [ 'db_id',   "= '$query'" ],
-    pombase => [ 'db_id',   "= '$query'" ]
+    pombase => [ 'db_id',   "= '$query'" ],
+    wormbase => [ 'db_id',   "= '$query'" ]
   );
 
   my $sql = "SELECT * FROM hcop_orthologs ";

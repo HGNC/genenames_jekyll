@@ -162,6 +162,10 @@ tag.stable {
   padding-bottom: 5px;
 }
 
+.section {
+  margin-top: 5px;
+}
+
 .hgnc-table .flex-cont {
   display: flex;
   max-height: 80px;

@@ -136,7 +136,6 @@ Each gene with an approved VGNC symbol has its own Symbol Report that contains o
     Links to VGNC-curated gene group pages. Each link is to the relevant gene group the gene has been assigned to, according to either sequence similarity or information from publications, specialist advisors for that group or other databases. Groups may be either structural or functional; note that a gene may belong to more than one group.
   </p>
 </div>
-
 <div id="status">
   <h3><a name="status"></a>Symbol status</h3>
   <p>

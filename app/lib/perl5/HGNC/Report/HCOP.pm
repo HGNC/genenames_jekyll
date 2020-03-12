@@ -192,6 +192,7 @@ around BUILDARGS => sub {
       7227   => 'FLYBASE',
       10090  => 'MGI',
       284812 => 'PomBase',
+      6239 => 'WORMBASE',      
       9913   => 'BGD'
     );
     $obj_values{mod_source} = $ref_db_lookup{ $obj_values{tax_id} };
@@ -210,6 +211,7 @@ around BUILDARGS => sub {
 'http://www.xenbase.org/gene/showgene.do?method=displayGeneSummary&geneId=%s',
       'MGI'     => 'http://www.informatics.jax.org/marker/%s',
       'PomBase' => 'https://www.pombase.org/gene/%s',
+      'WORMBASE' => 'https://wormbase.org/species/c_elegans/gene/%s',
       'VGNC' =>
         'https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/%s'
     );
@@ -219,6 +221,7 @@ around BUILDARGS => sub {
       || $obj_values{gene_symbol_source} eq 'ZFIN'
       || $obj_values{gene_symbol_source} eq 'CGNC'
       || $obj_values{gene_symbol_source} eq 'XENBASE'
+      || $obj_values{gene_symbol_source} eq 'WORMBASE'
       || $obj_values{gene_symbol_source} eq 'PomBase' )
     {
       $obj_values{gene_symbol_link} =
