@@ -452,6 +452,12 @@ header {
   border-bottom: 1px solid #194775;
 }
 
+header .warning-banner {
+  background-color: #dc0d0b;
+  color: #fff;
+  text-align: center;
+}
+
 header.nl-header {
   border-bottom: none;
 }
