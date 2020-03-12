@@ -2,7 +2,7 @@
   <a
     ng-if="ctrl.tableParams"
     ng-click="ctrl.toggleTable()"
-    class="clickable"
+    class="clickable toggle"
     href=""
     tooltip-placement="top"
     uib-tooltip="Toggle open/close table"
@@ -18,7 +18,7 @@
   <a
     ng-if="ctrl.stats"
     ng-click="ctrl.showStats()"
-    class="clickable"
+    class="clickable stats"
     href=""
     tooltip-placement="top"
     uib-tooltip="Locus types within the current group"
@@ -26,7 +26,7 @@
   ></a>
   <a
     ng-click="csv.generate($event, 'group-' + ctrl.group + '.csv', ctrl.tableParams)"
-    class="clickable"
+    class="clickable csv"
     href=""
     tooltip-placement="top"
     uib-tooltip="Download table as comma delimited file"
