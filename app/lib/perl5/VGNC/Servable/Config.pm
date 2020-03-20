@@ -14,7 +14,7 @@ $VGNC::Servable::Config = {
       'port'   => 4433
     }
   },
-  'genenames' => {
+  'genenames-vgnc-dev' => {
     'solr' => {
       'host' => 'http://solr',
       'port' =>  8983,
