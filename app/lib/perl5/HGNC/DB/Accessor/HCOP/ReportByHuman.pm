@@ -93,7 +93,6 @@ sub _build_sql {
 
   $sql .= "WHERE " . $dbcol . "_a $compare $species_limit";
   $sql .= " ORDER BY symbol_a, sort_order ASC, symbol_b"; 
-    
   return $sql;
 }
 
