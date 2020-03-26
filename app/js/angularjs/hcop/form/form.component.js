@@ -86,14 +86,14 @@ class HCOPFormCtrl {
         disabled: false
       },
       {
-        name: "Opossum",
-        value: 13616,
+        name: "Pig",
+        value: 9823,
         filter: true,
         disabled: false
       },
       {
-        name: "Pig",
-        value: 9823,
+        name: "Opossum",
+        value: 13616,
         filter: true,
         disabled: false
       },
@@ -345,7 +345,7 @@ class HCOPFormCtrl {
       ], //Opossum
       9258: [
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
-        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "egene", name: "NCBI Gene ID(s)" }
       ], //Platypus
       9031: [
         { value: "symbol", name: "Approved symbol(s)" },
@@ -556,7 +556,7 @@ class HCOPFormCtrl {
     let params;
     const symbols = {};
     const names = {};
-    
+
     if (this.queryType.value === "name") {
       for (let i = 0; i < this.queries.length; i++) {
         names[this.queries[i]] = { index: i, data: undefined };
@@ -594,8 +594,7 @@ class HCOPFormCtrl {
           [params]
         );
       }
-    }
-    else {
+    } else {
       for (let i = 0; i < this.queries.length; i++) {
         if (this.queries[i].match(/\*|%|_/)) {
           if (this.queryType.value === "symbol") {
@@ -612,7 +611,10 @@ class HCOPFormCtrl {
                   .getMatchingSymbols(params)
                   .then(data => {
                     for (let j = 0; j < data.length; j++) {
-                      ctrl.dataset[data[j]] = { index: counter, data: undefined };
+                      ctrl.dataset[data[j]] = {
+                        index: counter,
+                        data: undefined
+                      };
                       counter++;
                       const qparams = {
                         query: data[j],
