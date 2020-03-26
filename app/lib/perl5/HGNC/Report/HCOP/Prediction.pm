@@ -235,7 +235,14 @@ sub _taxon_lookup {
     4932   => 'SGD',
     7227   => 'FLYBASE',
     6239   => 'WORMBASE',
-    284812 => 'POMBASE'
+    284812 => 'POMBASE',
+    9913   => 'VGNC',
+    9823   => 'VGNC',
+    9685   => 'VGNC',
+    9615   => 'VGNC',
+    9796   => 'VGNC',
+    9544   => 'VGNC',
+    9598   => 'VGNC',
   );
 
   my %lookup = (
