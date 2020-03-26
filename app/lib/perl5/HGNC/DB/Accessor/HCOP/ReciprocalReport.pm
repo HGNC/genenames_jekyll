@@ -92,7 +92,8 @@ sub _build_sql {
     flybase => [ 'db_id',   "= '$query'" ],
     zfin    => [ 'db_id',   "= '$query'" ],
     pombase => [ 'db_id',   "= '$query'" ],
-    wormbase => [ 'db_id',   "= '$query'" ]
+    wormbase => [ 'db_id',   "= '$query'" ],
+    vgnc     => [ 'vgnc',   "= '$query'" ]
   );
 
   my $sql = "SELECT * FROM hcop_orthologs ";
@@ -105,7 +106,7 @@ sub _build_sql {
     : "AND taxon_b = '$query_taxon' AND taxon_a = '9606'";
   $sql .= "WHERE " . $dbcol . "_b $compare $species_limit";
   $sql .= " ORDER BY symbol_b, sort_order, symbol_a ASC";
-
+  
   return $sql;
 }
 
