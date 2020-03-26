@@ -20,7 +20,7 @@ If provided with a list of terms (either comma, space or newline delimited), HCO
 
 HCOP supports wild cards. Use _ to substitute for a single character and * or % to substitute for 1 or more characters. For example ABCA* fetches all genes beginning ABCA, while ABCA_ fetches only ABCA1 to ABCA9. It is not advisable to start a query with a wildcard as the database will not be able to use its indexes and the search will be slow.
 
-Searches are case insensitive. The 'HGNC:', 'MGI:', 'RGD:', 'ZFIN', 'SGD:', 'XENBASE', 'BGD:' or 'CGNC:' database identifier prefixes are not required, but the search will work whether they are included or not.
+Searches are case insensitive. The 'HGNC:', 'VGNC:', 'MGI:', 'RGD:', 'ZFIN', 'SGD:', 'XENBASE', 'BGD:' or 'CGNC:' database identifier prefixes are not required, but the search will work whether they are included or not.
 
 ## Search results
 
@@ -63,6 +63,7 @@ The data behind HCOP is stored in a MySQL database to allow for rapid querying. 
 - PomBase
 - RGD
 - SGD
+- VGNC
 - WormBase
 - Xenbase &amp;
 - ZFIN
@@ -190,12 +191,12 @@ Below is a table that will help you to fill in the ‘query type’ and taxon ID
     <tr>
       <td>Chimp</td>
       <td>9598</td>
-      <td>ensembl, egene</td>
+      <td>symbol, name, ensembl, egene, vgnc (i.e VGNC ID)</td>
     </tr>
     <tr>
       <td>Macaque</td>
       <td>9544</td>
-      <td>ensembl, egene</td>
+      <td>symbol, name, ensembl, egene, vgnc (i.e VGNC ID)</td>
     </tr>
     <tr>
       <td>Mouse</td>
@@ -210,27 +211,27 @@ Below is a table that will help you to fill in the ‘query type’ and taxon ID
     <tr>
       <td>Dog</td>
       <td>9615</td>
-      <td>ensembl, egene</td>
+      <td>symbol, name, ensembl, egene, vgnc (i.e VGNC ID)</td>
     </tr>
     <tr>
       <td>Cat</td>
       <td>9685</td>
-      <td>ensembl, egene</td>
+      <td>symbol, name, ensembl, egene, vgnc (i.e VGNC ID)</td>
     </tr>
     <tr>
       <td>Horse</td>
       <td>9796</td>
-      <td>ensembl, egene</td>
+      <td>symbol, name, ensembl, egene, vgnc (i.e VGNC ID)</td>
     </tr>
     <tr>
       <td>Cow</td>
       <td>9913</td>
-      <td>symbol, name, ensembl, egene</td>
+      <td>symbol, name, ensembl, egene, vgnc (i.e VGNC ID)</td>
     </tr>
     <tr>
       <td>Pig</td>
       <td>9823</td>
-      <td>ensembl, egene</td>
+      <td>symbol, name, ensembl, egene, vgnc (i.e VGNC ID)</td>
     </tr>
     <tr>
       <td>Opossum</td>
