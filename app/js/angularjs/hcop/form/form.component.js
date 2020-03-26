@@ -277,12 +277,18 @@ class HCOPFormCtrl {
         { value: "hgnc", name: "HGNC ID(s)" }
       ], //Human
       9598: [
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
-        { value: "egene", name: "NCBI Gene ID(s)" }
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "vgnc", name: "VGNC ID(s)" }
       ], //Chimp
       9544: [
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
-        { value: "egene", name: "NCBI Gene ID(s)" }
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "vgnc", name: "VGNC ID(s)" }
       ], //Macaque
       10090: [
         { value: "symbol", name: "Approved symbol(s)" },
@@ -299,26 +305,39 @@ class HCOPFormCtrl {
         { value: "rgd", name: "RGD ID(s)" }
       ], //Rat
       9615: [
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
-        { value: "egene", name: "NCBI Gene ID(s)" }
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "vgnc", name: "VGNC ID(s)" }
       ], //Dog
       9685: [
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
-        { value: "egene", name: "NCBI Gene ID(s)" }
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "vgnc", name: "VGNC ID(s)" }
       ], //Cat
       9796: [
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
-        { value: "egene", name: "NCBI Gene ID(s)" }
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "vgnc", name: "VGNC ID(s)" }
       ], //Horse
       9913: [
         { value: "symbol", name: "Approved symbol(s)" },
         { value: "name", name: "Approved name contains" },
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
-        { value: "egene", name: "NCBI Gene ID(s)" }
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "vgnc", name: "VGNC ID(s)" }
       ], //Cow
       9823: [
+        { value: "symbol", name: "Approved symbol(s)" },
+        { value: "name", name: "Approved name contains" },
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
-        { value: "egene", name: "NCBI Gene ID(s)" }
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "vgnc", name: "VGNC ID(s)" }
       ], //Pig
       13616: [
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
@@ -326,7 +345,7 @@ class HCOPFormCtrl {
       ], //Opossum
       9258: [
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
-        { value: "egene", name: "NCBI Gene ID(s)" }
+        { value: "egene", name: "NCBI Gene ID(s)" },
       ], //Platypus
       9031: [
         { value: "symbol", name: "Approved symbol(s)" },
@@ -413,6 +432,7 @@ class HCOPFormCtrl {
 
     this.reportQueue = $queueFactory(6, true);
     this.symbolQueue = $queueFactory(6, true);
+    this.nameQueue = $queueFactory(6, true);
 
     this.$onInit = () => {
       this.querySpeciesSpecificOptions(this.queryTaxID);
@@ -535,62 +555,104 @@ class HCOPFormCtrl {
     let counter = 0;
     let params;
     const symbols = {};
-    for (let i = 0; i < this.queries.length; i++) {
-      if (this.queries[i].match(/\*|%|_/)) {
-        if (this.queryType.value === "symbol") {
-          symbols[this.queries[i]] = { index: i, data: undefined };
-          params = {
-            query: this.queries[i],
-            qTaxID: this.queryTaxID.value
-          };
-          const ctrl = this;
-          const query = this.queries[i];
-          this.symbolQueue.enqueue(
-            function(params) {
-              return ctrl._HCOPService
-                .getMatchingSymbols(params)
-                .then(data => {
-                  for (let j = 0; j < data.length; j++) {
-                    ctrl.dataset[data[j]] = { index: counter, data: undefined };
-                    counter++;
-                    const qparams = {
-                      query: data[j],
-                      qType: ctrl.queryType.value,
-                      qTaxID: ctrl.queryTaxID.value,
-                      tTaxIDs: ctrl.tTaxIDs
-                    };
-                    ctrl.submitReportQueue(qparams);
-                  }
-                })
-                .catch(error => {
-                  const err = ctrl._$sce.trustAsHtml(
-                    error.data.replace(/%25/g, "*")
-                  );
-                  ctrl.dataset[query] = { data: { error: err } };
-                });
-            },
-            {},
-            [params]
-          );
-        } else {
-          const err = this._$sce.trustAsHtml(
-            "Wildcards cannot be used if the query type is not a an approved symbol"
-          );
-          this.dataset[this.queries[i]] = { data: { error: err } };
-        }
-      } else {
-        if (this.dataset[this.queries[i]]) {
-          continue;
-        }
-        this.dataset[this.queries[i]] = { index: counter, data: undefined };
-        counter++;
+    const names = {};
+    
+    if (this.queryType.value === "name") {
+      for (let i = 0; i < this.queries.length; i++) {
+        names[this.queries[i]] = { index: i, data: undefined };
         params = {
           query: this.queries[i],
-          qType: this.queryType.value,
-          qTaxID: this.queryTaxID.value,
-          tTaxIDs: this.tTaxIDs
+          qTaxID: this.queryTaxID.value
         };
-        this.submitReportQueue(params);
+        const ctrl = this;
+        const query = this.queries[i];
+        this.nameQueue.enqueue(
+          function(params) {
+            return ctrl._HCOPService
+              .getMatchingNames(params)
+              .then(data => {
+                for (let j = 0; j < data.length; j++) {
+                  ctrl.dataset[data[j]] = { index: counter, data: undefined };
+                  counter++;
+                  const qparams = {
+                    query: data[j],
+                    qType: ctrl.queryType.value,
+                    qTaxID: ctrl.queryTaxID.value,
+                    tTaxIDs: ctrl.tTaxIDs
+                  };
+                  ctrl.submitReportQueue(qparams);
+                }
+              })
+              .catch(error => {
+                const err = ctrl._$sce.trustAsHtml(
+                  error.data.replace(/%25/g, "*")
+                );
+                ctrl.dataset[query] = { data: { error: err } };
+              });
+          },
+          {},
+          [params]
+        );
+      }
+    }
+    else {
+      for (let i = 0; i < this.queries.length; i++) {
+        if (this.queries[i].match(/\*|%|_/)) {
+          if (this.queryType.value === "symbol") {
+            symbols[this.queries[i]] = { index: i, data: undefined };
+            params = {
+              query: this.queries[i],
+              qTaxID: this.queryTaxID.value
+            };
+            const ctrl = this;
+            const query = this.queries[i];
+            this.symbolQueue.enqueue(
+              function(params) {
+                return ctrl._HCOPService
+                  .getMatchingSymbols(params)
+                  .then(data => {
+                    for (let j = 0; j < data.length; j++) {
+                      ctrl.dataset[data[j]] = { index: counter, data: undefined };
+                      counter++;
+                      const qparams = {
+                        query: data[j],
+                        qType: ctrl.queryType.value,
+                        qTaxID: ctrl.queryTaxID.value,
+                        tTaxIDs: ctrl.tTaxIDs
+                      };
+                      ctrl.submitReportQueue(qparams);
+                    }
+                  })
+                  .catch(error => {
+                    const err = ctrl._$sce.trustAsHtml(
+                      error.data.replace(/%25/g, "*")
+                    );
+                    ctrl.dataset[query] = { data: { error: err } };
+                  });
+              },
+              {},
+              [params]
+            );
+          } else {
+            const err = this._$sce.trustAsHtml(
+              "Wildcards cannot be used if the query type is not a an approved symbol"
+            );
+            this.dataset[this.queries[i]] = { data: { error: err } };
+          }
+        } else {
+          if (this.dataset[this.queries[i]]) {
+            continue;
+          }
+          this.dataset[this.queries[i]] = { index: counter, data: undefined };
+          counter++;
+          params = {
+            query: this.queries[i],
+            qType: this.queryType.value,
+            qTaxID: this.queryTaxID.value,
+            tTaxIDs: this.tTaxIDs
+          };
+          this.submitReportQueue(params);
+        }
       }
     }
   }

@@ -98,7 +98,7 @@ sub _set_query_type {
     hgnc     symbol   egene  mgi
     name     ensembl  rgd    sgd
     xenbase  flybase  zfin   pombase
-    wormbase
+    wormbase vgnc
   );
   
   if ( grep { $_ eq $query_type } @types ){   
@@ -116,8 +116,8 @@ sub _validate_query_string {
   
   my %problematic_ids;
   my %query_type_lookup = (
-    symbol  =>  ['Approved symbol(s)', [9606, 10090, 10116, 7955, 4932, 6239, 7227, 8364, 9031, 9913] ],
-    name    =>  ['Approved name contains', [9606, 10090, 10116, 7955, 4932, 6239, 7227, 8364, 9031, 9913] ],
+    symbol  =>  ['Approved symbol(s)', [9606, 10090, 10116, 7955, 4932, 6239, 7227, 8364, 9031, 9598, 9544, 9913, 9796, 9615, 9685, 9823] ],
+    name    =>  ['Approved name contains', [9606, 10090, 10116, 7955, 4932, 6239, 7227, 8364, 9031, 9598, 9544, 9913, 9796, 9615, 9685, 9823] ],
     hgnc    =>  ['HGNC ID(s)', [9606] ],
     egene   =>  ['NCBI Gene ID(s)', [4932, 6239, 7227, 7955, 9031, 9258, 9544, 9598, 9606, 9615, 9685, 9796, 9823, 9913, 10090, 10116, 13616, 28377, 8364] ],
     mgi     =>  ['MGI ID(s)', [10090] ],
@@ -128,7 +128,8 @@ sub _validate_query_string {
     flybase =>  ['FlyBase ID(s)', [7227] ],           
     ensembl =>  ['Ensembl Gene ID(s)', ['All'] ],
     wormbase =>  ['WormBase ID(s)', [6239] ],
-    pombase =>  ['PomBase ID(s)', [284812] ]                
+    pombase =>  ['PomBase ID(s)', [284812] ],
+    vgnc    =>  ['VGNC ID(s)', [9598, 9544, 9913, 9796, 9615, 9685, 9823] ]                 
   );
   my $valid;
   # First check that match type supplied is valid for the specified query species
@@ -192,7 +193,8 @@ sub _validate_query_string {
     'zfin'    => 'ZFIN:\d+\s*',
     'xenbase' => 'XENBASE:\d+\s*',
     'wormbase' => 'WBGene\d+\s*',
-    'pombase' => 'PomBase:\w+\s*' 
+    'pombase' => 'PomBase:\w+\s*',
+    'vgnc'    => 'VGNC:\d+\s*' 
   ); 
   
   foreach my $query_type_key ( keys %query_type_regex_lookup ){
@@ -219,6 +221,9 @@ sub _validate_query_string {
 
   $self->problematic_ids(\%problematic_ids);
   $query_string =~ s/MGI:|RGD:|HGNC:|SGD:|XENBASE:|ZFIN:|CGNC:|BGD:|PomBase://g;
+  if ($query_type eq 'vgnc' && $query_string !~/VGNC:/){
+    $query_string = "VGNC:" . $query_string;
+  }
   $self->query($query_string);
   return $query_string; 
 }
