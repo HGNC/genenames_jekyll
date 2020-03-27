@@ -12,7 +12,7 @@ published:  true
 <table class="table active">
 <tbody>
 <tr>
-<td style="text-align: center;"><strong><a data-ng-anchor="#recent">Recent</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#recent">2020</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2019">2019</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2018">2018</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2017">2017</a></strong></td>
@@ -29,7 +29,7 @@ published:  true
 </tr>
 </tbody>
 </table>
-<h2><a id="recent"></a>Recent Publications</h2>
+<h2><a id="recent"></a>2020</h2>
 <p>Seal RL, Chen LL, Griffiths-Jones S, Lowe TM, Mathews MB, O'Reilly D, Pierce AJ, Stadler PF, Ulitsky I, Wolin SL, Bruford EA. <strong>A guide to naming human non-coding RNA genes.</strong> EMBO J. 2020 Mar 16;39(6):e103777. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/32090359">32090359</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7073466">PMC7073466</a> DOI:<a href="https://doi.org/10.15252/embj.2019103777">10.15252/embj.2019103777</a></p>
 
 
