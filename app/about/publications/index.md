@@ -30,6 +30,7 @@ published:  true
 </tbody>
 </table>
 <h2><a id="recent"></a>2020</h2>
+<p>Olender T, Jones TEM, Bruford E, Lancet D. <strong>A unified nomenclature for vertebrate olfactory receptors</strong> BMC Evol Biol. 2020 Apr 15;20(1):42. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/32295537">32295537</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7160942/">PMC7160942</a> DOI:<a href="https://doi.org/10.1186/s12862-020-01607-6">10.1186/s12862-020-01607-6</a></p>
 <p>Seal RL, Chen LL, Griffiths-Jones S, Lowe TM, Mathews MB, O'Reilly D, Pierce AJ, Stadler PF, Ulitsky I, Wolin SL, Bruford EA. <strong>A guide to naming human non-coding RNA genes.</strong> EMBO J. 2020 Mar 16;39(6):e103777. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/32090359">32090359</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7073466">PMC7073466</a> DOI:<a href="https://doi.org/10.15252/embj.2019103777">10.15252/embj.2019103777</a></p>
 
 
