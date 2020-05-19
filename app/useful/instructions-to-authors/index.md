@@ -1,20 +1,32 @@
 ---
-layout:     default
-no_toc:     true
-title:      Recommended Nomenclature Instructions to Authors
-date:       2017-05-04
-mod_date:   Thursday, May 4, 2017
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+no_toc: true
+title: Recommended Nomenclature Instructions to Authors
+date: 2017-05-04
+mod_date: Thursday, May 4, 2017
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
+
 ### Below is the information we would suggest you include in the "Instructions to Authors" section of your journal:
 
 Authors should use approved gene nomenclature where this is available.
 
-For human genes, please use symbols approved by the HUGO Gene Nomenclature Committee (HGNC).  HGNC nomenclature can be queried at [http://www.genenames.org/tools/multi-symbol-checker][1].  Approved human gene symbols should be obtained, prior to submission of your manuscript, from the HGNC via their website [request form][2] or by contacting the HUGO Gene Nomenclature Committee (HGNC), European Bioinformatics Institute (EMBL-EBI), Wellcome Trust Genome Campus, Hinxton, Cambridgeshire CB10 1SD, United Kingdom (e-mail: [hgnc@genenames.org][3]).  Please note that all prepublication data will be treated confidentially if requested.
+For human genes, please use symbols approved by the HUGO Gene Nomenclature Committee (HGNC). HGNC nomenclature can be queried at [http://www.genenames.org/tools/multi-symbol-checker][1]. Approved human gene symbols should be obtained, prior to submission of your manuscript, from the HGNC via their website [request form][2] or by contacting:
 
-The species listed below all have gene nomenclature committees.  Please use the nomenclature they have approved by searching for gene symbols at the following links:
+HUGO Gene Nomenclature Committee (HGNC),<br/>
+European Bioinformatics Institute (EMBL-EBI),<br/>
+Wellcome Genome Campus,<br/>
+Hinxton,<br/>
+Cambridgeshire<br/>
+CB10 1SD,<br/>
+United Kingdom<br/>
+(e-mail: [hgnc@genenames.org][3]).
+
+Please note that all prepublication data will be treated confidentially if requested.
+
+The species listed below all have gene nomenclature committees. Please use the nomenclature they have approved by searching for gene symbols at the following links:
 
 Mouse: [http://www.informatics.jax.org][4]  
 Rat: [http://rgd.mcw.edu][5]  
