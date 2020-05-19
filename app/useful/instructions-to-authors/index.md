@@ -15,17 +15,17 @@ Authors should use approved gene nomenclature where this is available.
 
 For human genes, please use symbols approved by the HUGO Gene Nomenclature Committee (HGNC). HGNC nomenclature can be queried at [http://www.genenames.org/tools/multi-symbol-checker][1]. Approved human gene symbols should be obtained, prior to submission of your manuscript, from the HGNC via their website [request form][2] or by contacting:
 
-HUGO Gene Nomenclature Committee (HGNC),<br/>
+<strong>HUGO Gene Nomenclature Committee (HGNC)</strong><br/>
 European Bioinformatics Institute (EMBL-EBI),<br/>
 Wellcome Genome Campus,<br/>
 Hinxton,<br/>
 Cambridgeshire<br/>
 CB10 1SD,<br/>
-United Kingdom<br/>
-(e-mail: [hgnc@genenames.org][3]).
+United Kingdom<br/><br/>
+e-mail: [hgnc@genenames.org][3].
 
 Please note that all prepublication data will be treated confidentially if requested.
-
+<br/>
 The species listed below all have gene nomenclature committees. Please use the nomenclature they have approved by searching for gene symbols at the following links:
 
 Mouse: [http://www.informatics.jax.org][4]  
