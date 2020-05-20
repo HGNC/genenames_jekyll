@@ -29,7 +29,8 @@ sub BUILD {
 		prefetch => 'gene_ortholog'
 	})->first;
 
-	my @hgnc_xrefs =  $gene->xrefs->search_related('xref', {'external_db.db_name' => 'hgnc_ortholog'}, {prefetch => 'external_db'});   
+  my @hgnc =('hgnc_gene', 'hgnc_ortholog'); 
+	my @hgnc_xrefs =  $gene->xrefs->search_related('xref', {'external_db.db_name' => { "-in" => \@hgnc }}, {prefetch => 'external_db'});   
   foreach my $xref (@hgnc_xrefs){
     $hgnc =  $schema->resultset('Hgnc')->search({ hgnc_id => $xref->xref })->single;
     if ($hgnc && !$seen{$hgnc->id}){

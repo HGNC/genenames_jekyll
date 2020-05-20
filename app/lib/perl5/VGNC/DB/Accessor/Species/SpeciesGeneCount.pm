@@ -53,7 +53,7 @@ sub _build_species_count {
     
   my @species;
   foreach my $sp (@spp){
-    my $class = $sp->get_column('type') =~/T|Y/ ? "Full species gene set" : "Selected gene families only";
+    my $class = $sp->get_column('type') =~/T|Y/ ? "Full gene set" : "Selected gene families only";
     my $img = "/img/species-" . $sp->get_column('taxon_id') . "-thumbnail.png";
     my $ensembl_name = ucfirst($sp->get_column('ensembl_name'));
     $ensembl_name =~s/_/ /g;
