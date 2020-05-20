@@ -21,7 +21,7 @@ Wellcome Genome Campus,<br/>
 Hinxton,<br/>
 Cambridgeshire<br/>
 CB10 1SD,<br/>
-United Kingdom<br/><br/>
+United Kingdom<br/>
 e-mail: [hgnc@genenames.org][3].
 
 For genes in non-human vertebrates, please use symbols approved by the relevant species specific nomenclature committee (listed below) or the Vertebrate Gene Nomenclature Committee (VGNC). A list of the species the VGNC currently approves nomenclature for can be found within the [Species list][4] page labeled as "Full gene set", and approved nomenclature can be queried at [vertebrate.genenames.org][5]. Authors proposing novel gene nomenclature are encouraged to contact the relevant nomenclature committee or the VGNC prior to publication. Please note that wherever possible orthologs of human genes should follow that of the human ortholog. The VGNC can be contacted via their website [request form][6], via the email address [vgnc@genenames.org][18] or by contacting the VGNC at the address listed above.
