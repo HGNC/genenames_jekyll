@@ -34,7 +34,7 @@ The species listed below all have gene nomenclature committees. Please use the n
 Mouse: [http://www.informatics.jax.org][7]  
 Rat: [http://rgd.mcw.edu][8]  
 Chicken: [http://birdgenenames.org/cgnc/][9]  
-Xenopus: [http://www.xenbase.org][10]
+Xenopus: [http://www.xenbase.org][10]  
 Zebrafish: [http://zfin.org][11]  
 Drosophila: [http://flybase.org][12]  
 C. elegans: [http://www.wormbase.org][13]  
