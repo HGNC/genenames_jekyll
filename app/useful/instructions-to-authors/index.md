@@ -3,7 +3,7 @@ layout: default
 no_toc: true
 title: Recommended Nomenclature Instructions to Authors
 date: 2017-05-04
-mod_date: Thursday, May 4, 2017
+mod_date: Wednesday, May 20, 2020
 author: Kristian Gray
 editor: Kristian Gray
 published: true
@@ -21,38 +21,45 @@ Wellcome Genome Campus,<br/>
 Hinxton,<br/>
 Cambridgeshire<br/>
 CB10 1SD,<br/>
-United Kingdom<br/><br/>
+United Kingdom<br/>
 e-mail: [hgnc@genenames.org][3].
 
+For genes in non-human vertebrates, please use symbols approved by the relevant species specific nomenclature committee (listed below) or the Vertebrate Gene Nomenclature Committee (VGNC). A list of the species the VGNC currently approves nomenclature for can be found within the [Species list][4] page labeled as "Full gene set", and approved nomenclature can be queried at [vertebrate.genenames.org][5]. Authors proposing novel gene nomenclature are encouraged to contact the relevant nomenclature committee or the VGNC prior to publication. Please note that wherever possible orthologs of human genes should follow that of the human ortholog. The VGNC can be contacted via their website [request form][6], via the email address [vgnc@genenames.org][18] or by contacting the VGNC at the address listed above.
+
 Please note that all prepublication data will be treated confidentially if requested.
+
 <br/>
 The species listed below all have gene nomenclature committees. Please use the nomenclature they have approved by searching for gene symbols at the following links:
 
-Mouse: [http://www.informatics.jax.org][4]  
-Rat: [http://rgd.mcw.edu][5]  
-Chicken: [http://birdgenenames.org/cgnc/][6]  
-Xenopus: [http://www.xenbase.org][7]  
-Zebrafish: [http://zfin.org][8]  
-Drosophila: [http://flybase.org][9]  
-C. elegans: [http://www.wormbase.org][10]  
-Arabidopsis: [http://www.arabidopsis.org][11]  
-Yeast: [http://www.yeastgenome.org][12]
+Mouse: [http://www.informatics.jax.org][7]  
+Rat: [http://rgd.mcw.edu][8]  
+Chicken: [http://birdgenenames.org/cgnc/][9]  
+Xenopus: [http://www.xenbase.org][10]
+Zebrafish: [http://zfin.org][11]  
+Drosophila: [http://flybase.org][12]  
+C. elegans: [http://www.wormbase.org][13]  
+Arabidopsis: [http://www.arabidopsis.org][14]  
+Yeast: [http://www.yeastgenome.org][15]
 
 ### The following paragraph of background information can be included where desired:
 
-The HUGO Gene Nomenclature Committee (HGNC) is responsible for approving and implementing unique human gene symbols and names, and works closely with other nomenclature groups and model organism databases. Considerable efforts are made to approve symbols acceptable to workers in the field, but sometimes it is not possible to use exactly what has previously appeared in the literature. In such cases the previously used symbols are listed as synonyms for the approved nomenclature in the [HGNC database][13] and [NCBI Gene][14], to allow retrieval of all the information available for each gene.
+The HUGO Gene Nomenclature Committee (HGNC) is responsible for approving and implementing unique human gene symbols and names, and works closely with other nomenclature groups and model organism databases. Considerable efforts are made to approve symbols acceptable to workers in the field, but sometimes it is not possible to use exactly what has previously appeared in the literature. In such cases the previously used symbols are listed as synonyms for the approved nomenclature in the [HGNC database][16] and [NCBI Gene][17], to allow retrieval of all the information available for each gene.
 
 [1]: /tools/multi-symbol-checker
 [2]: /contact/request/
 [3]: mailto:hgnc@genenames.org
-[4]: http://www.informatics.jax.org/ "http://www.informatics.jax.org"
-[5]: http://rgd.mcw.edu/ "http://rgd.mcw.edu"
-[6]: http://birdgenenames.org/cgnc/ "http://birdgenenames.org/cgnc/"
-[7]: http://www.xenbase.org/ "http://www.xenbase.org"
-[8]: http://zfin.org/ "http://zfin.org"
-[9]: http://flybase.org/ "http://flybase.org"
-[10]: http://www.wormbase.org/ "http://www.wormbase.org"
-[11]: http://www.arabidopsis.org/ "http://www.arabidopsis.org"
-[12]: http://www.yeastgenome.org/ "http://www.yeastgenome.org"
-[13]: /tools/search
-[14]: https://www.ncbi.nlm.nih.gov/gene
+[4]: https://vertebrate.genenames.org/about/species-list/ "https://vertebrate.genenames.org/about/species-list/"
+[5]: https://vertebrate.genenames.org/ "https://vertebrate.genenames.org/"
+[6]: https://vertebrate.genenames.org/contact/request/ "https://vertebrate.genenames.org/contact/request/"
+[7]: http://www.informatics.jax.org/ "http://www.informatics.jax.org"
+[8]: http://rgd.mcw.edu/ "http://rgd.mcw.edu"
+[9]: http://birdgenenames.org/cgnc/ "http://birdgenenames.org/cgnc/"
+[10]: http://www.xenbase.org/ "http://www.xenbase.org"
+[11]: http://zfin.org/ "http://zfin.org"
+[12]: http://flybase.org/ "http://flybase.org"
+[13]: http://www.wormbase.org/ "http://www.wormbase.org"
+[14]: http://www.arabidopsis.org/ "http://www.arabidopsis.org"
+[15]: http://www.yeastgenome.org/ "http://www.yeastgenome.org"
+[16]: /tools/search
+[17]: https://www.ncbi.nlm.nih.gov/gene
+[18]: mailto:vgnc@genenames.org
