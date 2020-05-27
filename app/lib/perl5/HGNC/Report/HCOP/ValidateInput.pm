@@ -203,6 +203,7 @@ sub _validate_query_string {
     if ( $query_string =~/$regex/i ){
       my @problem_ids;
       while ( $query_string =~/$regex/ig ) {
+        next if $query_type_key eq 'wormbase' && $query_type eq 'ensembl';
         push @problem_ids, $query_string;
         my $find = $query_string;
         $query_string =~ s/$find//;
