@@ -200,7 +200,7 @@
             </table>
           </div>
         </div>
-        <p ng-if="vm.species != 'All'"> <span ng-bind="vm.species"></span> withdrawn genes: 
+        <p ng-if="vm.species != 'All' && vm.referenceStats.withdrawn != 0"> <span ng-bind="vm.species"></span> withdrawn genes: 
           <a
             href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/{[{vm.speciesUrlName}]}/{[{vm.speciesUrlName}]}_vgnc_withdrawn.txt"
             ><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"
