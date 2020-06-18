@@ -200,6 +200,16 @@
             </table>
           </div>
         </div>
+        <p ng-if="vm.species != 'All'"> <span ng-bind="vm.species"></span> withdrawn genes: 
+          <a
+            href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/{[{vm.speciesUrlName}]}/{[{vm.speciesUrlName}]}_vgnc_withdrawn.txt"
+            ><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"
+            /></a>
+            <a
+            href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/{[{vm.speciesUrlName}]}/{[{vm.speciesUrlName}]}_vgnc_withdrawn.json"
+            ><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"
+            /></a>
+        </p>
         <p>
           <strong>Last updated:</strong>
           <span ng-bind="vm.referenceStats.date"></span>
@@ -223,6 +233,17 @@
               ><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"
             /></a>
             <a href="/cgi-bin/genegroup/download-all?format=json"
+              ><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"
+            /></a>
+          </li>
+          <li>
+            Withdrawn symbol reports
+            <a
+              href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/all/all_vgnc_withdrawn.txt"
+              ><img src="/img/txt_file_coquette_easyicon_net_32.png" alt="text"
+            /></a>
+            <a
+              href="ftp://ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/all/all_vgnc_withdrawn.json"
               ><img src="/img/json_file_coquette_easyicon_net_32.png" alt="json"
             /></a>
           </li>

@@ -7,6 +7,7 @@ use JSON qw( decode_json encode_json );
 use VGNC::DB::Accessor::Stats::DBLastUpdated;
 use VGNC::DB::Accessor::Stats::Gene::LocusGroups;
 use VGNC::DB::Accessor::Stats::Gene::LocusGroupsByChr;
+use VGNC::DB::Accessor::Stats::Gene::Withdrawn;
 
 
 my $r = Apache2::RequestUtil->request;
@@ -22,6 +23,7 @@ if($chr ne 'All'){
 else{
   $for_json = VGNC::DB::Accessor::Stats::Gene::LocusGroups->new(species => $species)->counts;
 }
+$for_json->{withdrawn} = VGNC::DB::Accessor::Stats::Gene::Withdrawn->new(species => $species)->count;
 $for_json->{date} = VGNC::DB::Accessor::Stats::DBLastUpdated->new->date;
 
 my $json = JSON->new;
