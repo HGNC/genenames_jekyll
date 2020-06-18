@@ -559,17 +559,9 @@ a.footerlogoshref:hover {
   margin-bottom: 10px;
 }
 
-.footerlogoshref.tgmi img {
-  height: 32px;
-}
-
 .footerlogoshref.cambs img {
   height: 35px;
 }
-
-/* .footerlogoshref.nhgri img {
-  margin-left: 50px;
-} */
 
 .footer-social-media-block {
   display: block;
@@ -806,28 +798,27 @@ span.copyright {
     margin: auto;
     width: 190px;
   }
-
-  .tgmi-logo {
-    display: block;
-    margin: auto;
-    width: 162px;
-  }
 }
 
 @media (max-width: 450px) {
   .copyright-block {
-    width: 222px;
+    width: 236px;
     padding-top: 10px;
   }
   span.copyright {
     display: block;
     margin: auto;
-    width: 160px;
+    width: 182px;
+  }
+  .middle-logo-group {
+    display: block;
+    margin: auto;
+    width: 122px;
   }
   .last-logo-group {
     display: block;
     margin: auto;
-    width: 228px;
+    width: 182px;
   }
 }
 
@@ -864,6 +855,12 @@ span.copyright {
     display: block;
     margin: auto;
     width: 348px;
+  }
+
+  .md-second-logo-group {
+    display: block;
+    margin: auto;
+    width: 300px;
   }
 }
 
@@ -908,8 +905,16 @@ span.copyright {
     display: inline;
   }
 
+  .md-second-logo-group {
+    display: inline;
+  }
+
+  .footerlogoshref.hugo img {
+    margin-left: 8px;
+  }
+
   .footer-logo-block {
-    width: 728px;
+    width: 652px;
   }
 }
 
