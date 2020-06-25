@@ -1,61 +1,103 @@
-var gulp = require('gulp');
-var clean = require('gulp-clean');
-var notify = require('gulp-notify');
-var source = require('vinyl-source-stream');
-var buffer = require('vinyl-buffer');
-var glob = require('glob');
-var _ = require('lodash');
-var browserify = require('browserify');
-var browserifyCss = require('browserify-css');
-var babelify = require('babelify');
-var rename = require('gulp-rename');
-var templateCache = require('gulp-angular-templatecache');
-var uglify = require('gulp-uglify');
-var pump = require('pump');
-var colors = require('ansi-colors');
-var log = require('fancy-log');
-var child = require('child_process');
-var path = require('path');
-var fs = require('fs-extra');
-// var karma = require('karma');
-var cssnano = require('gulp-cssnano');
-var cachebust = require('gulp-cache-bust');
-var exec = require('gulp-exec');
+var gulp = require("gulp");
+var clean = require("gulp-clean");
+var notify = require("gulp-notify");
+var source = require("vinyl-source-stream");
+var buffer = require("vinyl-buffer");
+var glob = require("glob");
+var _ = require("lodash");
+var browserify = require("browserify");
+var browserifyCss = require("browserify-css");
+var babelify = require("babelify");
+var rename = require("gulp-rename");
+var templateCache = require("gulp-angular-templatecache");
+var uglify = require("gulp-uglify");
+var pump = require("pump");
+var colors = require("ansi-colors");
+var log = require("fancy-log");
+var child = require("child_process");
+var path = require("path");
+var fs = require("fs-extra");
+const cleanCSS = require("gulp-clean-css");
+var cachebust = require("gulp-cache-bust");
+var exec = require("gulp-exec");
+
+const imagemin = require("gulp-imagemin");
+const imageminOptiPng = require("imagemin-optipng");
+const imageminSvgo = require("imagemin-svgo");
+//const imageminMozjpeg = require("imagemin-mozjpeg");
+const imageminJpegtran = require("imagemin-jpegtran"); 
+
+const strip = require("gulp-strip-comments");
+
+const purgecss = require("gulp-purgecss");
 
 function CaughtError(msg) {
   Error.call(this);
   // By default, V8 limits the stack trace size to 10 frames.
   Error.stackTraceLimit = 0;
   // Customizing stack traces
-  Error.prepareStackTrace = function(err, stack) {
+  Error.prepareStackTrace = function (err, stack) {
     return colors.black.bgYellow.bold(msg);
   };
   Error.captureStackTrace(this, arguments.callee);
   this.message = msg;
-  this.name = 'CaughtError';
+  this.name = "CaughtError";
 }
+
+var paths = {
+  styles: {
+    app: "app/css/*.css",
+    dev: "dev/css",
+  },
+  scripts: {
+    app: "app/js",
+    dev: "dev/js",
+  },
+  images: {
+    app: "app/img",
+    dev: "dev/img",
+  },
+};
 
 CaughtError.prototype.__proto__ = Error.prototype;
 
 // Where our files are located
-var viewFiles = 'app/js/angularjs/**/*.html';
+var viewFiles = "app/js/angularjs/**/*.html";
 
-var interceptErrors = function(error) {
+var interceptErrors = function (error) {
   var args = Array.prototype.slice.call(arguments);
   // Send error to notification center with gulp-notify
   notify
     .onError({
-      title: 'Error',
-      message: '<%= error.message %>'
+      title: "Error",
+      message: "<%= error.message %>",
     })
     .apply(this, args);
 
   // Keep gulp from hanging on this task
-  this.emit('end');
+  this.emit("end");
 };
 
-gulp.task('systemctlHttpdDown', function(cb) {
-  child.exec('sudo systemctl stop httpd.service', function(
+gulp.task("imgCompress", function () {
+  return gulp
+    .src(["app/img/**/*"], { base: "app/img" })
+    .on("error", interceptErrors)
+    .pipe(
+      imagemin(
+        [
+          //imagemin.mozjpeg({ quality: 100, progressive: true }),
+          imagemin.jpegtran({quality: 100, progressive: true}),
+          imagemin.optipng({ optimizationLevel: 5 }),
+          imagemin.svgo(),
+        ],
+        { verbose: true }
+      )
+    )
+    .pipe(gulp.dest(paths.images.dev));
+});
+
+gulp.task("systemctlHttpdDown", function (cb) {
+  child.exec("sudo systemctl stop httpd.service", function (
     err,
     stdout,
     stderr
@@ -66,8 +108,8 @@ gulp.task('systemctlHttpdDown', function(cb) {
   });
 });
 
-gulp.task('systemctlHttpdUp', function(cb) {
-  child.exec('sudo systemctl start httpd.service', function(
+gulp.task("systemctlHttpdUp", function (cb) {
+  child.exec("sudo systemctl start httpd.service", function (
     err,
     stdout,
     stderr
@@ -78,143 +120,160 @@ gulp.task('systemctlHttpdUp', function(cb) {
   });
 });
 
-gulp.task('initHttpdDown', function(cb) {
-  child.exec('sudo /etc/init.d/httpd stop', function(err, stdout, stderr) {
+gulp.task("initHttpdDown", function (cb) {
+  child.exec("sudo /etc/init.d/httpd stop", function (err, stdout, stderr) {
     if (stdout) console.log(stdout);
     if (err) return cb(err);
     cb();
   });
 });
 
-gulp.task('initHttpdUp', function(cb) {
-  child.exec('sudo /etc/init.d/httpd start', function(err, stdout, stderr) {
+gulp.task("initHttpdUp", function (cb) {
+  child.exec("sudo /etc/init.d/httpd start", function (err, stdout, stderr) {
     if (stdout) console.log(stdout);
     if (err) return cb(err);
     cb();
   });
 });
 
-gulp.task('cleanBuildDev', function() {
-  return gulp.src('build_dev/*', { read: false }).pipe(clean());
+gulp.task("cleanBuildDev", function () {
+  return gulp.src("build_dev/*", { read: false }).pipe(clean());
 });
 
-gulp.task('cleanDev', function() {
-  return gulp.src('dev/*', { read: false }).pipe(clean());
+gulp.task("cleanDev", function () {
+  return gulp.src("dev/*", { read: false }).pipe(clean());
 });
 
-gulp.task('cleanDist', function() {
-  return gulp.src('dist/*', { read: false }).pipe(clean());
+gulp.task("cleanDist", function () {
+  return gulp.src("dist/*", { read: false }).pipe(clean());
 });
 
-gulp.task('jekyllDev', function(cb) {
-  const jekyll = child.spawn('jekyll', [
-    'build',
-    '--config',
-    '_config.yml,_config.build.yml',
-    '--source',
-    'app',
-    '--destination',
-    'dev'
+gulp.task("jekyllDev", function (cb) {
+  const jekyll = child.spawn("jekyll", [
+    "build",
+    "--config",
+    "_config.yml,_config.build.yml",
+    "--source",
+    "app",
+    "--destination",
+    "dev",
   ]);
 
-  const jekyllLogger = buffer => {
+  const jekyllLogger = (buffer) => {
     buffer
       .toString()
       .split(/\n/)
-      .forEach(message => log('Jekyll: ' + message));
+      .forEach((message) => log("Jekyll: " + message));
   };
 
-  jekyll.stdout.on('data', jekyllLogger);
-  jekyll.stderr.on('data', jekyllLogger);
-  jekyll.on('exit', function(code) {
-    cb(code === 0 ? null : 'ERROR: Jekyll process exited with code: ' + code);
+  jekyll.stdout.on("data", jekyllLogger);
+  jekyll.stderr.on("data", jekyllLogger);
+  jekyll.on("exit", function (code) {
+    cb(code === 0 ? null : "ERROR: Jekyll process exited with code: " + code);
   });
 });
 
-gulp.task('dev2dist', function() {
+gulp.task("dev2dist", function () {
   return gulp
-    .src(['dev/**/*'], { base: 'dev' })
-    .on('error', interceptErrors)
-    .pipe(gulp.dest('dist'));
+    .src(["dev/**/*"], { base: "dev" })
+    .on("error", interceptErrors)
+    .pipe(gulp.dest("dist"));
 });
 
-gulp.task('copyAdmDev', function() {
+gulp.task("copyAdmDev", function () {
   return gulp
     .src(
       [
-        'app/cpan/**/*',
-        'app/img/**/*',
-        'app/fonts/**/*',
-        'app/json/**/*',
-        'app/lib/**/*',
-        'app/cgi-bin/**/*',
-        'app/partial/**/*'
+        "app/cpan/**/*",
+        "app/img/**/*",
+        "app/fonts/**/*",
+        "app/json/**/*",
+        "app/lib/**/*",
+        "app/cgi-bin/**/*",
+        "app/partial/**/*",
       ],
-      { base: 'app' }
+      { base: "app" }
     )
-    .on('error', interceptErrors)
-    .pipe(gulp.dest('dev'));
+    .on("error", interceptErrors)
+    .pipe(gulp.dest("dev"));
 });
 
-gulp.task('jsCopyDev', function() {
+gulp.task("copyAdmDist", function () {
   return gulp
-    .src(['app/js/html5shiv.js'], { base: 'app' })
-    .on('error', interceptErrors)
-    .pipe(gulp.dest('dev'));
+    .src(
+      [
+        "app/cpan/**/*",
+        "app/fonts/**/*",
+        "app/json/**/*",
+        "app/lib/**/*",
+        "app/cgi-bin/**/*",
+        "app/partial/**/*",
+      ],
+      { base: "app" }
+    )
+    .on("error", interceptErrors)
+    .pipe(gulp.dest("dev"));
 });
 
-gulp.task('views', function() {
+gulp.task("jsCopyDev", function () {
+  return gulp
+    .src(["app/js/html5shiv.js"], { base: "app" })
+    .on("error", interceptErrors)
+    .pipe(gulp.dest("dev"));
+});
+
+gulp.task("views", function () {
   return gulp
     .src(viewFiles)
     .pipe(
       templateCache({
         standalone: true,
-        transformUrl: function(url) {
-          return url.replace('/', '');
-        }
+        transformUrl: function (url) {
+          return url.replace("/", "");
+        },
       })
     )
-    .on('error', interceptErrors)
-    .pipe(rename('app.templates.js'))
-    .pipe(gulp.dest('./app/js/angularjs/config/'));
+    .on("error", interceptErrors)
+    .pipe(rename("app.templates.js"))
+    .pipe(gulp.dest("./app/js/angularjs/config/"));
 });
 
-gulp.task('browserify', function(cb) {
-  if (fs.existsSync('./dev/css')) {
-    fs.removeSync('./dev/css');
+gulp.task("browserify", function (cb) {
+  if (fs.existsSync("./dev/css")) {
+    fs.removeSync("./dev/css");
   }
-  fs.mkdirSync('./dev/css');
-  const jsRE = new RegExp('./app/js/angularjs/(.+.js)');
-  const cssRE = new RegExp('app');
-  glob('./app/js/angularjs/*-bf.js', {}, function(err, files) {
-    _.forEach(files, function(file) {
-      log('Browserify: ' + file);
+  fs.mkdirSync("./dev/css");
+  const jsRE = new RegExp("./app/js/angularjs/(.+.js)");
+  const cssRE = new RegExp("app");
+  glob("./app/js/angularjs/*-bf.js", {}, function (err, files) {
+    _.forEach(files, function (file) {
+      log("Browserify: " + file);
 
-      let newFile = file.replace(jsRE, '$1');
+      let newFile = file.replace(jsRE, "$1");
       browserify(file, { debug: true })
         .transform(browserifyCss, {
           autoInject: false,
-          rootDir: 'app',
-          processRelativeUrl: function(relativeUrl) {
-            var stripQueryStringAndHashFromPath = function(url) {
-              return url.split('?')[0].split('#')[0];
+          rootDir: "app",
+          processRelativeUrl: function (relativeUrl) {
+            var stripQueryStringAndHashFromPath = function (url) {
+              return url.split("?")[0].split("#")[0];
             };
-            var rootDir = path.resolve(process.cwd(), 'dev');
+            var rootDir = path.resolve(process.cwd(), "dev");
             var relativePath = stripQueryStringAndHashFromPath(relativeUrl);
             var queryStringAndHash = relativeUrl.substring(relativePath.length);
-            var prefix = '../node_modules/';
+            var prefix = "../node_modules/";
             if (_.startsWith(relativePath, prefix)) {
               var vendorPath =
-                '/vendor/' + relativePath.substring(prefix.length);
+                "/vendor/" + relativePath.substring(prefix.length);
               var source = path.join(rootDir, relativePath);
               var target = path.join(rootDir, vendorPath);
               if (fs.existsSync(target)) {
                 return vendorPath + queryStringAndHash;
               }
               log(
-                'Copying file from ' +
+                "Copying file from " +
                   JSON.stringify(source) +
-                  ' to ' +
+                  " to " +
                   JSON.stringify(target)
               );
               fs.copySync(source, target);
@@ -225,116 +284,199 @@ gulp.task('browserify', function(cb) {
 
             return relativeUrl;
           },
-          onFlush: function(options, done) {
-            let newCss = options.filename.replace(cssRE, 'dev');
+          onFlush: function (options, done) {
+            let newCss = options.filename.replace(cssRE, "dev");
             fs.appendFileSync(newCss, options.data);
             // Do not embed CSS into a JavaScript bundle
             done(null);
-          }
+          },
         })
         .transform(babelify, {
-          presets: ['@babel/preset-env'],
-          plugins: ['angularjs-annotate']
+          presets: ["@babel/preset-env"],
+          plugins: ["angularjs-annotate"],
         })
         .bundle()
-        .on('error', interceptErrors)
+        .on("error", interceptErrors)
         .pipe(source(newFile))
         .pipe(buffer())
-        .pipe(gulp.dest('./dev/js'));
+        .pipe(gulp.dest("./dev/js"));
     });
   });
   cb();
 });
 
-gulp.task('uglifyJS', function(cb) {
+gulp.task("uglifyJS", function (cb) {
   pump(
     [
-      gulp.src(['dist/js/*.js'], { base: 'dist' }),
+      gulp.src(["dist/js/*.js"], { base: "dist" }),
       //sourcemaps.init(),
       uglify(),
       //sourcemaps.write('.'),
-      gulp.dest('dist')
+      gulp.dest("dist"),
     ],
     cb
   );
 });
 
-gulp.task('uglifyCSS', function(cb) {
-  pump(
-    [
-      gulp.src(['dist/css/*.css'], { base: 'dist' }),
-      //sourcemaps.init(),
-      cssnano(),
-      //sourcemaps.write('.'),
-      gulp.dest('dist')
-    ],
-    cb
-  );
-});
+// gulp.task("uglifyCSS", function (cb) {
+//   pump(
+//     [
+//       gulp.src(["dist/css/*.css"], { base: "dist" }),
+//       cssnano(),
+//       gulp.dest("dist"),
+//     ],
+//     cb
+//   );
+// });
 
-gulp.task('cacheBust', function(cb) {
+gulp.task("cacheBust", function (cb) {
   pump(
     [
-      gulp.src(['dist/**/*.html'], { base: 'dist' }),
+      gulp.src(["dist/**/*.html"], { base: "dist" }),
       cachebust({
-        type: 'timestamp'
+        type: "timestamp",
       }),
-      gulp.dest('dist')
+      gulp.dest("dist"),
     ],
     cb
   );
 });
 
+gulp.task("removeComments", function () {
+  return gulp
+    .src(["dist/**/*.js", "dist/**/*.html"], { base: "dist" })
+    .on("error", interceptErrors)
+    .pipe(strip())
+    .pipe(gulp.dest("dist"));
+});
+
+gulp.task("uglifyCSS", () => {
+  return gulp
+    .src(["dist/css/*.css"], { base: "dist" })
+    .pipe(
+      cleanCSS(
+        {
+          debug: true,
+          level: {
+            1: {
+              all: true,
+              specialComments: 0,
+            },
+            2: {
+              mergeAdjacentRules: true, // controls adjacent rules merging; defaults to true
+              mergeIntoShorthands: true, // controls merging properties into shorthands; defaults to true
+              mergeMedia: true, // controls `@media` merging; defaults to true
+              mergeNonAdjacentRules: true, // controls non-adjacent rule merging; defaults to true
+              mergeSemantically: false, // controls semantic merging; defaults to false
+              overrideProperties: true, // controls property overriding based on understandability; defaults to true
+              removeEmpty: true, // controls removing empty rules and nested blocks; defaults to `true`
+              reduceNonAdjacentRules: true, // controls non-adjacent rule reducing; defaults to true
+              removeDuplicateFontRules: true, // controls duplicate `@font-face` removing; defaults to true
+              removeDuplicateMediaBlocks: true, // controls duplicate `@media` removing; defaults to true
+              removeDuplicateRules: true, // controls duplicate rules removing; defaults to true
+              removeUnusedAtRules: false, // MUST BE FALSE! controls unused at rule removing; defaults to false (available since 4.1.0)
+              restructureRules: false, // controls rule restructuring; defaults to false
+              skipProperties: [], // controls which properties won't be optimized, defaults to `[]` which means all will be optimized (since 4.1.0)
+            },
+          },
+        },
+        (details) => {
+          console.log(`${details.name}: ${details.stats.originalSize}`);
+          console.log(`${details.name}: ${details.stats.minifiedSize}`);
+        }
+      )
+    )
+    .pipe(gulp.dest("dist"));
+});
+
+gulp.task("purgecss", () => {
+  return gulp
+    .src(["dist/css/*.css"], { base: "dist" })
+    .pipe(
+      purgecss({
+        content: ["dist/**/*.html", "dist/**/*.js"],
+      })
+    )
+    .pipe(gulp.dest("dist"));
+});
+
 gulp.task(
-  'build-dev-docker',
+  "build-dev-docker",
   gulp.series(
-    'systemctlHttpdDown',
-    'cleanDev',
-    'jekyllDev',
-    gulp.parallel('copyAdmDev', gulp.series('views', 'browserify')),
-    'jsCopyDev',
-    'systemctlHttpdUp'
+    "systemctlHttpdDown",
+    "cleanDev",
+    "jekyllDev",
+    gulp.parallel("copyAdmDev", gulp.series("views", "browserify")),
+    "jsCopyDev",
+    "systemctlHttpdUp"
   )
 );
 
 gulp.task(
-  'build-dist-docker',
+  "build-dist-docker",
   gulp.series(
-    'systemctlHttpdDown',
-    'cleanDev',
-    'jekyllDev',
-    gulp.parallel('copyAdmDev', gulp.series('views', 'browserify')),
-    'jsCopyDev',
-    'cleanDist',
-    'dev2dist',
-    gulp.parallel('uglifyJS', 'uglifyCSS', 'cacheBust'),
-    'systemctlHttpdUp'
+    "systemctlHttpdDown",
+    "cleanDev",
+    "jekyllDev",
+    gulp.parallel(
+      "copyAdmDist",
+      "imgCompress",
+      gulp.series("views", "browserify")
+    ),
+    "jsCopyDev",
+    "cleanDist",
+    "dev2dist",
+    "removeComments",
+    "purgecss",
+    gulp.parallel("cacheBust", "uglifyJS", "uglifyCSS"),
+    "systemctlHttpdUp"
   )
 );
 
 gulp.task(
-  'build-dev-hx',
+  "build-dev-hx",
   gulp.series(
-    'initHttpdDown',
-    'cleanDev',
-    'jekyllDev',
-    gulp.parallel('copyAdmDev', gulp.series('views', 'browserify')),
-    'jsCopyDev',
-    'initHttpdUp'
+    "initHttpdDown",
+    "cleanDev",
+    "jekyllDev",
+    gulp.parallel("copyAdmDev", gulp.series("views", "browserify")),
+    "jsCopyDev",
+    "initHttpdUp"
   )
 );
 
+// gulp.task(
+//   "build-dist-hx",
+//   gulp.series(
+//     "initHttpdDown",
+//     "cleanDev",
+//     "jekyllDev",
+//     gulp.parallel("copyAdmDev", gulp.series("views", "browserify")),
+//     "jsCopyDev",
+//     "cleanDist",
+//     "dev2dist",
+//     gulp.parallel("uglifyJS", "uglifyCSS", "cacheBust"),
+//     "initHttpdUp"
+//   )
+// );
+
 gulp.task(
-  'build-dist-hx',
+  "build-dist-hx",
   gulp.series(
-    'initHttpdDown',
-    'cleanDev',
-    'jekyllDev',
-    gulp.parallel('copyAdmDev', gulp.series('views', 'browserify')),
-    'jsCopyDev',
-    'cleanDist',
-    'dev2dist',
-    gulp.parallel('uglifyJS', 'uglifyCSS', 'cacheBust'),
-    'initHttpdUp'
+    "initHttpdDown",
+    "cleanDev",
+    "jekyllDev",
+    gulp.parallel(
+      "copyAdmDist",
+      "imgCompress",
+      gulp.series("views", "browserify")
+    ),
+    "jsCopyDev",
+    "cleanDist",
+    "dev2dist",
+    "removeComments",
+    "purgecss",
+    gulp.parallel("cacheBust", "uglifyJS", "uglifyCSS"),
+    "initHttpdUp"
   )
 );
