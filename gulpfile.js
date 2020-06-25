@@ -22,10 +22,10 @@ var cachebust = require("gulp-cache-bust");
 var exec = require("gulp-exec");
 
 const imagemin = require("gulp-imagemin");
-const imageminGifSicle = require("imagemin-gifsicle");
 const imageminOptiPng = require("imagemin-optipng");
 const imageminSvgo = require("imagemin-svgo");
-const imageminMozjpeg = require("imagemin-mozjpeg");
+//const imageminMozjpeg = require("imagemin-mozjpeg");
+const imageminJpegtran = require("imagemin-jpegtran"); 
 
 const strip = require("gulp-strip-comments");
 
@@ -85,7 +85,8 @@ gulp.task("imgCompress", function () {
     .pipe(
       imagemin(
         [
-          imagemin.mozjpeg({ quality: 100, progressive: true }),
+          //imagemin.mozjpeg({ quality: 100, progressive: true }),
+          imagemin.jpegtran({quality: 100, progressive: true}),
           imagemin.optipng({ optimizationLevel: 5 }),
           imagemin.svgo(),
         ],
