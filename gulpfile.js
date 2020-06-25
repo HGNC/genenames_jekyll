@@ -444,17 +444,38 @@ gulp.task(
   )
 );
 
+// gulp.task(
+//   "build-dist-hx",
+//   gulp.series(
+//     "initHttpdDown",
+//     "cleanDev",
+//     "jekyllDev",
+//     gulp.parallel("copyAdmDev", gulp.series("views", "browserify")),
+//     "jsCopyDev",
+//     "cleanDist",
+//     "dev2dist",
+//     gulp.parallel("uglifyJS", "uglifyCSS", "cacheBust"),
+//     "initHttpdUp"
+//   )
+// );
+
 gulp.task(
   "build-dist-hx",
   gulp.series(
     "initHttpdDown",
     "cleanDev",
     "jekyllDev",
-    gulp.parallel("copyAdmDev", gulp.series("views", "browserify")),
+    gulp.parallel(
+      "copyAdmDist",
+      "imgCompress",
+      gulp.series("views", "browserify")
+    ),
     "jsCopyDev",
     "cleanDist",
     "dev2dist",
-    gulp.parallel("uglifyJS", "uglifyCSS", "cacheBust"),
+    "removeComments",
+    "purgecss",
+    gulp.parallel("cacheBust", "uglifyJS", "uglifyCSS"),
     "initHttpdUp"
   )
 );
