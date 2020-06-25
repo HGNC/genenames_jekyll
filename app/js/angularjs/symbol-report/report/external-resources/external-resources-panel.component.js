@@ -1,21 +1,23 @@
 class ExtResPanelBodyCtrl {
-  constructor(){
-    'ngInject';
+  constructor() {
+    "ngInject";
 
-    this.listOpen = {};
+    // this.listOpen = {};
+
   }
 
-  toggleList(variable){
-    this.listOpen[variable] = ! this.listOpen[variable];
+  toggleList(variable) {
+    this.listOpen[variable] = !this.listOpen[variable];
   }
 }
 
 const ExtResPanel = {
-  templateUrl: 'symbol-report/report/external-resources/external-resources-panel.html',
+  templateUrl:
+    "symbol-report/report/external-resources/external-resources-panel.html",
   bindings: {
-    sections: '<',
-    listOpen: '<'
+    sections: "<",
+    listOpen: "<",
   },
-  controller: ExtResPanelBodyCtrl
+  controller: ExtResPanelBodyCtrl,
 };
 export default ExtResPanel;
