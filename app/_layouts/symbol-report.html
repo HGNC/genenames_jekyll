@@ -3,7 +3,7 @@
   <head>
     {% include gtag-head-script.html %} {% include meta-tags.html %}
     <title ng-bind="vm.headTitle"></title>
-    <meta name="Description" content="{{vm.metaDescription}}" />
+    <meta name="Description" content="{[{vm.metaDescription}]}" />
     <link
       type="text/css"
       rel="stylesheet"
