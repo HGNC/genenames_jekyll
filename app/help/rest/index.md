@@ -1,6 +1,7 @@
 ---
 layout: default
 title: REST web-service help
+description: The HUGO Gene Nomenclature Committee (HGNC) REST web-service is a convenient and quick way of searching and fetching data from our database within a script/program. Users may request results as either XML or JSON making our data easier to parse.
 date: 2016-06-14
 mod_date: Wednesday, Febuary 26, 2020
 author: Kristian Gray

@@ -1,11 +1,12 @@
 ---
-layout:     default
-title:      Contact details
-date:       2016-05-12
-mod_date:   Wednesday, June 1, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: Contact details
+description: Contact details for the HUGO Gene Nomenclature Committee (HGNC).
+date: 2016-05-12
+mod_date: Wednesday, June 1, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 <p><strong><span style="display: none;" class="CmCaReT">�</span>HUGO Gene Nomenclature Committee (HGNC)</strong><br />European Bioinformatics Institute (EMBL-EBI)<br />Wellcome Genome Campus<br />Hinxton<br />Cambridge<br />CB10 1SD<br />United Kingdom</p>

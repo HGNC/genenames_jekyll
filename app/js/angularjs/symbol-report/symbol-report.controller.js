@@ -30,7 +30,20 @@ export default class SymbolReportCtrl {
               this.data.symbol +
               " gene symbol report | HUGO Gene Nomenclature Committee";
             this.metaDescription =
-              "HGNC approved gene symbol report for " + this.data.symbol;
+              "HUGO Gene Nomenclature Committee (HGNC) approved gene symbol report for " +
+              this.data.symbol +
+              " (" +
+              this.data.name +
+              ")";
+
+            if (this.data.alias_symbols) {
+              const aliasSymbols = [
+                this.data.alias_symbols.slice(0, -1).join(", "),
+                this.data.alias_symbols.slice(-1)[0],
+              ].join(this.data.alias_symbols.length < 2 ? "" : " and ");
+              this.metaDescription =
+                this.metaDescription + " also known as " + aliasSymbols;
+            }
           })
           .catch((error) => {
             this.spin = false;

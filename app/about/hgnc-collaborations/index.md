@@ -1,12 +1,13 @@
 ---
-layout:     default
-no_toc:     true
-title:      HGNC nomenclature committee collaborations
-date:       2018-06-14
-mod_date:   Thursday, Jun 14, 2018
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+no_toc: true
+title: HGNC nomenclature committee collaborations
+description: A list of collaborations with the HUGO Gene Nomenclature Committee (HGNC)
+date: 2018-06-14
+mod_date: Thursday, Jun 14, 2018
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 <table class="table">

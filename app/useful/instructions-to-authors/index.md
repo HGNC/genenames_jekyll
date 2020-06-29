@@ -2,6 +2,7 @@
 layout: default
 no_toc: true
 title: Recommended Nomenclature Instructions to Authors
+description: Information the HUGO Gene Nomenclature Committee (HGNC) suggest journals and publishers include in the "Instructions to Authors" section of journal guidelines for paper submission.
 date: 2017-05-04
 mod_date: Wednesday, May 20, 2020
 author: Kristian Gray

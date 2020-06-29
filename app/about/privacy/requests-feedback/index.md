@@ -1,12 +1,13 @@
 ---
-layout:     default
-no_toc:     true
-title:      Feedback and request symbol privacy notice 
-date:       2018-05-23
-mod_date:   Wednesday, May 23, 2018
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+no_toc: true
+title: Feedback and request symbol privacy notice
+description: HUGO Gene Nomenclature Committee (HGNC) feedback and symbol request privacy notice.
+date: 2018-05-23
+mod_date: Wednesday, May 23, 2018
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 This Privacy Notice explains what personal data is collected by the specific EMBL-EBI service you are requesting, for what purposes, how it is processed, and how we keep it secure.
@@ -14,6 +15,7 @@ This Privacy Notice explains what personal data is collected by the specific EMB
 ## 1. Who controls your personal data and how to contact us?
 
 The data controller's contact details are:
+
 <pre>
 Rolf Apweiler and Ewan Birney, EMBL-EBI Directors
 Email: data-controller@ebi.ac.uk
@@ -21,6 +23,7 @@ EMBL-EBI, Wellcome Genome Campus, CB10 1SD Hinxton, Cambridgeshire, UK.
 </pre>
 
 The EMBL Data Protection Officer's contact details are:
+
 <pre>
 EMBL Data Protection Officer
 Tel: +49 6221 387-0
@@ -35,11 +38,13 @@ We need your consent to process your personal data. If you do not consent to us 
 ## 3. How will your personal data be used?
 
 The data controller will use your personal data for the following purposes:
+
 - To better understand the needs of the users and guide future improvements of the service
 
 ## 4. Who will have access to your personal data?
 
 The personal data will be disclosed to:
+
 - Authorised EMBL-EBI staff.
 
 ## 5. Will your personal data be transferred to third countries (i.e. countries not part of EU/EAA) and/or international organisations?
@@ -55,6 +60,7 @@ Any personal data directly obtained from you will be retained even if the servic
 ## 7. Your rights regarding your personal data
 
 You have the right to:
+
 - Not be subject to decisions based solely on an automated processing of data (i.e. without human intervention) without you having your views taken into consideration.
 - Request at reasonable intervals and without excessive delay or expense, information about the personal data processed about you. Under your request we will inform you in writing about, for example, the origin of the personal data or the preservation period.
 - Request information to understand data processing activities when the results of these activities are applied to you.

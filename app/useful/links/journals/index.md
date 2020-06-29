@@ -1,13 +1,13 @@
 ---
-layout:     default
-title:      Journals
-date:       2016-05-23
-mod_date:   Monday, May 23, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: Journals
+description: A list of well known journals with a star rating to highlight which journals support our work and guidelines
+date: 2016-05-23
+mod_date: Monday, May 23, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
-
 
 The use of approved nomenclature in publications ensures that relevant papers can be retrieved using the unique approved symbol as a search term. Additionally, approved symbols are used by major biological databases including Ensembl, NCBI Gene, MGI (the Mouse database), OMIM and UniProt. Therefore the use of approved symbols allows efficient cross-referencing between publications and databases.
 
@@ -21,163 +21,163 @@ Many journals already support our work; we use a star rating to highlight them i
 
 <em class="fa fa-star"></em><em class="fa fa-star"></em> The journal includes nomenclature guidance in the "Instructions to Authors" section AND insists on pre-publication agreement and use of approved names and symbols. We handle all enquiries confidentially and unpublished information is never disclosed without explicit permission from the submitters. If your journal meets these conditions please email us ([hgnc@genenames.org][2]) and we will update this page accordingly.
 
-*   [American Journal of Health-System Pharmacy (AJHP)][3] <em class="fa fa-star"></em>
-*   [American Journal of Human Genetics (AJHG)][4] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [American Journal of Medical Genetics (AJMG) Part A][5] <em class="fa fa-star"></em>
-*   [American Journal of Medical Genetics (AJMG) Part B: Neuropsychiatric Genetics][6]
-*   [The Anatomical Record][7]
-*   [Animal Genetics][8] <em class="fa fa-star"></em>
-*   [Annals of Human Genetics][9] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Annual Review of Genetics][10]
-*   [Annual Review of Genomics and Human Genetics][11]
-*   [Anticancer Research][12] <em class="fa fa-star"></em>
-*   [Antioxidants & Redox Signaling][13] <em class="fa fa-star"></em>
-*   [Arteriosclerosis, Thrombosis, and Vascular Biology][14] <em class="fa fa-star"></em>
-*   [Autism Research][15] <em class="fa fa-star"></em>
-*   [BBA - Gene Regulatory Mechanisms][16]
-*   [BMC Bioinformatics][17] <em class="fa fa-star"></em>
-*   [BMC Biology][18] <em class="fa fa-star"></em>
-*   [BMC Genetics][19] <em class="fa fa-star"></em>
-*   [BMC Genomics][20] <em class="fa fa-star"></em>
-*   [BMC Medical Genetics][21] <em class="fa fa-star"></em>
-*   [Biochemical and Biophysical Research Communications (BBRC)][22]
-*   [Biochemical Journal][23] <em class="fa fa-star"></em>
-*   [Biochemistry and Cell Biology][24]
-*   [Bioinformatics][25]
-*   [Biological Psychiatry][26] <em class="fa fa-star"></em>
-*   [Biology of Reproduction][27] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Briefings in Bioinformatics][28]
-*   [Blood][29]
-*   [Brain: A Journal of Neurology][30] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [British Medical Journal (BMJ)][31]
-*   [Cancer Cell][32]
-*   [Cell][33]
-*   [Cell Research][34] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Clinical Chemistry][35] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Clinical Genetics][36]
-*   [Current Biology][37]
-*   [Current Genetics][38]
-*   [Cytogenetic and Genome Research][39] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Development][40] <em class="fa fa-star"></em>
-*   [Development, Genes and Evolution][41]
-*   [Disease Markers][42]
-*   [Drugs of the Future][43] <em class="fa fa-star"></em>
-*   [Drugs of Today][44] <em class="fa fa-star"></em>
-*   [The EMBO Journal][45]
-*   [Endocrine-Related Cancer][46] <em class="fa fa-star"></em>
-*   [European Journal of Human Genetics (EJHG)][47] <em class="fa fa-star"></em>
-*   [Expert Reviews in Biomedicine][48] <em class="fa fa-star"></em>
-*   [The FEBS Journal][49]
-*   [FEBS Letters][50]
-*   [Free Radical Research][51] <em class="fa fa-star"></em>
-*   [Frontiers in Bioscience][52] <em class="fa fa-star"></em>
-*   [Frontiers in Cell and Developmental Biology][53] <em class="fa fa-star"></em>
-*   [Frontiers in Genetics][54] <em class="fa fa-star"></em>
-*   [Frontiers in Immunology][55] <em class="fa fa-star"></em>
-*   [Frontiers in Molecular Biosciences][56] <em class="fa fa-star"></em>
-*   [Gene][57]
-*   [Genes and Development][58] <em class="fa fa-star"></em>
-*   [Genes, Chromosomes & Cancer][59]
-*   [Genesis][60]
-*   [Genetics][61]
-*   [Genome Biology][62]
-*   [Genome Research][63] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Genomics][64] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Glycobiology][65]
-*   [Human Genetics][66] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Human Genomics][67] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Human Heredity][68] <em class="fa fa-star"></em>
-*   [Human Molecular Genetics][69] <em class="fa fa-star"></em>
-*   [Human Mutation][70] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Immunity][71]
-*   [Immunogenetics][72]
-*   [In Silico Biology][73]
-*   [Journal of the American Medical Association (JAMA)][74] <em class="fa fa-star"></em>
-*   [Journal of Andrology][75] <em class="fa fa-star"></em>
-*   [Journal of Biological Chemistry (JBC)][76]
-*   [Journal of Cell Biology (JCB)][77]
-*   [Journal of Clinical Investigation][78]
-*   [Journal of Experimental Medicine][79]
-*   [Journal of Hematology & Oncology][80] <em class="fa fa-star"></em>
-*   [Journal of Heredity][81]
-*   [Journal of Human Genetics][82] <em class="fa fa-star"></em>
-*   [Journal of Immunology][83] <em class="fa fa-star"></em>
-*   [Journal of Medical Genetics (JMG)][84] <em class="fa fa-star"></em>
-*   [Journal of Molecular Biology][85]
-*   [Journal of Neuroscience][86]
-*   [Journal of Orthopaedic Research][87] <em class="fa fa-star"></em>
-*   [The Lancet][88] <em class="fa fa-star"></em>
-*   [Mammalian Genome][89] <em class="fa fa-star"></em>
-*   [Mitochondrial DNA][90] <em class="fa fa-star"></em>
-*   [Molecular and Cellular Biology][91]
-*   [Molecular Biology and Evolution][92] <em class="fa fa-star"></em>
-*   [Molecular Biology of the Cell][93]
-*   [Molecular Cell][94]
-*   [Molecular Diagnosis & Therapy][95] <em class="fa fa-star"></em>
-*   [Molecular Therapy][96] <em class="fa fa-star"></em>
-*   [Molecular Phylogenetics and Evolution][97]
-*   [Molecular Syndomology][98] <em class="fa fa-star"></em>
-*   [Mutation Research][99]
-*   [Nature][100] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Nature Biotechnology][101] <em class="fa fa-star"></em>
-*   [Nature Cell Biology][102] <em class="fa fa-star"></em>
-*   [Nature Genetics][103] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Nature Immunology][104] <em class="fa fa-star"></em>
-*   [Nature Medicine][105] <em class="fa fa-star"></em>
-*   [Nature Reviews Cancer][106] <em class="fa fa-star"></em>
-*   [Nature Reviews Drug Discovery][107] <em class="fa fa-star"></em>
-*   [Nature Reviews Genetics][108] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Nature Reviews Immunology][109] <em class="fa fa-star"></em>
-*   [Nature Reviews Molecular Cell Biology][110] <em class="fa fa-star"></em>
-*   [Nature Reviews Microbiology][111] <em class="fa fa-star"></em>
-*   [Nature Reviews Neuroscience][112] <em class="fa fa-star"></em>
-*   [Nature Structural & Molecular Biology][113] <em class="fa fa-star"></em>
-*   [Neurogenetics][114] <em class="fa fa-star"></em>
-*   [Neuron][115]
-*   [New England Journal of Medicine][116]
-*   [New Scientist][117]
-*   [Nucleic Acids Research (NAR)][118]
-*   [Oncogene][119]
-*   [The Open Bioinformatics Journal][120] <em class="fa fa-star"></em>
-*   [The Open Biomaterials Journal][121] <em class="fa fa-star"></em>
-*   [The Open Enzyme Inhibition Journal][122] <em class="fa fa-star"></em>
-*   [Parasite Immunology][123] <em class="fa fa-star"></em>
-*   [Pharmacogenetics and Genomics][124] <em class="fa fa-star"></em>
-*   [Physiological Genomics][125]
-*   [PLoS Biology][126] <em class="fa fa-star"></em>
-*   [PLoS Computational Biology][127] <em class="fa fa-star"></em>
-*   [PLoS Genetics][128] <em class="fa fa-star"></em>
-*   [PLoS Neglected Tropical Diseases][129] <em class="fa fa-star"></em>
-*   [PLoS Medicine][130] <em class="fa fa-star"></em>
-*   [PLoS One][131] <em class="fa fa-star"></em>
-*   [PLoS Pathogens][132] <em class="fa fa-star"></em>
-*   [Proceedings of the National Academy of Sciences USA (PNAS)][133]
-*   [Public Health Genomics][134] <em class="fa fa-star"></em><em class="fa fa-star"></em>
-*   [Radiation Research][135] <em class="fa fa-star"></em>
-*   [Scandinavian Journal of Immunology][136] <em class="fa fa-star"></em>
-*   [Science][137]
-*   [Trends in Biochemical Sciences (TIBS)][138]
-*   [Trends in Biotechnology][139]
-*   [Trends in Cell Biology][140]
-*   [Trends in Genetics (TIG)][141] <em class="fa fa-star"></em>
-*   [Trends in Immunology][142]
-*   [Trends in Molecular Medicine][143]
-*   [Trends in Neurosciences][144]
+- [American Journal of Health-System Pharmacy (AJHP)][3] <em class="fa fa-star"></em>
+- [American Journal of Human Genetics (AJHG)][4] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [American Journal of Medical Genetics (AJMG) Part A][5] <em class="fa fa-star"></em>
+- [American Journal of Medical Genetics (AJMG) Part B: Neuropsychiatric Genetics][6]
+- [The Anatomical Record][7]
+- [Animal Genetics][8] <em class="fa fa-star"></em>
+- [Annals of Human Genetics][9] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Annual Review of Genetics][10]
+- [Annual Review of Genomics and Human Genetics][11]
+- [Anticancer Research][12] <em class="fa fa-star"></em>
+- [Antioxidants & Redox Signaling][13] <em class="fa fa-star"></em>
+- [Arteriosclerosis, Thrombosis, and Vascular Biology][14] <em class="fa fa-star"></em>
+- [Autism Research][15] <em class="fa fa-star"></em>
+- [BBA - Gene Regulatory Mechanisms][16]
+- [BMC Bioinformatics][17] <em class="fa fa-star"></em>
+- [BMC Biology][18] <em class="fa fa-star"></em>
+- [BMC Genetics][19] <em class="fa fa-star"></em>
+- [BMC Genomics][20] <em class="fa fa-star"></em>
+- [BMC Medical Genetics][21] <em class="fa fa-star"></em>
+- [Biochemical and Biophysical Research Communications (BBRC)][22]
+- [Biochemical Journal][23] <em class="fa fa-star"></em>
+- [Biochemistry and Cell Biology][24]
+- [Bioinformatics][25]
+- [Biological Psychiatry][26] <em class="fa fa-star"></em>
+- [Biology of Reproduction][27] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Briefings in Bioinformatics][28]
+- [Blood][29]
+- [Brain: A Journal of Neurology][30] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [British Medical Journal (BMJ)][31]
+- [Cancer Cell][32]
+- [Cell][33]
+- [Cell Research][34] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Clinical Chemistry][35] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Clinical Genetics][36]
+- [Current Biology][37]
+- [Current Genetics][38]
+- [Cytogenetic and Genome Research][39] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Development][40] <em class="fa fa-star"></em>
+- [Development, Genes and Evolution][41]
+- [Disease Markers][42]
+- [Drugs of the Future][43] <em class="fa fa-star"></em>
+- [Drugs of Today][44] <em class="fa fa-star"></em>
+- [The EMBO Journal][45]
+- [Endocrine-Related Cancer][46] <em class="fa fa-star"></em>
+- [European Journal of Human Genetics (EJHG)][47] <em class="fa fa-star"></em>
+- [Expert Reviews in Biomedicine][48] <em class="fa fa-star"></em>
+- [The FEBS Journal][49]
+- [FEBS Letters][50]
+- [Free Radical Research][51] <em class="fa fa-star"></em>
+- [Frontiers in Bioscience][52] <em class="fa fa-star"></em>
+- [Frontiers in Cell and Developmental Biology][53] <em class="fa fa-star"></em>
+- [Frontiers in Genetics][54] <em class="fa fa-star"></em>
+- [Frontiers in Immunology][55] <em class="fa fa-star"></em>
+- [Frontiers in Molecular Biosciences][56] <em class="fa fa-star"></em>
+- [Gene][57]
+- [Genes and Development][58] <em class="fa fa-star"></em>
+- [Genes, Chromosomes & Cancer][59]
+- [Genesis][60]
+- [Genetics][61]
+- [Genome Biology][62]
+- [Genome Research][63] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Genomics][64] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Glycobiology][65]
+- [Human Genetics][66] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Human Genomics][67] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Human Heredity][68] <em class="fa fa-star"></em>
+- [Human Molecular Genetics][69] <em class="fa fa-star"></em>
+- [Human Mutation][70] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Immunity][71]
+- [Immunogenetics][72]
+- [In Silico Biology][73]
+- [Journal of the American Medical Association (JAMA)][74] <em class="fa fa-star"></em>
+- [Journal of Andrology][75] <em class="fa fa-star"></em>
+- [Journal of Biological Chemistry (JBC)][76]
+- [Journal of Cell Biology (JCB)][77]
+- [Journal of Clinical Investigation][78]
+- [Journal of Experimental Medicine][79]
+- [Journal of Hematology & Oncology][80] <em class="fa fa-star"></em>
+- [Journal of Heredity][81]
+- [Journal of Human Genetics][82] <em class="fa fa-star"></em>
+- [Journal of Immunology][83] <em class="fa fa-star"></em>
+- [Journal of Medical Genetics (JMG)][84] <em class="fa fa-star"></em>
+- [Journal of Molecular Biology][85]
+- [Journal of Neuroscience][86]
+- [Journal of Orthopaedic Research][87] <em class="fa fa-star"></em>
+- [The Lancet][88] <em class="fa fa-star"></em>
+- [Mammalian Genome][89] <em class="fa fa-star"></em>
+- [Mitochondrial DNA][90] <em class="fa fa-star"></em>
+- [Molecular and Cellular Biology][91]
+- [Molecular Biology and Evolution][92] <em class="fa fa-star"></em>
+- [Molecular Biology of the Cell][93]
+- [Molecular Cell][94]
+- [Molecular Diagnosis & Therapy][95] <em class="fa fa-star"></em>
+- [Molecular Therapy][96] <em class="fa fa-star"></em>
+- [Molecular Phylogenetics and Evolution][97]
+- [Molecular Syndomology][98] <em class="fa fa-star"></em>
+- [Mutation Research][99]
+- [Nature][100] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Nature Biotechnology][101] <em class="fa fa-star"></em>
+- [Nature Cell Biology][102] <em class="fa fa-star"></em>
+- [Nature Genetics][103] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Nature Immunology][104] <em class="fa fa-star"></em>
+- [Nature Medicine][105] <em class="fa fa-star"></em>
+- [Nature Reviews Cancer][106] <em class="fa fa-star"></em>
+- [Nature Reviews Drug Discovery][107] <em class="fa fa-star"></em>
+- [Nature Reviews Genetics][108] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Nature Reviews Immunology][109] <em class="fa fa-star"></em>
+- [Nature Reviews Molecular Cell Biology][110] <em class="fa fa-star"></em>
+- [Nature Reviews Microbiology][111] <em class="fa fa-star"></em>
+- [Nature Reviews Neuroscience][112] <em class="fa fa-star"></em>
+- [Nature Structural & Molecular Biology][113] <em class="fa fa-star"></em>
+- [Neurogenetics][114] <em class="fa fa-star"></em>
+- [Neuron][115]
+- [New England Journal of Medicine][116]
+- [New Scientist][117]
+- [Nucleic Acids Research (NAR)][118]
+- [Oncogene][119]
+- [The Open Bioinformatics Journal][120] <em class="fa fa-star"></em>
+- [The Open Biomaterials Journal][121] <em class="fa fa-star"></em>
+- [The Open Enzyme Inhibition Journal][122] <em class="fa fa-star"></em>
+- [Parasite Immunology][123] <em class="fa fa-star"></em>
+- [Pharmacogenetics and Genomics][124] <em class="fa fa-star"></em>
+- [Physiological Genomics][125]
+- [PLoS Biology][126] <em class="fa fa-star"></em>
+- [PLoS Computational Biology][127] <em class="fa fa-star"></em>
+- [PLoS Genetics][128] <em class="fa fa-star"></em>
+- [PLoS Neglected Tropical Diseases][129] <em class="fa fa-star"></em>
+- [PLoS Medicine][130] <em class="fa fa-star"></em>
+- [PLoS One][131] <em class="fa fa-star"></em>
+- [PLoS Pathogens][132] <em class="fa fa-star"></em>
+- [Proceedings of the National Academy of Sciences USA (PNAS)][133]
+- [Public Health Genomics][134] <em class="fa fa-star"></em><em class="fa fa-star"></em>
+- [Radiation Research][135] <em class="fa fa-star"></em>
+- [Scandinavian Journal of Immunology][136] <em class="fa fa-star"></em>
+- [Science][137]
+- [Trends in Biochemical Sciences (TIBS)][138]
+- [Trends in Biotechnology][139]
+- [Trends in Cell Biology][140]
+- [Trends in Genetics (TIG)][141] <em class="fa fa-star"></em>
+- [Trends in Immunology][142]
+- [Trends in Molecular Medicine][143]
+- [Trends in Neurosciences][144]
 
 **Multi-journal sites**
 
-*   [Annual Reviews][145]
-*   [Atlas of Genetics and Cytogenetics in Oncology and Haematology][146] links to many journals
-*   [BioMed Central journals][147]
-*   [BIDS][148] Bath Information and Data Services provides a bibliographic service and access to the ingentaJournals full text service, both directly and also through links from database search results.
-*   [CiteXplore][149] combines literature searches with text mining tools for biology
-*   [Europe PubMed Central][150] a unique, free, information resource for biomedical and health researchers
-*   [hum-molgen][151] current issues of biomedical journals
-*   [Nature Reviews][152]
-*   [OvidSP][153] database selection
-*   [PubMed][154] a service of the National Library of Medicine, includes over 14 million citations for biomedical articles back to the 1950's.
-*   [PubMed Central][155] a free full-text archive of biomedical and life sciences journal literature at the U.S. National Institutes of Health's National Library of Medicine (NIH/NLM)
-*   [ScienceDirect][156] the world's largest electronic collection of science, technology and medicine full text and bibliographic information.
+- [Annual Reviews][145]
+- [Atlas of Genetics and Cytogenetics in Oncology and Haematology][146] links to many journals
+- [BioMed Central journals][147]
+- [BIDS][148] Bath Information and Data Services provides a bibliographic service and access to the ingentaJournals full text service, both directly and also through links from database search results.
+- [CiteXplore][149] combines literature searches with text mining tools for biology
+- [Europe PubMed Central][150] a unique, free, information resource for biomedical and health researchers
+- [hum-molgen][151] current issues of biomedical journals
+- [Nature Reviews][152]
+- [OvidSP][153] database selection
+- [PubMed][154] a service of the National Library of Medicine, includes over 14 million citations for biomedical articles back to the 1950's.
+- [PubMed Central][155] a free full-text archive of biomedical and life sciences journal literature at the U.S. National Institutes of Health's National Library of Medicine (NIH/NLM)
+- [ScienceDirect][156] the world's largest electronic collection of science, technology and medicine full text and bibliographic information.
 
 [1]: /useful/instructions-to-authors
 [2]: mailto:hgnc@genenames.org
