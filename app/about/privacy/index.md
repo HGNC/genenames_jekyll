@@ -1,11 +1,12 @@
 ---
-layout:     privacy
-title:      Privacy notice
-date:       2018-05-23
-mod_date:   Wednesday, May 23, 2018
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: privacy
+title: Privacy notice
+description: HUGO Gene Nomenclature Committee (HGNC) privacy notice explaining what personal data is collected by the specific EMBL-EBI service you are requesting, for what purposes, how it is processed, and how we keep it secure.
+date: 2018-05-23
+mod_date: Wednesday, May 23, 2018
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 This Privacy Notice explains what personal data is collected by the specific EMBL-EBI service you are requesting, for what purposes, how it is processed, and how we keep it secure.
@@ -52,6 +53,7 @@ The personal data will be disclosed to:
 ## 5. Will your personal data be transferred to third countries (i.e. countries not part of EU/EAA) and/or international organisations?
 
 Personal data is transferred to the following service provider based in third countries which EMBL-EBI relies on to provide the service:
+
 - Google Analytics
 
 There are no personal data transfers to international organisations.

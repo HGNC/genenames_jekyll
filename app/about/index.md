@@ -1,6 +1,7 @@
 ---
 layout: default
 title: About the HGNC
+description: A page describing the role of the HUGO Gene Nomenclature Committee (HGNC) and the long history the team has within the field of genomics.
 date: 2015-06-23
 mod_date: Tuesday, May 10, 2016
 author: Kristian Gray

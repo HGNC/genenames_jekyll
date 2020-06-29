@@ -1,6 +1,7 @@
 ---
 layout: default
 title: HGNC Guidelines
+description: HUGO Gene Nomenclature Committee (HGNC) guidelines for human gene nomenclature
 date: 2016-05-10
 mod_date: Monday, July 4, 2016
 author: Kristian Gray

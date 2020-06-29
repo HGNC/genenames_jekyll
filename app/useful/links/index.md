@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Useful links
+description: Links to resources that the HUGO Gene Nomenclature Committee (HGNC) believe may be useful to our users.
 date: 2016-05-23
 mod_date: Tuesday, May 24, 2016
 author: Kristian Gray
