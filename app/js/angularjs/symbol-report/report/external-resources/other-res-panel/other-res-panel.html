@@ -1,7 +1,8 @@
 <div class="panel panel-default" ng-if="$ctrl.otherResData">
   <div class="panel-heading">
     <a role="button" ng-click="$ctrl.togglePanel();" class="title">
-      Other resources
+      Other resources for
+      <span ng-bind="$ctrl.symbol">
     </a>
     <a
       href="/help/symbol-report/index.html#other_db"

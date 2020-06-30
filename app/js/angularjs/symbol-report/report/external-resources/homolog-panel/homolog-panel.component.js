@@ -1,13 +1,15 @@
-import ExtResCtrl from './../external-resources.controller';
+import ExtResCtrl from "./../external-resources.controller";
 
 const HomologPanel = {
-  templateUrl: 'symbol-report/report/external-resources/homolog-panel/homolog-panel.html',
+  templateUrl:
+    "symbol-report/report/external-resources/homolog-panel/homolog-panel.html",
   bindings: {
-    homologData: '<',
-    defaultClosed: '@',
-    listOpen: '<'
+    symbol: "<",
+    homologData: "<",
+    defaultClosed: "@",
+    listOpen: "<",
   },
-  controller: ExtResCtrl
+  controller: ExtResCtrl,
 };
 
 export default HomologPanel;
