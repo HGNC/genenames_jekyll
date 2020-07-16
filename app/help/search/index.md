@@ -46,7 +46,7 @@ published: true
  
  <dt>ccds_id</dt>
  <dd><a href="https://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ccds_id:CCDS5863">CCDS5863</a></dd>
- 
+
  <dt>ena</dt>
  <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="https://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="https://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=ena:M95712">M95712</a></dd>
  
@@ -70,6 +70,9 @@ published: true
  
  <dt>gene_alias_symbol</dt>
  <dd><span>Other symbols used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_alias_symbol:BRAF1">BRAF1</a></dd>
+ 
+ <dt>gene_curator_notes</dt>
+ <dd>Contains additional information related to an entry that has been manually added by an HGNC curator</dd>
  
  <dt>gene_name</dt>
  <dd>HGNC approved name for the gene. Equates to the "<a href="/help/symbol-report/#app_name" target="_blank">Approved name</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_name:%22zinc%20finger%20protein%20536%22">zinc finger protein 536</a></dd>
@@ -134,6 +137,9 @@ published: true
  
  <dt>alias_symbol</dt>
  <dd><span>Other symbols used to refer to this gene</span>as seen in the "<a href="/help/symbol-report/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/genes?query=alias_symbol:BRAF1">BRAF1</a></dd>
+ 
+ <dt>curator_notes</dt>
+ <dd>Contains additional information related to an entry that has been manually added by an HGNC curator</dd>
  
  <dt>ccds_id</dt>
  <dd><a href="https://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a> ID. This field may be found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/genes?query=ccds_id:CCDS5863">CCDS5863</a></dd>
