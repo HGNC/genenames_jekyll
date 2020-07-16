@@ -49,6 +49,7 @@ published: true
 <span style="color: #093;">"uniprot_ids"</span>,
 <span style="color: #093;">"ena"</span>,
 <span style="color: #093;">"ccds_id"</span>
+<span style="color: #093;">"curator_notes"</span>
 ],
 <span style="color: #093;">"storedFields"</span>: [
 <span style="color: #093;">"gene_family"</span>,
@@ -103,6 +104,7 @@ published: true
 <span style="color: #093;">"ccds_id"</span>,
 <span style="color: #093;">"pubmed_id"</span>,
 <span style="color: #093;">"date_symbol_changed"</span>
+<span style="color: #093;">"curator_notes"</span>
 ]
 }
 
@@ -141,6 +143,7 @@ published: true
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>uniprot_ids<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ena<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ccds_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>curator_notes<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"storedFields"</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>gene_family<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
@@ -195,6 +198,7 @@ published: true
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ccds_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>pubmed_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>date_symbol_changed<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>curator_notes<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
  <span style="color: #03c;">&lt;/<span style="font-weight: bold;">doc</span>&gt;</span>
  <span style="color: #03c;">&lt;/<span style="font-weight: bold;">result</span>&gt;</span>
@@ -481,6 +485,11 @@ published: true
  <dd><a href="http://rest.genenames.org/search/ccds_id/CCDS5863">http://rest.genenames.org/search/ccds_id/CCDS5863</a></dd>
  <dd></dd>
  <dd></dd>
+ <dt id="ccds_id"><strong>curator_notes</strong></dt>
+ <dd>This field contains additional information related to the entry that has been manually added by an HGNC curator as seen in the "<a href="/help/symbol-report#curator_notes" target="_blank">Curator notes</a>" field in the gene symbol report.</dd>
+ <dd><a href="http://rest.genenames.org/search/curator_notes/functional">http://rest.genenames.org/search/curator_notes/functional</a></dd>
+ <dd></dd>
+ <dd></dd>
  <dt id="ena"><strong>ena</strong></dt>
  <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="https://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="https://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/ena/M95712">http://rest.genenames.org/search/ena/M95712</a></dd>
@@ -603,6 +612,10 @@ published: true
  <dt><strong>cosmic (string)</strong></dt>
  <dd>Symbol used within the <a href="http://www.sanger.ac.uk/genetics/CGP/cosmic/">Catalogue of somatic mutations in cancer</a> for the gene</dd>
  <dd>http://cancer.sanger.ac.uk/cosmic/gene/overview?ln=&lt;SYMBOL&gt;</dd>
+ <dd></dd>
+ <dd></dd>
+ <dt><strong>curator_notes<strong>&nbsp;(string array)</strong></strong></dt>
+ <dd>See <a href="#curator_notes">curator_notes</a> within the searchable fields for the definition</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>date_approved_reserved (date)</strong></dt>

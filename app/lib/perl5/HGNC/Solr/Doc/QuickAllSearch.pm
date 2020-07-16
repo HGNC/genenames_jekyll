@@ -211,6 +211,9 @@ around BUILDARGS => sub {
         when ('page_title'){
           $highlights{'Page title'} = $hl->{$uuid}->{$key};
         }
+        when ('gene_curator_notes'){
+          $highlights{'Curator notes'} = $hl->{$uuid}->{$key};
+        }
       }
     }
     push @{$args{display}}, {label => 'Matches', value => \%highlights};
