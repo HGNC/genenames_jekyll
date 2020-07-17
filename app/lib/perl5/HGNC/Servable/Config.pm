@@ -40,6 +40,19 @@ $HGNC::Servable::Config = {
       'port'   => 3306
     }
   },
+  'genenames-vgnc-dev' => {    # used by centos 7 dev
+    'solr' => {
+      'host'      => 'http://solr',
+      'port'      => 8983,
+      'db_suffix' => '-dev'
+    },
+    'db' => {
+      'host'   => 'hgncdb',
+      'user'   => 'root',
+      'passwd' => 'root',
+      'port'   => 3306
+    }
+  },
   'ves-hx-bd.ebi.ac.uk' => {
     'solr' => {
       'host'      => 'http://ves-oy-d6.ebi.ac.uk',
