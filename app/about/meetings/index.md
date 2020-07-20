@@ -2,6 +2,7 @@
 layout: default
 no_toc: true
 title: Meetings attended by the HGNC team
+description: Meetings attended by members of the HUGO Gene Nomenclature Committee (HGNC)
 date: 2016-05-12
 mod_date: Thursday, May 12, 2016
 author: Kristian Gray

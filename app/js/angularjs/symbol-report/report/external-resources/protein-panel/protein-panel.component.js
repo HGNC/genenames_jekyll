@@ -1,13 +1,15 @@
-import ExtResCtrl from './../external-resources.controller';
+import ExtResCtrl from "./../external-resources.controller";
 
 const ProteinPanel = {
-  templateUrl: 'symbol-report/report/external-resources/protein-panel/protein-panel.html',
+  templateUrl:
+    "symbol-report/report/external-resources/protein-panel/protein-panel.html",
   bindings: {
-    proteinData: '<',
-    defaultClosed: '@',
-    listOpen: '<'
+    symbol: "<",
+    proteinData: "<",
+    defaultClosed: "@",
+    listOpen: "<",
   },
-  controller: ExtResCtrl
+  controller: ExtResCtrl,
 };
 
 export default ProteinPanel;

@@ -17,34 +17,44 @@
 <div
   ng-if="vm.data.status !== 'Entry Withdrawn' && vm.data.status !== 'Symbol Withdrawn'"
 >
-  <gene-panel gene-data="vm.data.external_resources.genes"></gene-panel>
+  <gene-panel
+    gene-data="vm.data.external_resources.genes"
+    symbol="vm.data.symbol"
+  ></gene-panel>
 
   <nucleotide-panel
     nucleotide-data="vm.data.external_resources.nucleotides"
+    symbol="vm.data.symbol"
   ></nucleotide-panel>
 
   <protein-panel
     protein-data="vm.data.external_resources.proteins"
+    symbol="vm.data.symbol"
   ></protein-panel>
 
   <homolog-panel
     homolog-data="vm.data.external_resources.homologs"
+    symbol="vm.data.symbol"
   ></homolog-panel>
 
   <specialist-panel
     specialist-data="vm.data.external_resources.specialists"
+    symbol="vm.data.symbol"
   ></specialist-panel>
 
   <clinical-panel
     clinical-data="vm.data.external_resources.clinical"
+    symbol="vm.data.symbol"
   ></clinical-panel>
 
   <other-res-panel
     other-res-data="vm.data.external_resources.others"
+    symbol="vm.data.symbol"
   ></other-res-panel>
 
   <reference-panel
     reference-data="vm.data.external_resources.references"
+    symbol="vm.data.symbol"
   ></reference-panel>
 </div>
 
@@ -53,5 +63,6 @@
 >
   <reference-panel
     reference-data="vm.data.external_resources.references"
+    symbol="vm.data.symbol"
   ></reference-panel>
 </div>

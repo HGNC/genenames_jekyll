@@ -1,12 +1,13 @@
 ---
-layout:     default
-no_toc:     true
-title:      Confidentiality of gene names and symbols
-date:       2016-07-19
-mod_date:   Tuesday, July 19, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+no_toc: true
+title: Confidentiality of gene names and symbols
+description: HUGO Gene Nomenclature Committee (HGNC) confidentiality statement for gene symbol requestsß
+date: 2016-07-19
+mod_date: Tuesday, July 19, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 <p>It is usual practice to enter all data into the public databases as soon as the symbol is agreed (option 1).</p>

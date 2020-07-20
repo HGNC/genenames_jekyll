@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" class="no-js">
   <head>
-    {% include gtag-head-script.html %}
-    {% include meta-tags.html %}
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
     <title>{{page.title}} | Vertebrate Gene Nomenclature Committee</title>
-    <link type="text/css" rel="stylesheet" media="all" href="/css/vgnc-default-bf.css">
+    <meta name="Description" content="{{ page.description }}" />
+    <link 
+      type="text/css" 
+      rel="stylesheet" 
+      media="all" 
+      href="/css/vgnc-default-bf.css"
+    />
   </head>
   <body>
     {% include gtag-body-noscript.html %}

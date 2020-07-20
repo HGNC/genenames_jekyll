@@ -1,11 +1,12 @@
 ---
-layout:     default
-title:      Gene naming flowcharts
-date:       2016-05-11
-mod_date:   Wednesday, May 11, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: Gene naming flowcharts
+description: HUGO Gene Nomenclature Committee (HGNC) example flowcharts on how the team may name genes.
+date: 2016-05-11
+mod_date: Wednesday, May 11, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 <h2>Chart 1: Naming protein-coding genes</h2>

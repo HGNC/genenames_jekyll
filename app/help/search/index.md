@@ -62,6 +62,9 @@ published:  true
  <dt>gene_alias_symbol</dt>
  <dd><span>Other symbols used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report/#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_alias_symbol:%22CYP5A1%22">CYP5A1</a></dd>
  
+ <dt>gene_curator_notes</dt>
+ <dd>Contains additional information related to an entry that has been manually added by an HGNC curator</dd>
+ 
  <dt>gene_name</dt>
  <dd>VGNC approved name for the gene. Equates to the "<a href="/help/symbol-report/#app_name" target="_blank">Approved name</a>" field within the gene symbol report e.g. <a href="/tools/search/#!/all?query=gene_name:%22zinc%20finger%20protein%20536%22">zinc finger protein 536</a></dd>
  
