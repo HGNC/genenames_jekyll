@@ -1,13 +1,15 @@
-import ExtResCtrl from './../external-resources.controller';
+import ExtResCtrl from "./../external-resources.controller";
 
 const ClinicalPanel = {
-  templateUrl: 'symbol-report/report/external-resources/clinical-panel/clinical-panel.html',
+  templateUrl:
+    "symbol-report/report/external-resources/clinical-panel/clinical-panel.html",
   bindings: {
-    clinicalData: '<',
-    defaultClosed: '@',
-    listOpen: '<'
+    symbol: "<",
+    clinicalData: "<",
+    defaultClosed: "@",
+    listOpen: "<",
   },
-  controller: ExtResCtrl
+  controller: ExtResCtrl,
 };
 
 export default ClinicalPanel;

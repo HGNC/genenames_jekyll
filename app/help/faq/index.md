@@ -43,7 +43,7 @@ published: true
     Authors are requested to cite:
 </p>
 <p>
-    Yates B, Braschi B, Gray K, Seal R, Tweedie S, Bruford E. <strong>Genenames.org: the HGNC and VGNC resources in 2017. </strong> Nucleic Acids Res. 2017 Jan 4; 45(D1):D619-625. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/27799471">27799471</a>
+    Braschi B, Denny P, Gray K, Jones T, Seal R, Tweedie S, Yates B, Bruford E. <strong>Genenames.org: the HGNC and VGNC resources in 2019. </strong> Nucleic Acids Res. 2019 Jan 8;47(D1):D786-D792. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/30304474">30304474</a>
 </p>
 <p>
     To cite data within the database use the following format:

@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en" class="no-js">
   <head>
-    {% include gtag-head-script.html %}
-    {% include meta-tags.html %}
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
     <title>{{page.title}} | HUGO Gene Nomenclature Committee</title>
-    <link type="text/css" rel="stylesheet" media="all" href="/css/default-bf.css">
+    <meta name="Description" content="{{ page.description }}" />
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/default-bf.css"
+    />
   </head>
   <body>
-    {% include gtag-body-noscript.html %}
-    {% include ie-warning.html %}
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
     <div class="page">
       {% include bootstrap-masthead.html %}
 
@@ -18,16 +22,18 @@
           <p class="warning grid_24">
             <strong>Warning:</strong>
             Search requires JavaScript to function.
-            <a target="_blank" title="Learn how to enable JavaScript" href="/help/browser">more...</a>
+            <a
+              target="_blank"
+              title="Learn how to enable JavaScript"
+              href="/help/browser"
+              >more...</a
+            >
           </p>
         </noscript>
-        {% if page.no_toc %}
-          {{ content }}
-        {% else %}
-          {{ content | toc_generate }}
-        {% endif %}
+        {% if page.no_toc %} {{ content }} {% else %} {{ content | toc_generate
+        }} {% endif %}
       </div>
-    
+
       <hgnc-footer></hgnc-footer>
     </div>
     <!-- /#page-inner, /#page -->

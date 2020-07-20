@@ -1,12 +1,14 @@
-import ExtResCtrl from './../external-resources.controller';
+import ExtResCtrl from "./../external-resources.controller";
 
 const OtherResPanel = {
-  templateUrl: 'symbol-report/report/external-resources/other-res-panel/other-res-panel.html',
+  templateUrl:
+    "symbol-report/report/external-resources/other-res-panel/other-res-panel.html",
   bindings: {
-    otherResData: '<',
-    defaultClosed: '@'
+    symbol: "<",
+    otherResData: "<",
+    defaultClosed: "@",
   },
-  controller: ExtResCtrl
+  controller: ExtResCtrl,
 };
 
 export default OtherResPanel;

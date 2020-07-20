@@ -1,13 +1,15 @@
 import ExtResCtrl from './../../../../symbol-report/report/external-resources/external-resources.controller';
 
 const HomologPanel = {
-  templateUrl: 'vgnc-symbol-report/report/external-resources/homolog-panel/homolog-panel.html',
+  templateUrl:
+    "vgnc-symbol-report/report/external-resources/homolog-panel/homolog-panel.html",
   bindings: {
-    homologData: '<',
-    defaultClosed: '@',
-    listOpen: '<'
+    symbol: "<",
+    homologData: "<",
+    defaultClosed: "@",
+    listOpen: "<"
   },
-  controller: ExtResCtrl
+  controller: ExtResCtrl,
 };
 
 export default HomologPanel;

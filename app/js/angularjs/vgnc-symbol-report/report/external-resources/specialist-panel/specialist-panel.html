@@ -1,7 +1,8 @@
 <div class="panel panel-default" ng-if="$ctrl.specialistData">
   <div class="panel-heading">
     <a role="button" ng-click="$ctrl.togglePanel();" class="title">
-      Specialist resources
+      Specialist resources for
+      <span ng-bind="$ctrl.symbol">
     </a>
     <a
       href="/help/symbol-report/index.html#spec_db"

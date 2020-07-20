@@ -1,11 +1,12 @@
 ---
-layout:     default
-title:      HGNC Team
-date:       2015-06-26
-mod_date:   Tuesday, May 10, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: HGNC Team
+description: Current and past HUGO Gene Nomenclature Committee (HGNC) members.
+date: 2015-06-26
+mod_date: Tuesday, May 10, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
 
 <div class="current-team row">
