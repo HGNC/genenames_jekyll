@@ -47,7 +47,7 @@ around 'BUILDARGS' => sub {
       $genegroup->{typicalUniProt} = $accs[0];
     }
     $genegroup->{typicalGeneID} = $row->{gd_hgnc_id} if $row->{gd_hgnc_id}; 
-    $genegroup->{typicalGeneSpp} = lc($row->{typical_gene_species});
+    $genegroup->{typicalGeneSpp} = lc($row->{typical_gene_species}) if $row->{typical_gene_species};
     $genegroup->{genes} = $row->{genes};
     $genegroup->{subGroups} = $row->{subGroups};
     $genegroup->{superGroups} = $row->{superGroups};
