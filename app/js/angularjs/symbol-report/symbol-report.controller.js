@@ -13,6 +13,7 @@ export default class SymbolReportCtrl {
     this.hcopComplete = false;
     this.hgncID = 0;
     this.errorMessage = undefined;
+    this.listOpen = {};
 
     this._$scope.$on("$locationChangeSuccess", (event) => {
       this.data = undefined;
