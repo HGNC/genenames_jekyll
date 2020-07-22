@@ -168,7 +168,7 @@ sub _expand_text_query {
 
   foreach my $val (@qs){
     my $key_string = sprintf '%s_string', $key;
-    $query =~ s/\b${key}:${val}/($key:$val or $key_string:$val)/g;
+    $query =~ s/\b${key}:${val}/($key:$val OR $key_string:$val)/g;
   }
   
   return $query;
@@ -178,7 +178,7 @@ sub _expand_keyword_query {
   my ($query) = @_;
   $query = lc $query;
   if($query !~ m/[*?~]/){
-    $query = sprintf '%s or "%s"', $query, $query;
+    $query = sprintf '%s OR "%s"', $query, $query;
   }
   return $query;
 }
