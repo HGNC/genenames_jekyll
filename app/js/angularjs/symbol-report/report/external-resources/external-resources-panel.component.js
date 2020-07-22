@@ -1,9 +1,6 @@
 class ExtResPanelBodyCtrl {
   constructor() {
     "ngInject";
-
-    // this.listOpen = {};
-
   }
 
   toggleList(variable) {
