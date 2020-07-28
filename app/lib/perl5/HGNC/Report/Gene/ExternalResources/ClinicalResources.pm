@@ -124,14 +124,14 @@ sub BUILD {
   push @resources,
     [
     HGNC::Report::Gene::ExternalResource->new(
-      id => sprintf( 'Search via %s', $self->db_result->{symbol} ),
+      id => sprintf( 'Search via HGNC:%s', $self->db_result->{hgnc_id} ),
       url => sprintf( 'https://search.clinicalgenome.org/kb/genes/HGNC:%s',
         $self->db_result->{hgnc_id} ),
       source => 'Link only',
       type   => 'ClinGen'
     )
     ]
-    if $self->db_result->{symbol};
+    if $self->db_result->{hgnc_id};
 
   if ( my $eg_id = $self->db_result->{curated_ncbi_gene}
     || $self->db_result->{derived_ncbi_gene} )
