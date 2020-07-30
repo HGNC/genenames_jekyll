@@ -564,8 +564,8 @@ published: true
  <dd></dd>
  <dd></dd>
  <dt id="symbol_report_tag"><strong>symbol_report_tag</strong></dt>
- <dd>The tag that may appear next to the title of the symbol report. The tag can be "Ambigous" for ambiguous locus type genes, "Placeholder symbol" and "Stable symbol"</dd>
- <dd><a href="http://rest.genenames.org/search/symbol_report_tag/ambiguous">http://rest.genenames.org/search/symbol_report_tag/ambiguous</a></dd>
+ <dd>The tag that may appear next to the title of the symbol report. The tag can be "Ambigous" for ambiguous locus type genes, "Placeholder symbol" and "Stable symbol". The tag is case sensitive so please use an uppercase letter at the beginning as seen in the previous sentence</dd>
+ <dd><a href="http://rest.genenames.org/search/symbol_report_tag/Ambiguous">http://rest.genenames.org/search/symbol_report_tag/Ambiguous</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="ucsc_id"><strong>ucsc_id</strong></dt>
