@@ -45,8 +45,9 @@ sub _facet_set {
   my %groups = @{$facets->{locus_group}};
   my %types = @{$facets->{locus_type}};
   my %stats = @{$facets->{symbol_status}};
+  my %tags = @{$facets->{symbol_report_tag}};
 
-  my (@new_statuses, @new_cats, @new_groups);
+  my (@new_statuses, @new_cats, @new_groups, @new_tags);
   
   my $status_template = [
     {
@@ -250,6 +251,28 @@ sub _facet_set {
     }
   }
   $facets->{locus_set} = \@new_groups;
+  
+  my $tag_template = [
+    {
+      name => 'Ambiguous',
+      count => 0
+    },
+    {
+      name => 'Placeholder symbol',
+      count => 0
+    },
+    {
+      name => 'Stable symbol',
+      count => 0
+    }
+  ];
+  foreach my $tag (@{$tag_template}){
+    if (exists $tags{$tag->{name}}){
+      $tag->{count} = $tags{$tag->{name}};
+      push @new_tags, $tag;
+    }
+  }
+  $facets->{tag_set} = \@new_tags;
 
   $self->{facets} = $facets;
 }
@@ -257,7 +280,7 @@ sub _facet_set {
 sub _build_solr_url {
   my $self = shift;
   my $search_url = sprintf(
-    '%s:%d/solr/all%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=document_type&facet.field=locus_group&facet.field=locus_type&facet.field=symbol_status&facet.mincount=1&start=%d&rows=%d',
+    '%s:%d/solr/all%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=document_type&facet.field=locus_group&facet.field=locus_type&facet.field=symbol_status&facet.field=symbol_report_tag&facet.mincount=1&facet.method=enum&start=%d&rows=%d',
     $self->server_config->{solr}->{host},
     $self->server_config->{solr}->{port},
     $self->server_config->{solr}->{db_suffix},
