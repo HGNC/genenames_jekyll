@@ -1,6 +1,7 @@
 export default class GeneFacetsCtrl {
   constructor($window) {
     "ngInject";
+
     this._$window = $window;
   }
 
@@ -8,7 +9,7 @@ export default class GeneFacetsCtrl {
     const query = this.query || "";
     let url = `/tools/search/#!/genes?query=${query}&rows=${this.rows}&start=${this.start}`;
     if (this.filters) {
-      this.filters.forEach((f) => {
+      this.filters.forEach(f => {
         if (f.key !== filter.key) {
           url += `&filter=${f.key}%3A%22${f.value}%22`;
         }
