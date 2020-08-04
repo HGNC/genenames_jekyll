@@ -3,6 +3,7 @@ package HGNC::REST::Accessor::Solr::SearchGene;
 use Modern::Perl '2010';
 use Moose;
 use HGNC::Solr::Doc::QuickGeneSearch;
+use Data::Dumper;
 use namespace::autoclean;
 
 has facets => (
@@ -230,6 +231,32 @@ sub _facet_set {
     }
   }
   $facets->{locus_set} = \@new_facets;
+
+  if($facets->{symbol_report_tag}){
+    my %tags = @{$facets->{symbol_report_tag}};
+    my $tag_template = [
+      {
+        name => 'Ambiguous',
+        count => 0
+      },
+      {
+        name => 'Placeholder symbol',
+        count => 0
+      },
+      {
+        name => 'Stable symbol',
+        count => 0
+      }
+    ];
+    foreach my $tag (@{$tag_template}){
+      if (exists $tags{$tag->{name}}){
+        $tag->{count} = $tags{$tag->{name}};
+        push @new_tags, $tag;
+      }
+    }
+    $facets->{tag_set} = \@new_tags;
+  }
+  
   $self->{facets} = $facets;
 }
 
@@ -245,6 +272,7 @@ sub _build_solr_url {
     $self->start,
     $self->rows
   );
+  
   if($self->filters){
     foreach my $filter (@{$self->filters}){
       $search_url .= sprintf "&fq=%s:%s", $filter->{key}, $filter->{value};
@@ -256,13 +284,30 @@ sub _build_solr_url {
 
 sub BUILD {
   my $self = shift;
-  
-  $self->facets($self->solr_result->{facet_counts}->{facet_fields});
+  my $facets = $self->solr_result->{facet_counts}->{facet_fields};
+  if($self->filters){
+    if (grep{ 'symbol_report_tag' eq $_->{key}} @{$self->filters}){
+      my @tags = grep{ 'symbol_report_tag' eq $_->{key}} @{$self->filters};
+      my @new_srt_facet;
+      for(my $i = 0; $i < scalar(@{$facets->{symbol_report_tag}}); $i++){
+	      next if $i % 2;
+        if($facets->{symbol_report_tag}->[$i] eq $tags[0]{value}) {
+          my $j = $i + 1;
+          push @new_srt_facet, $facets->{symbol_report_tag}->[$i], $facets->{symbol_report_tag}->[$j];
+        }
+      }
+      if(@new_srt_facet){
+        $facets->{symbol_report_tag} = \@new_srt_facet;
+      }
+    }
+  }
+  $self->facets($facets);
   
   my @docs;
   foreach my $doc (@{$self->solr_result->{response}->{docs}}){
     push @docs, HGNC::Solr::Doc::QuickGeneSearch->new($doc, $self->solr_result->{highlighting} );
   }
+
   $self->documents(\@docs);
 }
 
