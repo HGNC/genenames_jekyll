@@ -126,8 +126,7 @@ a:hover {
 .facets .group-facets > li > a,
 .facets .symbol-status-facets > li > a,
 .applied-filters li > a,
-.facets .page-type-facets > li > a,
-.facets .tag-facets > li > a {
+.facets .page-type-facets > li > a {
   font-weight: bold;
   overflow: hidden;
   margin-top: 4px;
