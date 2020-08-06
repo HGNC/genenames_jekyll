@@ -13,11 +13,17 @@ published:  true
 <tbody>
 <tr>
 <td style="text-align: center;"><strong><a data-ng-anchor="#recent">Recent</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#2018">2018</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2017">2017</a></strong></td>
 </tr>
 </tbody>
 </table>
 <h2><a id="recent"></a>Recent Publications</h2>
+
+<p>Bruford EA, Braschi B, Denny P, Jones TEM, Seal RL, Tweedie S. <strong>Guidelines for human gene nomenclature.</strong> Nat Genet. 2020 Aug;52(8):754-758 PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/32747822/">32747822</a> DOI: <a href="https://doi.org/10.1038/s41588-020-0669-3">10.1038/s41588-020-0669-3</a>
+</p>
+
+<h2><a id="2018"></a>2018</h2>
 
 <p>Braschi B, Denny P, Gray K, Jones T, Seal R, Tweedie S, Yates B, Bruford E. <strong>Genenames.org: the HGNC and VGNC resources in 2019.</strong> Nucleic Acids Res. Epub 2018 Oct 10. PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/30304474">30304474</a> DOI: <a href="https://doi.org/10.1093/nar/gky930">10.1093/nar/gky930</a></p>
 
