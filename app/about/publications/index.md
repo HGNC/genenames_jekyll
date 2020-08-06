@@ -31,7 +31,9 @@ published: true
 </tbody>
 </table>
 <h2><a id="recent"></a>2020</h2>
-<p>Olender T, Jones TEM, Bruford E, Lancet D. <strong>A unified nomenclature for vertebrate olfactory receptors</strong> BMC Evol Biol. 2020 Apr 15;20(1):42. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/32295537">32295537</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7160942/">PMC7160942</a> DOI:<a href="https://doi.org/10.1186/s12862-020-01607-6">10.1186/s12862-020-01607-6</a></p>
+<p>Bruford EA, Braschi B, Denny P, Jones TEM, Seal RL, Tweedie S. <strong>Guidelines for human gene nomenclature.</strong> Nat Genet. 2020 Aug;52(8):754-758 PMID:<a href="https://pubmed.ncbi.nlm.nih.gov/32747822/">32747822</a> DOI:<a href="https://doi.org/10.1038/s41588-020-0669-3">10.1038/s41588-020-0669-3</a> </p>
+<p>Thompson B, Davidson EA, Liu W, Nebert DW, Bruford EA, Zhao H, Dermitzakis ET, Thompson DC, Vasiliou V. <strong>Overview of PAX gene family: analysis of human tissue-specific variant expression and involvement in human disease.</strong> Hum Genet. 2020 Jul 29. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/32728807">32728807</a> DOI:<a href="https://doi.org/10.1007/s00439-020-02212-9">10.1007/s00439-020-02212-9</a></p>
+<p>Olender T, Jones TEM, Bruford E, Lancet D. <strong>A unified nomenclature for vertebrate olfactory receptors.</strong> BMC Evol Biol. 2020 Apr 15;20(1):42. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/32295537">32295537</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7160942/">PMC7160942</a> DOI:<a href="https://doi.org/10.1186/s12862-020-01607-6">10.1186/s12862-020-01607-6</a></p>
 <p>Seal RL, Chen LL, Griffiths-Jones S, Lowe TM, Mathews MB, O'Reilly D, Pierce AJ, Stadler PF, Ulitsky I, Wolin SL, Bruford EA. <strong>A guide to naming human non-coding RNA genes.</strong> EMBO J. 2020 Mar 16;39(6):e103777. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/32090359">32090359</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7073466">PMC7073466</a> DOI:<a href="https://doi.org/10.15252/embj.2019103777">10.15252/embj.2019103777</a></p>
 
 <h2><a id="2019"></a>2019</h2>
