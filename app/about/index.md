@@ -18,4 +18,6 @@ The VGNC initially began with naming chimpanzee and expanded to horse, cow and d
 </p>
 <p>The VGNC naming process will be extended to other species in due course. Our criteria for choosing further vertebrate species are the quality of the genome assembly and annotation, the perceived value as a research organism and the level of support from the scientific community. Please contact us at <a href="mailto:vgnc@genenames.org">vgnc@genenames.org</a> with suggestions on which species should be our next choices for gene naming.
 </p>
-
+<p>
+The HGNC guidelines for human gene naming have recently been updated and now also include a section on naming across vertebrates, please see the <a href="https://www.genenames.org/about/guidelines/#!#tocAnchor-1-7">naming orthologs across species</a> section. 
+</p>
