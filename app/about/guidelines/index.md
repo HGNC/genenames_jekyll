@@ -11,9 +11,12 @@ published: true
 
 ## Current guidelines for naming human genes
 
-For a discussion of our latest guidelines please go to [https://rdcu.be/b53pu](https://rdcu.be/b53pu) (PMID 32747822, doi: 10.1038/s41588-020-0669-3)
+For a discussion of our latest guidelines please go to [https://rdcu.be/b53pu](https://rdcu.be/b53pu) (PMID 32747822, doi: 10.1038/s41588-020-0669-3).
+
 In the absence of a universally agreed alternative, the HGNC maintains the definition of a gene as "a DNA segment that contributes to phenotype/function. In the absence of demonstrated function a gene may be characterized by sequence, transcription or homology".
+
 Each gene is assigned only one symbol; the HGNC does not routinely name isoforms (i.e. alternate transcripts or splice variants). This means no separate symbols for protein-coding or non-coding RNA isoforms of a protein-coding locus or alternative transcripts from a non-coding RNA locus. In exceptional circumstances, and following community demand, separate symbols have been approved for gene segments in complex loci, e.g. the UGT1 locus. Putative bicistronic loci may be assigned separate symbols to represent the distinct gene products.
+
 Every gene that we name is assigned a unique symbol, HGNC ID (in the format HGNC:#) and descriptive name. Symbols contain only uppercase Latin letters and Arabic numerals, and punctuation is avoided, with an exception for hyphens in specific groups. Symbols should not be the same as commonly used abbreviations, to facilitate data retrieval. Nomenclature should not contain references to any species or ‘G’ for gene, nor should it be offensive or pejorative.
 
 ## Protein coding genes
@@ -28,6 +31,7 @@ In the absence of functional data, protein-coding genes may be named in the foll
 4. Based only on the presence of an open reading frame (e.g. [C17orf50](/data/gene-symbol-report/#!/hgnc_id/HGNC:29581), “chromosome 17 open reading frame 50”)
 
 Where possible, related genes are named using a common root symbol to enable grouping, typically based on sequence homology, shared function or membership of protein complexes.
+
 For genes involved in specific immune processes, or encoding an enzyme, receptor or ion channel, we consult with specialist nomenclature groups (please see supplementary note at [https://www.readcube.com/articles/supplement?doi=10.1038%2Fs41588-020-0669-3&index=0](https://www.readcube.com/articles/supplement?doi=10.1038%2Fs41588-020-0669-3&index=0)). For other major gene groups we consult a [panel of advisors](https://www.genenames.org/about/specialist-advisors/) when naming new members and discussing proposed nomenclature updates.
 
 ## Pseudogenes
