@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: default-vgnc
 title: Gene groups help
 date: 2016-07-21
 mod_date: Thurday, July 21, 2016
@@ -11,6 +11,8 @@ published: true
 ## Introduction
 
 We strongly encourage naming families and groups of genes related by sequence and/or function using a "root" symbol. This is an efficient and informative way to name related genes, and already works well for a number of established human gene groups. Our gene groups data are now fully searchable via our search tool, please see [search help](/help/search) for further information.
+
+**Please note this data is being manually curated and hence may not be complete.**
 
 ## Gene groups index
 
