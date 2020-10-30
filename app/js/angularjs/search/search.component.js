@@ -1,4 +1,4 @@
-export default class SearchCtrl {
+class SearchCtrl {
   constructor($window, $scope, Search, Location) {
     "ngInject";
 
@@ -52,3 +52,11 @@ export default class SearchCtrl {
       });
   }
 }
+
+let SearchForm = {
+  templateUrl: 'search/search.html',
+  controller: SearchCtrl,
+  controllerAs: 'vm'
+};
+
+export default SearchForm;

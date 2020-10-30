@@ -1,0 +1,15 @@
+<span class="settings-header">Download all results</span>
+<div class="download-options">
+  <img
+    src="/img/txt_file_coquette_easyicon_net_32.png"
+    alt="text file"
+    ng-click="$ctrl.toTxt()"
+  />
+  <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json" />
+</div>
+<div ng-if="$ctrl.complete.isComplete === false && $ctrl.active === true">
+  <span>Fetching</span>
+</div>
+<div ng-if="$ctrl.complete.isComplete && $ctrl.active === true">
+  <span>Creating file</span>
+</div>

@@ -905,7 +905,7 @@ span.copyright {
   .search-bar .query-group {
     border: 1px solid #ccc;
     border-left: none;
-    border-radius: 0 4px 4px 0;
+    border-radius: 4px 4px 4px 4px;
   }
 
   .ebi-cambs-group {
@@ -946,3 +946,8 @@ span.copyright {
 }
 
 @import "/css/min-content-size.css";
+
+@import "node_modules/jquery-ui-dist/jquery-ui.css";
+@import "node_modules/jquery-ui-dist/jquery-ui.structure.css";
+@import "node_modules/jquery-ui-dist/jquery-ui.theme.css";
+@import "/css/suggester.css";

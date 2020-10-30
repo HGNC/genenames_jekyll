@@ -3,7 +3,7 @@ use Modern::Perl '2010';
 use Apache2::RequestUtil;
 use Apache2::Request;
 use JSON qw( decode_json encode_json );
-use HGNC::REST::Accessor::Solr::SearchSite;
+use HGNC::REST::Accessor::Solr::Search;
 
 my $r = Apache2::RequestUtil->request;
 my $req = Apache2::Request->new($r);
@@ -11,11 +11,14 @@ my $query = $req->param('query') || '';
 $query =~ s/"/%22/g;
 my $start = $req->param('start') || 0;
 my $rows = $req->param('rows') || 10;
+my @filters = $req->param('filter');
 
-my $search = HGNC::REST::Accessor::Solr::SearchSite->new(
+
+my $search = HGNC::REST::Accessor::Solr::Search->new(
   query => $query,
   start => $start,
-  rows  => $rows
+  rows  => $rows,
+  filters => \@filters
 );
 my $json = JSON->new;
 $json = $json->convert_blessed(1);
