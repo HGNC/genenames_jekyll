@@ -9,15 +9,7 @@ export default class Search {
   }
 
   createURL(){
-    const ajaxURL = {
-      '/all': '/cgi-bin/search/all',
-      '/genes': '/cgi-bin/search/gene',
-      '/groups': '/cgi-bin/search/group',
-      '/site': '/cgi-bin/search/site'
-    };
-
-    let searchURL = ajaxURL[this._Location.path()] || ajaxURL['/all'];
-
+    let searchURL = '/cgi-bin/search/search';
     const params = [];
     const paramObjs = this._Location.search();
 
@@ -76,7 +68,7 @@ export default class Search {
       if (response.data.filters) {
         data.filters = response.data.filters;
         data.filters.forEach(filter => {
-          facet += `&filter=${filter.key}%3A%22${filter.value}%22`;  
+          facet += `&filter=${filter}`;
         });
       }
       

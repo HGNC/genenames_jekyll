@@ -7,11 +7,11 @@ export default class GeneFacetsCtrl {
 
   add(filter) {
     const query = this.query || "";
-    let url = `/tools/search/#!/genes?query=${query}&rows=${this.rows}&start=${this.start}`;
-    if (this.filters) {
+    let url = `/tools/search/#!/?query=${query}&rows=${this.rows}&start=${this.start}`;
+    if (this.filters && this.filters.length) {
       this.filters.forEach(f => {
-        if (f.key !== filter.key) {
-          url += `&filter=${f.key}%3A%22${f.value}%22`;
+        if (f !== `${filter.key}:"${filter.value}"`) {
+          url += `&filter=${f}`;
         }
       });
     }

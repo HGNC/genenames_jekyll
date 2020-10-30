@@ -1,4 +1,4 @@
-package HGNC::Solr::Doc::QuickAllSearch;
+package HGNC::Solr::Doc::Search;
 
 use Modern::Perl '2010'; #strict warnings and 5.10 features are switched on
 use Moose;
@@ -60,8 +60,8 @@ around BUILDARGS => sub {
   my $uuid = $doc->{uuid};
   $args{type} = $doc->{document_type};
   if ($doc->{document_type} eq 'gene'){
-    $args{gene_symbol} = $doc->{gene_symbol}->[0];
-    $args{gene_name} = $doc->{gene_name}->[0];
+    $args{gene_symbol} = $doc->{gene_symbol};
+    $args{gene_name} = $doc->{gene_name};
     $args{url} = sprintf '/data/gene-symbol-report/#!/hgnc_id/%s', $doc->{hgnc_id}->[0];
     $args{display} = [
       {
@@ -78,13 +78,13 @@ around BUILDARGS => sub {
       },
       {
         label => 'Status',
-        value => $doc->{symbol_status}
+        value => $doc->{status}
       }
     ];
   }
   elsif($doc->{document_type} eq 'group'){
-    $args{title} = $doc->{group_name}->[0];
-    $args{url} = sprintf '/data/genegroup/#!/group/%d', $doc->{group_id}->[0];
+    $args{title} = $doc->{group_name};
+    $args{url} = sprintf '/data/genegroup/#!/group/%d', $doc->{group_id};
     $args{display} = [
       {
         label => 'Page type',
@@ -92,7 +92,7 @@ around BUILDARGS => sub {
       },
       {
         label => 'HGNC Group ID',
-        value => $doc->{group_id}->[0]
+        value => $doc->{group_id}
       }
     ];
   }
@@ -115,14 +115,22 @@ around BUILDARGS => sub {
     my %highlights;
     foreach my $key (keys %{$hl->{$uuid}}){
       given($key){
+        when ('agr'){
+          $highlights{'Alliance of Genome Resources'} = $hl->{$uuid}->{$key};
+        }
         when ('document_type'){
           $highlights{'Page type'} = $hl->{$uuid}->{$key};
         }
         when ('root_symbol'){
           $highlights{'Root symbol'} = $hl->{$uuid}->{$key};
         }
-        when ('group_alias'){
-          $highlights{'Group alias'} = $hl->{$uuid}->{$key};
+        when ('alias_group_name'){
+          $highlights{'Alias group name'} = $hl->{$uuid}->{$key};
+        }
+        when ('alias_group_name_string'){
+          unless($highlights{'Alias group name'}){
+            $highlights{'Alias group name'} = $hl->{$uuid}->{$key};
+          }
         }
         when ('group_id'){
           $highlights{'Group ID'} = $hl->{$uuid}->{$key};
@@ -130,23 +138,53 @@ around BUILDARGS => sub {
         when ('group_name'){
           $highlights{'Group name'} = $hl->{$uuid}->{$key};
         }
-        when ('gene_alias_name'){
-          $highlights{'Gene name alias'} = $hl->{$uuid}->{$key};
+        when ('alias_gene_name'){
+          $highlights{'Alias gene name'} = $hl->{$uuid}->{$key};
         }
-        when ('gene_alias_symbol'){
-          $highlights{'Gene symbol alias'} = $hl->{$uuid}->{$key};
+        when ('alias_gene_name_string'){
+          unless($highlights{'Alias gene name'}){
+            $highlights{'Alias gene name'} = $hl->{$uuid}->{$key};
+          }
+        }
+        when ('alias_gene_symbol'){
+          $highlights{'Alias gene symbol'} = $hl->{$uuid}->{$key};
+        }
+        when ('alias_gene_symbol_edge_ngrams'){
+          unless($highlights{'Alias gene symbol'}){
+            $highlights{'Alias gene symbol'} = $hl->{$uuid}->{$key};
+          }
         }
         when ('gene_name'){
           $highlights{'Gene name'} = $hl->{$uuid}->{$key};
         }
-        when ('gene_prev_name'){
+        when ('gene_name_string'){
+          unless($highlights{'Gene name'}){
+            $highlights{'Gene name'} = $hl->{$uuid}->{$key};
+          }
+        }
+        when ('prev_gene_name'){
           $highlights{'Previous gene name'} = $hl->{$uuid}->{$key};
         }
-        when ('gene_prev_symbol'){
+        when ('prev_gene_name_string'){
+          unless($highlights{'Previous gene name'}){
+            $highlights{'Previous gene name'} = $hl->{$uuid}->{$key};
+          }
+        }
+        when ('prev_gene_symbol'){
           $highlights{'Previous gene symbol'} = $hl->{$uuid}->{$key};
+        }
+        when ('prev_gene_symbol_edge_ngrams'){
+          unless($highlights{'Previous gene symbol'}){
+            $highlights{'Previous gene symbol'} = $hl->{$uuid}->{$key};
+          }
         }
         when ('gene_symbol'){
           $highlights{'Gene symbol'} = $hl->{$uuid}->{$key};
+        }
+        when ('gene_symbol_edge_ngrams'){
+          unless($highlights{'Gene symbol'}){
+            $highlights{'Gene symbol'} = $hl->{$uuid}->{$key};
+          }
         }
         when ('hgnc_id'){
           $highlights{'HGNC ID'} = $hl->{$uuid}->{$key};
@@ -163,7 +201,7 @@ around BUILDARGS => sub {
         when ('vega_id'){
           $highlights{'VEGA gene ID'} = $hl->{$uuid}->{$key};
         }
-        when ('entrez_id'){
+        when ('ncbi_gene_id'){
           $highlights{'NCBI gene ID'} = $hl->{$uuid}->{$key};
         }
         when ('locus_group'){
@@ -184,7 +222,10 @@ around BUILDARGS => sub {
         when ('rgd_id'){
           $highlights{'RGD ID'} = $hl->{$uuid}->{$key};
         }
-        when ('symbol_status'){
+        when ('rna_central_id'){
+          $highlights{'RNA central ID'} = $hl->{$uuid}->{$key};
+        }
+        when ('status'){
           $highlights{'Symbol status'} = $hl->{$uuid}->{$key};
         }
         when ('ucsc_id'){
@@ -211,7 +252,12 @@ around BUILDARGS => sub {
         when ('page_title'){
           $highlights{'Page title'} = $hl->{$uuid}->{$key};
         }
-        when ('gene_curator_notes'){
+        when ('page_title_string'){
+          unless($highlights{'Page title'}){
+            $highlights{'Page title'} = $hl->{$uuid}->{$key};
+          }
+        }
+        when ('curator_note'){
           $highlights{'Curator notes'} = $hl->{$uuid}->{$key};
         }
       }

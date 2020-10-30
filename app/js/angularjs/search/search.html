@@ -19,6 +19,13 @@
     ></not-found>
     <div ng-if="vm.data.pageData.num_found != 0">
       <div class="col-sm-facets collapse" id="collapseFilters">
+        <applied-facets
+          class="applied-filters"
+          filters="vm.data.filters"
+          query="vm.params.query"
+        >
+        </applied-facets>
+
         <page-facets
           class="facets"
           facets="vm.data.facets"
@@ -56,6 +63,12 @@
           query="vm.params.query"
           filters="vm.data.filters"
         ></tag-facets>
+
+        <download
+          query="vm.params.query"
+          filters="vm.data.filters"
+          num-results="vm.data.pageData.num_found"
+        ></download>
 
         <items-per-page
           class="items-per-page"

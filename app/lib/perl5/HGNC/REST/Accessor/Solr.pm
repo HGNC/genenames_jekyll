@@ -30,6 +30,11 @@ has query => (
   required => 1,
 );
 
+has filters => (
+  isa => 'Maybe[ArrayRef[Str]]',
+  is  => 'rw'
+);
+
 has start => (
   isa => 'Maybe[Int]',
   is  => 'rw',

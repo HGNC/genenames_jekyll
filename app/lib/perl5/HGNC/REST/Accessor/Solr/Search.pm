@@ -1,11 +1,9 @@
-package HGNC::REST::Accessor::Solr::SearchAll;
+package HGNC::REST::Accessor::Solr::Search;
 
 use Modern::Perl '2010';
 use Moose;
-use HGNC::Solr::Doc::QuickAllSearch;
+use HGNC::Solr::Doc::Search;
 use namespace::autoclean;
-
-use Data::Dumper;
 
 has facets => (
   isa => 'Maybe[HashRef]',
@@ -24,19 +22,12 @@ with 'HGNC::REST::Accessor::Solr';
 
 sub _query_trigger {
   my ($self, $query) = @_;
-  return '' unless $query;
-  foreach my $key (qw(group_name group_alias gene_alias_name gene_name gene_prev_name page_title)){
-    $query = _expand_text_query($query, $key);
-  }
-  if($query !~ m/[":]/){
-    $query = _expand_keyword_query($query);
-  }
-  
+  return '' unless $query; 
   $self->{query} = $query;
 }
 
 sub _build_url {
-  return '/tools/search/#!/all';
+  return '/tools/search/#!/';
 }
 
 sub _facet_set {
@@ -44,7 +35,7 @@ sub _facet_set {
   my %cats = @{$facets->{document_type}};
   my %groups = @{$facets->{locus_group}};
   my %types = @{$facets->{locus_type}};
-  my %stats = @{$facets->{symbol_status}};
+  my %stats = @{$facets->{status}};
   my %tags = @{$facets->{symbol_report_tag}};
 
   my (@new_statuses, @new_cats, @new_groups, @new_tags);
@@ -280,7 +271,7 @@ sub _facet_set {
 sub _build_solr_url {
   my $self = shift;
   my $search_url = sprintf(
-    '%s:%d/solr/all%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=document_type&facet.field=locus_group&facet.field=locus_type&facet.field=symbol_status&facet.field=symbol_report_tag&facet.mincount=1&facet.method=enum&start=%d&rows=%d',
+    '%s:%d/solr/hgnc%s/browse?q=%s&start=%d&rows=%d&wt=json',
     $self->server_config->{solr}->{host},
     $self->server_config->{solr}->{port},
     $self->server_config->{solr}->{db_suffix},
@@ -288,18 +279,21 @@ sub _build_solr_url {
     $self->start,
     $self->rows
   );
+  if($self->filters){
+    foreach my $filter (@{$self->filters}){
+      $search_url = "$search_url&fq=$filter";
+    }
+  }
+  
   return $search_url;
 }
 
 sub BUILD {
   my $self = shift;
-  
-  
   $self->facets($self->solr_result->{facet_counts}->{facet_fields});
-  
   my @docs;
   foreach my $doc (@{$self->solr_result->{response}->{docs}}){    
-    push @docs, HGNC::Solr::Doc::QuickAllSearch->new($doc, $self->solr_result->{highlighting} );
+    push @docs, HGNC::Solr::Doc::Search->new($doc, $self->solr_result->{highlighting} );
   }
   
   $self->documents(\@docs);
