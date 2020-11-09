@@ -8,7 +8,8 @@
   <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json" />
 </div>
 <div ng-if="$ctrl.complete.isComplete === false && $ctrl.active === true">
-  <span>Fetching</span>
+  <span ng-if="! $ctrl.browser.supportsProgress">Fetching</span>
+  <progress ng-if="$ctrl.browser.supportsProgress"></progress>
 </div>
 <div ng-if="$ctrl.complete.isComplete && $ctrl.active === true">
   <span>Creating file</span>
