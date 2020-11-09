@@ -101,10 +101,10 @@ sub BUILD {
     [
     HGNC::Report::Gene::ExternalResource->new(
       id => sprintf( 'Search via %s', $self->db_result->{symbol} ),
-      url => sprintf( 'https://ghr.nlm.nih.gov/search?query=%s',
+      url => sprintf( 'https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=%s',
         $self->db_result->{symbol} ),
       source => 'Link only',
-      type   => 'Genetics Home Reference'
+      type   => 'MedlinePlus'
     )
     ]
     if $self->db_result->{symbol};
