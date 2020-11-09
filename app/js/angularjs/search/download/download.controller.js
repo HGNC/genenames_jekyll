@@ -4,7 +4,8 @@ export default class DownloadCtrl {
     SearchFileSaver,
     Search,
     $sce,
-    $exceptionHandler
+    $exceptionHandler,
+    Modernizr
   ) {
     "ngInject";
     this._Search = Search;
@@ -15,6 +16,9 @@ export default class DownloadCtrl {
     this.data = {};
     this.active = false;
     this.complete = { isComplete: false };
+    this.browser = {
+      supportsProgress: Modernizr.progressbar
+    };
   }
 
   toTxt() {
@@ -72,7 +76,6 @@ export default class DownloadCtrl {
         },
         [params]
       );
-    // this._SearchFileSaver.toText('Hello World');
     }
   }
 }

@@ -4,6 +4,7 @@ import 'file-saver';
 import "@uirouter/angularjs";
 import 'angular-file-saver';
 import "angular-spinner";
+import Modernizr from 'modernizr';
 import "./../services";
 import "./../filters";
 
@@ -14,6 +15,8 @@ const searchModule = angular.module("hgnc.search", [
   'ngQueue',
   'ngFileSaver'
 ]);
+
+angular.module('hgnc.search').constant('Modernizr', Modernizr);
 
 import Search from "./search.service";
 angular.module("hgnc.search").service("Search", Search);

@@ -334,3 +334,7 @@ span[class*="glyphicon-one-fine"] {
     width: 100%;
   }
 }
+
+progress {
+  width: 100%;
+}
