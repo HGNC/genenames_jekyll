@@ -3,9 +3,13 @@
   <img
     src="/img/txt_file_coquette_easyicon_net_32.png"
     alt="text file"
-    ng-click="$ctrl.toTxt()"
+    ng-click="$ctrl.download('txt')"
   />
-  <img src="/img/json_file_coquette_easyicon_net_32.png" alt="json" />
+  <img
+    src="/img/json_file_coquette_easyicon_net_32.png"
+    alt="json"
+    ng-click="$ctrl.download('json')"
+  />
 </div>
 <div ng-if="$ctrl.complete.isComplete === false && $ctrl.active === true">
   <span ng-if="! $ctrl.browser.supportsProgress">Fetching</span>
