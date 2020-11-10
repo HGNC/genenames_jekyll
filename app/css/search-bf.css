@@ -155,6 +155,7 @@ a:hover {
 
 .items-per-page select {
   width: 150px;
+  cursor: pointer;
 }
 
 .search-paginator {
@@ -321,6 +322,10 @@ span[class*="glyphicon-one-fine"] {
 .download-options {
   margin-top: 0;
   margin-bottom: 10px;
+}
+
+.download-options img {
+  cursor: pointer;
 }
 
 @media (min-width: 540px) {
