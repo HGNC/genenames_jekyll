@@ -1,3 +1,8 @@
+.file-icon {
+  width: 32px;
+  height: 32px;
+}
+
 @font-face {
   font-family: "EBI-Conceptual";
   src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Conceptual/fonts/EBI-Conceptual.eot");
