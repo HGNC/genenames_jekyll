@@ -1,19 +1,20 @@
 ---
-layout:     default
-title:      Statistics & downloads help
-date:       2016-07-21
-mod_date:   Thursday, July 21, 2016
-author:     Kristian Gray
-editor:     Kristian Gray
-published:  true
+layout: default
+title: Statistics & downloads help
+date: 2016-07-21
+mod_date: Thursday, July 21, 2016
+author: Kristian Gray
+editor: Kristian Gray
+published: true
 ---
+
 <h2>Statistics &amp; files</h2>
 <p>The <a href="/download/statistics-and-files">Statistics &amp; downloads</a> page contains tables with breakdown statistics by locus group and locus type of the number of approved symbol reports we have within the database. The tables also contain icons shown below, which enable users to download the data in text (tsv) or JSON format, or link to our <a href="/download/custom">custom download</a> application for the chosen dataset. Genes annotated on alternative loci included in the <a href="https://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/">GRC</a> Reference Assembly are shown separately in the second table.</p>
 <p>The icons are as follows:</p>
 <ul>
- <li><img src="/img/txt_file_coquette_easyicon_net_32.png" width="32" height="32" alt="image" style="border: 0px;">&nbsp;Tab delimited text file. Multple valued fields are double quoted and delimited by | within the quotes. The format of the file should be easily viewable within a spreadsheet application such as excel.</li>
- <li><img src="/img/json_file_coquette_easyicon_net_32.png" width="32" height="32" alt="image" style="border: 0px;">&nbsp;JSON text file (no indentation or white space). Intended for loading into a JSON parser within a script or program</li>
- <li><img src="/img/wyo_file_coquette_easyicon_net_32.png" width="32" height="32" alt="image" style="border: 0px;">&nbsp;Link to the Custom downloads page for the locus type/group where users can specify exactly what data they wish to download.</li>
+ <li><img src="/img/file-icons/txt-file.svg" alt="text file" style="border: 0px;" class="file-icon">&nbsp;Tab delimited text file. Multple valued fields are double quoted and delimited by | within the quotes. The format of the file should be easily viewable within a spreadsheet application such as excel.</li>
+ <li><img src="/img/file-icons/json-file.svg" class="file-icon" alt="json file" style="border: 0px;">&nbsp;JSON text file (no indentation or white space). Intended for loading into a JSON parser within a script or program</li>
+ <li><img src="/img/file-icons/edit-file.svg" class="file-icon" alt="customized download file" style="border: 0px;">&nbsp;Link to the Custom downloads page for the locus type/group where users can specify exactly what data they wish to download.</li>
 </ul>
 <p>Above the tables there is a drop down menus that allow you to select a specific chromosome which will change the table statistics to show the data for the selected chromosome.</p>
 <p>Beneath the tables we also have text (tsv) and JSON files for our complete HGNC dataset, our gene groups dataset and our locus specific database links set.</p>
@@ -128,7 +129,6 @@ published:  true
   <dt>snornabase</dt>
   <dd><a href="http://www-snorna.biotoul.fr/">snoRNABase</a>&nbsp;ID</dd>
   <dd><a href="https://www-snorna.biotoul.fr//plus.php?snoid=&lt;ID&gt;" title="https://www-snorna.biotoul.fr//plus.php?snoid=<ID>">https://www-snorna.biotoul.fr//plus.php?snoid=&lt;ID&gt;</a></dd>
-  
 
   <dt>bioparadigms_slc</dt>
   <dd>Symbol used to link to the&nbsp;<a href="http://www.bioparadigms.org/slc/intro.htm">SLC tables</a>&nbsp;database at bioparadigms.org for the gene</dd>

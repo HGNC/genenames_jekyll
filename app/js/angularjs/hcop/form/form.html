@@ -88,7 +88,7 @@
       <span>Save results to <i class="fa fa-question-circle clickable" popover-trigger="outsideClick" uib-popover-template="'save-help.html'" popover-placement="right"></i>:</span>
       <!-- <img ng-if="! ctrl.complete.isComplete" src="/img/txt_file_coquette_easyicon_net_32_grey.png" alt="text (tsv) file - not ready"> -->
       <span ng-if="! ctrl.complete.isComplete">Writing file</span>
-      <img ng-if="ctrl.complete.isComplete" class="download" src="/img/txt_file_coquette_easyicon_net_32.png" ng-click="ctrl.toText()" alt="text (tsv) file">
+      <img ng-if="ctrl.complete.isComplete" class="download file-icon" src="/img/file-icons/txt-file.svg" ng-click="ctrl.toText()" alt="text (tsv) file">
     </div>
   </div>
   <div ng-repeat="(key, value) in ctrl.dataset">
