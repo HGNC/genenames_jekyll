@@ -40,7 +40,7 @@ We define a pseudogene as a sequence that is incapable of producing a functional
 
 Processed pseudogenes are named based on the specific parent gene, with a P and number appended to the parent gene symbol (e.g. [NACAP10](/data/gene-symbol-report/#!/hgnc_id/HGNC:53906), “NACA pseudogene 10”). The numbering is usually species-specific.
 
-Pseudogenes that retain most of the coding sequence compared to other family members (and are usually unprocessed) are named as a new family member with a “P” suffix, e.g. [DDX12P](http://localhost:8001/data/gene-symbol-report/#!/hgnc_id/HGNC:2737), “DEAD/H-box helicase 12, pseudogene”. This naming format is also used for genes that are pseudogenized relative to their functional ortholog in another species. Note, rarely such pseudogenes do not include the “P” if the symbol is well established, e.g. [MMP23A](/data/gene-symbol-report/#!/hgnc_id/HGNC:7170); “matrix metallopeptidase 23A (pseudogene)”.
+Pseudogenes that retain most of the coding sequence compared to other family members (and are usually unprocessed) are named as a new family member with a “P” suffix, e.g. [DDX12P](/data/gene-symbol-report/#!/hgnc_id/HGNC:2737), “DEAD/H-box helicase 12, pseudogene”. This naming format is also used for genes that are pseudogenized relative to their functional ortholog in another species. Note, rarely such pseudogenes do not include the “P” if the symbol is well established, e.g. [MMP23A](/data/gene-symbol-report/#!/hgnc_id/HGNC:7170); “matrix metallopeptidase 23A (pseudogene)”.
 
 ## Non-coding RNA genes
 
