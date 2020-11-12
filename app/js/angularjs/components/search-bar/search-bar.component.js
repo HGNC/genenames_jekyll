@@ -62,10 +62,10 @@ class SearchBarCtrl {
         source: function (req, res) {
           $.ajax({
             dataType: "json",
-            url: "http://localhost:8983/solr/hgnc/suggest",
+            url: "/cgi-bin/search/suggest",
             traditional: true,
             data: {
-              "suggest.q": req.term
+              "query": req.term
             },
             success: function (data) {
               const list = new Array();
