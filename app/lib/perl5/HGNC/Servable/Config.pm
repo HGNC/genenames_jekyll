@@ -60,7 +60,7 @@ $HGNC::Servable::Config = {
       'db_suffix' => ''
     },
     'db' => {
-      'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
+      'host'   => 'fb1-mysql-hgnc-rel.ebi.ac.uk',
       'user'   => 'admin',
       'passwd' => 'grtUDX51',
       'port'   => 4433
