@@ -8,6 +8,8 @@ editor: Kristian Gray
 published: true
 ---
 
+<p><strong>Please note:</strong> You no longer have to use the wildcard <code style="font-weight: bold;">*</code> when searching via a symbol. This makes it much easier to search our database of gene symbol reports using a root/prefix of a symbol such as ZNF (for Zinc finger gene) or OR (for Olfactory receptors). Our search will also give suggestions while you type and by clicking on a suggestion will take you straight to the record rather than having to use the search results interface.</p>
+
 <p>Our search options allow users to search all of our active gene symbol reports, gene group reports and static web pages quickly and with ease. The search server utilises Apache Solr which offers a powerful full-text search, hit highlighting and faceted searching. Faceted searching allows you to search for a particular keyword and then filter the results by record/page type, locus group and locus type.</p>
 
 <p>The search form can be found within the mast head of each page. Enter a search term within the search input box and click on the spy glass icon; the default option searches the whole site including gene symbol reports and gene groups. Users can also click on the drop down to the left of the input box and search only specific areas of the site (i.e symbols, gene groups or static web pages).</p>
