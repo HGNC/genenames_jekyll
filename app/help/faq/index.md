@@ -69,7 +69,7 @@ published: true
     <li><em>Drosophila</em>: <a href="http://flybase.org/static_pages/docs/nomenclature/nomenclature3.html">http://flybase.org/static_pages/docs/nomenclature/nomenclature3.html</a></li>
     <li><em>C. elegans</em>: <a href="http://wiki.wormbase.org/index.php/Nomenclature">http://wiki.wormbase.org/index.php/Nomenclature</a></li>
     <li><em>Arabidopsis</em>: <a href="http://www.arabidopsis.org/portals/nomenclature/guidelines.jsp">http://www.arabidopsis.org/portals/nomenclature/guidelines.jsp</a></li>
-    <li><em>S. cerevisiae</em>: <a href="http://www.yeastgenome.org/gene_guidelines.shtml">http://www.yeastgenome.org/gene_guidelines.shtml</a></li>
+    <li><em>S. cerevisiae</em>: <a href="https://sites.google.com/view/yeastgenome-help/community-help/nomenclature-conventions">https://sites.google.com/view/yeastgenome-help/community-help/nomenclature-conventions</a></li>
     <li><em>S. pombe</em>: <a href="http://www.pombase.org/submit-data/gene-naming-guidelines">http://www.pombase.org/submit-data/gene-naming-guidelines</a></li>
 </ul>
 <p>
