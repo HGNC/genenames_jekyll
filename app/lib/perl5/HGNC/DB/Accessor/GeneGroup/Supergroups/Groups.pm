@@ -4,7 +4,7 @@ use Modern::Perl '2010';
 use Moose;
 use Encoding::FixLatin qw(fix_latin);
 use JSON qw( decode_json encode_json );
-use Sort::Naturally;
+use Sort::Naturally::Roman;
 use namespace::autoclean;
 
 has id => (
@@ -49,7 +49,7 @@ sub _build_supergroups {
   }
   $sth->finish;
   if(scalar @sups){
-    my @sups = sort { ncmp($a->{groupName}, $b->{groupName})} @sups;
+    my @sups = sort { rcmp($a->{groupName}, $b->{groupName})} @sups;
     return \@sups;
   }
   return undef;

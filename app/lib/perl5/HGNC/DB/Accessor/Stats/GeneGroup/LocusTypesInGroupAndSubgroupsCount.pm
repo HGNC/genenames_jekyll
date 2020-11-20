@@ -2,7 +2,6 @@ package HGNC::DB::Accessor::Stats::GeneGroup::LocusTypesInGroupAndSubgroupsCount
 
 use Modern::Perl '2010';
 use Moose;
-use Sort::Naturally;
 use namespace::autoclean;
 
 has id => (

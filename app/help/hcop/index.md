@@ -44,7 +44,13 @@ This is the locus type of the gene; if you hover your mouse over the information
 
 **Chromosomal location**
 
-The chromosomal location of the gene.
+Indicates the cytogenetic location of the gene or region on the chromsome. In the absence of that information one of the following may be listed:
+
+  <ul>
+    <li><strong>not on reference assembly</strong> - named gene is not annotated on the current version of the Genome Reference Consortium human reference assembly; may have been annotated on previous assembly versions or on a non-reference human assembly</li>
+    <li><strong>unplaced</strong> - named gene is annotated on an unplaced/unlocalized scaffold of the human reference assembly</li>
+    <li><strong>reserved</strong> - named gene has never been annotated on any human assembly</li>
+  </ul>
 
 **Gene resources**
 
