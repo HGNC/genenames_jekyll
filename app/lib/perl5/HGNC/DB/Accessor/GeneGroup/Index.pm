@@ -3,7 +3,8 @@ package HGNC::DB::Accessor::GeneGroup::Index;
 use Modern::Perl '2010';
 use Moose;
 use Encoding::FixLatin qw(fix_latin);
-use Sort::Naturally;
+# use Sort::Naturally;
+use Sort::Naturally::Roman;
 use namespace::autoclean;
 
 has all_genegroups => (
@@ -41,7 +42,7 @@ sub _build_all_genegroups {
   }
   $sth->finish;
   
-  @for_json = sort { ncmp($a->{groupName}, $b->{groupName})} @for_json;
+  @for_json = sort { rcmp($a->{groupName}, $b->{groupName})} @for_json;
 
   if(scalar @for_json){
     return \@for_json;
