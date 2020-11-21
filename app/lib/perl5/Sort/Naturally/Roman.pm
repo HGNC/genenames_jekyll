@@ -21,7 +21,7 @@ sub rsort {
   my @to_sort = @_;
   my %convert;
   foreach my $element (@to_sort){
-    my $new_el = $element =~ s/\b([IVXLCM]{1,})\b/$c->arabic($1)/iegr;
+    (my $new_el = $element) =~ s/\b([IVXLCM]{1,})\b/$c->arabic($1)/ieg;
     $convert{$new_el} = $element;
   }
   my @arabic_sorted;
@@ -45,8 +45,8 @@ sub rcmp {
   my @to_sort = @_;
   my @new_to_sort;
   foreach my $element (@to_sort){
-    my $new_el = $element =~ s/\b([IVXLCM]{1,})\b/$c->arabic($1)/iegr;
-    push @new_to_sort, $new_el;
+    $element =~ s/\b([IVXLCM]{1,})\b/$c->arabic($1)/ieg;
+    push @new_to_sort, $element;
   }
   return ncmp([$cmp, $lc], @new_to_sort); 
 }
