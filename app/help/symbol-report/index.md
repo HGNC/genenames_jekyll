@@ -124,8 +124,13 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
 <div id="chr">
   <h3><a name="chr"></a>Chromosomal location</h3>
   <p>
-    Indicates the cytogenetic location of the gene or region on the chromosome.
+    Indicates the cytogenetic location of the gene or region on the chromsome. In the absence of that information one of the following may be listed:
   </p>
+  <ul>
+    <li><strong>not on reference assembly</strong> - named gene is not annotated on the current version of the Genome Reference Consortium human reference assembly; may have been annotated on previous assembly versions or on a non-reference human assembly</li>
+    <li><strong>unplaced</strong> - named gene is annotated on an unplaced/unlocalized scaffold of the human reference assembly</li>
+    <li><strong>reserved</strong> - named gene has never been annotated on any human assembly</li>
+  </ul>
 </div>
 <div id="gene_group">
   <h3><a name="gene_group"></a>Gene groups</h3>
