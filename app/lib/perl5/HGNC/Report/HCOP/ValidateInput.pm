@@ -98,7 +98,7 @@ sub _set_query_type {
     hgnc     symbol   egene  mgi
     name     ensembl  rgd    sgd
     xenbase  flybase  zfin   pombase
-    wormbase vgnc
+    wormbase vgnc     bgd    cgnc
   );
   
   if ( grep { $_ eq $query_type } @types ){   
@@ -122,6 +122,8 @@ sub _validate_query_string {
     egene   =>  ['NCBI Gene ID(s)', [4932, 6239, 7227, 7955, 9031, 9258, 9544, 9598, 9606, 9615, 9685, 9796, 9823, 9913, 10090, 10116, 13616, 28377, 8364] ],
     mgi     =>  ['MGI ID(s)', [10090] ],
     rgd     =>  ['RGD ID(s)', [10116] ],
+    bgd     =>  ['BGD ID(s)', [9913] ],
+    cgnc     =>  ['CGNC ID(s)', [9031] ],
     zfin    =>  ['ZFIN ID(s)', [7955] ],
     xenbase =>  ['Xenbase ID(s)', [8364] ],
     sgd     =>  ['SGD ID(s)', [4932] ],

@@ -46,6 +46,29 @@ class PredictionCtrl {
       284812: "/img/species-284812-thumbnail.png"
     };
 
+    this.taxIdsToLatinName = {
+      4932: "Saccharomyces cerevisiae",
+      6239: "Caenorhabditis elegans",
+      7227: "Drosophila melanogaster",
+      7955: "Danio rerio",
+      9031: "Gallus gallus",
+      9258: "Ornithorhynchus anatinus",
+      9544: "Macaca mulatta",
+      9598: "Pan troglodytes",
+      9606: "Homo sapiens",
+      9615: "Canis lupus familiaris",
+      9796: "Equus caballus",
+      9823: "Sus scrofa",
+      9913: "Bos taurus",
+      10090: "Mus musculus",
+      10116: "Rattus norvegicus",
+      13616: "Monodelphis domestica",
+      28377: "Anolis carolinensis",
+      8364: "Xenopus tropicalis",
+      9685: "Felis catus",
+      284812: "Schizosaccharomyces pombe"
+    };
+    
     this.evidenceSourceToFavicon = {
       EggNOG: "/img/eggnog_favicon.png",
       Ensembl: "/img/ensembl_favicon.png",
