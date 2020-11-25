@@ -330,6 +330,7 @@ class HCOPFormCtrl {
         { value: "name", name: "Approved name contains" },
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
         { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "bgd", name: "BGD ID(s)" },
         { value: "vgnc", name: "VGNC ID(s)" }
       ], //Cow
       9823: [
@@ -351,7 +352,8 @@ class HCOPFormCtrl {
         { value: "symbol", name: "Approved symbol(s)" },
         { value: "name", name: "Approved name contains" },
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
-        { value: "egene", name: "NCBI Gene ID(s)" }
+        { value: "egene", name: "NCBI Gene ID(s)" },
+        { value: "cgnc", name: "CGNC ID(s)" }
       ], //Chicken
       28377: [
         { value: "ensembl", name: "Ensembl Gene ID(s)" },
@@ -399,25 +401,25 @@ class HCOPFormCtrl {
     };
 
     this.speciesResRules = {
-      9598: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Chimp
-      9544: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Macaque
-      10090: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Mouse
-      10116: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Rat
-      9615: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Dog
-      9685: [0, 1, 4, 5, 6], //Cat
-      9796: [0, 1, 4, 5, 6, 7, 8, 9, 12], //Horse
-      9913: [0, 1, 3, 4, 5, 6, 7, 9, 11, 12], //Cow
-      9823: [0, 1, 4, 5, 6, 7, 12], //Pig
-      13616: [0, 1, 4, 5, 6, 7, 8, 9, 11, 12], //Opossum
-      9258: [0, 1, 4, 5, 6, 7, 8, 9, 11, 12], //Platypus
-      9031: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Chicken
-      28377: [0, 1, 4, 5, 6, 7, 12], //Anole lizard
-      8364: [0, 1, 3, 4, 5, 6, 7, 11, 12], //Xenopus
-      7955: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13], //Zebrafish
-      6239: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Nematode
-      7227: [0, 1, 3, 4, 5, 6, 7, 8, 11, 12], //Fruitfly
-      4932: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Yeast
-      284812: [0, 1, 3, 4, 6, 9, 10, 11] //S.Pombe
+      9598: [0, 1, 3, 4, 5, 6, 8, 9, 10, 12], //Chimp
+      9544: [0, 1, 3, 4, 5, 6, 8, 9, 10, 12], //Macaque
+      10090: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], //Mouse
+      10116: [0, 1, 3, 4, 5, 6, 8, 9, 10, 12], //Rat
+      9615: [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 12], //Dog
+      9685: [0, 1, 4, 5, 6, 8, 9], //Cat
+      9796: [1, 4, 5, 6, 8, 9, 12], //Horse
+      9913: [0, 1, 3, 4, 5, 6, 8, 9, 10, 12], //Cow
+      9823: [0, 1, 4, 5, 6, 8, 9, 12], //Pig
+      13616: [0, 1, 4, 5, 6, 8, 9, 10, 12], //Opossum
+      9258: [0, 1, 4, 5, 6, 8, 9, 10, 12], //Platypus
+      9031: [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 12], //Chicken
+      28377: [0, 1, 4, 5, 6, 7, 8, 9, 12], //Anole lizard
+      8364: [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 12], //Xenopus
+      7955: [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], //Zebrafish
+      6239: [0, 1, 3, 4, 5, 6, 7, 9, 10, 12], //Nematode
+      7227: [0, 1, 3, 4, 5, 6, 7, 9, 10, 12], //Fruitfly
+      4932: [0, 1, 3, 4, 5, 6, 7, 9, 10, 12], //Yeast
+      284812: [0, 1, 3, 4, 5, 6, 7, 9, 10, 11] //S.Pombe
     };
 
     this.queryTaxID = this.querySpecies[0];

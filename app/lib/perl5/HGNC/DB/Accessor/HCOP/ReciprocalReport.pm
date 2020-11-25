@@ -93,7 +93,10 @@ sub _build_sql {
     zfin    => [ 'db_id',   "= '$query'" ],
     pombase => [ 'db_id',   "= '$query'" ],
     wormbase => [ 'db_id',   "= '$query'" ],
-    vgnc     => [ 'vgnc',   "= '$query'" ]
+    vgnc     => [ 'vgnc',   "= '$query'" ],
+    cgnc     => [ 'db_id',   "= 'CGNC:$query'" ],
+    bgd      => [ 'db_id',   "= '$query'" ]
+    
   );
 
   my $sql = "SELECT * FROM hcop_orthologs ";
