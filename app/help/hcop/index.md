@@ -44,13 +44,7 @@ This is the locus type of the gene; if you hover your mouse over the information
 
 **Chromosomal location**
 
-Indicates the cytogenetic location of the gene or region on the chromsome. In the absence of that information one of the following may be listed:
-
-  <ul>
-    <li><strong>not on reference assembly</strong> - named gene is not annotated on the current version of the Genome Reference Consortium human reference assembly; may have been annotated on previous assembly versions or on a non-reference human assembly</li>
-    <li><strong>unplaced</strong> - named gene is annotated on an unplaced/unlocalized scaffold of the human reference assembly</li>
-    <li><strong>reserved</strong> - named gene has never been annotated on any human assembly</li>
-  </ul>
+The chromosomal location of the gene.
 
 **Gene resources**
 
@@ -89,12 +83,12 @@ These data are used to ensure that we have the current approved gene symbols, na
   <tbody>
     <tr>
       <td>eggNOG</td>
-      <td>Version 4.5</td>
-      <td>All species</td>
+      <td>Version 5.0</td>
+      <td>All species except horse</td>
     </tr>
     <tr>
       <td>Ensembl</td>
-      <td>Release 99</td>
+      <td>Release 101</td>
       <td>All species</td>
     </tr>
     <tr>
@@ -114,23 +108,23 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>OMA</td>
-      <td>Release January 2020</td>
+      <td>Release August 2020</td>
       <td>All species</td>
     </tr>
     <tr>
       <td>OrthoDB</td>
       <td>Version 10,1</td>
-      <td>Human, chimp, macaque, mouse, rat, dog, cat, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, C. elegans and fruitfly</td>
+      <td>Human, chimp, macaque, mouse, rat, dog, cat, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, C. elegans &amp; fruitfly</td>
     </tr>
     <tr>
       <td>OrthoMCL</td>
-      <td>Version 5</td>
-      <td>Human, chimp, macaque, mouse, rat, dog, horse, opossum, platypus, chicken, zebrafish, C. elegans and fruitfly</td>
+      <td>Version 6.2</td>
+      <td>Human, mouse, dog, chicken, xenopus, zebrafish, C. elegans, fruitfly, S. cerevisiae &amp; S. pombe</td>
     </tr>
     <tr>
       <td>NCBI gene orthology</td>
       <td>N/A</td>
-      <td>All species except S. cervisiae and S. pombe</td>
+      <td>All species except C. elegans, fruitfly, S. cervisiae &amp; S. pombe</td>
     </tr>
     <tr>
       <td>Panther</td>
@@ -155,7 +149,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     <tr>
       <td>ZFIN</td>
       <td>N/A</td>
-      <td>Human and zebrafish</td>
+      <td>Human &amp; zebrafish</td>
     </tr>
   </tbody>
 </table>

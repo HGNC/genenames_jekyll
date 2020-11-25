@@ -1,7 +1,7 @@
 <div class="prediction row">
   <div class="col-sm-2">
     <h2 ng-bind="ctrl.prediction.species_name"></h2>
-    <img ng-src="{{ ctrl.taxIdsToImg[ctrl.prediction.tax_id] }}" />
+    <img title="{{ ctrl.taxIdsToLatinName[ctrl.prediction.tax_id] }}" ng-src="{{ ctrl.taxIdsToImg[ctrl.prediction.tax_id] }}" />
     <div class="reciprocal-container">
       <button
         type="button"
