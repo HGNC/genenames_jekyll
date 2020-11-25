@@ -13,7 +13,7 @@
             <span ng-bind="ctrl.hcop.species_name"></span>
           </a>
         </h2>
-        <img ng-src="{{ ctrl.taxIdsToImg[ctrl.hcop.tax_id] }}" />
+        <img title="{{ ctrl.taxIdsToLatinName[ctrl.hcop.tax_id] }}" ng-src="{{ ctrl.taxIdsToImg[ctrl.hcop.tax_id] }}" />
       </div>
       <div class="col-sm-10">
         <dl class="dl-horizontal">
