@@ -17,4 +17,4 @@ requires 'DBIx::Class';
 requires 'DateTime::Format::Builder', '== 0.81';
 requires 'DBIx::Class::TimeStamp';
 requires 'Furl';
-
+requires 'Number::Convert::Roman';

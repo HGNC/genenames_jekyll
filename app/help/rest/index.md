@@ -3,7 +3,7 @@ layout: default-vgnc
 title: REST web-service help
 description: The HUGO Gene Nomenclature Committee (HGNC) REST web-service is a convenient and quick way of searching and fetching data from our database within a script/program. Users may request results as either XML or JSON making our data easier to parse.
 date: 2016-06-14
-mod_date: Wednesday, Febuary 26, 2020
+mod_date: Wednesday, July 29, 2020
 author: Kristian Gray
 editor: Kristian Gray
 published: true
@@ -29,6 +29,7 @@ published: true
 <span style="color: #093;">"status"</span>: <span style="color: #06f;">0</span>
 },
 <span style="color: #093;">"searchableFields"</span>: [
+<span style="color: #093;">"symbol_report_tag"</span>,
 <span style="color: #093;">"vega_id"</span>,
 <span style="color: #093;">"locus_group"</span>,
 <span style="color: #093;">"alias_symbol"</span>,
@@ -52,6 +53,7 @@ published: true
 <span style="color: #093;">"curator_notes"</span>
 ],
 <span style="color: #093;">"storedFields"</span>: [
+<span style="color: #093;">"symbol_report_tag"</span>,
 <span style="color: #093;">"gene_family"</span>,
 <span style="color: #093;">"vega_id"</span>,
 <span style="color: #093;">"locus_group"</span>,
@@ -123,6 +125,7 @@ published: true
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"lastModified"</span>&gt;</span>2013-12-05T10:09:20.58Z<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">int</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"numDoc"</span>&gt;</span>38760<span style="color: #03c;">&lt;/<span style="font-weight: bold;">int</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"searchableFields"</span>&gt;</span> 
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>symbol_report_tag<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>vega_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>locus_group<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>alias_symbol<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
@@ -560,6 +563,11 @@ published: true
  <dd><a href="http://rest.genenames.org/search/symbol/KLF4">http://rest.genenames.org/search/symbol/KLF4</a></dd>
  <dd></dd>
  <dd></dd>
+ <dt id="symbol_report_tag"><strong>symbol_report_tag</strong></dt>
+ <dd>The tag that may appear next to the title of the symbol report. The tag can be "Ambigous" for ambiguous locus type genes, "Placeholder symbol" and "Stable symbol". The tag is case sensitive so please use an uppercase letter at the beginning as seen in the previous sentence</dd>
+ <dd><a href="http://rest.genenames.org/search/symbol_report_tag/Ambiguous">http://rest.genenames.org/search/symbol_report_tag/Ambiguous</a></dd>
+ <dd></dd>
+ <dd></dd>
  <dt id="ucsc_id"><strong>ucsc_id</strong></dt>
  <dd><a href="http://genome.cse.ucsc.edu/">UCSC</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/ucsc_id/%22uc001rgp%22">http://rest.genenames.org/search/ucsc_id/%22uc001rgp%22</a></dd>
@@ -804,6 +812,10 @@ published: true
  <dd></dd>
  <dt><strong>symbol (string)</strong></dt>
  <dd>See <a href="#symbol">symbol</a> within the searchable fields for the definition</dd>
+ <dd></dd>
+ <dd></dd>
+ <dt><strong>symbol_report_tag (string)</strong></dt>
+ <dd>See <a href="#symbol_report_tag">symbol_report_tag</a> within the searchable fields for the definition</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>ucsc_id (string)</strong></dt>

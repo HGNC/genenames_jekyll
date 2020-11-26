@@ -1,8 +1,8 @@
 const Results = {
-  templateUrl: 'vgnc-search/results/results.html',
+  templateUrl: "vgnc-search/results/results.html",
   bindings: {
-    documents: '<',
-		images: '<'
+    documents: "<",
+		images: "<"
   }
 }
 

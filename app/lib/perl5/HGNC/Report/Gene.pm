@@ -180,7 +180,7 @@ sub BUILD {
   if ( $self->db_result->{symbol} ) {
     $self->{symbol} = $self->db_result->{symbol};
     if ( $self->{symbol} =~ m/^KIAA\d+/
-      || $self->{symbol} =~ m/^C[1-9XY]{1,2}orf/
+      || $self->{symbol} =~ m/^C[0-9XY]{1,2}orf/
       || $self->{symbol} =~ m/^FAM/ )
     {
       $self->{placeholder} = 1;

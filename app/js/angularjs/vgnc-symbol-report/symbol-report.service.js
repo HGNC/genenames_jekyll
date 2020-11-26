@@ -1,4 +1,4 @@
-import SymbolReport from './../symbol-report/symbol-report.service';
+import SymbolReport from "./../symbol-report/symbol-report.service";
 
 
 SymbolReport.prototype.getReport = function(param) {
@@ -22,14 +22,14 @@ SymbolReport.prototype.getReport = function(param) {
 }
 
 SymbolReport.prototype.getParam = function(){
-	const params = this._$location.path().split('/');
+	const params = this._$location.path().split("/");
   let ajaxParam;
-  if(params[1] === 'vgnc_id'){
+  if(params[1] === "vgnc_id"){
   	ajaxParam = `id=${params[2]}`;
-  } else if (params[1] === 'symbol'){
+  } else if (params[1] === "symbol"){
   	ajaxParam = `symbol=${params[2]}`;
   } else {
-  	throw new Error('No VGNC ID or symbol was provided in the URL!');
+  	throw new Error("No VGNC ID or symbol was provided in the URL!");
   }
   return ajaxParam;
 }

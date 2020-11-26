@@ -1,6 +1,6 @@
 class AppliedFacetsCtrl {
   constructor($window){
-    'ngInject';
+    "ngInject";
     this._$window = $window;
   }
 
@@ -16,12 +16,12 @@ class AppliedFacetsCtrl {
 }
 
 const AppliedFacets = {
-  templateUrl: 'vgnc-search/applied-facets/applied-facets.html',
+  templateUrl: "vgnc-search/applied-facets/applied-facets.html",
   bindings: {
-    filters: '<',
-    query: '<',
-    searchTitle: '<',
-    url: '<',
+    filters: "<",
+    query: "<",
+    searchTitle: "<",
+    url: "<",
   },
   controller: AppliedFacetsCtrl
 };
