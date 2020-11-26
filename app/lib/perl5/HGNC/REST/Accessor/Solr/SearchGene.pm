@@ -3,6 +3,8 @@ package HGNC::REST::Accessor::Solr::SearchGene;
 use Modern::Perl '2010';
 use Moose;
 use VGNC::Solr::Doc::QuickGeneSearch;
+use Data::Dumper;
+
 use namespace::autoclean;
 
 has facets => (
@@ -47,8 +49,8 @@ sub _facet_set {
   my %types =  @{$facets->{locus_type}};
   my %groups = @{$facets->{locus_group}};
   my %statuses = @{$facets->{status}};
-
-  my (@new_statuses, @new_facets);
+  my %tags = @{$facets->{symbol_report_tag}};
+  my (@new_statuses, @new_facets, @new_tags);
 
   my $status_facet_template = [
     {
@@ -230,6 +232,35 @@ sub _facet_set {
     }
   }
   $facets->{locus_set} = \@new_facets;
+
+  if($facets->{symbol_report_tag}){
+    my %tags = @{$facets->{symbol_report_tag}};
+    my $tag_template = [
+      {
+        name => 'Ambiguous',
+        count => 0
+      },
+      {
+        name => 'Placeholder symbol',
+        count => 0
+      },
+      {
+        name => 'Stable symbol',
+        count => 0
+      }
+    ];
+    my @new_tags;
+    foreach my $tag (@{$tag_template}){
+      if (exists $tags{$tag->{name}}){
+        $tag->{count} = $tags{$tag->{name}};
+        push @new_tags, $tag;
+      }
+    }
+    $facets->{tag_set} = \@new_tags;
+  }
+  
+
+
   $self->{facets} = $facets;
 }
 
@@ -237,7 +268,7 @@ sub _build_solr_url {
   my $self = shift;
   
   my $search_url = sprintf(
-    '%s:%d/solr/symbols%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=locus_type&facet.field=locus_group&facet.field=status&facet.mincount=1&start=%d&rows=%d',
+    '%s:%d/solr/symbols%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=locus_type&facet.field=locus_group&facet.field=status&facet.field=symbol_report_tag&facet.method=enum&facet.mincount=1&start=%d&rows=%d',
     $self->server_config->{solr}->{host},
     $self->server_config->{solr}->{port},
     $self->server_config->{solr}->{db_suffix},
@@ -245,6 +276,7 @@ sub _build_solr_url {
     $self->start,
     $self->rows
   );
+  
   if($self->filters){
     foreach my $filter (@{$self->filters}){
       $search_url .= sprintf "&fq=%s:%s", $filter->{key}, $filter->{value};
@@ -256,13 +288,30 @@ sub _build_solr_url {
 
 sub BUILD {
   my $self = shift;
-  
-  $self->facets($self->solr_result->{facet_counts}->{facet_fields});
+  my $facets = $self->solr_result->{facet_counts}->{facet_fields};
+  if($self->filters){
+    if (grep{ 'symbol_report_tag' eq $_->{key}} @{$self->filters}){
+      my @tags = grep{ 'symbol_report_tag' eq $_->{key}} @{$self->filters};
+      my @new_srt_facet;
+      for(my $i = 0; $i < scalar(@{$facets->{symbol_report_tag}}); $i++){
+	      next if $i % 2;
+        if($facets->{symbol_report_tag}->[$i] eq $tags[0]{value}) {
+          my $j = $i + 1;
+          push @new_srt_facet, $facets->{symbol_report_tag}->[$i], $facets->{symbol_report_tag}->[$j];
+        }
+      }
+      if(@new_srt_facet){
+        $facets->{symbol_report_tag} = \@new_srt_facet;
+      }
+    }
+  }
+  $self->facets($facets);
   
   my @docs;
   foreach my $doc (@{$self->solr_result->{response}->{docs}}){
     push @docs, VGNC::Solr::Doc::QuickGeneSearch->new($doc, $self->solr_result->{highlighting} );
   }
+
   $self->documents(\@docs);
 }
 

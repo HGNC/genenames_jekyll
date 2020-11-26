@@ -25,6 +25,7 @@ sub _build_sql {
     where o.db_id_a = ?
     and o.genefam_id_b = g.genefam_id
     and g.taxon_id = s.taxon_id
+    and g.status_id in ('6','11','12','3')
   };
 }
 

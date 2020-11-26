@@ -3,6 +3,7 @@ package HGNC::Report::HCOP::Prediction;
 use Modern::Perl '2010';
 use Moose;
 
+
 use namespace::autoclean;
 
 has db_result => (
@@ -271,10 +272,9 @@ sub _create_evidence {
 'http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=%s&idtype=proteinid&all_or_selection=selection&specieslist=%s&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection',
     treefam => 'http://www.treefam.org/family/%s#tabview=tab1',
     hgnc    => '/data/gene-symbol-report/#!/hgnc_id/%s',
-    orthomcl =>
-'http://orthomcl.org/orthomcl/showRecord.do?name=SequenceRecordClasses.SequenceRecordClass&full_id=%s|%s',
+    orthomcl => 'https://orthomcl.org/orthomcl/showRecord.do?name=GroupRecordClasses.GroupRecordClass&group_name=%s',
     phylomedb => 'http://phylomedb.org/?q=search_tree&seqid=%s',
-    eggnog    => 'http://eggnogdb.embl.de/#/app/results?target_nogs=%s',
+    eggnog    => 'http://eggnog5.embl.de/#/app/results#%s_datamenu',
     pombase   => 'https://www.pombase.org/gene/%s',
     ncbi      => 'https://www.ncbi.nlm.nih.gov/kis/ortholog/%s'
   );
@@ -322,6 +322,8 @@ sub _create_evidence {
     },
     panther => sub {
       my ( $id_a, $id_b ) = @_;
+      $id_b =~s/\=/%3D/g;
+      $id_b =~s/\|/%7C/g;
       return {
         url    => sprintf( $support_links{panther}, $id_b ),
         source => 'Panther'
@@ -346,8 +348,7 @@ sub _create_evidence {
       return {
         url => sprintf(
           $support_links{orthomcl},
-          $taxon_lookup->{orthomcl}->{ $prediction->{"taxon_$target_suffix"} },
-          $id_b
+          $id_a
         ),
         source => 'OrthoMCL'
       };

@@ -1,5 +1,5 @@
-import SearchAll  from './../../search/search-all/all.component';
+import SearchAll  from "./../../search/search-all/all.component";
 
-SearchAll.templateUrl = 'vgnc-search/search-all/all.html';
+SearchAll.templateUrl = "vgnc-search/search-all/all.html";
 
 export default SearchAll;

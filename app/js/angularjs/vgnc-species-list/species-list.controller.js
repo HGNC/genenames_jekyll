@@ -1,6 +1,6 @@
 class SpeciesListCtrl {
   constructor(SpeciesList, NgTableParams, $exceptionHandler){
-    'ngInject';
+    "ngInject";
     
     this.error = undefined;
     this.message = undefined;
@@ -15,9 +15,9 @@ class SpeciesListCtrl {
         this.spin = false;
         if (! this.data){
           if(response.status !== 204){
-            $exceptionHandler('Unknown error. No species returned');
+            $exceptionHandler("Unknown error. No species returned");
           } else {
-            this.message = 'No species found';
+            this.message = "No species found";
           }
         } else {
           angular.forEach(this.data, function (data) {

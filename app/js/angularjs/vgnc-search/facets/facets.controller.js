@@ -1,13 +1,13 @@
 export default class FacetsCtrl {
     constructor($window){
-      'ngInject';
+      "ngInject";
       
       this._$window = $window;
     }
   
     add(filter) {
       if (typeof(this.query) == "undefined"){
-        this.query = '';
+        this.query = "";
       }
       const query = this.query || "";
 
