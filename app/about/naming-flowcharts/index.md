@@ -10,9 +10,9 @@ published: true
 ---
 
 <h2>Chart 1: Naming protein-coding genes</h2>
-<p><img class="img-responsive" alt="" src="/img/gene-naming-flowchart1.png" /></p>
+<p><img class="img-responsive" alt="" src="/img/other/gene-naming-flowchart1.png" /></p>
 <h2>Chart 2: Naming pseudogenes</h2>
-<p><img class="img-responsive" alt="" src="/img/gene-naming-flowchart2.png" /></p>
+<p><img class="img-responsive" alt="" src="/img/other/gene-naming-flowchart2.png" /></p>
 <h2>Chart 3: Naming non-protein-coding RNA (ncRNA) genes</h2>
-<p><img class="img-responsive" alt="" src="/img/gene-naming-flowchart3.png" /></p>
+<p><img class="img-responsive" alt="" src="/img/other/gene-naming-flowchart3.png" /></p>
 <p><strong>NB:</strong> Please note that these charts are only for guidance and do not describe all exceptions; please contact us for help prior to publication when proposing new names for genes.</p>

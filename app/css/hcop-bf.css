@@ -85,59 +85,59 @@ form.hcop-form {
 }
 
 .hcop-result .hgnc-icon-ncbi::before {
-  content: url(/img/ncbi_icon.png);
+  content: url(/img/external-resource/icon/ncbi_icon.png);
 }
 
 .hcop-result .hgnc-icon-vgnc::before {
-  content: url(/img/vgnc_icon.png);
+  content: url(/img/hgnc/icon/vgnc_icon.png);
 }
 
 .hcop-result .hgnc-icon-bgd::before {
-  content: url(/img/bgd_icon.png);
+  content: url(/img/external-resource/icon/bgd_icon.png);
 }
 
 .hcop-result .hgnc-icon-ensembl::before {
-  content: url(/img/ensembl_icon.png);
+  content: url(/img/external-resource/icon/ensembl_icon.png);
 }
 
 .hcop-result .hgnc-icon-hgnc::before {
-  content: url(/img/hgnc_icon.png);
+  content: url(//img/hgnc/icon/hgnc_icon.png);
 }
 
 .hcop-result .hgnc-icon-mgi::before {
-  content: url(/img/mgi_icon.png);
+  content: url(/img/external-resource/icon/mgi_icon.png);
 }
 
 .hcop-result .hgnc-icon-rgd::before {
-  content: url(/img/rgd_icon.png);
+  content: url(/img/external-resource/icon/rgd_icon.png);
 }
 
 .hcop-result .hgnc-icon-cgnc::before {
-  content: url(/img/cgnc_icon.png);
+  content: url(/img/external-resource/icon/cgnc_icon.png);
 }
 
 .hcop-result .hgnc-icon-sgd::before {
-  content: url(/img/sgd_icon.png);
+  content: url(/img/external-resource/icon/sgd_icon.png);
 }
 
 .hcop-result .hgnc-icon-xenbase::before {
-  content: url(/img/xenbase_icon.png);
+  content: url(/img/external-resource/icon/xenbase_icon.png);
 }
 
 .hcop-result .hgnc-icon-zfin::before {
-  content: url(/img/zfin_icon.png);
+  content: url(/img/external-resource/icon/zfin_icon.png);
 }
 
 .hcop-result .hgnc-icon-flybase::before {
-  content: url(/img/flybase_icon.png);
+  content: url(/img/external-resource/icon/flybase_icon.png);
 }
 
 .hcop-result .hgnc-icon-pombe::before {
-  content: url(/img/pombase_icon.png);
+  content: url(/img/external-resource/icon/pombase_icon.png);
 }
 
 .hcop-result .hgnc-icon-wormbase::before {
-  content: url(/img/wormbase_icon.png);
+  content: url(/img/external-resource/icon/wormbase_icon.png);
 }
 
 .ortho-resource-link:hover {
