@@ -26,7 +26,7 @@ Searches are case insensitive. The 'HGNC:', 'VGNC:', 'MGI:', 'RGD:', 'ZFIN', 'SG
 
 The latest version of HCOP has changed the way in which the results are displayed to make it more user friendly. Each query term that has an ortholog assignment in one or more of the ortholog species selected will have a results panel like this:
 
-![Example HCOP result](/img/hcop-result-946x622.png)
+![Example HCOP result](/img/screenshot/hcop/hcop-result-946x622.png)
 
 At the top of the results panel in the blue section you will see data relating to the query term you supplied. Below this you will see a section for each ortholog that has been returned. For the both the query and orthologs you should see:
 

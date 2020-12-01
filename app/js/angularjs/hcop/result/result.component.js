@@ -30,26 +30,26 @@ class ResultCtrl {
     ];
 
     this.taxIdsToImg = {
-      4932: "/img/species-4932-thumbnail.png",
-      6239: "/img/species-6239-thumbnail.png",
-      7227: "/img/species-7227-thumbnail.png",
-      7955: "/img/species-7955-thumbnail.png",
-      9031: "/img/species-9031-thumbnail.png",
-      9258: "/img/species-9258-thumbnail.png",
-      9544: "/img/species-9544-thumbnail.png",
-      9598: "/img/species-9598-thumbnail.png",
-      9606: "/img/species-9606-thumbnail.png",
-      9615: "/img/species-9615-thumbnail.png",
-      9685: "/img/species-9685-thumbnail.png",
-      9796: "/img/species-9796-thumbnail.png",
-      9823: "/img/species-9823-thumbnail.png",
-      9913: "/img/species-9913-thumbnail.png",
-      10090: "/img/species-10090-thumbnail.png",
-      10116: "/img/species-10116-thumbnail.png",
-      13616: "/img/species-13616-thumbnail.png",
-      28377: "/img/species-28377-thumbnail.png",
-      8364: "/img/species-8364-thumbnail.png",
-      284812: "/img/species-284812-thumbnail.png"
+      4932: "/img/species/thumbnails/species-4932-thumbnail.png",
+      6239: "/img/species/thumbnails/species-6239-thumbnail.png",
+      7227: "/img/species/thumbnails/species-7227-thumbnail.png",
+      7955: "/img/species/thumbnails/species-7955-thumbnail.png",
+      9031: "/img/species/thumbnails/species-9031-thumbnail.png",
+      9258: "/img/species/thumbnails/species-9258-thumbnail.png",
+      9544: "/img/species/thumbnails/species-9544-thumbnail.png",
+      9598: "/img/species/thumbnails/species-9598-thumbnail.png",
+      9606: "/img/species/thumbnails/species-9606-thumbnail.png",
+      9615: "/img/species/thumbnails/species-9615-thumbnail.png",
+      9685: "/img/species/thumbnails/species-9685-thumbnail.png",
+      9796: "/img/species/thumbnails/species-9796-thumbnail.png",
+      9823: "/img/species/thumbnails/species-9823-thumbnail.png",
+      9913: "/img/species/thumbnails/species-9913-thumbnail.png",
+      10090: "/img/species/thumbnails/species-10090-thumbnail.png",
+      10116: "/img/species/thumbnails/species-10116-thumbnail.png",
+      13616: "/img/species/thumbnails/species-13616-thumbnail.png",
+      28377: "/img/species/thumbnails/species-28377-thumbnail.png",
+      8364: "/img/species/thumbnails/species-8364-thumbnail.png",
+      284812: "/img/species/thumbnails/species-284812-thumbnail.png"
     };
     
     this.taxIdsToLatinName = {

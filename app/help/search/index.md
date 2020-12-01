@@ -20,8 +20,8 @@ published: true
 <p>The results display specific fields from within the search index which differ depending on the document type. The first line of each result contains the <strong>gene symbol</strong> and the <strong>gene name</strong> if the result is a gene symbol report, the <strong>group name</strong> if it's a gene group report or the <strong>page title</strong> if it hits any other page within the site. The second row will show the type of the indexed document (i.e gene, group or site) if searching everything, and will also contain some of the important fields to help identify the hit. The third row reports the field the keyword/ID matches, so if the keyword matched an approved symbol within a gene symbol report the third row would say "<strong>Matches: Gene symbol etc</strong>" as seen below in figure 1.</p>
 
 <figure>
-  <img src="/img/search-765x735.png" alt="Search example" class="img-responsive center-block">
-  <figcaption class="text-center">Figure 1: Example of a basic search showing the facets, paging and summarised information. It also shows that wildcards are not needed for symbols when searching with a prefix/root of a symbol.</figcaption>
+  <img src="/img/screenshot/search/search-all-765x562.png" alt="Search everything example" class="img-responsive center-block">
+  <figcaption class="text-center">Figure 1: Example of a basic "Search everything" search showing the facets, paging and summarised information.</figcaption>
 </figure>
 
 <h2>Advanced search</h2>

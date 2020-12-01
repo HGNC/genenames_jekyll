@@ -1209,7 +1209,7 @@ describe('HCOP', () => {
           for (let key in ctrl.taxIdsToImg) {
             if (ctrl.taxIdsToImg.hasOwnProperty(key)) {
               expect(key).toMatch(/\d+/);
-              expect(ctrl.taxIdsToImg[key]).toMatch(/\/img\/species-\d+-thumbnail.png/);
+              expect(ctrl.taxIdsToImg[key]).toMatch(/\/img\/species\/thumbnails\/species-\d+-thumbnail.png/);
             }
           }
         });
@@ -1266,8 +1266,8 @@ describe('HCOP', () => {
         beforeEach(() => {
           ctrl.resources = [{
             name:   'EggNOG',
-            icon:   '/img/eggnog_favicon.png',
-            logo:   '/img/eggnog_logo.png',
+            icon:   '/img/external-resource/favicon/eggnog_favicon.png',
+            logo:   '/img/external-resource/logo/eggnog_logo.png',
             value:  'eggnog',
             filter: false,
             disabled: true
@@ -1361,7 +1361,7 @@ describe('HCOP', () => {
         it('should have an object of logos', () => {
           for (let key in ctrl.evidenceSourceToLogo) {
             if (ctrl.evidenceSourceToLogo.hasOwnProperty(key)) {
-              expect(ctrl.evidenceSourceToLogo[key]).toMatch(/\/img\/.+_logo.png/);
+              expect(ctrl.evidenceSourceToLogo[key]).toMatch(/\/img\/external-resource\/logo\/.+_logo.png/);
             }
           }
         });
@@ -1369,14 +1369,14 @@ describe('HCOP', () => {
           for (let key in ctrl.taxIdsToImg) {
             if (ctrl.taxIdsToImg.hasOwnProperty(key)) {
               expect(key).toMatch(/\d+/);
-              expect(ctrl.taxIdsToImg[key]).toMatch(/\/img\/species-\d+-thumbnail.png/);
+              expect(ctrl.taxIdsToImg[key]).toMatch(/\/img\/species\/thumbnails\/species-\d+-thumbnail.png/);
             }
           }
         });
         it('should have an object of favicons', () => {
           for (let key in ctrl.evidenceSourceToFavicon) {
             if (ctrl.evidenceSourceToFavicon.hasOwnProperty(key)) {
-              expect(ctrl.evidenceSourceToFavicon[key]).toMatch(/\/img\/\w+_favicon.png/);
+              expect(ctrl.evidenceSourceToFavicon[key]).toMatch(/\/img\/external-resource\/favicon\/\w+_favicon.png/);
             }
           }
         });
@@ -1396,7 +1396,7 @@ describe('HCOP', () => {
           tag = ctrl.evidencePopover('HGNC');
         });
         it('should return an img tag', () => {
-          expect(tag.$$unwrapTrustedValue()).toBe('<img src="/img/hgnc_logo.png" alt="HGNC" height="60" width="145">');
+          expect(tag.$$unwrapTrustedValue()).toBe('<img src="/img/hgnc/logo/hgnc_logo.png" alt="HGNC" height="60" width="145">');
         });
       });
 
