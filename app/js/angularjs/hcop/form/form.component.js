@@ -156,112 +156,112 @@ class HCOPFormCtrl {
     this.resources = [
       {
         name: "EggNOG",
-        icon: "/img/eggnog_favicon.png",
-        logo: "/img/eggnog_logo.png",
+        icon: "/img/external-resource/favicon/eggnog_favicon.png",
+        logo: "/img/external-resource/logo/eggnog_logo.png",
         value: "eggnog",
         filter: false,
         disabled: true
       },
       {
         name: "Ensembl",
-        icon: "/img/ensembl_favicon.png",
-        logo: "/img/ensembl_logo.png",
+        icon: "/img/external-resource/favicon/ensembl_favicon.png",
+        logo: "/img/external-resource/logo/ensembl_logo.png",
         value: "ensembl",
         filter: false,
         disabled: true
       },
       {
         name: "HGNC",
-        icon: "/img/hgnc_favicon.png",
-        logo: "/img/hgnc_logo.png",
+        icon: "/img/hgnc/favicon/hgnc_favicon.png",
+        logo: "/img/hgnc/logo/hgnc_logo.png",
         value: "hgnc",
         filter: false,
         disabled: true
       },
       {
         name: "HomoloGene",
-        icon: "/img/homologene_favicon.png",
-        logo: "/img/homologene_logo.png",
+        icon: "/img/external-resource/favicon/homologene_favicon.png",
+        logo: "/img/external-resource/logo/homologene_logo.png",
         value: "homologene",
         filter: false,
         disabled: true
       },
       {
         name: "Inparanoid",
-        icon: "/img/inparanoid_favicon.png",
-        logo: "/img/inparanoid_logo.png",
+        icon: "/img/external-resource/favicon/inparanoid_favicon.png",
+        logo: "/img/external-resource/logo/inparanoid_logo.png",
         value: "inparanoid",
         filter: false,
         disabled: true
       },
       {
         name: "OMA",
-        icon: "/img/oma_favicon.png",
-        logo: "/img/oma_logo.png",
+        icon: "/img/external-resource/favicon/oma_favicon.png",
+        logo: "/img/external-resource/logo/oma_logo.png",
         value: "oma",
         filter: false,
         disabled: true
       },
       {
         name: "OrthoDB",
-        icon: "/img/orthodb_favicon.png",
-        logo: "/img/orthodb_logo.png",
+        icon: "/img/external-resource/favicon/orthodb_favicon.png",
+        logo: "/img/external-resource/logo/orthodb_logo.png",
         value: "orthodb",
         filter: false,
         disabled: true
       },
       {
         name: "OrthoMCL",
-        icon: "/img/orthomcl_favicon.png",
-        logo: "/img/orthomcl_logo.png",
+        icon: "/img/external-resource/favicon/orthomcl_favicon.png",
+        logo: "/img/external-resource/logo/orthomcl_logo.png",
         value: "orthomcl",
         filter: false,
         disabled: true
       },
       {
         name: "NCBI",
-        icon: "/img/ncbi_favicon.png",
-        logo: "/img/ncbi_logo.png",
+        icon: "/img/external-resource/favicon/ncbi_favicon.png",
+        logo: "/img/external-resource/logo/ncbi_logo.png",
         value: "ncbi",
         filter: false,
         disabled: true
       },
       {
         name: "Panther",
-        icon: "/img/panther_favicon.png",
-        logo: "/img/panther_logo.png",
+        icon: "/img/external-resource/favicon/panther_favicon.png",
+        logo: "/img/external-resource/logo/panther_logo.png",
         value: "panther",
         filter: false,
         disabled: true
       },
       {
         name: "PomBase",
-        icon: "/img/pombase_favicon.png",
-        logo: "/img/pombase_logo.png",
+        icon: "/img/external-resource/favicon/pombase_favicon.png",
+        logo: "/img/external-resource/logo/pombase_logo.png",
         value: "pombase",
         filter: false,
         disabled: true
       },
       {
         name: "PhylomeDB",
-        icon: "/img/phylomedb_favicon.png",
-        logo: "/img/phylomedb_logo.png",
+        icon: "/img/external-resource/favicon/phylomedb_favicon.png",
+        logo: "/img/external-resource/logo/phylomedb_logo.png",
         value: "phylomedb",
         filter: false,
         disabled: true
       },
       {
         name: "Treefam",
-        icon: "/img/treefam_favicon.png",
-        logo: "/img/treefam_logo.png",
+        icon: "/img/external-resource/favicon/treefam_favicon.png",
+        logo: "/img/external-resource/logo/treefam_logo.png",
         value: "treefam",
         filter: false,
         disabled: true
       },
       {
         name: "ZFIN",
-        icon: "/img/zfin_favicon.png",
-        logo: "/img/zfin_logo.png",
+        icon: "/img/external-resource/favicon/zfin_favicon.png",
+        logo: "/img/external-resource/logo/zfin_logo.png",
         value: "zfin",
         filter: false,
         disabled: true

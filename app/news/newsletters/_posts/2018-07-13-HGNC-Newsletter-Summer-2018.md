@@ -1,14 +1,15 @@
 ---
-layout:     newsletter
-season:     summer
-title:      HGNC Newsletter Summer 2018
-date:       2018-07-13
-mod_date:   Wednesday, November 7, 2018
-author:     Ruth Seal
-editor:     Ruth Seal
-published:  true
+layout: newsletter
+season: summer
+title: HGNC Newsletter Summer 2018
+date: 2018-07-13
+mod_date: Wednesday, November 7, 2018
+author: Ruth Seal
+editor: Ruth Seal
+published: true
 categories: newsletters
 ---
+
 ## NHGRI funding for HGNC and VGNC
 
 We are delighted to confirm the renewal of our funding from the National Human Genome Research Institute (NHGRI) of the USA's National Institutes of Health (U24HG003345). Together with our grant from the Wellcome Trust this will enable us to continue our human gene naming and also support the continuation of our [VGNC](https://vertebrate.genenames.org/) work on naming genes across key vertebrate species that lack a dedicated nomenclature committee. Our NHGRI funding also provides subcontracts for our specialist advisors for the olfactory receptor and cytochrome P450 families and will allow us to investigate cross-vertebrate naming in other complex families such as the UDP glucuronyltransferases and soluble glutathione-S-transferases.
@@ -19,7 +20,7 @@ Regular visitors to genenames.org will hopefully have noticed our requests to vi
 
 The main reasons behind the website redesign are to make the site fully useable on mobile devices, improve our search application and to give the site a more modern appearance. We would be interested to hear how your experiences differ in looking at the beta site on mobile devices vs laptops and desktops.
 
-![](/img/newsletters/mobile-friendly.png)
+![](/img/other/mobile-friendly.png)
 
 Here is a summary of some of the main improvements:
 
@@ -31,15 +32,15 @@ This has been redesigned to focus attention on the search box and to provide a s
 
 New features in this redesign include:
 
-*   compatibility with mobile devices
-*   a data summary at the top in an orange box which contains the approved gene symbol, gene name, locus type and HGNC ID
-*   a separate tab called 'HCOP homology predictions' that goes to the [HCOP homology search](https://beta.genenames.org/tools/hcop/) results for that particular gene
-*   easier viewing and pasting of information contained within a single field, such as within alias symbols
-*   the ability to open and close the main sections of the report, such as Gene Resources and Protein Resources
-*   a new 'Orthologs from selected species' section that includes, where applicable, the named VGNC orthologs for Bos taurus (cow), Equus caballus (horse), Pan troglodytes (chimp) and Canis familiaris (dog). This section also displays, where applicable, the mouse and rat orthologs with links out to the [MGD](http://www.informatics.jax.org/) and [RGD](https://rgd.mcw.edu/) databases.
-*   the ability to show/hide data using a +/- for some fields with multiple entries such as [CCDS](https://www.ncbi.nlm.nih.gov/projects/CCDS/) IDs, [UniProt/SwissProt](https://www.uniprot.org/) accessions and [LSDB](http://www.hgvs.org/locus-specific-mutation-databases/?) entries
-*   inclusion of new links to the [AmiGO](http://amigo.geneontology.org) resource
-*   inclusion of new links to the [Genetics Home Reference](https://ghr.nlm.nih.gov/) resource
+- compatibility with mobile devices
+- a data summary at the top in an orange box which contains the approved gene symbol, gene name, locus type and HGNC ID
+- a separate tab called 'HCOP homology predictions' that goes to the [HCOP homology search](https://beta.genenames.org/tools/hcop/) results for that particular gene
+- easier viewing and pasting of information contained within a single field, such as within alias symbols
+- the ability to open and close the main sections of the report, such as Gene Resources and Protein Resources
+- a new 'Orthologs from selected species' section that includes, where applicable, the named VGNC orthologs for Bos taurus (cow), Equus caballus (horse), Pan troglodytes (chimp) and Canis familiaris (dog). This section also displays, where applicable, the mouse and rat orthologs with links out to the [MGD](http://www.informatics.jax.org/) and [RGD](https://rgd.mcw.edu/) databases.
+- the ability to show/hide data using a +/- for some fields with multiple entries such as [CCDS](https://www.ncbi.nlm.nih.gov/projects/CCDS/) IDs, [UniProt/SwissProt](https://www.uniprot.org/) accessions and [LSDB](http://www.hgvs.org/locus-specific-mutation-databases/?) entries
+- inclusion of new links to the [AmiGO](http://amigo.geneontology.org) resource
+- inclusion of new links to the [Genetics Home Reference](https://ghr.nlm.nih.gov/) resource
 
 ### Gene group reports
 
@@ -47,10 +48,10 @@ One major change is that we have stopped using the term 'gene families' and we h
 
 Improved features of the gene group reports include:
 
-*   the ability to open and close sections
-*   the ability to click on gene group boxes within the gene hierarchy map and be taken straight to the gene group of interest as a default
-*   a 'rearrange mode' radio button within the gene hierarchy map which allows moving of the gene group boxes around within the map - this is useful for rearranging complicated maps to take screenshots
-*   inclusion of HGNC IDs in the gene group tables
+- the ability to open and close sections
+- the ability to click on gene group boxes within the gene hierarchy map and be taken straight to the gene group of interest as a default
+- a 'rearrange mode' radio button within the gene hierarchy map which allows moving of the gene group boxes around within the map - this is useful for rearranging complicated maps to take screenshots
+- inclusion of HGNC IDs in the gene group tables
 
 ### The Search
 
@@ -58,9 +59,9 @@ Our search function has been improved so that searching with an alias symbol wil
 
 We have also improved the way search results are presented. We now use colour coding for the three main types of search result: Gene \[orange\], Group \[dark blue\], Other \[grey\]. These colours are used both in the search results list and in the search filter on the left hand side. When genes are returned in the search, the 'Filter by locus group' option is open by default underneath 'Filter by type'. Please see the screenshot below showing the second page of results for the search term 'kinase':
 
-![](/img/newsletters/search_2018-07-11-700x353.png)
+![](/img/screenshot/search/search_2018-07-11-700x353.png)
 
- Please contact us with your feedback before the end of the summer. We plan to release the new website fully in the autumn.
+Please contact us with your feedback before the end of the summer. We plan to release the new website fully in the autumn.
 
 ## New Gene Family Resources
 

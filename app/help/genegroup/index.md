@@ -17,7 +17,7 @@ We strongly encourage naming families and groups of genes related by sequence an
 Our [gene groups index](/data/genegroup/) is ordered alphabetically according to group name, with root symbols shown in a separate column. Results are paginated and the user can choose to alter the number of results per page. Typing in either search box narrows down the results based on the input, as shown in the example below.
 
 <figure>
-  <img src="/img/gene-group-index-952x633.png" alt="Gene group index" class="img-responsive center-block">
+  <img src="/img/screenshot/group/gene-group-index-952x633.png" alt="Gene group index" class="img-responsive center-block">
   <figcaption class="text-center">Figure 1: The gene group index.</figcaption>
 </figure>
 
@@ -26,7 +26,7 @@ Our [gene groups index](/data/genegroup/) is ordered alphabetically according to
 Our gene groups pages have been redesigned to provide more information, conform to a more standardised format, and make it easier to browse between groups. An example gene group page for [Cholinergic receptors, muscarinic](/data/genegroup/#!/group/180) is shown below.
 
 <figure>
-  <img src="/img/gene-group-report.png" alt="Example gene group report" class="img-responsive center-block">
+  <img src="/img/screenshot/group/gene-group-report.png" alt="Example gene group report" class="img-responsive center-block">
   <figcaption class="text-center">Figure 2: The new gene group page for "Cholinergic receptors, muscarinic"</figcaption>
 </figure>
 
