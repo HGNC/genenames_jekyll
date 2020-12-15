@@ -4,15 +4,15 @@ no_toc: true
 title: Scientific Advisory Board
 description: The Scientific Advisory Board (SAB) members for the HUGO Gene Nomenclature Committee (HGNC)
 date: 2015-06-26
-mod_date: Thursday, Nov t, 2019
+mod_date: Tuesday, Dec 15, 2020
 author: Kristian Gray
-editor: Kristian Gray
+editor: Bethan Yates
 published: true
 ---
 
 <p>As a subproject of the HGNC, the VGNC take advice from the Scientific Advisory Board (SAB) for the HGNC, which is constituted to provide advice and input on science and strategy across the whole project. Members of the committee initially serve for a two or three year period, and are listed below.</p>
 
-<h2>HGNC SAB (2019)</h2>
+<h2>HGNC SAB (2020)</h2>
 
 <ul>
 <li><a href="https://www.cuh.nhs.uk/clinical-genetics/meet-clinical-genetics-team/consultants/dr-helen-firth">Helen Firth</a> (Chair)(2014-)<br/>Cambridge University Hospitals Trust, UK</li>
