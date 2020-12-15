@@ -251,7 +251,7 @@ sub BUILD {
   $self->alias_symbols;
   $self->alias_names;
   $self->chromosome_location;
-	$self->{img} = "/img/species-". $self->db_result->get_column('tax_id')  ."-thumbnail.png";
+	$self->{img} = "/img/species/thumbnails/species-". $self->db_result->get_column('tax_id')  ."-thumbnail.png";
 	$self->{external_resources} = VGNC::Report::Gene::ExternalResources->new(db_result => $self->db_result);
 }
 

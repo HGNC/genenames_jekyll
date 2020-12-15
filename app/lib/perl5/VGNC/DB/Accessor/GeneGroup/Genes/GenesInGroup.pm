@@ -45,7 +45,7 @@ sub _build_genes {
       groupID       	=> $self->id,
       customSort     	=> $family_gene->custom_sort,
       species 				=> $gene->gene_species->species->display_name,
-      img 						=> '/img/species-' . $gene->taxon_id . '-thumbnail.png'
+      img 						=> '/img/species/thumbnails/species-' . $gene->taxon_id . '-thumbnail.png'
     );
 
     $obj{chromosome} = $gene->locations->first->location->chr->display_name if $gene->locations;

@@ -14,7 +14,7 @@
 }
 
 .jumbotron .search-bar .styled-select select {
-	background: transparent url(/img/vgnc-select-arrow.svg) 95% 50% no-repeat;
+	background: transparent url(/img/icon/vgnc-select-arrow.svg) 95% 50% no-repeat;
 	background-size: 10px;
 	color: #41924b;
 }
