@@ -66,7 +66,7 @@ around BUILDARGS => sub {
   $args{type} = $doc->{document_type};
   if ($doc->{document_type} eq 'gene'){
 		if ($doc->{taxon_id}){
-      $args{image} = "/img/species-" . $doc->{taxon_id}->[0] ."-thumbnail.png";
+      $args{image} = "/img/species/thumbnails/species-" . $doc->{taxon_id}->[0] ."-thumbnail.png";
 		} 
     $args{gene_symbol} = $doc->{gene_symbol}->[0];
     $args{gene_name} = $doc->{gene_name}->[0];
@@ -91,7 +91,7 @@ around BUILDARGS => sub {
     ];
   }
   elsif($doc->{document_type} eq 'group'){
-		$args{image} = "/img/family.png";
+		$args{image} = "/img/other/family.png";
     $args{title} = $doc->{group_name}->[0];
     $args{url} = sprintf '/data/genegroup/#!/group/%d', $doc->{group_id}->[0];
     $args{display} = [

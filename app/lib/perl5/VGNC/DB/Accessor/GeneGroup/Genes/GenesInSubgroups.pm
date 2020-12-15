@@ -46,7 +46,7 @@ sub _build_genes {
       groupName       => $gene_family_row->family->name,
       groupID         => $gene_family_row->family->id,
       species         => $gene_family_row->gene->gene_species->species->display_name,
-      img             => '/img/species-' . $gene_family_row->gene->taxon_id . '-thumbnail.png'
+      img             => '/img/species/thumbnails/species-' . $gene_family_row->gene->taxon_id . '-thumbnail.png'
     };
     
     my (@prev_syms, @alt_syms);

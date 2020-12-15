@@ -69,7 +69,7 @@ around BUILDARGS => sub {
   $args{gene_symbol} = $doc->{symbol};
   $args{gene_name} = $doc->{name};
 	if ($doc->{taxon_id}){
-		$args{image} = "/img/species-" . $doc->{taxon_id} ."-thumbnail.png";
+		$args{image} = "/img/species/thumbnails/species-" . $doc->{taxon_id} ."-thumbnail.png";
 	} 
   $args{url} = sprintf '/data/gene-symbol-report/#!/vgnc_id/%s', $doc->{vgnc_id};
   $args{display} = [
