@@ -8,7 +8,7 @@ editor: Kristian Gray
 published: true
 ---
 
-The **HGNC Comparison of Orthology Predictions (HCOP)** search is a tool that integrates and displays the orthology assertions predicted for a specified human gene, or set of human genes, by [eggNOG][1], [Ensembl Compara][2], [HGNC][3], [HomoloGene][4], [Inparanoid][5], [NCBI Gene Orthology][31], [OMA][6], [OrthoDB][7], [OrthoMCL][8], [Panther][9], [PhylomeDB][10], [PomBase][32], [TreeFam][11] and [ZFIN][12]. An indication of the reliability of a prediction is provided by the number of databases which concur. HCOP was originally designed to show orthology predictions between human and mouse, but has been expanded to include data from chimp, macaque, rat, dog, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, _C. elegans_, _Drosophila_ and _S. cerevisiae,_ meaning that there are currently 18 genomes available for comparison in HCOP.
+The **HGNC Comparison of Orthology Predictions (HCOP)** search is a tool that integrates and displays the orthology assertions predicted for a specified human gene, or set of human genes, by [eggNOG][1], [Ensembl Compara][2], [HGNC][3], [HomoloGene][4], [Inparanoid][5], [NCBI Gene Orthology][31], [OMA][6], [OrthoDB][7], [OrthoMCL][8], [Panther][9], [PhylomeDB][10], [PomBase][32], [TreeFam][11] and [ZFIN][12]. An indication of the reliability of a prediction is provided by the number of databases which concur. HCOP was originally designed to show orthology predictions between human and mouse, but has been expanded to include data from chimp, macaque, rat, dog, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, _C. elegans_, _Drosophila_,  _S. cerevisiae,_ and _S. pombe_ meaning that there are currently 19 genomes available for comparison in HCOP.
 
 ## Using the search
 
@@ -94,7 +94,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>Ensembl</td>
-      <td>Release 101</td>
+      <td>Release 102</td>
       <td>All species</td>
     </tr>
     <tr>
@@ -324,18 +324,18 @@ Images used in HCOP are either used with permission from the image owner, or are
 - The [Treefam][29] logo is used with their permission
 - The [WormBase][35] logo is used with their permission
 
-[1]: http://eggnog.embl.de/version_4.0.beta/
+[1]: http://eggnog5.embl.de/#/app/home
 [2]: https://www.ensembl.org/info/genome/compara/index.html
 [3]: /
 [4]: https://www.ncbi.nlm.nih.gov/homologene
 [5]: http://inparanoid.sbc.su.se/cgi-bin/index.cgi
-[6]: http://omabrowser.org/
-[7]: http://orthodb.org
-[8]: http://orthomcl.org/orthomcl/
+[6]: https://omabrowser.org/
+[7]: https://orthodb.org
+[8]: https://orthomcl.org/orthomcl/
 [9]: http://www.pantherdb.org/
 [10]: http://phylomedb.org/
 [11]: http://www.treefam.org
-[12]: http://zfin.org/
+[12]: https://zfin.org/
 [13]: ftp://ftp.ebi.ac.uk/pub/databases/genenames/hcop/
 [14]: /tools/hcop
 [15]: https://www.ncbi.nlm.nih.gov/pubmed/16284797?dopt=Abstract
@@ -345,12 +345,12 @@ Images used in HCOP are either used with permission from the image owner, or are
 [19]: /files/PMID20929869.pdf
 [20]: https://www.ensembl.org/info/about/image_credits.html
 [21]: http://www.informatics.jax.org/
-[22]: http://rgd.mcw.edu/
-[23]: http://zfin.org/
+[22]: https://rgd.mcw.edu/
+[23]: https://zfin.org/
 [24]: https://www.ensembl.org/index.html
 [25]: https://www.ncbi.nlm.nih.gov/
 [26]: http://inparanoid.sbc.su.se/cgi-bin/index.cgi
-[27]: http://orthodb.org
+[27]: https://orthodb.org
 [28]: http://www.pantherdb.org/
 [29]: http://www.treefam.org/
 [30]: /contact/feedback/
