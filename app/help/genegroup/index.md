@@ -19,7 +19,7 @@ We strongly encourage naming families and groups of genes related by sequence an
 Our [gene groups index](/data/genegroup/) is ordered alphabetically according to group name, with root symbols shown in a separate column. Results are paginated and the user can choose to alter the number of results per page. Typing in either search box narrows down the results based on the input, as shown in the example below.
 
 <figure>
-  <img src="/img/vgnc-gene-group-index-952x628.png" alt="Gene group index" class="img-responsive center-block">
+  <img src="/img/screenshot/group/vgnc-gene-group-index-952x628.png" alt="Gene group index" class="img-responsive center-block">
   <figcaption class="text-center">Figure 1: The gene group index.</figcaption>
 </figure>
 
@@ -28,7 +28,7 @@ Our [gene groups index](/data/genegroup/) is ordered alphabetically according to
 An example gene group page for [Cytochrome P450 family 4](/data/genegroup/#!/group/38) is shown below.
 
 <figure>
-  <img src="/img/vgnc-gene-group-report.png" alt="Example gene group report" class="img-responsive center-block">
+  <img src="/img/screenshot/group/vgnc-gene-group-report.png" alt="Example gene group report" class="img-responsive center-block">
   <figcaption class="text-center">Figure 2: The gene group page for "Cytochrome P450 family 4"</figcaption>
 </figure>
 

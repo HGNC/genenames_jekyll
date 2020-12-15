@@ -301,7 +301,7 @@ div#cookie-bar {
 }
 
 .navbar-genenames .navbar-form .styled-select select {
-  background: transparent url(/img/select-arrow.svg) 95% 50% no-repeat;
+  background: transparent url(/img/icon/select-arrow.svg) 95% 50% no-repeat;
   background-size: 8px;
   -webkit-appearance: none;
   -moz-appearance: none;

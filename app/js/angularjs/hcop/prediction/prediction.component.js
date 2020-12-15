@@ -7,43 +7,43 @@ class PredictionCtrl {
     this.trusted = {};
 
     this.evidenceSourceToLogo = {
-      EggNOG: "/img/eggnog_logo.png",
-      Ensembl: "/img/ensembl_logo.png",
-      HGNC: "/img/hgnc_logo.png",
-      HomoloGene: "/img/homologene_logo.png",
-      Inparanoid: "/img/inparanoid_logo.png",
-      NCBI: "/img/ncbi_logo.png",
-      OMA: "/img/oma_logo.png",
-      OrthoDB: "/img/orthodb_logo.png",
-      OrthoMCL: "/img/orthomcl_logo.png",
-      Panther: "/img/panther_logo.png",
-      PhylomeDB: "/img/phylomedb_logo.png",
-      PomBase: "/img/pombase_logo.png",
-      Treefam: "/img/treefam_logo.png",
-      ZFIN: "/img/zfin_logo.png"
+      EggNOG: "/img/external-resource/logo/eggnog_logo.png",
+      Ensembl: "/img/external-resource/logo/ensembl_logo.png",
+      HGNC: "/img/hgnc/logo/hgnc_logo.png",
+      HomoloGene: "/img/external-resource/logo/homologene_logo.png",
+      Inparanoid: "/img/external-resource/logo/inparanoid_logo.png",
+      NCBI: "/img/external-resource/logo/ncbi_logo.png",
+      OMA: "/img/external-resource/logo/oma_logo.png",
+      OrthoDB: "/img/external-resource/logo/orthodb_logo.png",
+      OrthoMCL: "/img/external-resource/logo/orthomcl_logo.png",
+      Panther: "/img/external-resource/logo/panther_logo.png",
+      PhylomeDB: "/img/external-resource/logo/phylomedb_logo.png",
+      PomBase: "/img/external-resource/logo/pombase_logo.png",
+      Treefam: "/img/external-resource/logo/treefam_logo.png",
+      ZFIN: "/img/external-resource/logo/zfin_logo.png"
     };
 
     this.taxIdsToImg = {
-      4932: "/img/species-4932-thumbnail.png",
-      6239: "/img/species-6239-thumbnail.png",
-      7227: "/img/species-7227-thumbnail.png",
-      7955: "/img/species-7955-thumbnail.png",
-      9031: "/img/species-9031-thumbnail.png",
-      9258: "/img/species-9258-thumbnail.png",
-      9544: "/img/species-9544-thumbnail.png",
-      9598: "/img/species-9598-thumbnail.png",
-      9606: "/img/species-9606-thumbnail.png",
-      9615: "/img/species-9615-thumbnail.png",
-      9796: "/img/species-9796-thumbnail.png",
-      9823: "/img/species-9823-thumbnail.png",
-      9913: "/img/species-9913-thumbnail.png",
-      10090: "/img/species-10090-thumbnail.png",
-      10116: "/img/species-10116-thumbnail.png",
-      13616: "/img/species-13616-thumbnail.png",
-      28377: "/img/species-28377-thumbnail.png",
-      8364: "/img/species-8364-thumbnail.png",
-      9685: "/img/species-9685-thumbnail.png",
-      284812: "/img/species-284812-thumbnail.png"
+      4932: "/img/species/thumbnails/species-4932-thumbnail.png",
+      6239: "/img/species/thumbnails/species-6239-thumbnail.png",
+      7227: "/img/species/thumbnails/species-7227-thumbnail.png",
+      7955: "/img/species/thumbnails/species-7955-thumbnail.png",
+      9031: "/img/species/thumbnails/species-9031-thumbnail.png",
+      9258: "/img/species/thumbnails/species-9258-thumbnail.png",
+      9544: "/img/species/thumbnails/species-9544-thumbnail.png",
+      9598: "/img/species/thumbnails/species-9598-thumbnail.png",
+      9606: "/img/species/thumbnails/species-9606-thumbnail.png",
+      9615: "/img/species/thumbnails/species-9615-thumbnail.png",
+      9796: "/img/species/thumbnails/species-9796-thumbnail.png",
+      9823: "/img/species/thumbnails/species-9823-thumbnail.png",
+      9913: "/img/species/thumbnails/species-9913-thumbnail.png",
+      10090: "/img/species/thumbnails/species-10090-thumbnail.png",
+      10116: "/img/species/thumbnails/species-10116-thumbnail.png",
+      13616: "/img/species/thumbnails/species-13616-thumbnail.png",
+      28377: "/img/species/thumbnails/species-28377-thumbnail.png",
+      8364: "/img/species/thumbnails/species-8364-thumbnail.png",
+      9685: "/img/species/thumbnails/species-9685-thumbnail.png",
+      284812: "/img/species/thumbnails/species-284812-thumbnail.png"
     };
 
     this.taxIdsToLatinName = {
@@ -70,20 +70,20 @@ class PredictionCtrl {
     };
     
     this.evidenceSourceToFavicon = {
-      EggNOG: "/img/eggnog_favicon.png",
-      Ensembl: "/img/ensembl_favicon.png",
-      HGNC: "/img/hgnc_favicon.png",
-      HomoloGene: "/img/homologene_favicon.png",
-      Inparanoid: "/img/inparanoid_favicon.png",
-      NCBI: "/img/ncbi_favicon.png",
-      OMA: "/img/oma_favicon.png",
-      OrthoDB: "/img/orthodb_favicon.png",
-      OrthoMCL: "/img/orthomcl_favicon.png",
-      Panther: "/img/panther_favicon.png",
-      PhylomeDB: "/img/phylomedb_favicon.png",
-      PomBase: "/img/pombase_favicon.png",
-      Treefam: "/img/treefam_favicon.png",
-      ZFIN: "/img/zfin_favicon.png"
+      EggNOG: "/img/external-resource/favicon/eggnog_favicon.png",
+      Ensembl: "/img/external-resource/favicon/ensembl_favicon.png",
+      HGNC: "/img/hgnc/favicon/hgnc_favicon.png",
+      HomoloGene: "/img/external-resource/favicon/homologene_favicon.png",
+      Inparanoid: "/img/external-resource/favicon/inparanoid_favicon.png",
+      NCBI: "/img/external-resource/favicon/ncbi_favicon.png",
+      OMA: "/img/external-resource/favicon/oma_favicon.png",
+      OrthoDB: "/img/external-resource/favicon/orthodb_favicon.png",
+      OrthoMCL: "/img/external-resource/favicon/orthomcl_favicon.png",
+      Panther: "/img/external-resource/favicon/panther_favicon.png",
+      PhylomeDB: "/img/external-resource/favicon/phylomedb_favicon.png",
+      PomBase: "/img/external-resource/favicon/pombase_favicon.png",
+      Treefam: "/img/external-resource/favicon/treefam_favicon.png",
+      ZFIN: "/img/external-resource/favicon/zfin_favicon.png"
     };
 
     this.speciesOrder = {

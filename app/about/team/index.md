@@ -13,7 +13,7 @@ published: true
     <div class="col-sm-3 team-member">
         <div>
             <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Elspeth Bruford"
-                src="/img/bruford_elspeth.jpg" />
+                src="/img/hgnc/team/bruford_elspeth.jpg" />
         </div>
         <div style="text-align: center;">
             <strong class="blue">Group Coordinator</strong>
@@ -24,7 +24,7 @@ published: true
     </div>
     <div class="col-sm-3 team-member">
         <div>
-            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Ruth Seal" src="/img/seal_ruth.jpg"
+            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Ruth Seal" src="/img/hgnc/team/seal_ruth.jpg"
             />
         </div>
         <div style="text-align: center;">
@@ -36,7 +36,7 @@ published: true
     </div>
     <div class="col-sm-3 team-member">
         <div>
-            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Susan Tweedie" src="/img/tweedie_susan.jpg"
+            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Susan Tweedie" src="/img/hgnc/team/tweedie_susan.jpg"
             />
         </div>
         <div style="text-align: center;">
@@ -46,9 +46,9 @@ published: true
             <strong class="orange">Susan Tweedie</strong>
         </div>
     </div>
-    <div class="col-sm-3 team-member">
+    <!-- <div class="col-sm-3 team-member">
         <div>
-            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Paul Denny" src="/img/denny_paul.jpg"
+            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Paul Denny" src="/img/hgnc/team/denny_paul.jpg"
             />
         </div>
         <div style="text-align: center;">
@@ -57,12 +57,10 @@ published: true
         <div style="text-align: center;">
             <strong class="orange">Paul Denny</strong>
         </div>
-    </div>
-</div>
-<div class="current-team row">
+    </div> -->
     <div class="col-sm-3 team-member">
         <div>
-            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Bryony Braschi" src="/img/braschi_bryony.jpg"
+            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Bryony Braschi" src="/img/hgnc/team/braschi_bryony.jpg"
             />
         </div>
         <div style="text-align: center;">
@@ -72,9 +70,11 @@ published: true
             <strong class="orange">Bryony Braschi</strong>
         </div>
     </div>
-    <div class="col-sm-3 team-member">
+</div>
+<div class="current-team row">
+    <div class="col-sm-4 team-member">
         <div>
-            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Tamsin Jones" src="/img/jones_tamsin.jpg"
+            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Tamsin Jones" src="/img/hgnc/team/jones_tamsin.jpg"
             />
         </div>
         <div style="text-align: center;">
@@ -84,9 +84,9 @@ published: true
             <strong class="orange">Tamsin Jones</strong>
         </div>
     </div>
-    <div class="col-sm-3 team-member">
+    <div class="col-sm-4 team-member">
         <div>
-            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Kristian Gray" src="/img/gray_kristian.jpg"
+            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Kristian Gray" src="/img/hgnc/team/gray_kristian.jpg"
             />
         </div>
         <div style="text-align: center;">
@@ -96,9 +96,9 @@ published: true
             <strong class="orange">Kristian Gray</strong>
         </div>
     </div>
-    <div class="col-sm-3 team-member">
+    <div class="col-sm-4 team-member">
         <div>
-            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Bethan Yates" src="/img/yates_beth.jpg"
+            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Bethan Yates" src="/img/hgnc/team/yates_beth.jpg"
             />
         </div>
         <div style="text-align: center;">
@@ -119,7 +119,7 @@ published: true
             <p>
                 <strong>Principal Investigators:</strong> Sue Povey (1996-2007), Phyllis McAlpine (1988-1996)</p>
             <p>
-                <strong>Nomenclature Advisors:</strong> Matt Wright, Susan Gordon, Tam Sneddon, Kate Sneddon, Ruth Lovering, Varsha
+                <strong>Nomenclature Advisors:</strong> Paul Denny, Matt Wright, Susan Gordon, Tam Sneddon, Kate Sneddon, Ruth Lovering, Varsha
                 Khodiyar, Hester Wain, Audrey Duncanson, Joseph Nahmias, Julia White</p>
             <p>
                 <strong>Bioinformatics Support:</strong> Michael Lush, Fabrice Ducluzeau, Tina Eyre, John Bowker, John Attwood</p>
