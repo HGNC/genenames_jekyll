@@ -274,7 +274,7 @@ sub _create_evidence {
     hgnc    => '/data/gene-symbol-report/#!/hgnc_id/%s',
     orthomcl => 'https://orthomcl.org/orthomcl/showRecord.do?name=GroupRecordClasses.GroupRecordClass&group_name=%s',
     phylomedb => 'http://phylomedb.org/?q=search_tree&seqid=%s',
-    eggnog    => 'http://eggnog5.embl.de/#/app/results#%s_datamenu',
+    eggnog    => 'http://eggnog5.embl.de/#/app/results?target_nogs=%s',
     pombase   => 'https://www.pombase.org/gene/%s',
     ncbi      => 'https://www.ncbi.nlm.nih.gov/kis/ortholog/%s'
   );
