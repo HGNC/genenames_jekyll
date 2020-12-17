@@ -21,10 +21,12 @@ sub _build_genes {
   my $id_set = [ map { $_->child_fam_id } @ids ];  
   
 	my @geneFamily = $schema->resultset('GeneHasFamily')->search({
-		'me.family_id' => { '-in' => $id_set }
+		'me.family_id' => { '-in' => $id_set },
+    'gene_status.status' => { '-not_in' => [qw/Pending Suspended/]},
 	}, {
 		prefetch =>  [
       { 'gene' => [
+          'gene_status',
           { 'gene_locus_type' => 'locus_type' },
           { 'locations' => { 'location' => 'chr' } },
         ],
