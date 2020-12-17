@@ -28,7 +28,6 @@ sub _build_group {
   my $genegroup;
 	my $row = { groupID => $self->id };
 	
-	
 	my $schema = $self->db_connection->schema;
 	my $group = $schema->resultset('GeneFamily')->search({
 		'me.id' => $self->id

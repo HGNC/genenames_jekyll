@@ -34,7 +34,8 @@ sub _build_genes {
 
 	my @family_genes = $schema->resultset('GeneHasFamily')->search({
     'me.family_id' => { '-in' => $id_set },
-    'external_db.db_name'  => {'-in' => [qw/ensembl_gene ncbi_gene/] }
+    'external_db.db_name'  => {'-in' => [qw/ensembl_gene ncbi_gene/] },
+    'gene_status.status' => { '-not_in' => [qw/Pending Suspended/]}
   },{
     prefetch => [
       {'gene' =>[

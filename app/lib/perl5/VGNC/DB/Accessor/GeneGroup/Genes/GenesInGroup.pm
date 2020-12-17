@@ -14,10 +14,10 @@ sub _build_genes {
   my @objs;
   my $id = $self->id;
   my $schema = $self->db_connection->schema;
-  
   my @family_genes = $schema->resultset('GeneHasFamily')->search({
     'me.family_id' => $id,
-    'external_db.db_name'  => {'-in' => [qw/ensembl_gene ncbi_gene/] }
+    'external_db.db_name'  => {'-in' => [qw/ensembl_gene ncbi_gene/] },
+    'gene_status.status' => { '-not_in' => [qw/Pending Suspended/]}
   },{
     prefetch => [
       {'gene' =>[

@@ -18,7 +18,8 @@ sub _build_genes {
   my $self = shift;
   my $schema = $self->db_connection->schema; 
   my @families = $schema->resultset('GeneFamily')->search({
-    'external_db.db_name'  => {'-in' => [qw/ensembl_gene ncbi_gene/] }
+    'external_db.db_name'  => {'-in' => [qw/ensembl_gene ncbi_gene/] },
+    'gene_status.status' => { '-not_in' => [qw/Pending Suspended/]}
   }, {
     prefetch => [
       { 'family_genes' => {
