@@ -45,7 +45,7 @@ published: true
 
 <div id="gd_hgnc_id" class="attribute">
   <h3>
-    <a name="gd_hgnc_id"></a>HGNC ID <small>(int)</small>
+    <a name="gd_hgnc_id"></a>HGNC ID <small>DB name: gd_hgnc_id (int)</small>
   </h3>
   <div>
     <p>A unique ID provided by the HGNC. In the HTML results page this ID links to the HGNC Symbol Report for that gene.</p>
@@ -54,7 +54,7 @@ published: true
 
 <div id="gd_app_sym" class="attribute">
   <h3>
-    <a name="gd_app_sym"></a>Approved Symbol <small>(varchar(255))</small>
+    <a name="gd_app_sym"></a>Approved Symbol <small>DB name: gd_app_sym (varchar(255))</small>
   </h3>
   <div>
     <p>The official gene symbol that has been approved by the HGNC and is publicly available. Symbols are approved based on specific <a href="/about/guidelines">HGNC nomenclature guidelines</a>. In the HTML results page this ID links to the HGNC Symbol Report for that gene.</p>
@@ -63,7 +63,7 @@ published: true
 
 <div id="gd_app_name" class="attribute">
   <h3>
-    <a name="gd_app_name"></a>Approved Name <small>(text)</small>
+    <a name="gd_app_name"></a>Approved Name <small>DB name: gd_app_name (text)</small>
   </h3>
   <div>
     <p>The official gene name that has been approved by the HGNC and is publicly available. Names are approved based on specific <a href="/about/guidelines">HGNC nomenclature guidelines</a>.</p>
@@ -72,7 +72,7 @@ published: true
 
 <div id="gd_status" class="attribute">
   <h3>
-    <a name="gd_status"></a>Status <small>(varchar(50))</small>
+    <a name="gd_status"></a>Status <small>DB name: gd_status (varchar(50))</small>
   </h3>
   <div>
     <p>Indicates whether the gene is classified as:</p>
@@ -86,7 +86,7 @@ published: true
 
 <div id="gd_locus_type" class="attribute">
   <h3>
-    <a name="gd_locus_type"></a>Locus Type <small>(varchar(100))</small>
+    <a name="gd_locus_type"></a>Locus Type <small>DB name: gd_locus_type (varchar(100))</small>
   </h3>
   <div>
     <p>Specifies the type of locus described by the given entry:</p>
@@ -123,7 +123,7 @@ published: true
 
 <div id="gd_locus_group" class="attribute">
   <h3>
-    <a name="gd_locus_group"></a>Locus Group <small>(varchar(100))</small>
+    <a name="gd_locus_group"></a>Locus Group <small>DB name: gd_locus_group (varchar(100))</small>
   </h3>
   <div>
     <p>Groups <a href="/help/custom-downloads#gd_locus_type">locus types</a> together into related sets. Below is a list of groups and the locus types within the group:</p>
@@ -174,7 +174,7 @@ published: true
 
 <div id="gd_prev_sym" class="attribute">
   <h3>
-    <a name="gd_prev_sym"></a>Previous Symbols <small>(text)</small>
+    <a name="gd_prev_sym"></a>Previous Symbols <small>DB name: gd_prev_sym (text)</small>
   </h3>
   <div>
     <p>Symbols previously approved by the HGNC for this gene. This field can contain multiple values as a comma delimited list.</p>
@@ -183,7 +183,7 @@ published: true
 
 <div id="gd_prev_name" class="attribute">
   <h3>
-    <a name="gd_prev_name"></a>Previous Names <small>(text)</small>
+    <a name="gd_prev_name"></a>Previous Names <small>DB name: gd_prev_name (text)</small>
   </h3>
   <div>
     <p>Gene names previously approved by the HGNC for this gene. This field can contain multiple values. Each value is enclosed in double quote marks and placed in a comma delimited list.</p>
@@ -192,7 +192,7 @@ published: true
 
 <div id="gd_aliases" class="attribute">
   <h3>
-    <a name="gd_aliases"></a>Alias symbols <small>(text)</small>
+    <a name="gd_aliases"></a>Alias symbols <small>DB name: gd_aliases (text)</small>
   </h3>
   <div>
     <p>Other symbols used to refer to this gene. This field can contain multiple values as a comma delimited list.</p>
@@ -201,7 +201,7 @@ published: true
 
 <div id="gd_name_aliases" class="attribute">
   <h3>
-    <a name="gd_name_aliases"></a>Alias names <small>(text)</small>
+    <a name="gd_name_aliases"></a>Alias names <small>DB name: gd_name_aliases (text)</small>
   </h3>
   <div>
     <p>Other names used to refer to this gene. This field can contain multiple values as a comma delimited list.</p>
@@ -210,7 +210,7 @@ published: true
 
 <div id="gd_pub_chrom_map" class="attribute">
   <h3>
-    <a name="gd_pub_chrom_map"></a>Chromosome <small>(varchar(255))</small>
+    <a name="gd_pub_chrom_map"></a>Chromosome <small>DB name: gd_pub_chrom_map (varchar(255))</small>
   </h3>
   <div>
     <p>Indicates the location of the gene or region on the chromosome.</p>
@@ -219,7 +219,7 @@ published: true
 
 <div id="gd_date2app_or_res" class="attribute">
   <h3>
-    <a name="gd_date2app_or_res"></a>Date Approved <small>(date)</small>
+    <a name="gd_date2app_or_res"></a>Date Approved <small>>DB name: gd_date2app_or_res (date)</small>
   </h3>
   <div>
     <p>Date the gene symbol and name were approved by the HGNC.</p>
@@ -228,7 +228,7 @@ published: true
 
 <div id="gd_date_mod" class="attribute">
   <h3>
-    <a name="gd_date_mod"></a>Date Modified <small>(date)</small>
+    <a name="gd_date_mod"></a>Date Modified <small>DB name: gd_date_mod (date)</small>
   </h3>
   <div>
     <p>If applicable, the date the entry was modified by the HGNC.</p>
@@ -237,7 +237,7 @@ published: true
 
 <div id="gd_date_sym_change" class="attribute">
   <h3>
-    <a name="gd_date_sym_change"></a>Date Symbol Changed <small>(date)</small>
+    <a name="gd_date_sym_change"></a>Date Symbol Changed <small>DB name: gd_date_sym_change (date)</small>
   </h3>
   <div>
     <p>If applicable, the date the gene symbol was last changed by the HGNC from a previously approved symbol. Many genes receive approved symbols and names which are viewed as temporary (eg C2orf#) or are non-ideal when considered in the light of subsequent information. In the case of individual genes a change to the name (and subsequently the symbol) is only made if the original name is seriously misleading.</p>
@@ -246,7 +246,7 @@ published: true
 
 <div id="gd_date_name_change" class="attribute">
   <h3>
-    <a name="gd_date_name_change"></a>Date Name Changed <small>(date)</small>
+    <a name="gd_date_name_change"></a>Date Name Changed <small>DB name: gd_date_name_change (date)</small>
   </h3>
   <div>
     <p>If applicable, the date the gene name was last changed by the HGNC from a previously approved name.</p>
@@ -255,7 +255,7 @@ published: true
 
 <div id="gd_pub_acc_ids" class="attribute">
   <h3>
-    <a name="gd_pub_acc_ids"></a>Accession Numbers <small>(text)</small>
+    <a name="gd_pub_acc_ids"></a>Accession Numbers <small>DB name: gd_pub_acc_ids (text)</small>
   </h3>
   <div>
     <p>Accession numbers for each entry selected by the HGNC. This field can contain multiple values as a comma delimited list.</p>
@@ -264,7 +264,7 @@ published: true
 
 <div id="gd_enz_ids" class="attribute">
   <h3>
-    <a name="gd_enz_ids"></a>Enzyme ID <small>(text)</small>
+    <a name="gd_enz_ids"></a>Enzyme ID <small>DB name: gd_enz_ids (text)</small>
   </h3>
   <div>
     <p>Enzyme entries have <a href="http://www.chem.qmul.ac.uk/iubmb/enzyme/">Enzyme Commission (EC)</a> numbers associated with them that indicate the hierarchical functional classes to which they belong. This field can contain multiple values as a comma delimited list.</p>
@@ -273,7 +273,7 @@ published: true
 
 <div id="gd_pub_eg_id" class="attribute">
   <h3>
-    <a name="gd_pub_eg_id"></a>NCBI Gene ID <small>(int)</small>
+    <a name="gd_pub_eg_id"></a>NCBI Gene ID <small>DB name: gd_pub_eg_id (int)</small>
   </h3>
   <div>
     <p><a href="https://www.ncbi.nlm.nih.gov/gene">Gene</a> at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, aliases, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. In the HTML results page this ID links to the NCBI Gene page for that gene.</p>
@@ -282,7 +282,7 @@ published: true
 
 <div id="gd_ccds_ids" class="attribute">
   <h3>
-    <a name="gd_ccds_ids"></a>CCDS ID <small>(text)</small>
+    <a name="gd_ccds_ids"></a>CCDS ID <small>DB name: gd_ccds_ids (text)</small>
   </h3>
   <div>
     <p><a href="https://www.ncbi.nlm.nih.gov/CCDS">The Consensus CDS (CCDS) project</a> is a collaborative effort to identify a core set of human and mouse protein coding regions that are consistently annotated and of high quality. The long term goal is to support convergence towards a standard set of gene annotations. This field can contain multiple values as a comma delimited list.</p>
@@ -291,7 +291,7 @@ published: true
 
 <div id="gd_vega_ids" class="attribute">
   <h3>
-    <a name="gd_vega_ids"></a>VEGA ID <small>(text)</small>
+    <a name="gd_vega_ids"></a>VEGA ID <small>DB name: gd_vega_ids (text)</small>
   </h3>
   <div>
     <p>This contains a curated <a href="http://vega.sanger.ac.uk">VEGA</a> gene ID.</p>
@@ -300,7 +300,7 @@ published: true
 
 <div id="gd_lsdb_links" class="attribute">
   <h3>
-    <a name="gd_lsdb_links"></a>Locus Specific Databases <small>(text)</small>
+    <a name="gd_lsdb_links"></a>Locus Specific Databases <small>DB name: gd_lsdb_links (text)</small>
   </h3>
   <div>
     <p>This contains a list of links to databases or database entries pertinent to the gene.</p>
@@ -309,7 +309,7 @@ published: true
 
 <div id="gd_mgd_id" class="attribute">
   <h3>
-    <a name="gd_mgd_id"></a>Mouse Genome Database ID <small>(varchar(50))</small>
+    <a name="gd_mgd_id"></a>Mouse Genome Database ID <small>DB name: gd_mgd_id (varchar(50))</small>
   </h3>
   <div>
     <p><a href="http://www.informatics.jax.org/">MGI</a> identifier. In the HTML results page this ID links to the MGI Report for that gene. This field can contain multiple values as a comma delimited list.</p>
@@ -318,7 +318,7 @@ published: true
 
 <div id="gd_other_ids" class="attribute">
   <h3>
-    <a name="gd_other_ids"></a>Specialist Database Links <small>(text)</small>
+    <a name="gd_other_ids"></a>Specialist Database Links <small>DB name: gd_other_ids (text)</small>
   </h3>
   <div>
     <p>This column contains links to specialist databases with a particular interest in that symbol/gene (also see Specialist Database IDs). This field contains multiple values as a comma delimited list.</p>
@@ -327,7 +327,7 @@ published: true
 
 <div id="gd_other_ids_list" class="attribute">
   <h3>
-    <a name="gd_other_ids_list"></a>Specialist Database IDs <small>(text)</small>
+    <a name="gd_other_ids_list"></a>Specialist Database IDs <small>DB name: gd_other_ids_list (text)</small>
   </h3>
   <div>
     <p>The Specialist Database Links column contains HTML links to the database in question. This column contains the database ID only. It is a comma delimited list with each position dedicated to a particular database:</p>
@@ -357,7 +357,7 @@ published: true
 
 <div id="gd_pub_ensembl_id" class="attribute">
   <h3>
-    <a name="gd_pub_ensembl_id"></a>Ensembl Gene ID <small>varchar(50)</small>
+    <a name="gd_pub_ensembl_id"></a>Ensembl Gene ID <small>DB name: gd_pub_ensembl_id varchar(50)</small>
   </h3>
   <div>
     <p>This column contains a manually curated Ensembl Gene ID.</p>
@@ -366,7 +366,7 @@ published: true
 
 <div id="gd_pubmed_ids" class="attribute">
   <h3>
-    <a name="gd_pubmed_ids"></a>Pubmed IDs <small>(text)</small>
+    <a name="gd_pubmed_ids"></a>Pubmed IDs <small>DB name: gd_pubmed_ids (text)</small>
   </h3>
   <div>
     <p>Identifier that links to published articles relevant to the entry in the NCBI's <a href="https://www.ncbi.nlm.nih.gov/pubmed">PubMed database</a>. This field may contain multiple values as a comma delimited list.</p>
@@ -375,7 +375,7 @@ published: true
 
 <div id="gd_pub_refseq_ids" class="attribute">
   <h3>
-    <a name="gd_pub_refseq_ids"></a>RefSeq IDs <small>(varchar(50))</small>
+    <a name="gd_pub_refseq_ids"></a>RefSeq IDs <small>DB name: gd_pub_refseq_ids (varchar(50))</small>
   </h3>
   <div>
     <p>The Reference Sequence (RefSeq) identifier for that entry, provided by the NCBI. As we do not aim to curate all variants of a gene only one selected RefSeq is displayed per gene report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses. In the HTML results page this ID links to the RefSeq page for that entry. This field may contain multiple values as a comma delimited list.</p>
@@ -384,7 +384,7 @@ published: true
 
 <div id="group.id" class="attribute">
   <h3>
-    <a name="group.id"></a>Gene Group ID <small>(int)</small>
+    <a name="group.id"></a>Gene Group ID <small>DB name: group.id (int)</small>
   </h3>
   <div>
     <p>ID used to designate a gene group the gene has been assigned to. Each gene group has an associated group ID and group name. If a particular gene is a member of more than one gene group, the IDs and the names will be shown in the same order. This field can contain multiple values as a pipe (i.e |) delimited list.</p>
@@ -393,7 +393,7 @@ published: true
 
 <div id="group.name" class="attribute">
   <h3>
-    <a name="group.name"></a>Gene Group Name <small>(text)</small>
+    <a name="group.name"></a>Gene Group Name <small>DB name: group.name (text)</small>
   </h3>
   <div>
     <p>Name given to a gene group the gene has been assigned to. Each gene group has an associated group ID and group name. If a particular gene is a member of more than one gene group, the IDs and the names will be shown in the same order. This field can contain multiple values as a pipe (i.e |) delimited list.</p>
@@ -405,7 +405,7 @@ published: true
 
 <div id="md_mgd_id" class="attribute">
   <h3>
-    <a name="md_mgd_id"></a>Mouse Genome Database ID <small>(varchar(50))</small>
+    <a name="md_mgd_id"></a>Mouse Genome Database ID <small>DB name: md_mgd_id (varchar(50))</small>
   </h3>
   <div>
     <p><a href="http://www.informatics.jax.org/">MGI</a> identifier. In the HTML results page this ID links to the MGI Report for that gene. This field may contain multiple values as a comma delimited list.</p>
@@ -414,7 +414,7 @@ published: true
 
 <div id="md_rgd_id" class="attribute">
   <h3>
-    <a name="md_rgd_id"></a>Rat Genome Database ID <small>(varchar(50))</small>
+    <a name="md_rgd_id"></a>Rat Genome Database ID <small>DB name: md_rgd_id (varchar(50))</small>
   </h3>
   <div>
     <p><a href="http://rgd.mcw.edu/">RGD</a> identifier. In the HTML results page this ID links to the RGD Report for that gene. This field may contain multiple values as a comma delimited list.</p>
@@ -423,7 +423,7 @@ published: true
 
 <div id="md_eg_id" class="attribute">
   <h3>
-    <a name="md_eg_id"></a>NCBI Gene ID <small>(int)</small>
+    <a name="md_eg_id"></a>NCBI Gene ID <small>DB name: md_eg_id (int)</small>
   </h3>
   <div>
     <p><a href="https://www.ncbi.nlm.nih.gov/gene">Gene</a> at the NCBI provide curated sequence and descriptive information about genetic loci including official nomenclature, aliases, sequence accessions, phenotypes, EC numbers, MIM numbers, UniGene clusters, homology, map locations, and related web sites. In the HTML results page this ID links to the Entrez Gene page for that gene. Entrez Gene has replaced LocusLink.</p>
@@ -432,7 +432,7 @@ published: true
 
 <div id="md_mim_id" class="attribute">
   <h3>
-    <a name="md_mim_id"></a>
+    <a name="md_mim_id">Omim ID <small>DB Name: md_mim_id (int)</small></a>
   </h3>
   <div>
     <p>Identifier provided by <a href="http://www.omim.org/">Online Mendelian Inheritance in Man</a> (OMIM). This database is described as a catalog of human genes and genetic disorders containing textual information and links to additional related resources. In the HTML results page this ID links to the OMIM page for that entry. This field may contain multiple values as a comma delimited list.</p>
@@ -441,7 +441,7 @@ published: true
 
 <div id="md_refseq_id" class="attribute">
   <h3>
-    <a name="md_refseq_id"></a>RefSeq <small>(varchar(50))</small>
+    <a name="md_refseq_id"></a>RefSeq <small>DB name: md_refseq_id (varchar(50))</small>
   </h3>
   <div>
     <p>The Reference Sequence (<a href="https://www.ncbi.nlm.nih.gov/refseq/">RefSeq</a>) identifier for that entry, provided by the NCBI. As we do not aim to curate all variants of a gene only one mapped RefSeq is displayed per gene report. RefSeq aims to provide a comprehensive, integrated, non-redundant set of sequences, including genomic DNA, transcript (RNA), and protein products. RefSeq identifiers are designed to provide a stable reference for gene identification and characterization, mutation analysis, expression studies, polymorphism discovery, and comparative analyses. In the HTML results page this ID links to the RefSeq page for that entry. This field may contain multiple values as a comma delimited list.</p>
@@ -450,7 +450,7 @@ published: true
 
 <div id="md_prot_id" class="attribute">
   <h3>
-    <a name="md_prot_id"></a>UniProt ID <small>(varchar(50))</small>
+    <a name="md_prot_id"></a>UniProt ID <small>DB name: md_prot_id (varchar(50))</small>
   </h3>
   <div>
     <p>The UniProt identifier, provided by the <a href="https://www.ebi.ac.uk/">EBI</a>. The UniProt Protein Knowledgebase is described as a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases. In the HTML results page this ID links to the <a href="http://www.uniprot.org">UniProt</a> page for that entry. This field may contain multiple values as a comma delimited list.</p>
@@ -459,7 +459,7 @@ published: true
 
 <div id="md_ensembl_id" class="attribute">
   <h3>
-    <a name="md_ensembl_id"></a>Ensembl Gene ID <small>(varchar(50))</small>
+    <a name="md_ensembl_id"></a>Ensembl Gene ID <small>DB name: md_ensembl_id (varchar(50))</small>
   </h3>
   <div>
     <p>The Ensembl ID is derived from the current build of the <a href="https://www.ensembl.org/">Ensembl</a> database and provided by the Ensembl team.</p>
@@ -468,7 +468,7 @@ published: true
 
 <div id="md_vega_id" class="attribute">
   <h3>
-    <a name="md_vega_id"></a>Vega gene ID <small>(varchar(50))</small>
+    <a name="md_vega_id"></a>Vega gene ID <small>DB name: md_vega_id (varchar(50))</small>
   </h3>
   <div>
     <p>The Vega gene ID is derived from the current build of the <a href="http://vega.sanger.ac.uk/">Vega</a> database and provided by the Vega team.</p>
@@ -477,7 +477,7 @@ published: true
 
 <div id="md_ucsc_id" class="attribute">
   <h3>
-    <a name="md_ucsc_id"></a>UCSC <small>(varchar(50))</small>
+    <a name="md_ucsc_id"></a>UCSC <small>DB name: md_ucsc_id (varchar(50))</small>
   </h3>
   <div>
     <p>The UCSC ID is derived from the current build of the <a href="http://genome.cse.ucsc.edu/">UCSC</a> database</p>
@@ -486,7 +486,7 @@ published: true
 
 <div id="md_lncipedia" class="attribute">
   <h3>
-    <a name="md_lncipedia"></a>LNCipedia <small>(varchar(15))</small>
+    <a name="md_lncipedia"></a>LNCipedia <small>DB name: md_lncipedia (varchar(15))</small>
   </h3>
   <div>
     <p>LNCipedia is a public database for long non-coding RNA (lncRNA) sequence and annotation.</p>
@@ -496,7 +496,7 @@ published: true
 
 <div id="md_gtrnadb" class="attribute">
   <h3>
-    <a name="md_gtrnadb"></a>GtRNAdb <small>(varchar(20))</small>
+    <a name="md_gtrnadb"></a>GtRNAdb <small>DB name: md_gtrnadb (varchar(20))</small>
   </h3>
   <div>
     <p>GtRNAdb contains tRNA gene predictions made by tRNAscan-SE on complete or nearly complete genomes.</p>
@@ -506,7 +506,7 @@ published: true
 
 <div id="md_agr" class="attribute">
   <h3>
-    <a name="md_agr"></a>AGR HGNC ID <small>(varchar(20))</small>
+    <a name="md_agr"></a>AGR HGNC ID <small>DB name: md_agr (varchar(20))</small>
   </h3>
   <div>
     <p>The primary mission of the <a href="https://www.alliancegenome.org">Alliance of Genome Resources</a> is to develop and maintain sustainable genome information resources that facilitate the use of diverse model organisms in understanding the genetic and genomic basis of human biology, health and disease.</p>

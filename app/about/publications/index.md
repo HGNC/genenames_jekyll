@@ -31,6 +31,8 @@ published: true
 </tbody>
 </table>
 <h2><a id="recent"></a>2020</h2>
+<p>The RNAcentral Consortium (inc. Bruford, E and Seal, R). <strong>RNAcentral 2021: secondary structure integration, improved sequence search and new member databases.</strong> Nucleic Acids Res. DOI:<a href="https://doi.org/10.1093/nar/gkaa921">10.1093/nar/gkaa921</a></p>
+
 <p>Tweedie S, Braschi B, Gray KA, Jones TEM, Seal RL, Yates B, Bruford EA. <strong>Genenames.org: the HGNC and VGNC resources in 2021.</strong> Nucleic Acids Res. DOI:<a href="https://doi.org/10.1093/nar/gkaa980">10.1093/nar/gkaa980</a></p>
 
 <p>Bruford EA, Braschi B, Denny P, Jones TEM, Seal RL, Tweedie S. <strong>Guidelines for human gene nomenclature.</strong> Nat Genet. 2020 Aug;52(8):754-758 PMID:<a href="https://pubmed.ncbi.nlm.nih.gov/32747822/">32747822</a> DOI:<a href="https://doi.org/10.1038/s41588-020-0669-3">10.1038/s41588-020-0669-3</a> </p>
