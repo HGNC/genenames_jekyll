@@ -78,7 +78,41 @@ class SearchBarCtrl {
                 ].suggestions.shift();
                 list.push({
                   label: element.term,
-                  category: `<b>Gene symbol</b> (${numFound})`,
+                  category: `<a href="/tools/search/#!/?query=gene_symbol_edge_ngrams:${req.term}"><b>Gene symbol</b> suggestions (${numFound})</a>`,
+                  payload: `/data/gene-symbol-report/#!/hgnc_id/${element.payload}`,
+                });
+                if (count === 5) {
+                  break;
+                }
+                count++;
+              }
+              
+              numFound = data.suggest.prevSymbolSuggester[req.term].numFound;
+              count = 1;
+              while (data.suggest.prevSymbolSuggester[req.term].suggestions.length) {
+                const element = data.suggest.prevSymbolSuggester[
+                  req.term
+                ].suggestions.shift();
+                list.push({
+                  label: element.term,
+                  category: `<a href="/tools/search/#!/?query=prev_gene_symbol_edge_ngrams:${req.term}"><b>Previous symbol</b> suggestions (${numFound})</a>`,
+                  payload: `/data/gene-symbol-report/#!/hgnc_id/${element.payload}`,
+                });
+                if (count === 5) {
+                  break;
+                }
+                count++;
+              }
+
+              numFound = data.suggest.aliasSymbolSuggester[req.term].numFound;
+              count = 1;
+              while (data.suggest.aliasSymbolSuggester[req.term].suggestions.length) {
+                const element = data.suggest.aliasSymbolSuggester[
+                  req.term
+                ].suggestions.shift();
+                list.push({
+                  label: element.term,
+                  category: `<a href="/tools/search/#!/?query=alias_gene_symbol_edge_ngrams:${req.term}"><b>Alias symbol</b> suggestions (${numFound})</a>`,
                   payload: `/data/gene-symbol-report/#!/hgnc_id/${element.payload}`,
                 });
                 if (count === 5) {
@@ -98,7 +132,7 @@ class SearchBarCtrl {
                 ].suggestions.shift();
                 list.push({
                   label: element.term,
-                  category: `<b>Gene name</b> (${numFound})`,
+                  category: `<a href="/tools/search/#!/?query=gene_name_suggest:${req.term}*"><b>Gene name</b>  suggestions (${numFound})</a>`,
                   payload: `/data/gene-symbol-report/#!/hgnc_id/${element.payload}`,
                 });
                 if (count === 5) {
@@ -122,7 +156,7 @@ class SearchBarCtrl {
                 ].suggestions.shift();
                 list.push({
                   label: element.term,
-                  category: `<b>Group</b> (${numFound})`,
+                  category: `<a href="/tools/search/#!/?query=group_name_suggest:${req.term}*"><b>Group</b> suggestions (${numFound})</a>`,
                   payload: `/data/genegroup/#!/group/${element.payload}`,
                 });
                 if (count === 5) {
@@ -146,7 +180,7 @@ class SearchBarCtrl {
                 ].suggestions.shift();
                 list.push({
                   label: element.term,
-                  category: `<b>Page</b> (${numFound})`,
+                  category: `<a href="/tools/search/#!/?query=page_name_suggest:${req.term}*"><b>Page</b> suggestions (${numFound})</a>`,
                   payload: element.payload,
                 });
                 if (count === 5) {
