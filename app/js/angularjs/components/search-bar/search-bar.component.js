@@ -71,77 +71,105 @@ class SearchBarCtrl {
               const list = new Array();
     
               let numFound = data.suggest.symbolSuggester[req.term].numFound;
-              let count = 1;
+              let count = 0;
               while (data.suggest.symbolSuggester[req.term].suggestions.length) {
+                count++;
                 const element = data.suggest.symbolSuggester[
                   req.term
                 ].suggestions.shift();
                 list.push({
                   label: element.term,
-                  category: `<a href="/tools/search/#!/?query=gene_symbol_edge_ngrams:${req.term}"><b>Gene symbol</b> suggestions (${numFound})</a>`,
+                  category: `<b>Gene symbol suggestions</b>`,
                   payload: `/data/gene-symbol-report/#!/hgnc_id/${element.payload}`,
                 });
                 if (count === 5) {
                   break;
                 }
-                count++;
+              }
+              if(numFound && numFound - count){
+                list.push({
+                  label: `<em>See all ${numFound} gene symbols starting with ${req.term}</em>`,
+                  category: `<b>Gene symbol suggestions</b>`,
+                  payload: `/tools/search/#!/?query=gene_symbol_edge_ngrams:${req.term}`
+                });
               }
               
               numFound = data.suggest.prevSymbolSuggester[req.term].numFound;
-              count = 1;
+              count = 0;
               while (data.suggest.prevSymbolSuggester[req.term].suggestions.length) {
+                count++;
                 const element = data.suggest.prevSymbolSuggester[
                   req.term
                 ].suggestions.shift();
                 list.push({
                   label: element.term,
-                  category: `<a href="/tools/search/#!/?query=prev_gene_symbol_edge_ngrams:${req.term}"><b>Previous symbol</b> suggestions (${numFound})</a>`,
+                  category: `<b>Previous symbol suggestions</b>`,
                   payload: `/data/gene-symbol-report/#!/hgnc_id/${element.payload}`,
                 });
                 if (count === 5) {
                   break;
-                }
-                count++;
+                }   
+              }
+              if(numFound && numFound - count){
+                list.push({
+                  label: `<em>See all ${numFound} previous symbols starting with ${req.term}</em>`,
+                  category: `<b>Previous symbol suggestions</b>`,
+                  payload: `/tools/search/#!/?query=prev_gene_symbol_edge_ngrams:${req.term}`
+                });
               }
 
               numFound = data.suggest.aliasSymbolSuggester[req.term].numFound;
-              count = 1;
+              count = 0;
               while (data.suggest.aliasSymbolSuggester[req.term].suggestions.length) {
+                count++;
                 const element = data.suggest.aliasSymbolSuggester[
                   req.term
                 ].suggestions.shift();
                 list.push({
                   label: element.term,
-                  category: `<a href="/tools/search/#!/?query=alias_gene_symbol_edge_ngrams:${req.term}"><b>Alias symbol</b> suggestions (${numFound})</a>`,
+                  category: `<b>Alias symbol suggestions</b>`,
                   payload: `/data/gene-symbol-report/#!/hgnc_id/${element.payload}`,
                 });
                 if (count === 5) {
                   break;
                 }
-                count++;
+              }
+              if(numFound && numFound - count){
+                list.push({
+                  label: `<em>See all ${numFound} alias symbols starting with ${req.term}</em>`,
+                  category: `<b>Alias symbol suggestions</b>`,
+                  payload: `/tools/search/#!/?query=alias_gene_symbol_edge_ngrams:${req.term}`
+                });
               }
     
-              count = 1;
+              count = 0;
               numFound = data.suggest.nameBlendSuggester[req.term].numFound;
               data.suggest.nameBlendSuggester[req.term].suggestions.sort((a, b) => {
                 return b.weight - a.weight || a.term.length - b.term.length;
               });
               while (data.suggest.nameBlendSuggester[req.term].suggestions.length) {
+                count++;
                 const element = data.suggest.nameBlendSuggester[
                   req.term
                 ].suggestions.shift();
                 list.push({
                   label: element.term,
-                  category: `<a href="/tools/search/#!/?query=gene_name_suggest:${req.term}*"><b>Gene name</b>  suggestions (${numFound})</a>`,
+                  category: `<b>Gene name suggestions</b>`,
                   payload: `/data/gene-symbol-report/#!/hgnc_id/${element.payload}`,
                 });
                 if (count === 5) {
                   break;
                 }
-                count++;
+              }
+              if(numFound && numFound - count){
+                list.push({
+                  label: `<em>See all ${numFound} gene names containing ${req.term}</em>`,
+                  category: `<b>Gene name suggestions</b>`,
+                  payload: `/tools/search/#!/?query=gene_name:${req.term}*`
+                });
               }
     
-              count = 1;
+              count = 0;
               numFound = data.suggest.groupNameBlendSuggester[req.term].numFound;
               data.suggest.groupNameBlendSuggester[req.term].suggestions.sort(
                 (a, b) => {
@@ -151,21 +179,28 @@ class SearchBarCtrl {
               while (
                 data.suggest.groupNameBlendSuggester[req.term].suggestions.length
               ) {
+                count++;
                 const element = data.suggest.groupNameBlendSuggester[
                   req.term
                 ].suggestions.shift();
                 list.push({
                   label: element.term,
-                  category: `<a href="/tools/search/#!/?query=group_name_suggest:${req.term}*"><b>Group</b> suggestions (${numFound})</a>`,
+                  category: `<b>Group name suggestions</b>`,
                   payload: `/data/genegroup/#!/group/${element.payload}`,
                 });
                 if (count === 5) {
                   break;
                 }
-                count++;
+              }
+              if(numFound && numFound - count){
+                list.push({
+                  label: `<em>See all ${numFound} group names containing ${req.term}</em>`,
+                  category: `<b>Group name suggestions</b>`,
+                  payload: `/tools/search/#!/?query=group_name:${req.term}*`
+                });
               }
     
-              count = 1;
+              count = 0;
               numFound = data.suggest.pageTitleBlendSuggester[req.term].numFound;
               data.suggest.pageTitleBlendSuggester[req.term].suggestions.sort(
                 (a, b) => {
@@ -175,29 +210,39 @@ class SearchBarCtrl {
               while (
                 data.suggest.pageTitleBlendSuggester[req.term].suggestions.length
               ) {
+                count++;
                 const element = data.suggest.pageTitleBlendSuggester[
                   req.term
                 ].suggestions.shift();
                 list.push({
                   label: element.term,
-                  category: `<a href="/tools/search/#!/?query=page_name_suggest:${req.term}*"><b>Page</b> suggestions (${numFound})</a>`,
+                  category: `<b>Page title suggestions</b>`,
                   payload: element.payload,
                 });
                 if (count === 5) {
                   break;
                 }
-                count++;
               }
-    
+              if(numFound && numFound - count){
+                list.push({
+                  label: `<em>See all ${numFound} page titles containing ${req.term}</em>`,
+                  category: `<b>Page title suggestions</b>`,
+                  payload: `/tools/search/#!/?query=page_title:${req.term}*`
+                });
+              }
+
               res(list);
             },
           });
         },
         select: function (event, ui) {
-          $(this).val(ui.item.value);
           window.location = ui.item.payload;
-          //$(this).closest("form").trigger("submit");
-          console.log(ui.item);
+        },
+        focus: function( event, ui ) {
+          const re = new RegExp('See\\sall\\s\\d+');
+          if (re.test(ui.item.value)){
+            ui.item.value = '';
+          }
         }
       });
     });

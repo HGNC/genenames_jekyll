@@ -113,7 +113,15 @@ around BUILDARGS => sub {
 
   if (keys %{$hl->{$uuid}}){
     my %highlights;
-    foreach my $key (keys %{$hl->{$uuid}}){
+    KEY: foreach my $key (keys %{$hl->{$uuid}}){
+      my @new_vals = ();
+      VAL: foreach my $val (@{$hl->{$uuid}->{$key}}){
+        push @new_vals, $val if $val =~ m/<b>/;
+      }
+      if(scalar @new_vals == 0){
+        next KEY;
+      }
+      $hl->{$uuid}->{$key} = \@new_vals;
       given($key){
         when ('agr'){
           $highlights{'Alliance of Genome Resources'} = $hl->{$uuid}->{$key};
