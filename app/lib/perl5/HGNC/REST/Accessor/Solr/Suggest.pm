@@ -46,8 +46,6 @@ sub _build_solr_url {
 
 sub BUILD {
   my $self = shift;
-  use Data::Dumper;
-  warn Dumper $self->solr_result;
   $self->{result} = $self->solr_result;
 }
 
