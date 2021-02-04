@@ -60,8 +60,8 @@ around BUILDARGS => sub {
   my $uuid = $doc->{uuid};
   $args{type} = $doc->{document_type};
   if ($doc->{document_type} eq 'gene'){
-    $args{gene_symbol} = $doc->{gene_symbol};
-    $args{gene_name} = $doc->{gene_name};
+    $args{gene_symbol} = $doc->{gene_symbol_string};
+    $args{gene_name} = $doc->{gene_name_string};
     $args{url} = sprintf '/data/gene-symbol-report/#!/hgnc_id/%s', $doc->{hgnc_id}->[0];
     $args{display} = [
       {
@@ -83,7 +83,7 @@ around BUILDARGS => sub {
     ];
   }
   elsif($doc->{document_type} eq 'group'){
-    $args{title} = $doc->{group_name};
+    $args{title} = $doc->{group_name_string};
     $args{url} = sprintf '/data/genegroup/#!/group/%d', $doc->{group_id};
     $args{display} = [
       {
@@ -97,7 +97,7 @@ around BUILDARGS => sub {
     ];
   }
   else {
-    $args{title} = $doc->{page_title};
+    $args{title} = $doc->{page_title_string};
     $args{url} = $doc->{page_url};
     $args{display} = [
       {
@@ -132,10 +132,7 @@ around BUILDARGS => sub {
         when ('root_symbol'){
           $highlights{'Root symbol'} = $hl->{$uuid}->{$key};
         }
-        when ('alias_group_name'){
-          $highlights{'Alias group name'} = $hl->{$uuid}->{$key};
-        }
-        when ('alias_group_name_string'){
+        when (m/^alias_group_name/){
           unless($highlights{'Alias group name'}){
             $highlights{'Alias group name'} = $hl->{$uuid}->{$key};
           }
@@ -143,53 +140,35 @@ around BUILDARGS => sub {
         when ('group_id'){
           $highlights{'Group ID'} = $hl->{$uuid}->{$key};
         }
-        when ('group_name'){
+        when (m/^group_name/){
           $highlights{'Group name'} = $hl->{$uuid}->{$key};
         }
-        when ('alias_gene_name'){
-          $highlights{'Alias gene name'} = $hl->{$uuid}->{$key};
-        }
-        when ('alias_gene_name_string'){
+        when (m/^alias_gene_name/){
           unless($highlights{'Alias gene name'}){
             $highlights{'Alias gene name'} = $hl->{$uuid}->{$key};
           }
         }
-        when ('alias_gene_symbol'){
-          $highlights{'Alias gene symbol'} = $hl->{$uuid}->{$key};
-        }
-        when ('alias_gene_symbol_edge_ngrams'){
+        when (m/^alias_gene_symbol/){
           unless($highlights{'Alias gene symbol'}){
             $highlights{'Alias gene symbol'} = $hl->{$uuid}->{$key};
           }
         }
-        when ('gene_name'){
-          $highlights{'Gene name'} = $hl->{$uuid}->{$key};
-        }
-        when ('gene_name_string'){
+        when (m/^gene_name/){
           unless($highlights{'Gene name'}){
             $highlights{'Gene name'} = $hl->{$uuid}->{$key};
           }
         }
-        when ('prev_gene_name'){
-          $highlights{'Previous gene name'} = $hl->{$uuid}->{$key};
-        }
-        when ('prev_gene_name_string'){
+        when (m/^prev_gene_name/){
           unless($highlights{'Previous gene name'}){
             $highlights{'Previous gene name'} = $hl->{$uuid}->{$key};
           }
         }
-        when ('prev_gene_symbol'){
-          $highlights{'Previous gene symbol'} = $hl->{$uuid}->{$key};
-        }
-        when ('prev_gene_symbol_edge_ngrams'){
+        when (m/^prev_gene_symbol/){
           unless($highlights{'Previous gene symbol'}){
             $highlights{'Previous gene symbol'} = $hl->{$uuid}->{$key};
           }
         }
-        when ('gene_symbol'){
-          $highlights{'Gene symbol'} = $hl->{$uuid}->{$key};
-        }
-        when ('gene_symbol_edge_ngrams'){
+        when (m/^gene_symbol/){
           unless($highlights{'Gene symbol'}){
             $highlights{'Gene symbol'} = $hl->{$uuid}->{$key};
           }
@@ -245,7 +224,7 @@ around BUILDARGS => sub {
         when ('page_url'){
           $highlights{'URL'} = $hl->{$uuid}->{$key};
         }
-        when ('page_content'){
+        when (m/^page_content/){
           my $conts = $hl->{$uuid}->{$key};
           for (my $i=0; $i<scalar @{$hl->{$uuid}->{$key}}; $i++){
             my $cont = shift @{$hl->{$uuid}->{$key}};
@@ -257,10 +236,7 @@ around BUILDARGS => sub {
           }
           $highlights{'Page content'} = $hl->{$uuid}->{$key};
         }
-        when ('page_title'){
-          $highlights{'Page title'} = $hl->{$uuid}->{$key};
-        }
-        when ('page_title_string'){
+        when (m/^page_title/){
           unless($highlights{'Page title'}){
             $highlights{'Page title'} = $hl->{$uuid}->{$key};
           }

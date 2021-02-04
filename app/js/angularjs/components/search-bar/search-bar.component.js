@@ -88,9 +88,9 @@ class SearchBarCtrl {
               }
               if(numFound && numFound - count){
                 list.push({
-                  label: `<em>See all ${numFound} gene symbols starting with ${req.term}</em>`,
+                  label: `<em>See all ${numFound} gene symbols containing ${req.term}</em>`,
                   category: `<b>Gene symbol suggestions</b>`,
-                  payload: `/tools/search/#!/?query=gene_symbol_edge_ngrams:${req.term}`
+                  payload: `/tools/search/#!/?query=gene_symbol:${req.term}`
                 });
               }
               
@@ -112,9 +112,9 @@ class SearchBarCtrl {
               }
               if(numFound && numFound - count){
                 list.push({
-                  label: `<em>See all ${numFound} previous symbols starting with ${req.term}</em>`,
+                  label: `<em>See all ${numFound} previous symbols containing ${req.term}</em>`,
                   category: `<b>Previous symbol suggestions</b>`,
-                  payload: `/tools/search/#!/?query=prev_gene_symbol_edge_ngrams:${req.term}`
+                  payload: `/tools/search/#!/?query=prev_gene_symbol:${req.term}`
                 });
               }
 
@@ -136,9 +136,9 @@ class SearchBarCtrl {
               }
               if(numFound && numFound - count){
                 list.push({
-                  label: `<em>See all ${numFound} alias symbols starting with ${req.term}</em>`,
+                  label: `<em>See all ${numFound} alias symbols containing ${req.term}</em>`,
                   category: `<b>Alias symbol suggestions</b>`,
-                  payload: `/tools/search/#!/?query=alias_gene_symbol_edge_ngrams:${req.term}`
+                  payload: `/tools/search/#!/?query=alias_gene_symbol:${req.term}`
                 });
               }
     
@@ -165,7 +165,7 @@ class SearchBarCtrl {
                 list.push({
                   label: `<em>See all ${numFound} gene names containing ${req.term}</em>`,
                   category: `<b>Gene name suggestions</b>`,
-                  payload: `/tools/search/#!/?query=gene_name:${req.term}*`
+                  payload: `/tools/search/#!/?query=gene_name:${req.term}`
                 });
               }
     
@@ -196,7 +196,7 @@ class SearchBarCtrl {
                 list.push({
                   label: `<em>See all ${numFound} group names containing ${req.term}</em>`,
                   category: `<b>Group name suggestions</b>`,
-                  payload: `/tools/search/#!/?query=group_name:${req.term}*`
+                  payload: `/tools/search/#!/?query=group_name:${req.term}`
                 });
               }
     
@@ -227,7 +227,7 @@ class SearchBarCtrl {
                 list.push({
                   label: `<em>See all ${numFound} page titles containing ${req.term}</em>`,
                   category: `<b>Page title suggestions</b>`,
-                  payload: `/tools/search/#!/?query=page_title:${req.term}*`
+                  payload: `/tools/search/#!/?query=page_title:${req.term}`
                 });
               }
 
