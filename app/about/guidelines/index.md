@@ -11,7 +11,7 @@ published: true
 
 ## Current guidelines for naming human genes
 
-For a discussion of our latest guidelines please go to [https://rdcu.be/b53pu](https://rdcu.be/b53pu) (PMID 32747822, doi: 10.1038/s41588-020-0669-3).
+For a discussion of our latest guidelines please go to [https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7494048/](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7494048/) (PMID 32747822, doi: 10.1038/s41588-020-0669-3).
 
 In the absence of a universally agreed alternative, the HGNC maintains the definition of a gene as "a DNA segment that contributes to phenotype/function. In the absence of demonstrated function a gene may be characterized by sequence, transcription or homology".
 
