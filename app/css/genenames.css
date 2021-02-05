@@ -1,8 +1,3 @@
-.file-icon {
-  width: 32px;
-  height: 32px;
-}
-
 @font-face {
   font-family: "EBI-Conceptual";
   src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Conceptual/fonts/EBI-Conceptual.eot");
@@ -490,109 +485,109 @@ header > .navbar {
 
 /* FOOTER */
 footer .footer-top {
-  border-top: 6px solid #c0c3c6;
-  background-color: #dee0e2;
-  color: #454a4c;
-}
-
-footer .footer-middle {
-  background-color: #dee0e2;
-  color: #454a4c;
-}
-
-footer .footer-bottom {
-  background-color: #d0d3d6;
-  border-top: 1px solid #ebedee;
-}
-
-.grantinfo p {
-  text-align: center;
-}
-
-footer .link-container {
-  display: block;
-  width: 300px;
-  margin: auto;
-}
-
-.footer-links {
-  padding: 10px;
-  border-left: 1px solid #f9fafa;
-  border-right: 1px solid #c3c7ca;
-  float: left;
-}
-
-.footer-links.first {
-  border-left: none;
-}
-
-.footer-links.last {
-  border-right: none;
-}
-
-.social-media {
-  font-size: 20px;
-  margin-right: 5px;
-  vertical-align: middle;
-}
-
-.social-media.last {
-  margin-right: 0;
-}
-
-.terms {
-  margin-right: 5px;
-}
-
-a.footerlogoshref:hover {
-  text-decoration: none;
-}
-
-.footerlogoshref img {
-  height: 45px;
-  margin-left: 10px;
-  margin-bottom: 10px;
-  margin-top: 10px;
-}
-
-.footerlogoshref.hugo img {
-  height: 75px;
-}
-
-.copyright-block,
-.footer-logo-block {
-  display: block;
-  margin: 0 auto 0 auto;
-}
-
-.copyright-block {
-  width: 330px;
-  padding-top: 10px;
-}
-
-.footer-logo-block {
-  width: 290px;
-  margin-bottom: 10px;
-}
-
-.footerlogoshref.cambs img {
-  height: 35px;
-}
-
-.footer-social-media-block {
-  display: block;
-  padding: 0;
-  width: 94px;
-  margin: auto;
-}
-.footer-links-block {
-  float: none;
-  display: block;
-  margin: auto;
-  margin-top: 4px;
-  width: 298px;
-  margin-bottom: 60px;
-}
+    border-top: 6px solid #c0c3c6;
+    background-color: #dee0e2;
+    color: #454a4c;
+  }
+  
+  footer .footer-middle {
+    background-color: #dee0e2;
+    color: #454a4c;
+  }
+  
+  footer .footer-bottom {
+    background-color: #d0d3d6;
+    border-top: 1px solid #ebedee;
+  }
+  
+  .grantinfo p {
+    text-align: center;
+  }
+  
+  footer .link-container {
+    display: block;
+    width: 300px;
+    margin: auto;
+  }
+  
+  .footer-links {
+    padding: 10px;
+    border-left: 1px solid #f9fafa;
+    border-right: 1px solid #c3c7ca;
+    float: left;
+  }
+  
+  .footer-links.first {
+    border-left: none;
+  }
+  
+  .footer-links.last {
+    border-right: none;
+  }
+  
+  .social-media {
+    font-size: 20px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  
+  .social-media.last {
+    margin-right: 0;
+  }
+  
+  .terms {
+    margin-right: 5px;
+  }
+  
+  a.footerlogoshref:hover {
+    text-decoration: none;
+  }
+  
+  .footerlogoshref img {
+    height: 45px;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+  }
+  
+  .footerlogoshref.hugo img {
+    height: 75px;
+  }
+  
+  .copyright-block,
+  .footer-logo-block {
+    display: block;
+    margin: 0 auto 0 auto;
+  }
+  
+  .copyright-block {
+    width: 330px;
+    padding-top: 10px;
+  }
+  
+  .footer-logo-block {
+    width: 290px;
+    margin-bottom: 10px;
+  }
+  
+  .footerlogoshref.cambs img {
+    height: 35px;
+  }
+  
+  .footer-social-media-block {
+    display: block;
+    padding: 0;
+    width: 94px;
+    margin: auto;
+  }
+  .footer-links-block {
+    float: none;
+    display: block;
+    margin: auto;
+    margin-top: 4px;
+    width: 298px;
+    margin-bottom: 60px;
+  }
 
 .tw-header {
   color: #333;
@@ -772,206 +767,206 @@ figure {
 
 /* FOOTER */
 footer .footer-brand {
-  width: 82px;
-  margin-bottom: 10px;
-}
-footer .home-link:hover,
-footer .home-link:focus {
-  text-decoration: none;
-}
-
-footer .home-link .fa-home {
-  font-size: 24px;
-}
-
-footer h3 {
-  margin: 0;
-  font-size: 18px;
-}
-
-footer ul {
-  list-style: none;
-  padding-left: 10px;
-}
-
-span.copyright {
-  margin-right: 5px;
-}
-
-@media (max-width: 450px) {
-  .footerlogoshref.nhgri img {
-    margin-left: 10px;
+    width: 82px;
+    margin-bottom: 10px;
   }
-
-  .ebi-logo {
-    display: block;
-    margin: auto;
-    width: 165px;
+  footer .home-link:hover,
+  footer .home-link:focus {
+    text-decoration: none;
   }
-
-  .cambs-logo {
-    display: block;
-    margin: auto;
-    width: 190px;
+  
+  footer .home-link .fa-home {
+    font-size: 24px;
   }
-}
-
-@media (max-width: 450px) {
-  .copyright-block {
-    width: 236px;
-    padding-top: 10px;
-  }
-  span.copyright {
-    display: block;
-    margin: auto;
-    width: 182px;
-  }
-  .middle-logo-group {
-    display: block;
-    margin: auto;
-    width: 175px;
-  }
-  .last-logo-group {
-    display: block;
-    margin: auto;
-    width: 182px;
-  }
-}
-
-@media (max-width: 767px) {
+  
   footer h3 {
-    cursor: pointer;
-    border-top: 1px solid #ebedee;
-    padding-top: 5px;
-    padding-bottom: 5px;
+    margin: 0;
+    font-size: 18px;
   }
-
-  footer h3::after {
-    content: "+";
-    float: right;
-    cursor: pointer;
+  
+  footer ul {
+    list-style: none;
+    padding-left: 10px;
   }
-
-  .embed-pdf {
-    display: none;
+  
+  span.copyright {
+    margin-right: 5px;
   }
-}
-
-@media (min-width: 360px) {
-  .footer-logo-block {
-    width: 385px;
+  
+  @media (max-width: 450px) {
+    .footerlogoshref.nhgri img {
+      margin-left: 10px;
+    }
+  
+    .ebi-logo {
+      display: block;
+      margin: auto;
+      width: 165px;
+    }
+  
+    .cambs-logo {
+      display: block;
+      margin: auto;
+      width: 190px;
+    }
   }
-}
-
-@media (min-width: 451px) {
-  .copyright-block {
-    width: 390px;
+  
+  @media (max-width: 450px) {
+    .copyright-block {
+      width: 236px;
+      padding-top: 10px;
+    }
+    span.copyright {
+      display: block;
+      margin: auto;
+      width: 182px;
+    }
+    .middle-logo-group {
+      display: block;
+      margin: auto;
+      width: 175px;
+    }
+    .last-logo-group {
+      display: block;
+      margin: auto;
+      width: 182px;
+    }
   }
-  .ebi-cambs-group {
-    display: block;
-    margin: auto;
-    width: 348px;
+  
+  @media (max-width: 767px) {
+    footer h3 {
+      cursor: pointer;
+      border-top: 1px solid #ebedee;
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
+  
+    footer h3::after {
+      content: "+";
+      float: right;
+      cursor: pointer;
+    }
+  
+    .embed-pdf {
+      display: none;
+    }
   }
-
-  .md-second-logo-group {
-    display: block;
-    margin: auto;
-    width: 370px;
+  
+  @media (min-width: 360px) {
+    .footer-logo-block {
+      width: 385px;
+    }
   }
-
-  .footerlogoshref.hugo img {
-    height: 70px;
+  
+  @media (min-width: 451px) {
+    .copyright-block {
+      width: 390px;
+    }
+    .ebi-cambs-group {
+      display: block;
+      margin: auto;
+      width: 348px;
+    }
+  
+    .md-second-logo-group {
+      display: block;
+      margin: auto;
+      width: 370px;
+    }
+  
+    .footerlogoshref.hugo img {
+      height: 70px;
+    }
   }
-}
-
-@media (min-width: 590px) {
-  .footer-logo-block {
-    width: 385px;
+  
+  @media (min-width: 590px) {
+    .footer-logo-block {
+      width: 385px;
+    }
+  
+    .footerlogoshref.nhgri img {
+      margin-left: 10px;
+    }
+  
+    .footerlogoshref img {
+      margin-bottom: 0;
+    }
+  
+    .footerlogoshref.hugo img {
+      height: 58px;
+    }
+  
+    .md-second-logo-group {
+      width: 340px;
+    }
   }
-
-  .footerlogoshref.nhgri img {
-    margin-left: 10px;
+  
+  @media (min-width: 667px) {
+    .search-bar .query-group {
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+  
+    .md-second-logo-group {
+      width: 380px;
+    }
+  
+    .footerlogoshref.hugo img {
+      height: 75px;
+    }
   }
-
-  .footerlogoshref img {
-    margin-bottom: 0;
+  
+  @media (min-width: 768px) {
+    footer .ng-hide:not(.ng-hide-animate) {
+      display: block !important;
+    }
+  
+    .input-group .form-control:first-child {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  
+    .search-bar .query-group {
+      border: 1px solid #ccc;
+      border-left: none;
+      border-radius: 4px 4px 4px 4px;
+    }
+  
+    .ebi-cambs-group {
+      display: inline;
+    }
+  
+    .md-second-logo-group {
+      display: inline;
+    }
+  
+    .footerlogoshref.hugo img {
+      margin-left: 8px;
+      height: 58px;
+    }
+  
+    .footer-logo-block {
+      width: 652px;
+    }
   }
-
-  .footerlogoshref.hugo img {
-    height: 58px;
+  
+  @media (min-width: 992px) {
+    .footer-logo-block {
+      width: 100%;
+    }
+    .footerlogoshref img {
+      margin-right: 52px;
+    }
+  
+    .footerlogoshref.hugo img {
+      margin-left: 8px;
+      height: 80px;
+    }
+  
+    .footerlogoshref.wt img {
+      margin-right: 10px;
+    }
   }
-
-  .md-second-logo-group {
-    width: 340px;
-  }
-}
-
-@media (min-width: 667px) {
-  .search-bar .query-group {
-    border: 1px solid #ccc;
-    border-radius: 4px;
-  }
-
-  .md-second-logo-group {
-    width: 380px;
-  }
-
-  .footerlogoshref.hugo img {
-    height: 75px;
-  }
-}
-
-@media (min-width: 768px) {
-  footer .ng-hide:not(.ng-hide-animate) {
-    display: block !important;
-  }
-
-  .input-group .form-control:first-child {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-  }
-
-  .search-bar .query-group {
-    border: 1px solid #ccc;
-    border-left: none;
-    border-radius: 4px 4px 4px 4px;
-  }
-
-  .ebi-cambs-group {
-    display: inline;
-  }
-
-  .md-second-logo-group {
-    display: inline;
-  }
-
-  .footerlogoshref.hugo img {
-    margin-left: 8px;
-    height: 58px;
-  }
-
-  .footer-logo-block {
-    width: 652px;
-  }
-}
-
-@media (min-width: 992px) {
-  .footer-logo-block {
-    width: 100%;
-  }
-  .footerlogoshref img {
-    margin-right: 52px;
-  }
-
-  .footerlogoshref.hugo img {
-    margin-left: 8px;
-    height: 80px;
-  }
-
-  .footerlogoshref.wt img {
-    margin-right: 10px;
-  }
-}
 
 @import "/css/gdprconsent.min.css";
 
@@ -981,8 +976,3 @@ span.copyright {
 }
 
 @import "/css/min-content-size.css";
-
-@import "node_modules/jquery-ui-dist/jquery-ui.css";
-@import "node_modules/jquery-ui-dist/jquery-ui.structure.css";
-@import "node_modules/jquery-ui-dist/jquery-ui.theme.css";
-@import "/css/suggester.css";
