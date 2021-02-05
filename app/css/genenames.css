@@ -1,3 +1,8 @@
+.file-icon {
+  width: 32px;
+  height: 32px;
+}
+
 @font-face {
   font-family: "EBI-Conceptual";
   src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Conceptual/fonts/EBI-Conceptual.eot");
@@ -550,6 +555,10 @@ a.footerlogoshref:hover {
   margin-top: 10px;
 }
 
+.footerlogoshref.hugo img {
+  height: 75px;
+}
+
 .copyright-block,
 .footer-logo-block {
   display: block;
@@ -820,7 +829,7 @@ span.copyright {
   .middle-logo-group {
     display: block;
     margin: auto;
-    width: 122px;
+    width: 175px;
   }
   .last-logo-group {
     display: block;
@@ -867,7 +876,11 @@ span.copyright {
   .md-second-logo-group {
     display: block;
     margin: auto;
-    width: 300px;
+    width: 370px;
+  }
+
+  .footerlogoshref.hugo img {
+    height: 70px;
   }
 }
 
@@ -883,12 +896,28 @@ span.copyright {
   .footerlogoshref img {
     margin-bottom: 0;
   }
+
+  .footerlogoshref.hugo img {
+    height: 58px;
+  }
+
+  .md-second-logo-group {
+    width: 340px;
+  }
 }
 
 @media (min-width: 667px) {
   .search-bar .query-group {
     border: 1px solid #ccc;
     border-radius: 4px;
+  }
+
+  .md-second-logo-group {
+    width: 380px;
+  }
+
+  .footerlogoshref.hugo img {
+    height: 75px;
   }
 }
 
@@ -905,7 +934,7 @@ span.copyright {
   .search-bar .query-group {
     border: 1px solid #ccc;
     border-left: none;
-    border-radius: 0 4px 4px 0;
+    border-radius: 4px 4px 4px 4px;
   }
 
   .ebi-cambs-group {
@@ -918,6 +947,7 @@ span.copyright {
 
   .footerlogoshref.hugo img {
     margin-left: 8px;
+    height: 58px;
   }
 
   .footer-logo-block {
@@ -930,7 +960,12 @@ span.copyright {
     width: 100%;
   }
   .footerlogoshref img {
-    margin-right: 64px;
+    margin-right: 52px;
+  }
+
+  .footerlogoshref.hugo img {
+    margin-left: 8px;
+    height: 80px;
   }
 
   .footerlogoshref.wt img {
@@ -946,3 +981,8 @@ span.copyright {
 }
 
 @import "/css/min-content-size.css";
+
+@import "node_modules/jquery-ui-dist/jquery-ui.css";
+@import "node_modules/jquery-ui-dist/jquery-ui.structure.css";
+@import "node_modules/jquery-ui-dist/jquery-ui.theme.css";
+@import "/css/suggester.css";
