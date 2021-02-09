@@ -1,20 +1,23 @@
 class SearchBarCtrl {
   constructor($scope, $window, $location){
     'ngInject';
-    
-    this._$scope = $scope;
-    this._$window = $window;
+    const vm = this;
+    vm._$scope = $scope;
+    vm._$window = $window;
 
-    if($location.search().query){
-      this.query = $location.search().query;
-      this.previousQuery = $location.search().query;
-    } else {
-      this.query = '';
-      this.previousQuery = undefined;
-    }
-    // this.previousType = this.selectedRowOption.value;
-
-
+    vm.$onInit = () => {
+      vm.cnt = 0;
+      vm.params;
+      $scope.$watch(
+        () => {
+          vm.params = $location.search();
+          return vm.params.query;
+        },
+        () => {
+          vm.stoopid();
+        }
+      );
+    };
     $(function () {
       $.widget("custom.catcomplete", $.ui.autocomplete, {
         _create: function () {
@@ -69,9 +72,14 @@ class SearchBarCtrl {
             },
             success: function (data) {
               const list = new Array();
-    
+              
               let numFound = data.suggest.symbolSuggester[req.term].numFound;
               let count = 0;
+              data.suggest.symbolSuggester[req.term].suggestions.sort(
+                (a, b) => {
+                  return b.weight - a.weight || a.term.localeCompare(b.term);
+                }
+              );
               while (data.suggest.symbolSuggester[req.term].suggestions.length) {
                 count++;
                 const element = data.suggest.symbolSuggester[
@@ -96,6 +104,11 @@ class SearchBarCtrl {
               
               numFound = data.suggest.prevSymbolSuggester[req.term].numFound;
               count = 0;
+              data.suggest.prevSymbolSuggester[req.term].suggestions.sort(
+                (a, b) => {
+                  return b.weight - a.weight || a.term.localeCompare(b.term);
+                }
+              );
               while (data.suggest.prevSymbolSuggester[req.term].suggestions.length) {
                 count++;
                 const element = data.suggest.prevSymbolSuggester[
@@ -120,6 +133,11 @@ class SearchBarCtrl {
 
               numFound = data.suggest.aliasSymbolSuggester[req.term].numFound;
               count = 0;
+              data.suggest.aliasSymbolSuggester[req.term].suggestions.sort(
+                (a, b) => {
+                  return b.weight - a.weight || a.term.localeCompare(b.term);
+                }
+              );
               while (data.suggest.aliasSymbolSuggester[req.term].suggestions.length) {
                 count++;
                 const element = data.suggest.aliasSymbolSuggester[
@@ -144,9 +162,14 @@ class SearchBarCtrl {
     
               count = 0;
               numFound = data.suggest.nameBlendSuggester[req.term].numFound;
-              data.suggest.nameBlendSuggester[req.term].suggestions.sort((a, b) => {
-                return b.weight - a.weight || a.term.length - b.term.length;
-              });
+              // data.suggest.nameBlendSuggester[req.term].suggestions.sort((a, b) => {
+              //   return b.weight - a.weight || a.term.length - b.term.length;
+              // });
+              data.suggest.nameBlendSuggester[req.term].suggestions.sort(
+                (a, b) => {
+                  return b.weight - a.weight || a.term.localeCompare(b.term);
+                }
+              );
               while (data.suggest.nameBlendSuggester[req.term].suggestions.length) {
                 count++;
                 const element = data.suggest.nameBlendSuggester[
@@ -171,9 +194,14 @@ class SearchBarCtrl {
     
               count = 0;
               numFound = data.suggest.groupNameBlendSuggester[req.term].numFound;
+              // data.suggest.groupNameBlendSuggester[req.term].suggestions.sort(
+              //   (a, b) => {
+              //     return b.weight - a.weight || a.term.length - b.term.length;
+              //   }
+              // );
               data.suggest.groupNameBlendSuggester[req.term].suggestions.sort(
                 (a, b) => {
-                  return b.weight - a.weight || a.term.length - b.term.length;
+                  return b.weight - a.weight || a.term.localeCompare(b.term);
                 }
               );
               while (
@@ -202,9 +230,21 @@ class SearchBarCtrl {
     
               count = 0;
               numFound = data.suggest.pageTitleBlendSuggester[req.term].numFound;
+              // data.suggest.pageTitleBlendSuggester[req.term].suggestions.sort(
+              //   (a, b) => {
+              //     return b.weight - a.weight || a.term.length - b.term.length;
+              //   }
+              // );
               data.suggest.pageTitleBlendSuggester[req.term].suggestions.sort(
                 (a, b) => {
-                  return b.weight - a.weight || a.term.length - b.term.length;
+                  const dateAlphaComparePageTitles = function (a, b) {
+                    const patt = /\/(\d{4})\/(\d{2})\/(\d{2})\//;
+                    if(patt.test(a.payload) && patt.test(b.payload)){
+                      return parseInt(b.payload.match(patt).slice(1, 4).join(''),10) - parseInt(a.payload.match(patt).slice(1, 4).join(''),10);
+                    }
+                    return a.term.localeCompare(b.term);
+                  }
+                  return b.weight - a.weight || dateAlphaComparePageTitles(a,b);
                 }
               );
               while (
@@ -236,17 +276,24 @@ class SearchBarCtrl {
           });
         },
         select: function (event, ui) {
-          window.location = ui.item.payload;
-        },
-        focus: function( event, ui ) {
-          const re = new RegExp('See\\sall\\s\\d+');
-          if (re.test(ui.item.value)){
-            ui.item.value = '';
+          const regexp = new RegExp('tools\/search');
+          if(regexp.test($location.absUrl())){
+            if(regexp.test(ui.item.payload)){
+              const query = ui.item.payload.match(/query=(.+)&?/);
+              $scope.$apply(() => {
+                vm.query = query[1];
+                ui.item.value = vm.query;
+                vm.search(query[1]);
+              });
+            } else {
+              window.location.href = ui.item.payload;
+            }
+          } else {
+            window.location.href = ui.item.payload;
           }
         }
       });
     });
-
 
   }
 
@@ -255,6 +302,7 @@ class SearchBarCtrl {
       return;
     }
     this.previousQuery = query;
+    this.query = query;
     this._$window.location.href = '/tools/search/#!/?query='+query;
     return;
   }
@@ -263,6 +311,11 @@ class SearchBarCtrl {
     if (keyEvent.which === 13){
       this.search(query);
     }
+  }
+
+  stoopid(){
+    this.query = this.params.query || '';
+    this.previousQuery = this.params.query || undefined;
   }
 }
 
