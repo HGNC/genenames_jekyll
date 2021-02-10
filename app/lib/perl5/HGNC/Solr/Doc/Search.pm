@@ -246,8 +246,9 @@ around BUILDARGS => sub {
         }
       }
     }
-    push @{$args{display}}, {label => 'Matches', value => \%highlights};
-    
+    if(%highlights) {
+      push @{$args{display}}, {label => 'Matches', value => \%highlights};
+    }
   }
   return $class->$orig(%args);
 };
