@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="no-js">
   <head>
+    <script>
+      dataLayer = [];
+    </script>
     {% include gtag-head-script.html %} {% include meta-tags.html %}
     <title ng-bind="vm.headTitle"></title>
     <meta name="Description" content="{[{vm.metaDescription}]}" />
@@ -10,6 +13,7 @@
       media="all"
       href="/css/symbol-report-bf.css"
     />
+
   </head>
   <body>
     {% include gtag-body-noscript.html %} {% include ie-warning.html %}
