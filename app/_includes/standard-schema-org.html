@@ -1,12 +1,19 @@
-<script type="application/ld+json" >
+<script type="application/ld+json">
     {
-      "@context": "http://schema.org",
-      "@id": "https://www.genenames.org",
-      "@type": "DataCatalog",
+      "@context": [
+        {
+          "bs": "http://bioschemas.org/"
+        },
+        "http://schema.org",
+        {
+          "@base": "http://schema.org"
+        }
+      ],
+      "@id": "https://beta.genenames.org/#data-catalog",
+      "@type": "bs:DataCatalog",
       "alternateName": [
         "HGNC"
       ],
-      "dct:conformsTo": "https://bioschemas.org/profiles/DataCatalog/0.3-RELEASE-2019_07_01",
       "description": "The resource for approved human gene nomenclature. For each known human gene we approve a gene name and symbol (short-form abbreviation). All approved symbols are stored in the HGNC database, www.genenames.org, a curated online repository of HGNC-approved gene nomenclature, gene groups and ortholog predictions.",
       "keywords": [
         "genes",
@@ -17,14 +24,11 @@
       "name": "HUGO Gene Nomenclature Committee",
       "provider": [
         {
-          "@context": "http://schema.org",
-          "@type": "Organization",
-          "dct:conformsTo": "https://bioschemas.org/profiles/Organization/0.2-DRAFT-2019_07_19",
-          "description": "HUGO gene nomenclature committee",
-          "name": "HUGO gene nomenclature committee"
+          "@id": "https://beta.genenames.org/#organisation",
+          "url": "https://beta.genenames.org"
         }
       ],
-      "url": "https://www.genenames.org",
+      "url": "https://beta.genenames.org",
       "citation": {
         "@type": "ScholarlyArticle",
         "@id": "https://academic.oup.com/nar/article/49/D1/D939/5957168",
@@ -119,98 +123,56 @@
       "dataset": [
         {
           "@type": "DataSet",
+          "@id": "https://beta.genenames.org/data/gene-symbol-report/#!/",
           "name": "Gene symbol reports",
-          "url": "https://www.genenames.org/tools/search/#!/?query=&filter=document_type:%22gene%22",
-          "keywords": [
-            "Gene",
-            "Nomenclature",
-            "Gene symbol",
-            "Gene name",
-            "Gene cross references"
-          ],
-          "identifier": [
-            {
-              "@type": "URL",
-              "url": "https://www.genenames.org/tools/search/#!/?query=&filter=document_type:%22gene%22",
-              "actionPlatform": {
-                "@type": "EntryPoint",
-                "httpMethod": "GET",
-                "urlTemplate": "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/{hgncID}",
-                "contentType": "text/html; charset=UTF-8",
-                "encodingType": "gzip"
-              }
-            }
-          ],
-          "distribution": [
-            {
-              "@type": "DataDownload",
-              "contentUrl": "ftp://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/hgnc_complete_set.txt",
-              "fileFormat": "txt, tab separated values",
-              "name": "Complete HGNC approved dataset - tab separated values"
-            },
-            {
-              "@type": "DataDownload",
-              "contentUrl": "ftp://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/hgnc_complete_set.json",
-              "fileFormat": "json",
-              "name": "Complete HGNC approved dataset - json"
-            }
-          ],
-          "description": "HGNC gene nomenclature reports with cross references to other pertinent resources."
+          "url": "https://beta.genenames.org/data/gene-symbol-report/#!/"
         },
         {
           "@type": "DataSet",
+          "@id": "https://beta.genenames.org/data/genegroup/#!/",
           "name": "Gene group reports",
-          "url": "https://www.genenames.org/data/genegroup/#!/index.html",
-          "keywords": [
-            "Gene groups",
-            "Gene families"
-          ],
-          "identifier": [
-            {
-              "@type": "URL",
-              "url": "https://www.genenames.org/data/genegroup/#!/index.html",
-              "actionPlatform": {
-                "@type": "EntryPoint",
-                "httpMethod": "GET",
-                "urlTemplate": "https://www.genenames.org/data/genegroup/#!/group/{groupID}",
-                "contentType": "text/html; charset=UTF-8",
-                "encodingType": "gzip"
-              }
-            }
-          ],
-          "description": "HGNC gene groups and families containing sets of gene that are grouped into hierarchical sets."
+          "url": "https://beta.genenames.org/data/genegroup/#!/"
         }
       ]
     }
-  </script>
+</script>
 
-  <script type="application/ld+json">
-    {
-      "@context": "http://schema.org",
-      "@type": "WebSite",
-      "name": "HUGO Gene Nomenclature Committee",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "httpMethod": "GET",
-          "urlTemplate": "https://www.genenames.org/tools/search/#!/?query={search_term_string}",
-          "contentType": "text/html; charset=UTF-8",
-          "encodingType": "gzip"
-        },
-        "query-input": "required name=search_term_string"
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    "@id": "https://beta.genenames.org/#organisation",
+    "url": "https://beta.genenames.org",
+    "logo": "https://beta.genenames.org/img/hgnc/logo/hgnc-logo-light-bckgrnd-large.svg",
+    "description": "The HGNC is responsible for approving unique symbols and names for human loci, including protein coding genes, ncRNA genes and pseudogenes, to allow unambiguous scientific communication.",
+    "name": "HUGO gene nomenclature committee",
+    "email": "hgnc@genenames.org"
+  }
+</script>
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "@id": "https://beta.genenames.org/#site",
+    "url": "https://beta.genenames.org",
+    "name": "HUGO Gene Nomenclature Committee",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://beta.genenames.org/tools/search/#!/?query={search_term_string}",
+        "contentType": "text/html; charset=UTF-8",
+        "encodingType": "gzip"
       },
-      "provider": [
-        {
-          "@context": "http://schema.org",
-          "@type": "Organization",
-          "logo": "https://www.genenames.org/img/hgnc/logo/hgnc-logo-light-bckgrnd-large.svg",
-          "dct:conformsTo": "https://bioschemas.org/profiles/Organization/0.2-DRAFT-2019_07_19",
-          "description": "The HGNC is responsible for approving unique symbols and names for human loci, including protein coding genes, ncRNA genes and pseudogenes, to allow unambiguous scientific communication.",
-          "name": "HUGO gene nomenclature committee",
-          "email": "hgnc@genenames.org"
-        }
-      ],
-      "url": "https://www.genenames.org/"
-    }
-  </script>
+      "query-input": "required name=search_term_string"
+    },
+    "provider": [
+      {
+        "@id": "https://beta.genenames.org/#organisation",
+        "url": "https://beta.genenames.org"
+      }
+    ]
+  }
+</script>
