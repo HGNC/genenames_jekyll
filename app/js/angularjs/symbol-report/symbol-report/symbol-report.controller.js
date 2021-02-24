@@ -85,7 +85,6 @@ export default class SReportCtrl {
           pubmed_ids: pubmedIDs.join()
         };
       }
-      console.log("DATA:", this.data);
     } else {
       this._$exceptionHandler("No response provided");
     }
