@@ -14,7 +14,6 @@ export default class SReportCtrl {
     this.hgncID = 0;
     this.errorMessage = undefined;
     this.listOpen = {};
-    console.log('Well I am in the controller');
     this.$onInit = () => this.setReport();
 
     (function ($) {
@@ -45,8 +44,6 @@ export default class SReportCtrl {
           updateDropdownMenu($prev, "left");
           updateDropdownMenu($current, "center");
           updateDropdownMenu($next, "right");
-
-          console.log('Hi');
         }
       );
     })(jQuery);
@@ -54,12 +51,13 @@ export default class SReportCtrl {
 
   setReport(){
     if (this.response) {
-      console.log("Response:", this.response);
       this.spin = false;
       this.data = this.response.data;
+
       if (!this.data) {
         throw "No results found!";
       }
+      this._$window.dataLayer.push(this.data);
       this.headTitle =
         this.data.symbol +
         " gene symbol report | HUGO Gene Nomenclature Committee";
