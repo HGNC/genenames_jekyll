@@ -1,5 +1,5 @@
 export default class SymbolReport {
-  constructor($location, $q, $http){
+  constructor($location, $q, $http) {
     'ngInject';
 
     this._$location = $location;
@@ -7,44 +7,38 @@ export default class SymbolReport {
     this._$http = $http;
   }
 
-  getReport(param){
+  getReport(param) {
+    if(param.match(/^(?:HGNC:\d+)|(?:\d+)$/i)){
+      param = `id=${param}`;
+    } else {
+      param = `symbol=${param}`;
+    }
     const url = `/cgi-bin/gene/symbol-report?${param}`;
     return this._$http.get(url)
-                      .then((response) => {
-                        if(response.data.external_resources.references){
-                          var pubmedIDs = [];
-                          for (var i=0; i<response.data.external_resources.references.length; i++){
-                            pubmedIDs.push(response.data.external_resources.references[i].id);
-                          }
-                          response.data.external_resources.references = {
-                            pubmed_ids: pubmedIDs.join()
-                          };
-                        }
-                        return response.data;
-                      })
-                      .catch((error) => {
-                        this._$q.reject(error)
-                      });
+      .then((response) => response)
+      .catch((error) => this._$q.reject(error));
   }
 
-  getParam(){
+  getParam() {
     const params = this._$location.path().split('/');
     let ajaxParam;
-    if(params[1] === 'hgnc_id'){
-      ajaxParam = `id=${params[2]}`;
-    } else if (params[1] === 'symbol'){
-      ajaxParam = `symbol=${params[2]}`;
+    if (params[1] === 'hgnc_id') {
+      // ajaxParam = `id=${params[2]}`;
+      ajaxParam = params[2];
+    } else if (params[1] === 'symbol') {
+      // ajaxParam = `symbol=${params[2]}`;
+      ajaxParam = params[2];
     } else {
       throw new Error('No HGNC ID or symbol was provided in the URL!');
     }
     return ajaxParam;
   }
 
-  getHCOP(hgncID){
+  getHCOP(hgncID) {
     hgncID = hgncID.replace('HGNC:', '');
     const url = `/cgi-bin/orthologs/hcop?q_type=hgnc&q=${hgncID}&q_tax_id=9606&t_tax_id=all`;
     return this._$http.get(url)
-                      .then((response) => response.data)
-                      .catch((error) => this._$q.reject(error));
+      .then((response) => response.data)
+      .catch((error) => this._$q.reject(error));
   }
 }
