@@ -4,7 +4,7 @@ no_toc: true
 title: Scientific Advisory Board
 description: The Scientific Advisory Board (SAB) members for the HUGO Gene Nomenclature Committee (HGNC)
 date: 2015-06-26
-mod_date: Tuesday, Dec 15, 2020
+mod_date: Tuesday, Feb 24, 2021
 author: Kristian Gray
 editor: Kristian Gray
 published: true
@@ -18,7 +18,7 @@ published: true
 <li><a href="http://www.bioinf.uni-leipzig.de/%7Estudla/">Peter Stadler</a> (2014-)<br />University of Leipzig, Germany</li>
 <li><a href="https://acbs.cals.arizona.edu/people/fiona-mccarthy">Fiona McCarthy</a> (2016-)<br />University of Arizona, USA</li>
 <li>Terence Murphy (2017-)<br/>National Center for Biotechnology Information, Bethesda, USA</li>
-<li><a href="https://www.gen.cam.ac.uk/directory/anne-ferguson-smith">Anne Ferguson-Smith</a> (2019-)<br />University of Cambridge, UK</li>
+<li><a href="https://www.rdm.ox.ac.uk/people/andrew-wilkie">Andrew Wilkie</a> (2020-)<br />University of Oxford, UK</li>
 <li><a href="https://www.jax.org/research-and-faculty/faculty/peter-robinson">Peter Robinson</a> (2019-)<br />The Jackson Laboratory, USA</li>
 </ul>
 
@@ -29,6 +29,7 @@ published: true
 <li>Kim Pruitt (2014-2016)<br />National Center for Biotechnology Information, Bethesda, USA</li>
 <li><a href="https://metasystems.riken.jp/wiki/Todd_Taylor">Todd Taylor</a> (2014-2018)<br/>RIKEN Centre for Integrative Medical Sciences, Yokohama, Japan</li>
 <li><a href="http://www.sanger.ac.uk/people/directory/zeggini-eleftheria">Eleftheria Zeggini</a> (2016-2018)<br />Wellcome Trust Sanger Institute, Hinxton, UK</li>
+<li><a href="https://www.gen.cam.ac.uk/directory/anne-ferguson-smith">Anne Ferguson-Smith</a> (2019-2020)<br />University of Cambridge, UK</li>
 </ul>
 <p>&nbsp;</p>
 <p>The SAB supercedes the HGNC's International Advisory Committee (IAC) which was first set up by invitation in October 1999; more information about the IAC can be found <a href="/about/sab/iac/">here</a></p>
