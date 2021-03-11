@@ -4,7 +4,7 @@ import './gdprconsent.min';
 
 
 
-var GDPR_VERSION = '19-May-2018';
+var GDPR_VERSION = '10-Mar-2021';
 window.addEventListener("load", function(){
   jQuery('.title.toctoggle').click(function(e) {
     e.preventDefault();
