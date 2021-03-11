@@ -470,6 +470,12 @@ header .warning-banner {
   text-align: center;
 }
 
+header .message-banner {
+  background-color: #fab800;
+  color: #fff;
+  text-align: center;
+}
+
 header.nl-header {
   border-bottom: none;
 }

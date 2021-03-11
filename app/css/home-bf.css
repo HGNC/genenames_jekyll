@@ -297,6 +297,13 @@ div.page {
   left: 0;
 }
 
+.jumbotron header .message-banner {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  left: 0;
+}
+
 @media (min-width: 667px) {
   .jumbotron .tag-line {
     width: 100%;
@@ -417,7 +424,11 @@ div.page {
   .jumbotron header .warning-banner {
     top: 38px;
   }
-
+  
+  .jumbotron header .message-banner {
+    top: 38px;
+  }
+  
   .jumbotron > .container {
     padding-top: 25px;
     padding-bottom: 25px;
