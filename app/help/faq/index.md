@@ -162,8 +162,11 @@ published: true
 </p>
 <h2>Download problems</h2>
 <h3>Excel is corrupting some of my gene symbols. How can I stop this from occuring?</h3>
-<p>Microsoft Excel (and some other spreadsheet programs) used with default settings automatically converts some gene symbols from text format into a date, such as the SEPT* and MARCH* gene symbols. This has been discussed as an issue within journal articles such as <a href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-016-1044-7">Mark Ziemann's paper in 2016</a> and was also reported in the <a href="https://www.bbc.co.uk/news/technology-37176926">British media</a> as being a major issue.</p>
-<p>The video below shows how to import gene symbol data (CSV or tab separated) into Excel so that you can avoid introducing these errors. The video uses Excel 365 for Mac but the same procedure can be done on Windows versions and previous Excel versions.</p>
+
+<p>Reports within journal articles such as Mark Ziemann's paper in 2016 and the British media highlighted that Microsoft Excel (and some other spreadsheet programs) used with default settings automatically converted some gene symbols from a text format into a date. Because of this issue, in 2019 we took the decision to change all of the approved gene symbols that were affected, to avoid this probelm recurring. This is discussed briefly in our most recent <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7494048/">guidelines paper</a> and more in depth in <a href="https://www.theverge.com/2020/8/6/21355674/human-genes-rename-microsoft-excel-misreading-dates">this article</a>.</p>
+
+<p>It is important to note that the original symbols still appear in the previous symbol field. If you were to import this data into a spreadsheet application, you would witness the issue returning within the previous symbol field instead of the approved symbol field. The video below shows how to import gene symbol data (CSV or tab separated) into Excel so that you can avoid introducing these errors. The video uses Excel 365 for Mac but the same procedure can be done on Windows versions and previous Excel versions.</p>
+
 <div class="youtube-container">
 <iframe src="https://www.youtube-nocookie.com/embed/SppKiKIdCkI?cc_load_policy=1&rel=0&vq=hd1080" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
