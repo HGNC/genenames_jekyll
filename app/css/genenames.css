@@ -296,7 +296,7 @@ div#cookie-bar {
 .navbar-genenames .navbar-collapse.collapse.in .navbar-form .styled-select {
   border-radius: 4px;
   display: block;
-  width: 278px;
+  width: 281px;
   margin-bottom: 5px;
 }
 
@@ -798,6 +798,33 @@ footer .footer-brand {
   span.copyright {
     margin-right: 5px;
   }
+
+
+  /* Beta advert */
+  .updated .date {
+    float: left
+  }
+
+  .beta-message {
+    float: right;
+    color:#000;
+    background-image: url('/img/other/metallic-tile-h28-x.png');
+    background-repeat: repeat-x;
+    background-color: #c0c0c0;
+    font-weight: 800;
+    border-radius: 5px;
+    padding: 4px;
+  }
+
+  /* .beta-message.beta-message-home {} */
+
+  .beta-message.beta-message-masthead {
+    font-size: 13px;
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  /* END */
   
   @media (max-width: 450px) {
     .footerlogoshref.nhgri img {
@@ -815,9 +842,7 @@ footer .footer-brand {
       margin: auto;
       width: 190px;
     }
-  }
-  
-  @media (max-width: 450px) {
+
     .copyright-block {
       width: 236px;
       padding-top: 10px;
@@ -836,6 +861,48 @@ footer .footer-brand {
       display: block;
       margin: auto;
       width: 182px;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .updated .date, .updated .beta-message-home {
+      float: none;
+    }
+
+    .beta-message-home {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      width: 290px;
+    }
+
+  }
+
+  @media (max-width: 555px) {
+    .beta-message-home .is-hidden {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px){
+    .beta-message.beta-message-masthead {
+      width: 281px;
+      font-size: 12px;
+      display: block;
+      float: none;
+      margin-top: 5px;
+    }
+
+    .beta-message.beta-message-masthead .is-hidden {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px){
+    .beta-message.beta-message-masthead {
+      display: block;
+      float: none;
+      margin-top: 2px;
     }
   }
   
