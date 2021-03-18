@@ -517,3 +517,11 @@ div.page {
     margin: 14px auto 28px;
   }
 }
+
+/* START beta banner */
+@media (max-height: 428px) {
+  .larger-screens {
+    top: 60%;
+  }
+}
+/* END beta banner */
