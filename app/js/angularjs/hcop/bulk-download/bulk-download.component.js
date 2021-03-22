@@ -16,7 +16,7 @@ class BulkDownloadCtrl {
       this.bulkOrthCols,
       '_column.txt.gz'
     ].join('');
-    this._$window.location.href = `ftp://ftp.ebi.ac.uk/pub/databases/genenames/hcop/${file}`;
+    this._$window.location.href = `https://ftp.ebi.ac.uk/pub/databases/genenames/hcop/${file}`;
   }
 
   downloadAll(){
@@ -25,7 +25,7 @@ class BulkDownloadCtrl {
       this.bulkAllCols,
       '_column.txt.gz'
     ].join('');
-    this._$window.location.href = `ftp://ftp.ebi.ac.uk/pub/databases/genenames/hcop/${file}`;
+    this._$window.location.href = `https://ftp.ebi.ac.uk/pub/databases/genenames/hcop/${file}`;
   }
 }
 
