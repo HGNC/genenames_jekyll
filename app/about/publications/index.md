@@ -12,12 +12,17 @@ published:  true
 <table class="table active">
 <tbody>
 <tr>
+<td style="text-align: center;"><strong><a data-ng-anchor="#2020">2021</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2020">2020</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2018">2018</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2017">2017</a></strong></td>
 </tr>
 </tbody>
 </table>
+
+<h2><a id="recent"></a>2021</h2>
+<p>Vasiliou V, Veselkov K, Bruford E, Reichardt JKV. <strong>Standardized nomenclature and open science in Human Genomics.</strong> Hum Genomics. 2021 Feb 22;15(1):13. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/33612096/">33612096</a> PMCID: <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/pmc7898730/">PMC7898730</a> DOI: <a href="https://doi.org/10.1186/s40246-021-00312-9">10.1186/s40246-021-00312-9</a></p>
+<p>Fujiyoshi K, Bruford EA, Mroz P, Sims CL, O'Leary TJ, Lo AWI, Chen N, Patel NR, Patel KP, Seliger B, Song M, Monzon FA, Carter AB, Gulley ML, Mockus SM, Phung TL, Feilotter H, Williams HE, Ogino S. <strong>Opinion: Standardizing gene product nomenclature-a call to action.</strong> Proc Natl Acad Sci U S A. 2021 Jan 19;118(3):e2025207118. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/33408252/">33408252</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7826363/">PMC7826363</a> DOI: <a href="https://doi.org/10.1073/pnas.2025207118">10.1073/pnas.2025207118</a></p>
 
 <h2><a id="2020"></a>2020</h2>
 
