@@ -1,15 +1,19 @@
 import angular from 'angular';
 import '@uirouter/angularjs';
+
+// copied from symbol-report
 import 'file-saver';
 import 'angular-file-saver';
 import 'angular-sanitize';
 import 'ng-showdown';
 import './../pubmedalizer';
-
 import 'angular-spinner';
+import 'angular-sanitize';
+import 'file-saver';
+import 'angular-file-saver';
 import './../hcop';
 
-const symbolReportMod = angular.module('hgnc.symbolReport', [
+const srModule = angular.module('hgnc.symbolReport', [
   'ui.router',
   'angularSpinner',
   'ngFileSaver',
@@ -22,49 +26,71 @@ const symbolReportMod = angular.module('hgnc.symbolReport', [
 import SymbolReport from './symbol-report.service';
 angular.module('hgnc.symbolReport').service('SymbolReport', SymbolReport);
 
-import SymbolReportCtrl from './symbol-report.controller';
-angular
-  .module('hgnc.symbolReport')
-  .controller('SymbolReportCtrl', SymbolReportCtrl);
+import SRIndex from './index/index.component';
+angular.module('hgnc.symbolReport').component('srIndex', SRIndex);
 
-import HGNCDataPanel from './report/hgnc-data-panel/hgnc-data-panel.component';
+import SRError from './error/error.component';
+angular.module('hgnc.symbolReport').component('srError', SRError);
+
+import SReport from './symbol-report/symbol-report.component';
+angular.module('hgnc.symbolReport').component('sReport', SReport);
+// from symbol report
+import HGNCDataPanel from './symbol-report/report/hgnc-data-panel/hgnc-data-panel.component';
 angular.module('hgnc.symbolReport').component('hgncDataPanel', HGNCDataPanel);
 
-import ExtResPanel from './report/external-resources/external-resources-panel.component';
+import ExtResPanel from './symbol-report/report/external-resources/external-resources-panel.component';
 angular.module('hgnc.symbolReport').component('extResPanelBody', ExtResPanel);
 
-import GenePanel from './report/external-resources/gene-panel/gene-panel.component';
+import GenePanel from './symbol-report/report/external-resources/gene-panel/gene-panel.component';
 angular.module('hgnc.symbolReport').component('genePanel', GenePanel);
 
-import NucleotidePanel from './report/external-resources/nucleotide-panel/nucleotide-panel.component';
+import NucleotidePanel from './symbol-report/report/external-resources/nucleotide-panel/nucleotide-panel.component';
 angular
   .module('hgnc.symbolReport')
   .component('nucleotidePanel', NucleotidePanel);
 
-import OtherResPanel from './report/external-resources/other-res-panel/other-res-panel.component';
+import OtherResPanel from './symbol-report/report/external-resources/other-res-panel/other-res-panel.component';
 angular.module('hgnc.symbolReport').component('otherResPanel', OtherResPanel);
 
-import ProteinPanel from './report/external-resources/protein-panel/protein-panel.component';
+import ProteinPanel from './symbol-report/report/external-resources/protein-panel/protein-panel.component';
 angular.module('hgnc.symbolReport').component('proteinPanel', ProteinPanel);
 
-import ReferencePanel from './report/external-resources/reference-panel/reference-panel.component';
+import ReferencePanel from './symbol-report/report/external-resources/reference-panel/reference-panel.component';
 angular.module('hgnc.symbolReport').component('referencePanel', ReferencePanel);
 
-import SpecialistPanel from './report/external-resources/specialist-panel/specialist-panel.component';
+import SpecialistPanel from './symbol-report/report/external-resources/specialist-panel/specialist-panel.component';
 angular
   .module('hgnc.symbolReport')
   .component('specialistPanel', SpecialistPanel);
 
-import HomologPanel from './report/external-resources/homolog-panel/homolog-panel.component';
+import HomologPanel from './symbol-report/report/external-resources/homolog-panel/homolog-panel.component';
 angular.module('hgnc.symbolReport').component('homologPanel', HomologPanel);
 
-import ClinicalPanel from './report/external-resources/clinical-panel/clinical-panel.component';
+import ClinicalPanel from './symbol-report/report/external-resources/clinical-panel/clinical-panel.component';
 angular.module('hgnc.symbolReport').component('clinicalPanel', ClinicalPanel);
 
-import HGNCCurated from './report/hgnc-curated/hgnc-curated.component';
+import HGNCCurated from './symbol-report/report/hgnc-curated/hgnc-curated.component';
 angular.module('hgnc.symbolReport').component('curated', HGNCCurated);
 
-import HGNCTag from './report/hgnc-tag/hgnc-tag.component';
+import HGNCTag from './symbol-report/report/hgnc-tag/hgnc-tag.component';
 angular.module('hgnc.symbolReport').component('tag', HGNCTag);
 
-export default symbolReportMod;
+// end from symbol report
+
+import srConfig from './symbol-report.config';
+angular.module('hgnc.symbolReport').config(srConfig);
+
+angular.module('hgnc.symbolReport').run(function($transitions, $trace) {
+  'ngInject';
+  
+  $transitions.onError({ }, function(trans) {
+    const err = trans.error();
+    const errorState = trans.router.stateService.get('error');
+    errorState.data = {error: err};
+    const hello = trans.router.stateService.go(errorState);
+    return hello;
+  });
+
+});
+
+export default srModule;
