@@ -34,3 +34,4 @@ published:  true
 <h2><a id="2017"></a>2017</h2>
 
 <p>Yates B, Braschi B, Gray K, Seal R, Tweedie S, Bruford E. <strong>Genenames.org: the HGNC and VGNC resources in 2017.</strong> Nucleic Acids Res. 2017 Jan 4; 45(D1):D619-625. PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/27799471">27799471</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5210531/">PMC5210531</a></p>
+
