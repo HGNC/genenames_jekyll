@@ -94,7 +94,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>Ensembl</td>
-      <td>Release 102</td>
+      <td>Release 103</td>
       <td>All species</td>
     </tr>
     <tr>
@@ -336,7 +336,7 @@ Images used in HCOP are either used with permission from the image owner, or are
 [10]: http://phylomedb.org/
 [11]: http://www.treefam.org
 [12]: https://zfin.org/
-[13]: ftp://ftp.ebi.ac.uk/pub/databases/genenames/hcop/
+[13]: https://ftp.ebi.ac.uk/pub/databases/genenames/hcop/
 [14]: /tools/hcop
 [15]: https://www.ncbi.nlm.nih.gov/pubmed/16284797?dopt=Abstract
 [16]: /files/PMID16284797.pdf
