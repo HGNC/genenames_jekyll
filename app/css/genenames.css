@@ -1147,3 +1147,7 @@ span.copyright {
 @import "node_modules/jquery-ui-dist/jquery-ui.structure.css";
 @import "node_modules/jquery-ui-dist/jquery-ui.theme.css";
 @import "/css/suggester.css";
+
+.ui-widget.ui-widget-content {
+  z-index: 1000 !important;
+}
