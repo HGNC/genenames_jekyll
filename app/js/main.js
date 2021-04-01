@@ -1,5 +1,6 @@
 //import $ from './jquery.cookiebar';
 import jQuery from 'jquery';
+import 'jquery-ui';
 import './gdprconsent.min';
 
 

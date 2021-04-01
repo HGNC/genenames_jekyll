@@ -16,6 +16,7 @@
     "html5shiv": "3.7.3",
     "jquery-mousewheel": "git+https://github.com/hgnc/jquery-mousewheel",
     "jquery-placeholder": "2.1.1",
+    "jquery-ui-dist": "^1.12.1",
     "jquery.customSelect": "0.5.2",
     "jquery.raphael.spinner": "git+https://github.com/hgnc/jquery.raphael.spinner",
     "malihu-custom-scrollbar-plugin": "git+https://github.com/hgnc/malihu-custom-scrollbar-plugin#3.x",
@@ -77,6 +78,7 @@
   "browser": {
     "modernizr": "./app/js/modernizr.js",
     "jquery": "./node_modules/jquery/dist/jquery.js",
+    "jquery-ui": "./node_modules/jquery-ui-dist/jquery-ui.js",
     "jquery.mCustomScrollbar": "./node_modules/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.js",
     "jquery.raphael.spinner": "./node_modules/jquery.raphael.spinner/jquery.raphael.spinner.js",
     "qTip": "./node_modules/qTip/jquery.qtip.js",
@@ -88,6 +90,10 @@
   "browserify-shim": {
     "modernizr": "Modernizr",
     "jquery": "$",
+    "jquery-ui": {
+      "depends": "jquery",
+      "exports": null
+    },
     "raphael": "Raphael",
     "jquery.mCustomScrollbar": {
       "exports": "$.mCustomScrollbar",
