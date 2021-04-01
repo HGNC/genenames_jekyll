@@ -44,6 +44,8 @@ export default class SReportCtrl {
           updateDropdownMenu($prev, "left");
           updateDropdownMenu($current, "center");
           updateDropdownMenu($next, "right");
+
+          console.log('Hi');
         }
       );
     })(jQuery);
@@ -53,15 +55,12 @@ export default class SReportCtrl {
     if (this.response) {
       this.spin = false;
       this.data = this.response.data;
-
       if (!this.data) {
         throw "No results found!";
       }
-      this._$window.dataLayer.push(this.data);
       this.headTitle =
         this.data.symbol +
         " gene symbol report | HUGO Gene Nomenclature Committee";
-      this._$window.document.title = this.headTitle;
       this.metaDescription =
         "HUGO Gene Nomenclature Committee (HGNC) approved gene symbol report for " +
         this.data.symbol +
@@ -77,7 +76,6 @@ export default class SReportCtrl {
         this.metaDescription =
           this.metaDescription + " also known as " + aliasSymbols;
       }
-      this._$window.document.getElementsByTagName('meta').namedItem('description').setAttribute('content', this.metaDescription);
       if (this.data.external_resources.references) {
         var pubmedIDs = [];
         for (var i = 0; i < this.data.external_resources.references.length; i++) {

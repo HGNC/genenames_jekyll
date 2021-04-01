@@ -155,6 +155,7 @@ a:hover {
 
 .items-per-page select {
   width: 150px;
+  cursor: pointer;
 }
 
 .search-paginator {
@@ -248,7 +249,8 @@ a:hover {
   padding-right: 0.5em;
 }
 
-.search-result .highlight {
+.search-result .highlight,
+.search-result .search-matches b {
   color: #cc0000;
   font-weight: bold;
 }
@@ -279,13 +281,31 @@ span[class*="glyphicon-one-fine"] {
   color: #ef981b;
 }
 
+.glyphicon.Gene:before {
+  content: "\25cf";
+  font-size: 3em;
+  color: #ef981b;
+}
+
 .glyphicon-one-fine-blue-dot:before {
   content: "\25cf";
   font-size: 3em;
   color: #003366;
 }
 
+.glyphicon.Group:before {
+  content: "\25cf";
+  font-size: 3em;
+  color: #003366;
+}
+
 .glyphicon-one-fine-grey-dot:before {
+  content: "\25cf";
+  font-size: 3em;
+  color: #777;
+}
+
+.glyphicon.Site:before {
   content: "\25cf";
   font-size: 3em;
   color: #777;
@@ -299,6 +319,15 @@ span[class*="glyphicon-one-fine"] {
   overflow: none;
 }
 
+.download-options {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.download-options img {
+  cursor: pointer;
+}
+
 @media (min-width: 540px) {
   .search-result .search-info div {
     float: left;
@@ -309,4 +338,8 @@ span[class*="glyphicon-one-fine"] {
   .items-per-page select {
     width: 100%;
   }
+}
+
+progress {
+  width: 100%;
 }
