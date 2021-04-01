@@ -22,9 +22,12 @@
     <div class="search-matches" ng-if="doc.display[doc.display.length-1].label === 'Matches'">
       <span class="key">Matches</span>
       <table class="match_table">
-        <tr ng-repeat="(field, highlights) in doc.display[doc.display.length-1].value">
+        <tr ng-repeat-start="(field, highlights) in doc.display[doc.display.length-1].value">
           <th class="match_thead" rowspan="{[{ highlights.length }]}" class="match_key" ng-bind="field"></th>
-          <td class="match_td" ng-repeat="highlight in highlights" ng-bind-html="highlight | toTrustedHTML"></td>
+          <td class="match_td" ng-bind-html="highlights[0] | toTrustedHTML"></td>
+        </tr>
+        <tr ng-repeat-end ng-repeat="highlight in highlights.slice(1)">
+          <td ng-bind-html="highlight | toTrustedHTML"></td>
         </tr>
       </table>
     </div>
@@ -48,9 +51,12 @@
     <div class="search-matches" ng-if="doc.display[doc.display.length-1].label === 'Matches'">
       <span class="key">Matches</span>
       <table class="match_table">
-        <tr ng-repeat="(field, highlights) in doc.display[doc.display.length-1].value">
+        <tr ng-repeat-start="(field, highlights) in doc.display[doc.display.length-1].value">
           <th class="match_thead" rowspan="{[{ highlights.length }]}" class="match_key" ng-bind="field"></th>
-          <td class="match_td" ng-repeat="highlight in highlights" ng-bind-html="highlight | toTrustedHTML"></td>
+          <td class="match_td" ng-bind-html="highlights[0] | toTrustedHTML"></td>
+        </tr>
+        <tr ng-repeat-end ng-repeat="highlight in highlights.slice(1)">
+          <td ng-bind-html="highlight | toTrustedHTML"></td>
         </tr>
       </table>
     </div>
@@ -70,9 +76,12 @@
     <div class="search-matches" ng-if="doc.display[doc.display.length-1].label === 'Matches'">
       <span class="key">Matches</span>
       <table class="match_table">
-        <tr ng-repeat="(field, highlights) in doc.display[doc.display.length-1].value">
+        <tr ng-repeat-start="(field, highlights) in doc.display[doc.display.length-1].value">
           <th class="match_thead" rowspan="{[{ highlights.length }]}" class="match_key" ng-bind="field"></th>
-          <td class="match_td" ng-repeat="highlight in highlights" ng-bind-html="highlight | toTrustedHTML"></td>
+          <td class="match_td" ng-bind-html="highlights[0] | toTrustedHTML"></td>
+        </tr>
+        <tr ng-repeat-end ng-repeat="highlight in highlights.slice(1)">
+          <td ng-bind-html="highlight | toTrustedHTML"></td>
         </tr>
       </table>
     </div>

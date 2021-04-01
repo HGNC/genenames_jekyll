@@ -20,3 +20,4 @@ angular.module('hgnc').config(appConfig);
 angular.bootstrap(document, ['hgnc'], {
   strictDi: true
 });
+

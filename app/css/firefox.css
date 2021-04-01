@@ -15,3 +15,11 @@
     }
   }
 }
+
+
+@-moz-document url-prefix() {
+  .ui-autocomplete {
+    max-height: 190px;
+  }
+  
+}

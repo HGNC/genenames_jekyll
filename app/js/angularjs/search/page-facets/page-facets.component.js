@@ -1,3 +1,5 @@
+import PageFacetsCtrl from './page-facets.controller';
+
 const PageFacets = {
   templateUrl: 'search/page-facets/page-facets.html',
   bindings: {
@@ -5,7 +7,8 @@ const PageFacets = {
     start: '<',
     rows: '<',
     query: '<'
-  }
+  },
+  controller: PageFacetsCtrl
 };
 
 export default PageFacets;
