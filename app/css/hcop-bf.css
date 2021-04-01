@@ -101,7 +101,7 @@ form.hcop-form {
 }
 
 .hcop-result .hgnc-icon-hgnc::before {
-  content: url(//img/hgnc/icon/hgnc_icon.png);
+  content: url(/img/hgnc/icon/hgnc_icon.png);
 }
 
 .hcop-result .hgnc-icon-mgi::before {

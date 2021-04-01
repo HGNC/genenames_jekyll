@@ -518,51 +518,9 @@ div.page {
   }
 }
 
-@media (max-width: 468px) and (max-height: 470px) {
+/* START beta banner */
+@media (max-height: 428px) {
   .larger-screens {
-    top:60%;
-  }
-}
-
-@media (max-width: 326px), (max-height: 424px){
-  .larger-screens {
-    top:50%;
-  }
-
-  .message-banner {
-    display: none;
-  }
-}
-
-@media (max-height: 375px) {
-  .jumbotron .hgnc-logo-block {
-    width: 200px;
-  }
-  .jumbotron .hgnc-logo-block h1 {
-    margin-bottom: 0;
-  }
-
-  .larger-screens {
-    top: 54%;
-  }
-}
-
-@media (min-width: 1024px) and (max-height: 835px){
-  .footerlogoshref img {
-    height: 35px;
-    margin-right: 82px;
-  }
-
-  .footerlogoshref.cambs img {
-    height: 25px;
-  }
-  
-  .footerlogoshref.hugo img {
-    height: 60px;
-    margin-top: 0;
-  }
-
-  .footer-bottom {
-    height: 64px;
+    top: 60%;
   }
 }

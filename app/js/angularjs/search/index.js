@@ -1,38 +1,31 @@
 import angular from "angular";
-
+import 'ngQueue';
+import 'file-saver';
 import "@uirouter/angularjs";
-
+import 'angular-file-saver';
 import "angular-spinner";
+import Modernizr from 'modernizr';
 import "./../services";
 import "./../filters";
 
-let searchModule = angular.module("hgnc.search", [
-  "ui.router",
+const searchModule = angular.module("hgnc.search", [
   "angularSpinner",
   "hgnc.services",
   "hgnc.filters",
+  'ngQueue',
+  'ngFileSaver'
 ]);
 
-import searchConfig from "./search.config";
-angular.module("hgnc.search").config(searchConfig);
+angular.module('hgnc.search').constant('Modernizr', Modernizr);
 
 import Search from "./search.service";
 angular.module("hgnc.search").service("Search", Search);
 
-//import SearchCtrl from './search.controller';
-//angular.module('hgnc.search').controller('SearchCtrl', SearchCtrl);
+import SearchFileSaver from './download/file-saver.service';
+angular.module('hgnc.search').service('SearchFileSaver', SearchFileSaver);
 
-import SearchAll from "./search-all/all.component";
-angular.module("hgnc.search").component("searchAll", SearchAll);
-
-import SearchGene from "./search-gene/gene.component";
-angular.module("hgnc.search").component("searchGene", SearchGene);
-
-import SearchSite from "./search-site/site.component";
-angular.module("hgnc.search").component("searchSite", SearchSite);
-
-import SearchGroup from "./search-group/group.component";
-angular.module("hgnc.search").component("searchGroup", SearchGroup);
+import SearchForm from "./search.component";
+angular.module("hgnc.search").component("searchForm", SearchForm);
 
 import AppliedFacets from "./applied-facets/applied-facets.component";
 angular.module("hgnc.search").component("appliedFacets", AppliedFacets);
@@ -42,6 +35,9 @@ angular.module("hgnc.search").component("filterControl", FilterControl);
 
 import ItemsPerPage from "./items-per-page/items-per-page.component";
 angular.module("hgnc.search").component("itemsPerPage", ItemsPerPage);
+
+import Download from "./download/download.component";
+angular.module("hgnc.search").component("download", Download);
 
 import StatusFacets from "./gene-facets/status-facets/status-facets.component";
 angular.module("hgnc.search").component("statusFacets", StatusFacets);
