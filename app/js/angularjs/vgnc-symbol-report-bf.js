@@ -1,11 +1,11 @@
-import angular from 'angular';
 import 'jquery';
 import 'bootstrap';
-import './../main';
+import angular from 'angular';
 import appConfig  from './config/app.config';
 import './config/app.templates';
 import './vgnc-components';
 import './vgnc-symbol-report';
+import './../main';
 
 require('./../../css/vgnc-symbol-report-bf.css');
 
