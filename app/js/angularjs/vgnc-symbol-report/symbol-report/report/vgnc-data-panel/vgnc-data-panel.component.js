@@ -68,7 +68,7 @@ class HGNCDataPanelCtrl{
 
 const HGNCDataPanel = {
   templateUrl: 
-    "vgnc-symbol-report/report/vgnc-data-panel/vgnc-data-panel.html",
+    "vgnc-symbol-report/symbol-report/report/vgnc-data-panel/vgnc-data-panel.html",
   bindings: {
     hgncData: "<"
   },

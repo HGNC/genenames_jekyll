@@ -12,7 +12,7 @@ use VGNC::DB::Accessor::Gene::ReportBySymbol;
 my $r = Apache2::RequestUtil->request;
 my $req = Apache2::Request->new($r);
 my $id = $req->param('id');
-$id =~ s/^VGNC:// if $id; 
+$id =~ s/^VGNC:// if $id;  
 my $symbol = $req->param('symbol');
 my $report;
 my $error;
