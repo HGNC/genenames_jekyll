@@ -48,6 +48,12 @@
   background-color: #41924b;
 }
 
+.glyphicon.Group:before {
+  content: "\25cf";
+  font-size: 3em;
+  color: #41924b;
+}
+
 .glyphicon-one-fine-blue-dot:before {
   color: #41924b;
 }

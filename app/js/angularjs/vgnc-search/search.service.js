@@ -6,7 +6,6 @@ export default class Search {
     this._$http = $http;
     this._$q = $q;
     this._$exceptionHandler = $exceptionHandler;
-    console.log(this);
   }
 
   createURL(){
@@ -35,7 +34,6 @@ export default class Search {
     if(params.length){
       searchURL = searchURL + '?' + params.join('&');  
     }
-    console.log(searchURL);
     return searchURL;
   }
 
