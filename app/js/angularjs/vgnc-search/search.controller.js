@@ -1,20 +1,16 @@
 export default class SearchCtrl {
   constructor($window, $scope, Search, Location) {
     "ngInject";
-    console.log('asasas');
     this._$window = $window;
     this._Search = Search;
     this._Location = Location;
     this.spin = false;
     this.params = Location.search();
-    console.log(this.params);
-    console.log(this);
     $scope.$watch(
       () => (this.params = Location.search()),
       () => {
         this.params.rows = this.params.rows || "20";
         this.params.start = this.params.start || "0";
-        console.log("ERE");
         this.getResult();
       }
     );
@@ -22,7 +18,6 @@ export default class SearchCtrl {
 
   getResult() {
     this.spin = true;
-    console.log("getResult");
     this._Search
       .getResults()
       .then((data) => {

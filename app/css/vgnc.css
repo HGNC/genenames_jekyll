@@ -70,6 +70,13 @@ figure {
   border: 1px solid #41924b;
 }
 
+.search-bar .query-group {
+  border: 1px solid #ccc;
+  border-radius: 0 4px 4px 0;
+  overflow: hidden;
+  background-color: #fff;
+}
+
 @media (min-width: 992px) {
   .footer-logo-block {
     width: 100%;
