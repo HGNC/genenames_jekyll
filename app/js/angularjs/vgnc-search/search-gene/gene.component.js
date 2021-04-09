@@ -1,5 +1,9 @@
-import SearchGene  from "./../../search/search-gene/gene.component";
+import SearchCtrl from '../search.controller';
 
-SearchGene.templateUrl = "vgnc-search/search-gene/genes.html";
+let SearchGene = {
+  templateUrl: 'vgnc-search/search-gene/genes.html',
+  controller: SearchCtrl,
+  controllerAs: 'vm'
+};
 
 export default SearchGene;

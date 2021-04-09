@@ -34,7 +34,7 @@ class SearchBarCtrl {
     });
 
     if($location.search().query){
-      this.query = $location.search().query;
+      this.query = $location.search().query; 
       this.previousQuery = $location.search().query;
     } else {
       this.query = '';
@@ -75,7 +75,7 @@ class SearchBarCtrl {
 let SearchBar = {
   controller: SearchBarCtrl,
   controllerAs: 'vm',
-  templateUrl: 'components/search-bar/search-bar.html'
+  templateUrl: 'vgnc-components/search-bar/search-bar.html'
 };
 
 export default SearchBar;

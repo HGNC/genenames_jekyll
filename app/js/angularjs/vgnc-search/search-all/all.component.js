@@ -1,5 +1,9 @@
-import SearchAll  from "./../../search/search-all/all.component";
+import SearchCtrl from '../search.controller';
 
-SearchAll.templateUrl = "vgnc-search/search-all/all.html";
+let SearchAll = {
+  templateUrl: 'vgnc-search/search-all/all.html',
+  controller: SearchCtrl,
+  controllerAs: 'vm'
+};
 
 export default SearchAll;

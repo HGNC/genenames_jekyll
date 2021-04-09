@@ -5,7 +5,12 @@ use Moose;
 use VGNC::Solr::Doc::QuickGroupSearch;
 use namespace::autoclean;
 
-extends 'HGNC::REST::Accessor::Solr::SearchGroup';
+has query => (
+  isa => 'Maybe[Str]',
+  is  => 'rw',
+  required => 1,
+  trigger => \&_query_trigger,
+);
 
 has facets => (
   isa => 'Maybe[HashRef]',
@@ -21,6 +26,20 @@ has filters => (
 
 
 with 'VGNC::REST::Accessor::Solr';
+
+
+sub _query_trigger {
+  my ($self, $query) = @_;
+  return '' unless $query;
+  foreach my $key (qw(group_name group_alias gene_alias_name gene_name gene_prev_name)){
+    $query = _expand_text_query($query, $key);
+  }
+  
+  if($query !~ m/[":]/){
+    $query = _expand_keyword_query($query);
+  }
+  $self->{query} = $query;
+}
 
 sub _build_url {
   return '/tools/search/#!/groups';

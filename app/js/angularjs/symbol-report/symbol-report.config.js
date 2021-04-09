@@ -9,21 +9,12 @@ function srConfig($stateProvider, $urlRouterProvider){
     component: 'srIndex'
   };
 
-  const iReportState = {
+  const reportState = {
     name: 'report',
     url: '/hgnc_id/:hgncId',
     component: 'sReport',
     resolve: {
       response: ['$transition$', 'SymbolReport', ($transition$, SymbolReport) => SymbolReport.getReport($transition$.params().hgncId)]
-    }
-  };
-
-  const sReportState = {
-    name: 'report',
-    url: '/symbol/:symbol',
-    component: 'sReport',
-    resolve: {
-      response: ['$transition$', 'SymbolReport', ($transition$, SymbolReport) => SymbolReport.getReport($transition$.params().symbol)]
     }
   };
 
@@ -37,8 +28,7 @@ function srConfig($stateProvider, $urlRouterProvider){
   };
   $stateProvider
   .state('root', indexState)
-  .state('iReport', iReportState)
-  .state('sReport', sReportState)
+  .state('report', reportState)
   .state('error', errorState);
   $urlRouterProvider.otherwise('/');
 }
