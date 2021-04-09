@@ -1,5 +1,9 @@
-import SearchGroup  from "./../../search/search-group/group.component";
+import SearchCtrl from '../search.controller';
 
-SearchGroup.templateUrl = "vgnc-search/search-group/groups.html";
+let SearchGroup = {
+  templateUrl: 'vgnc-search/search-group/groups.html',
+  controller: SearchCtrl,
+  controllerAs: 'vm'
+};
 
 export default SearchGroup;

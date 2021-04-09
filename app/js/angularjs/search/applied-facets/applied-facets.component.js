@@ -5,13 +5,20 @@ class AppliedFacetsCtrl {
   }
 
   remove(filter) {
-    let url = `/tools/search/#!/genes?query=${this.query}`;
+    let url = `/tools/search/#!/?query=${this.query}`;
     this.filters.forEach(f => {
-      if (f.key !== filter.key) {
-        url += `&filter=${f.key}%3A%22${f.value}%22`;
+      if (f !== filter) {
+        url += `&filter=${f}`;
       }
     });
     this._$window.location.href = url;
+  }
+
+  label(filter) {
+    let label = filter.split(/:/)[1]
+    label = label.replace(/"/g,"");
+    label = label.charAt(0).toUpperCase() + label.slice(1);
+    return label;
   }
 }
 

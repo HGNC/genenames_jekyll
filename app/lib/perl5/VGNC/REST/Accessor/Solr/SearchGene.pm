@@ -5,15 +5,42 @@ use Moose;
 use VGNC::Solr::Doc::QuickGeneSearch;
 use namespace::autoclean;
 
-extends 'HGNC::REST::Accessor::Solr::SearchGene';
-
 has facets => (
   isa => 'Maybe[HashRef]',
   is => 'rw',
   trigger => \&_facet_set,
 );
 
+has filters => (
+  isa => 'Maybe[ArrayRef]',
+  is => 'ro',
+  required => 1,
+);
+
+has query => (
+  isa => 'Maybe[Str]',
+  is  => 'rw',
+  required => 1,
+  trigger => \&_query_trigger,
+);
+
 with 'VGNC::REST::Accessor::Solr';
+
+sub _query_trigger {
+  my ($self, $query) = @_;
+  return '' unless $query;
+  foreach my $key (qw(alias_name name prev_name)){
+    $query = _expand_text_query($query, $key);
+  }
+  if($query !~ m/[":]/){
+    $query = _expand_keyword_query($query);
+  }
+  $self->{query} = $query;
+}
+
+sub _build_url {
+  return '/tools/search/#!/genes';
+}
 
 sub _facet_set { 
   my ( $self, $facets ) = @_;

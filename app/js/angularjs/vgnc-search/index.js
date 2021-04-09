@@ -14,7 +14,7 @@ let searchModule = angular.module("hgnc.search", [
   "hgnc.filters"
 ]);
 
-import searchConfig from "./../search/search.config";
+import searchConfig from "./search.config";
 angular.module("hgnc.search").config(searchConfig);
 
 import Search from "./search.service";

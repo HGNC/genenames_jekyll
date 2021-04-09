@@ -3,7 +3,7 @@ import 'ngQueue';
 import 'file-saver';
 import 'angular-ui-bootstrap';
 import 'angular-file-saver';
-import Modernizer from 'modernizr';
+import Modernizr from 'modernizr';
 
 
 const hcopModule = angular.module('hgnc.hcop', [
