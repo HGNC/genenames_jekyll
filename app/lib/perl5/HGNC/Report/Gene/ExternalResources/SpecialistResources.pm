@@ -159,7 +159,7 @@ sub BUILD {
     [
     HGNC::Report::Gene::ExternalResource->new(
       id  => $other_ids[9],
-      url => sprintf( 'http://merops.sanger.ac.uk/cgi-bin/merops.cgi?id=%s',
+      url => sprintf( 'https://www.ebi.ac.uk/merops/cgi-bin/pepsum?id=%s',
         $other_ids[9] ),
       source => 'MEROPS',
       type   => 'MEROPS'
