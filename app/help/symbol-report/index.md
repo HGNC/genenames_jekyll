@@ -174,7 +174,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <li><a href="http://www.kazusa.or.jp/huge/">KIAA/HUGE</a> - a database of Human Unidentified Gene-Encoded Large Proteins analysed by the Kazusa Human cDNA project</li>
     <li><a href="http://znf.igb.uiuc.edu/human/">KZNF Gene Catalog</a> - a database of hand-annotated models of all kruppel-type (C<sub>2</sub>H<sub>2</sub>) zinc finger genes and pseudogenes in the human genome</li>
     <li><a href="http://mamit-trna.u-strasbg.fr/">Mamit-tRNAdb</a> - a compilation of mammalian mitochondrial tRNAs genes</li>
-    <li><a href="http://merops.sanger.ac.uk/">MEROPS</a> - an information resource for peptidases</li>
+    <li><a href="https://www.ebi.ac.uk/merops/">MEROPS</a> - an information resource for peptidases</li>
     <li><a href="http://www.mirbase.org/">miRBase</a> - a searchable database of published miRNA sequences and annotation</li>
     <li><a href="http://www.pseudogene.org/">Pseudogene.org</a> - a database of identified pseudogenes</li>
     <li><a href="https://www-snorna.biotoul.fr/">snoRNABase</a> - a comprehensive database of human snoRNAs</li>

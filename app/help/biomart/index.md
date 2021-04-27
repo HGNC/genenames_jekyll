@@ -611,7 +611,7 @@ published: true
  <div id="ATTRIB-hgnc_gene__merops__merops_id_1023">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__merops__merops_id_1023"></a>Merops ID</dt>
-   <dd><span>The&nbsp;</span><a href="http://merops.sanger.ac.uk/"><em>MEROPS</em></a><span>&nbsp;database is an information resource for peptidases (also termed proteases, proteinases and proteolytic enzymes) and the proteins that inhibit them.</span></dd>
+   <dd><span>The&nbsp;</span><a href="https://www.ebi.ac.uk/merops/"><em>MEROPS</em></a><span>&nbsp;database is an information resource for peptidases (also termed proteases, proteinases and proteolytic enzymes) and the proteins that inhibit them.</span></dd>
   </dl>
  </div>
  <div id="ATTRIB-hgnc_gene__mirbase__mirbase_accession_1025">

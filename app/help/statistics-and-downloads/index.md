@@ -147,8 +147,8 @@ published: true
   <dd><a href="http://genome.weizmann.ac.il/horde/card/index/symbol:&lt;SYMBOL&gt;" title="http://genome.weizmann.ac.il/horde/card/index/symbol:<SYMBOL>">http://genome.weizmann.ac.il/horde/card/index/symbol:&lt;SYMBOL&gt;</a></dd>
 
   <dt>merops</dt>
-  <dd>ID used to link to the&nbsp;<a href="http://merops.sanger.ac.uk/">MEROPS</a>&nbsp;peptidase database</dd>
-  <dd><a href="http://merops.sanger.ac.uk/cgi-bin/pepsum?mid=&lt;ID&gt;" title="http://merops.sanger.ac.uk/cgi-bin/pepsum?mid=<ID>">http://merops.sanger.ac.uk/cgi-bin/pepsum?mid=&lt;ID&gt;</a></dd>
+  <dd>ID used to link to the&nbsp;<a href="https://www.ebi.ac.uk/merops">MEROPS</a>&nbsp;peptidase database</dd>
+  <dd><a href="https://www.ebi.ac.uk/merops/cgi-bin/pepsum?id=&lt;ID&gt;" title="https://www.ebi.ac.uk/merops/cgi-bin/pepsum?id=<ID>">https://www.ebi.ac.uk/merops/cgi-bin/pepsum?id=&lt;ID&gt;</a></dd>
 
   <dt>imgt</dt>
   <dd>Symbol used within&nbsp;<a href="http://www.imgt.org/">international ImMunoGeneTics information system</a></dd>
