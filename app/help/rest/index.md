@@ -745,8 +745,8 @@ published: true
  <dd></dd>
  <dd></dd>
  <dt><strong>merops (string)</strong></dt>
- <dd>ID used to link to the <a href="http://merops.sanger.ac.uk">MEROPS</a> peptidase database</dd>
- <dd>http://merops.sanger.ac.uk/cgi-bin/pepsum?mid=&lt;ID&gt;</dd>
+ <dd>ID used to link to the <a href="https://www.ebi.ac.uk/merops/">MEROPS</a> peptidase database</dd>
+ <dd>https://www.ebi.ac.uk/merops/cgi-bin/pepsum?id=&lt;ID&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>mgd_id (string array)</strong></dt>

@@ -221,7 +221,7 @@ published: true
 - [HUPO](http://www.hupo.org/) Human Proteome Organisation
 - [InterPro](https://www.ebi.ac.uk/interpro/) database of protein families, domains and functional sites
 - [IUPHAR](http://www.iuphar.org/) the International Union of Basic and Clinical Pharmacology
-- [MEROPS](http://merops.sanger.ac.uk/) a peptidase database
+- [MEROPS](https://www.ebi.ac.uk/merops/) a peptidase database
 - [NCBI Protein](http://www.ncbi.nlm.nih.gov/protein) database
 - [Neuropeptides](http://www.neuropeptides.nl)
 - [PDB](http://www.rcsb.org/pdb/) Protein Data Bank
