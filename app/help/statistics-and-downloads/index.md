@@ -158,9 +158,6 @@ published: true
   <dd>The objectId used to link to the&nbsp;<a href="http://www.guidetopharmacology.org/">IUPHAR/BPS Guide to PHARMACOLOGY</a>&nbsp;database. To link to IUPHAR/BPS Guide to PHARMACOLOGY database only use the number (only use 1 from the result objectId:1) in the example URL</dd>
   <dd><a href="http://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=&lt;ID&gt;" title="http://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=<ID>">http://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=&lt;ID&gt;</a></dd>
 
-  <dt>kznf_gene_catalog</dt>
-  <dd>ID used to link to the&nbsp;<a href="http://znf.igb.uiuc.edu/human/">Human KZNF Gene Catalog</a></dd>
-  <dd><a href="http://znf.igb.uiuc.edu/human/">http://znf.igb.uiuc.edu/human/action/exploreView?type=locus&amp;id=&lt;ID&gt;</a></dd>
 
   <dt>mamit-trnadb</dt>
   <dd>ID to link to the&nbsp;<a href="http://mamit-trna.u-strasbg.fr/Summary.asp">Mamit-tRNA</a>&nbsp;database</dd>

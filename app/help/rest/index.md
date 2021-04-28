@@ -87,7 +87,6 @@ published: true
 <span style="color: #093;">"imgt"</span>,
 <span style="color: #093;">"iuphar"</span>,
 <span style="color: #093;">"rgd_id"</span>,
-<span style="color: #093;">"kznf_gene_catalog"</span>,
 <span style="color: #093;">"ensembl_gene_id"</span>,
 <span style="color: #093;">"gtrnadb"</span>,
 <span style="color: #093;">"agr"</span>,
@@ -182,7 +181,6 @@ published: true
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>imgt<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>iuphar<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>rgd_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>kznf_gene_catalog<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ensembl_gene_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>gtrnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>agr<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
@@ -253,7 +251,6 @@ published: true
 <span style="color: #093;">"mgd_id"</span>:[
 <span style="color: #093;">"MGI:1929116"</span>
 ],
-<span style="color: #093;">"kznf_gene_catalog"</span>:<span style="color: #06f;">460</span>,
 <span style="color: #093;">"cosmic"</span>:<span style="color: #093;">"ZNF3"</span>,
 <span style="color: #093;">"refseq_accession"</span>:[
 <span style="color: #093;">"NM_017715"</span>
@@ -321,7 +318,6 @@ published: true
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"mgd_id"</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>MGI:1929116<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">int</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"kznf_gene_catalog"</span>&gt;</span>460<span style="color: #03c;">&lt;/<span style="font-weight: bold;">int</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"cosmic"</span>&gt;</span>ZNF3<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"refseq_accession"</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>NM_017715<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
@@ -705,11 +701,6 @@ published: true
  <dt><strong>iuphar (string)</strong></dt>
  <dd>The objectId used to link to the <a href="http://www.guidetopharmacology.org/">IUPHAR/BPS Guide to PHARMACOLOGY</a> database. To link to IUPHAR/BPS Guide to PHARMACOLOGY database only use the number (only use 1 from the result objectId:1) in the example URL</dd>
  <dd>http://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=&lt;ID&gt;</dd>
- <dd></dd>
- <dd></dd>
- <dt><strong>kznf_gene_catalog (int)</strong></dt>
- <dd>ID used to link to the <a href="http://znf.igb.uiuc.edu/human/">Human KZNF Gene Catalog</a></dd>
- <dd><a href="http://znf.igb.uiuc.edu/human/"></a>http://znf.igb.uiuc.edu/human/action/exploreView?type=locus&amp;id=&lt;ID&gt;</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>lncipedia (string)</strong></dt>
