@@ -596,12 +596,6 @@ published: true
    <dd><a href="http://www.guidetopharmacology.org/">IUPHAR/BPS Guide to PHARMACOLOGY</a> is an&nbsp;<span>expert-driven guide to pharmacological targets and the substances that act on them. The ID is their object ID that is used as an identifier for a gene record within their database.</span></dd>
   </dl>
  </div>
- <div id="ATTRIB-hgnc_gene__kznf_gene_catalog__kznf_id_1018">
-  <dl>
-   <dt><a name="ATTRIB-hgnc_gene__kznf_gene_catalog__kznf_id_1018"></a>KZNF gene catalog ID</dt>
-   <dd>The KZNF catalog is a comprehensive collection of&nbsp;<span>Krüppel-type zinc finger genes (KZNFs)&nbsp;<span>in primates with finished or high quality draft genomes. The ID refers to a gene report within the&nbsp;KZNF catalog.</span></span></dd>
-  </dl>
- </div>
  <div id="ATTRIB-hgnc_gene__mamit_trnadb__mamit_id_1022">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__mamit_trnadb__mamit_id_1022"></a>mamit-tRNADB ID</dt>

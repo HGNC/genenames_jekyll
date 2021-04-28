@@ -337,7 +337,6 @@ published: true
       <li><a href="http://www.hcdm.org/">CD</a> Human Cell Differentiation Antigens</li>
       <li>NA - this column is left blank in this comma separated field.</li>
       <li><a href="http://www-snorna.biotoul.fr/">snoRNABase</a> database of human H/ACA and C/D box snoRNAs</li>
-      <li><a href="http://znf.igb.uiuc.edu/human/">KZNF Gene Catalog</a> Human KZNF Gene Catalog</li>
       <li><a href="http://www.interfil.org/">Intermediate Filament</a> DB Human Intermediate Filament Database</li>
       <li><a href="http://www.guidetopharmacology.org/">IUPHAR/BPS Guide to pharmacology</a> Committee on Receptor Nomenclature and Drug Classification.(mapped)</li>
       <li><a href="http://www.imgt.org/">IMGT/GENE-DB</a> the international ImMunoGeneTics information system for immunoglobulins (mapped)</li>

@@ -16,7 +16,7 @@ sub test_setup {
   $spy->and_returns(bless({}, 'HGNC::Report::Gene::ExternalResource'));
   $self->mock_class( HGNC::Report::Gene::ExternalResources::SpecialistResources->new(
     db_result => {
-      other_ids => 'miRBase, HORDE, HCDM, X, snoRNABase, KZNF, interfil, IUPHAR, IMGT, MEROPS, X, X, Pseudogene, X, HomeoDB, tRNAdb, lncRNAdb, BioParadigms'
+      other_ids => 'miRBase, HORDE, HCDM, X, snoRNABase, X, interfil, IUPHAR, IMGT, MEROPS, X, X, Pseudogene, X, HomeoDB, tRNAdb, lncRNAdb, BioParadigms'
     }
   ));
 }
