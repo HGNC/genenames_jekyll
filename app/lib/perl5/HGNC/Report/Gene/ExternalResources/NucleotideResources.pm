@@ -46,6 +46,35 @@ sub BUILD {
 
   my @resources;
 
+  my (@mane, @mane_ref, @mane_ens);
+  if (my $values = _split_by_pipe($self->db_result->{'mane_refseq'})) {
+    @mane_ref = map {
+      HGNC::Report::Gene::ExternalResource->new(
+        id     => $_,
+        source => 'NCBI',
+        type   => 'MANE',
+        url => "https://www.ncbi.nlm.nih.gov/nuccore/$_"
+      )
+    } @$values;
+    push @mane, @mane_ref;
+  }
+
+  if (my $values = _split_by_pipe($self->db_result->{'mane_ensembl'})) {
+    @mane_ens = map {
+      my $id = $_;
+      my ($acc, $ver) = split "\.", $id;
+      HGNC::Report::Gene::ExternalResource->new(
+        id     => $id,
+        source => 'NCBI',
+        type   => 'MANE',
+        url => "https://www.ensembl.org/homo_sapiens/Transcript/Summary?db=core&t=$acc"
+      )
+    } @$values;
+    push @mane, @mane_ens;
+  }
+
+  push @resources, \@mane if @mane;
+
   if ( my $values = _split_by_comma( $self->db_result->{"curated_insdc"} ) ) {
     my @arr = map {
       HGNC::Report::Gene::ExternalResource->new(
@@ -75,35 +104,6 @@ sub BUILD {
     #$self->{insdc} = \@arr;
     push @resources, \@arr;
   }
-
-  my (@mane, @mane_ref, @mane_ens);
-  if (my $values = _split_by_pipe($self->db_result->{'mane_refseq'})) {
-    @mane_ref = map {
-      HGNC::Report::Gene::ExternalResource->new(
-        id     => $_,
-        source => 'NCBI',
-        type   => 'MANE',
-        url => "https://www.ncbi.nlm.nih.gov/nuccore/$_"
-      )
-    } @$values;
-    push @mane, @mane_ref;
-  }
-
-  if (my $values = _split_by_pipe($self->db_result->{'mane_ensembl'})) {
-    @mane_ens = map {
-      my $id = $_;
-      my ($acc, $ver) = split "\.", $id;
-      HGNC::Report::Gene::ExternalResource->new(
-        id     => $id,
-        source => 'NCBI',
-        type   => 'MANE',
-        url => "https://www.ensembl.org/homo_sapiens/Transcript/Summary?db=core&t=$acc"
-      )
-    } @$values;
-    push @mane, @mane_ens;
-  }
-
-  push @resources, \@mane if @mane;
 
   if ( my $values = _split_by_comma( $self->db_result->{"curated_refseq"} ) ) {
     my @arr = map {
