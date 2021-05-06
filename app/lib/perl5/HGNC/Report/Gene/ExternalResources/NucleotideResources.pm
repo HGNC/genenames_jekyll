@@ -52,7 +52,7 @@ sub BUILD {
       HGNC::Report::Gene::ExternalResource->new(
         id     => $_,
         source => 'NCBI',
-        type   => 'MANE',
+        type   => 'MANE Select',
         url => "https://www.ncbi.nlm.nih.gov/nuccore/$_"
       )
     } @$values;
@@ -67,7 +67,7 @@ sub BUILD {
       HGNC::Report::Gene::ExternalResource->new(
         id     => $id,
         source => 'NCBI',
-        type   => 'MANE',
+        type   => 'MANE Select',
         url => "https://www.ensembl.org/homo_sapiens/Transcript/Summary?db=core&t=$acc"
       )
     } @$values;
