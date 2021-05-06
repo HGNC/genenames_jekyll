@@ -62,7 +62,8 @@ sub BUILD {
   if (my $values = _split_by_pipe($self->db_result->{'mane_ensembl'})) {
     @mane_ens = map {
       my $id = $_;
-      my ($acc, $ver) = split "\.", $id;
+      my ($acc, $ver) = split /\./, $id;
+
       HGNC::Report::Gene::ExternalResource->new(
         id     => $id,
         source => 'NCBI',
