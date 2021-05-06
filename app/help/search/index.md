@@ -89,6 +89,9 @@ published: true
  <dt>locus_type</dt>
  <dd>The <a href="/help/symbol-report/#locus_type" target="_blank">locus type</a> as set by the HGNC e.g.<a href="/tools/search/#!/?query=locus_type:%22RNA,%20long%20non-coding%22">RNA, long non-coding</a></dd>
 
+<dt>mane_select</dt>
+ <dd><a href="https://www.ncbi.nlm.nih.gov/refseq/MANE/">MANE Select</a> nucleotide accession with version (i.e. NCBI RefSeq or Ensembl transcript ID and version). Found within the "<a href="/help/symbol-report/#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/?query=mane_select:%22NM_001374258.1%22">NM_001374258.1</a> or <a href="/tools/search/#!/?query=mane_select:%22ENST00000644969.2%22">ENST00000644969.2</a></dd>
+
 <dt>mgd_id</dt>
  <dd><a href="http://www.informatics.jax.org">Mouse genome informatics</a> database ID. Found within the "<a href="/help/symbol-report/#homologs" target="_blank">Homologs</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/?query=mgd_id:%22MGI:88190%22">MGI:88190</a></dd>
 
