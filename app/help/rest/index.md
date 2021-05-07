@@ -46,6 +46,7 @@ published: true
 <span style="color: #093;">"locus_type"</span>,
 <span style="color: #093;">"rgd_id"</span>,
 <span style="color: #093;">"ensembl_gene_id"</span>,
+<span style="color: #093;">"mane_select"</span>,
 <span style="color: #093;">"ucsc_id"</span>,
 <span style="color: #093;">"uniprot_ids"</span>,
 <span style="color: #093;">"ena"</span>,
@@ -88,6 +89,7 @@ published: true
 <span style="color: #093;">"iuphar"</span>,
 <span style="color: #093;">"rgd_id"</span>,
 <span style="color: #093;">"ensembl_gene_id"</span>,
+<span style="color: #093;">"mane_select"</span>,
 <span style="color: #093;">"gtrnadb"</span>,
 <span style="color: #093;">"agr"</span>,
 <span style="color: #093;">"mamit-trnadb"</span>,
@@ -140,7 +142,8 @@ published: true
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>status<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>locus_type<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>rgd_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ensembl_gene_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ensembl_gene_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>mane_select<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ucsc_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>uniprot_ids<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ena<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
@@ -182,6 +185,7 @@ published: true
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>iuphar<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>rgd_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ensembl_gene_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>mane_select<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>gtrnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>agr<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>mamit-trnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
@@ -259,10 +263,17 @@ published: true
 <span style="color: #093;">"Zinc fingers, C2H2-type"</span>
 ],
 <span style="color: #093;">"ensembl_gene_id"</span>:<span style="color: #093;">"ENSG00000166526"</span>,
+
 <span style="color: #093;">"ccds_id"</span>:[
 <span style="color: #093;">"CCDS43618"</span>,
 <span style="color: #093;">"CCDS43619"</span>
 ],
+
+<span style="color: #093;">"mane_select"</span>:[
+<span style="color: #093;">"NM_001374258.1"</span>,
+<span style="color: #093;">"ENST00000644969.2"</span>
+],
+
 <span style="color: #093;">"locus_group"</span>:<span style="color: #093;">"protein-coding gene"</span>,
 <span style="color: #093;">"omim_id"</span>:<span style="color: #06f;">194510</span>,
 <span style="color: #093;">"uniprot_ids"</span>:[
@@ -329,6 +340,9 @@ published: true
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"ccds_id"</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>CCDS43618<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>CCDS43619<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
+<span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"mane_select"</span>&gt;</span>
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>NM_001374258.1<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
+ <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ENST00000644969.2<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"locus_group"</span>&gt;</span>protein-coding gene<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
  <span style="color: #03c;">&lt;<span style="font-weight: bold;">int</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"omim_id"</span>&gt;</span>194510<span style="color: #03c;">&lt;/<span style="font-weight: bold;">int</span>&gt;</span>
@@ -517,6 +531,11 @@ published: true
  <dt id="locus_type"><strong>locus_type</strong></dt>
  <dd>The <a href="/help/symbol-report" target="_blank">locus type</a>&nbsp;as defined by the HGNC <span>(e.g. RNA, transfer)</span>.</dd>
  <dd><a href="http://rest.genenames.org/search/locus_type/%22RNA,%20long%20non-coding%22">http://rest.genenames.org/search/locus_type/%22RNA,%20long%20non-coding%22</a></dd>
+ <dd></dd>
+ <dd></dd>
+ <dt id="mane_select"><strong>mane_select</strong></dt>
+ <dd><a href="https://www.ncbi.nlm.nih.gov/refseq/MANE/">MANE Select</a>&nbsp;nucleotide accession with version (i.e. NCBI RefSeq or Ensembl transcript ID and version). Found within the "<a href="/help/symbol-report#homologs" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. NM_001374258.1 or ENST00000644969.2</dd>
+ <dd><a href="http://rest.genenames.org/search/mane_select/%22NM_001374258.1%22">http://rest.genenames.org/search/locus_type/%22RNA,%20long%20non-coding%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="mgd_id"><strong>mgd_id</strong></dt>
@@ -733,6 +752,11 @@ published: true
  <dt><strong>mamit-trnadb (int)</strong></dt>
  <dd>ID to link to the <a href="http://mamit-trna.u-strasbg.fr/Summary.asp">Mamit-tRNA</a> database</dd>
  <dd>http://mamit-trna.u-strasbg.fr/mutations.asp?idAA=&lt;ID&gt;</dd>
+ <dd></dd>
+ <dd></dd>
+ <dt><strong>mane_select&nbsp;<strong>&nbsp;(string array)</strong></strong></dt>
+ <dd>See <a href="#mane_select">mane_select</a> within the searchable fields for the definition</dd>
+ <dd></dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>merops (string)</strong></dt>
