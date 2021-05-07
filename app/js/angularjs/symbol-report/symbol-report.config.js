@@ -37,8 +37,8 @@ function srConfig($stateProvider, $urlRouterProvider){
   };
   $stateProvider
   .state('root', indexState)
-  .state('report', iReportState)
-  .state('report', sReportState)
+  .state('iReport', iReportState)
+  .state('sReport', sReportState)
   .state('error', errorState);
   $urlRouterProvider.otherwise('/');
 }
