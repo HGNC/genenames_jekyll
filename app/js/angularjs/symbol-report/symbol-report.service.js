@@ -8,7 +8,7 @@ export default class SymbolReport {
   }
 
   getReport(param) {
-    if(param.match(/^(?:HGNC:\d+)|(?:\d+)$/i)){
+    if(param.match(/^(?:HGNC:\d+)|^(?:\d+)$/i)){
       param = `id=${param}`;
     } else {
       param = `symbol=${param}`;
@@ -28,6 +28,7 @@ export default class SymbolReport {
     } else if (params[1] === 'symbol') {
       // ajaxParam = `symbol=${params[2]}`;
       ajaxParam = params[2];
+      console.log("PARAM",ajaxParam);
     } else {
       throw new Error('No HGNC ID or symbol was provided in the URL!');
     }
