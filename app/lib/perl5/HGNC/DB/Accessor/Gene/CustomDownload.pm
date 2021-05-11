@@ -89,6 +89,19 @@ sub _build_sql {
         group by ghf.hgnc_id
       ) family on family.hgnc_id = pub_hgnc.gd_hgnc_id};
     }
+
+    if($sql =~ m/mane_select\./){
+      $sql =~ s/mane_select\.ensembl_nuc_acc/mane_select.ensembl_nuc_acc AS 'mane_select.ensembl_nuc_acc'/g;
+      $sql =~ s/mane_select\.refseq_nuc_acc/mane_select.refseq_nuc_acc AS 'mane_select.refseq_nuc_acc'/g;
+      $sql .= q{ left outer join (
+        select mane.hgnc_id,
+              group_concat(mane.ensembl_nuc_acc SEPARATOR '|') AS 'ensembl_nuc_acc',
+              group_concat(mane.refseq_nuc_acc SEPARATOR '|') AS 'refseq_nuc_acc'
+        from mane
+        where mane.mane_status = 'MANE Select'
+        group by mane.hgnc_id
+      ) mane_select on mane_select.hgnc_id = pub_hgnc.gd_hgnc_id};
+    }
     
     
 
