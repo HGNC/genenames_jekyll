@@ -95,7 +95,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>Ensembl</td>
-      <td>Release 103</td>
+      <td>Release 104</td>
       <td>All species</td>
     </tr>
     <tr>
@@ -135,7 +135,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>Panther</td>
-      <td>Version 16.0</td>
+      <td>Version 16.1</td>
       <td>All species</td>
     </tr>
     <tr>

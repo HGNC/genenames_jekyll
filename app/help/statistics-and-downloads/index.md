@@ -95,6 +95,6 @@ published:  true
   
   <dt>horde_id</dt>
   <dd>Symbol used within&nbsp;<a href="http://genome.weizmann.ac.il/horde/">HORDE</a>&nbsp;for the gene</dd>
-  
+
 </dl>
 

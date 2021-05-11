@@ -65,7 +65,9 @@ sub _build_sql {
             md_gtrnadb as derived_gtrnadb_gene,
             md_agr as derived_agr_hgnc_id,
             curator_notes.comments,
-            gd_stable_symbol as stable_symbol
+            gd_stable_symbol as stable_symbol,
+            mane_select.refseq_nuc_accs as mane_refseq,
+            mane_select.ensembl_nuc_accs as mane_ensembl
     from pub_hgnc
     left outer join (
       select pub_hgnc.gd_hgnc_id as hgnc_id,
@@ -77,6 +79,15 @@ sub _build_sql {
       where pub_hgnc.gd_hgnc_id = ?
       GROUP BY pub_hgnc.gd_hgnc_id
     ) AS groups on pub_hgnc.gd_hgnc_id = groups.hgnc_id
+    left outer join (
+      select pub_hgnc.gd_hgnc_id as hgnc_id,
+      GROUP_CONCAT(mane.refseq_nuc_acc SEPARATOR '|') as refseq_nuc_accs,
+      GROUP_CONCAT(mane.ensembl_nuc_acc SEPARATOR '|') as ensembl_nuc_accs
+      from pub_hgnc
+      join mane on pub_hgnc.gd_hgnc_id = mane.hgnc_id
+      where pub_hgnc.gd_hgnc_id = ?
+      GROUP BY pub_hgnc.gd_hgnc_id
+    ) AS mane_select on pub_hgnc.gd_hgnc_id = mane_select.hgnc_id
     left outer join (
       select pub_hgnc.gd_hgnc_id as hgnc_id,
       GROUP_CONCAT(comment.note SEPARATOR '|') as comments
@@ -95,7 +106,7 @@ sub _build_sql {
 sub _build_report {
   my $self = shift;
   my $sth  = $self->db_connection->dbh->prepare( $self->sql );
-  $sth->execute( $self->id, $self->id, $self->id);
+  $sth->execute( $self->id, $self->id, $self->id, $self->id);
   my @data = @{ $sth->fetchall_arrayref( {} ) };
   if ( scalar @data ) {
     return HGNC::Report::Gene->new( db_result => $data[0] );

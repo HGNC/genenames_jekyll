@@ -596,12 +596,6 @@ published: true
    <dd><a href="http://www.guidetopharmacology.org/">IUPHAR/BPS Guide to PHARMACOLOGY</a> is an&nbsp;<span>expert-driven guide to pharmacological targets and the substances that act on them. The ID is their object ID that is used as an identifier for a gene record within their database.</span></dd>
   </dl>
  </div>
- <div id="ATTRIB-hgnc_gene__kznf_gene_catalog__kznf_id_1018">
-  <dl>
-   <dt><a name="ATTRIB-hgnc_gene__kznf_gene_catalog__kznf_id_1018"></a>KZNF gene catalog ID</dt>
-   <dd>The KZNF catalog is a comprehensive collection of&nbsp;<span>Krüppel-type zinc finger genes (KZNFs)&nbsp;<span>in primates with finished or high quality draft genomes. The ID refers to a gene report within the&nbsp;KZNF catalog.</span></span></dd>
-  </dl>
- </div>
  <div id="ATTRIB-hgnc_gene__mamit_trnadb__mamit_id_1022">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__mamit_trnadb__mamit_id_1022"></a>mamit-tRNADB ID</dt>
@@ -611,7 +605,7 @@ published: true
  <div id="ATTRIB-hgnc_gene__merops__merops_id_1023">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__merops__merops_id_1023"></a>Merops ID</dt>
-   <dd><span>The&nbsp;</span><a href="http://merops.sanger.ac.uk/"><em>MEROPS</em></a><span>&nbsp;database is an information resource for peptidases (also termed proteases, proteinases and proteolytic enzymes) and the proteins that inhibit them.</span></dd>
+   <dd><span>The&nbsp;</span><a href="https://www.ebi.ac.uk/merops/"><em>MEROPS</em></a><span>&nbsp;database is an information resource for peptidases (also termed proteases, proteinases and proteolytic enzymes) and the proteins that inhibit them.</span></dd>
   </dl>
  </div>
  <div id="ATTRIB-hgnc_gene__mirbase__mirbase_accession_1025">

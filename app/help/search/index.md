@@ -95,6 +95,7 @@ published:  true
  <dt>uniprot_id</dt>
  <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="/help/symbol-report/#protein" target="_blank">Protein resource</a>" section of the gene symbol report e.g. <a href="/tools/search/#!/all?query=uniprot_id:A5PJU9">A5PJU9</a></dd>
 
+
  <dt>vgnc_id</dt>
  <dd><a href="/help/symbol-report/#vgnc_id" target="_blank">VGNC ID</a>.&nbsp;<span>A unique ID created by the VGNC for every approved symbol</span> e.g. <a href="/tools/search/#!/all?query=vgnc_id:%22VGNC:1097%22">VGNC:1097</a></dd>
 </dl>
