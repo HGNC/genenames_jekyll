@@ -81,19 +81,19 @@ sub BUILD {
     ]
     if $other_ids[4];
 
-  push @resources,
-    [
-    HGNC::Report::Gene::ExternalResource->new(
-      id => $other_ids[5],
-      url =>
-        sprintf(
-        'http://znf.igb.uiuc.edu/human/action/exploreView?type=locus&id=%s',
-        $other_ids[5] ),
-      source => 'HGNC',
-      type   => 'KZNF Gene Catalog LLNL'
-    )
-    ]
-    if $other_ids[5];
+  # push @resources,
+  #   [
+  #   HGNC::Report::Gene::ExternalResource->new(
+  #     id => $other_ids[5],
+  #     url =>
+  #       sprintf(
+  #       'http://znf.igb.uiuc.edu/human/action/exploreView?type=locus&id=%s',
+  #       $other_ids[5] ),
+  #     source => 'HGNC',
+  #     type   => 'KZNF Gene Catalog LLNL'
+  #   )
+  #   ]
+  #   if $other_ids[5];
 
   push @resources,
     [
@@ -159,7 +159,7 @@ sub BUILD {
     [
     HGNC::Report::Gene::ExternalResource->new(
       id  => $other_ids[9],
-      url => sprintf( 'http://merops.sanger.ac.uk/cgi-bin/merops.cgi?id=%s',
+      url => sprintf( 'https://www.ebi.ac.uk/merops/cgi-bin/pepsum?id=%s',
         $other_ids[9] ),
       source => 'MEROPS',
       type   => 'MEROPS'

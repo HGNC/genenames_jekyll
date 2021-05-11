@@ -126,6 +126,9 @@ around BUILDARGS => sub {
         when ('agr'){
           $highlights{'Alliance of Genome Resources'} = $hl->{$uuid}->{$key};
         }
+        when ('mane_select'){
+          $highlights{'MANE Select'} = $hl->{$uuid}->{$key};
+        }
         when ('document_type'){
           $highlights{'Page type'} = $hl->{$uuid}->{$key};
         }

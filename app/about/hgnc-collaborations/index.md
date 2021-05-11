@@ -79,10 +79,5 @@ published: true
       <td>International Union of Pharmacology Committee on <em>Receptor Nomenclature</em> and Drug Classification (NC-IUPHAR)</td>
       <td><a href="http://www.iuphar-db.org/">www.iuphar-db.org</a></td>
     </tr>
-    <tr class="news-row news-row-even">
-      <td>Zinc fingers</td>
-      <td>The KZNF catalog</td>
-      <td><a href="http://znf.igb.uiuc.edu/">znf.igb.uiuc.edu</a></td>
-    </tr>
   </tbody>
  </table>

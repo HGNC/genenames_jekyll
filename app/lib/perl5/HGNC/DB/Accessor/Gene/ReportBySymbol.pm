@@ -66,12 +66,22 @@ sub _build_sql {
               md_gtrnadb as derived_gtrnadb_gene,
               md_agr as derived_agr_hgnc_id,
               GROUP_CONCAT(comment.note SEPARATOR '|') as comments,
-              gd_stable_symbol as stable_symbol
+              gd_stable_symbol as stable_symbol,
+              mane_select.refseq_nuc_accs as mane_refseq,
+              mane_select.ensembl_nuc_accs as mane_ensembl
       from pub_hgnc
       left outer join (
         gene_has_family inner join family_new on gene_has_family.family_id = family_new.id
       ) on gene_has_family.hgnc_id = pub_hgnc.gd_hgnc_id
       left outer join comment on comment.hgnc_id = pub_hgnc.gd_hgnc_id
+      left outer join (
+        select pub_hgnc.gd_hgnc_id as hgnc_id,
+        GROUP_CONCAT(mane.refseq_nuc_acc SEPARATOR '|') as refseq_nuc_accs,
+        GROUP_CONCAT(mane.ensembl_nuc_acc SEPARATOR '|') as ensembl_nuc_accs
+        from pub_hgnc
+        join mane on pub_hgnc.gd_hgnc_id = mane.hgnc_id
+        GROUP BY pub_hgnc.gd_hgnc_id
+      ) AS mane_select on pub_hgnc.gd_hgnc_id = mane_select.hgnc_id
       where pub_hgnc.gd_app_sym = ?
       group by gd_hgnc_id, gd_app_sym, gd_app_name, gd_status, gd_prev_sym, gd_prev_name, gd_aliases, gd_name_aliases, gd_pub_chrom_map, gd_locus_group, gd_locus_type, gd_date2app_or_res, gd_date_mod, gd_date_name_change
   };
