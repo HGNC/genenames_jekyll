@@ -357,7 +357,7 @@ describe('HCOP', () => {
             ctrl.downloadComparisons();
           });
           it('should create a download url', () => {
-            expect(ctrl._$window.location.href).toBe('https://ftp.ebi.ac.uk/pub/databases/genenames/hcop/human_chimpanzee_hcop_six_column.txt.gz');
+            expect(ctrl._$window.location.href).toBe('http://ftp.ebi.ac.uk/pub/databases/genenames/hcop/human_chimpanzee_hcop_six_column.txt.gz');
           });
         });
 
@@ -366,7 +366,7 @@ describe('HCOP', () => {
             ctrl.downloadAll();
           });
           it('should create a download url', () => {
-            expect(ctrl._$window.location.href).toBe('https://ftp.ebi.ac.uk/pub/databases/genenames/hcop/human_all_hcop_seven_column.txt.gz');
+            expect(ctrl._$window.location.href).toBe('http://ftp.ebi.ac.uk/pub/databases/genenames/hcop/human_all_hcop_seven_column.txt.gz');
           });
         });
       });
