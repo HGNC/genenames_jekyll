@@ -180,5 +180,12 @@ published: true
   <dt>intermediate_filament_db</dt>
   <dd>ID used to link to the&nbsp;<a href="http://www.interfil.org/">Human Intermediate Filament Database</a></dd>
   <dd><a href="http://www.interfil.org/">http://www.interfil.org/details.php?id=&lt;ID&gt;</a></dd>
+  
+  <dt>agr</dt>
+  <dd>The HGNC ID that the <a href="https://www.alliancegenome.org/">Alliance of Genome Resources (AGR)</a> have linked to their record of the gene. Use the HGNC ID to link to a AGR gene report.</dd>
+  <dd><a href="https://www.alliancegenome.org/gene/HGNC:1097">http://www.interfil.org/details.php?id=&lt;ID&gt;</a></dd>
 
+  <dt>mane_select</dt>
+  <dd>NCBI and Ensembl transcript IDs/acessions including the version number for one high-quality representative transcript per protein-coding gene that is well-supported by experimental data and represents the biology of the gene. The IDs are delimited by |.</dd>
+  <dd><a href="https://www.ncbi.nlm.nih.gov/nuccore/NM_001374258.1">https://www.ncbi.nlm.nih.gov/nuccore/&lt;NCBI transcript ID&gt;</a> or <a href="https://www.ensembl.org/homo_sapiens/Transcript/Summary?db=core&t=ENST00000644969">https://www.ensembl.org/homo_sapiens/Transcript/Summary?db=core&t=&lt;Ensembl transcript ID&gt;></dd>
 </dl>
