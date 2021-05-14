@@ -114,7 +114,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>OMA</td>
-      <td>Release August 2020</td>
+      <td>Release April 2021</td>
       <td>All species</td>
     </tr>
     <tr>
