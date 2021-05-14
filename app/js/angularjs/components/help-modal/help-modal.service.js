@@ -14,6 +14,9 @@ class HelpModal {
 
   _getHelp(url) {
     const urlAry = url.split('#', 2);
+    if(urlAry[1] && urlAry[1].match(/\./) ){
+      urlAry[1] = urlAry[1].replace(/\./g,'_');
+    }
     return this._$http({
       url: urlAry[0],
       method: 'GET',
@@ -22,6 +25,7 @@ class HelpModal {
       }
     })
       .then(res => {
+        console.log('GET HELP', urlAry, res.data);
         const div = jQuery(res.data).find(`div#${urlAry[1]}`);
         return div[0].outerHTML;
       })

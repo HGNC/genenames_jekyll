@@ -82,6 +82,16 @@ const formFields = {
         name: "AGR HGNC ID",
         source: "Alliance of Genome Resources",
         value: "md_agr"
+      },
+      {
+        name: "MANE Select Ensembl transcript ID",
+        source: "NCBI",
+        value: "mane_select.ensembl_nuc_acc"
+      },
+      {
+        name: "MANE Select RefSeq transcript ID",
+        source: "NCBI",
+        value: "mane_select.refseq_nuc_acc"
       }
     ]
   },
@@ -129,7 +139,16 @@ const formFields = {
     {
       name: "AGR HGNC ID (supplied by Alliance of Genomic Resources)",
       value: "md_agr"
+    },
+    {
+      name: "MANE Select Ensembl transcript ID (supplied by NCBI)",
+      value: "mane_select.ensembl_nuc_acc"
+    },
+    {
+      name: "MANE Select RefSeq transcript ID (supplied by NCBI)",
+      value: "mane_select.refseq_nuc_acc"
     }
+
   ],
   OUTPUT: ["Text", "Make URL for text"]
 };

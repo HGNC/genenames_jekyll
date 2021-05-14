@@ -381,18 +381,18 @@ published: true
   </div>
 </div>
 
-<div id="group.id" class="attribute">
+<div id="family_id" class="attribute">
   <h3>
-    <a name="group.id"></a>Gene Group ID <small>DB name: group.id (int)</small>
+    <a name="family.id"></a>Gene Group ID <small>DB name: family.id (int)</small>
   </h3>
   <div>
     <p>ID used to designate a gene group the gene has been assigned to. Each gene group has an associated group ID and group name. If a particular gene is a member of more than one gene group, the IDs and the names will be shown in the same order. This field can contain multiple values as a pipe (i.e |) delimited list.</p>
   </div>
 </div>
 
-<div id="group.name" class="attribute">
+<div id="family_name" class="attribute">
   <h3>
-    <a name="group.name"></a>Gene Group Name <small>DB name: group.name (text)</small>
+    <a name="family.name"></a>Gene Group Name <small>DB name: faily.name (text)</small>
   </h3>
   <div>
     <p>Name given to a gene group the gene has been assigned to. Each gene group has an associated group ID and group name. If a particular gene is a member of more than one gene group, the IDs and the names will be shown in the same order. This field can contain multiple values as a pipe (i.e |) delimited list.</p>
@@ -510,6 +510,26 @@ published: true
   <div>
     <p>The primary mission of the <a href="https://www.alliancegenome.org">Alliance of Genome Resources</a> is to develop and maintain sustainable genome information resources that facilitate the use of diverse model organisms in understanding the genetic and genomic basis of human biology, health and disease.</p>
     <p>AGR HGNC IDs that are return via the custom downloads tool are derived from the current build of the <a href="https://www.alliancegenome.org">Alliance of Genome Resources</a> database and can be used to link to the AGR's Human gene page.</p> 
+  </div>
+</div>
+<div id="mane_select_ensembl_nuc_acc" class="attribute">
+  <h3>
+    <a name="mane_select.ensembl_nuc_acc"></a>MANE Select Ensembl transcript ID <small>DB name: mane_select.ensembl_nuc_acc (varchar(20))</small>
+  </h3>
+  <div>
+    <p><a href="https://www.ncbi.nlm.nih.gov/refseq/MANE/">Matched Annotation from NCBI and EMBL-EBI (MANE)</a> is a collaboration between the National Center for Biotechnology Information (NCBI) and the European Molecular Biology Laboratories-European Bioinformatics Institute (EMBL-EBI). The goal of this project is to provide a minimal set of matching RefSeq and Ensembl transcripts of human protein-coding genes, where the transcripts from a matched pair are identical (5’ UTR, coding region and 3’ UTR), but retain their respective identifiers.</p>
+    <p>A MANE Select transcript is one high-quality representative transcript per protein-coding gene that is well-supported by experimental data and represents the biology of the gene.</p>
+    <p>MANE Select Ensembl transcript IDs/accessions that are return via the custom downloads tool are derived from the current build of the <a href="https://www.ncbi.nlm.nih.gov/refseq/MANE/">MANE Select</a> resource and can be used to link to the MANE Select transcript within EMBL-EBI's Ensembl where you can retrieve more information about the transcript.</p>
+  </div>
+</div>
+<div id="mane_select_refseq_nuc_acc" class="attribute">
+  <h3>
+    <a name="mane_select.refseq_nuc_acc"></a>MANE Select RefSeq transcript ID <small>DB name: mane_select.refseq_nuc_acc (varchar(20))</small>
+  </h3>
+  <div>
+    <p><a href="https://www.ncbi.nlm.nih.gov/refseq/MANE/">Matched Annotation from NCBI and EMBL-EBI (MANE)</a> is a collaboration between the National Center for Biotechnology Information (NCBI) and the European Molecular Biology Laboratories-European Bioinformatics Institute (EMBL-EBI). The goal of this project is to provide a minimal set of matching RefSeq and Ensembl transcripts of human protein-coding genes, where the transcripts from a matched pair are identical (5’ UTR, coding region and 3’ UTR), but retain their respective identifiers.</p>
+    <p>A MANE Select transcript is one high-quality representative transcript per protein-coding gene that is well-supported by experimental data and represents the biology of the gene.</p>
+    <p>MANE Select RefSeq transcript IDs/accessions that are return via the custom downloads tool are derived from the current build of the <a href="https://www.ncbi.nlm.nih.gov/refseq/MANE/">MANE Select</a> resource and can be used to link to the MANE Select transcript within NCBI's RefSeq where you can retrieve more information about the transcript.</p>
   </div>
 </div>
 
