@@ -12,7 +12,7 @@ published:  true
 The HGNC now archive the complete HGNC dataset file (both tab separated and
 JSON formats) each month and each quarter. You may find these files in the
 [archive][1] section of our FTP site. Within this area of the FTP site we
-provide and archive of past complete HGNC datasets and withdrawn files.
+provide an archive of past complete HGNC datasets and withdrawn files.
 
 <figure>
   <pre class="center-block" style="background: rgba(238,238,238,0.92); color: #000;">
@@ -78,7 +78,7 @@ archive/
         ├── withdrawn_2021-01-01.txt
         └── withdrawn_2021-04-01.txt
   </pre>
-  <figcaption class="text-center">Figure 1: A stapshot of the directory structure from 2021-06-07.</figcaption>
+  <figcaption class="text-center">Figure 1: A snapshot of the directory structure from 2021-06-07.</figcaption>
 </figure>
 
 
@@ -94,7 +94,7 @@ in the file format you have chosen (see fig. 1).
 The monthly files are produced on the 1st of every month while the quarterly
 files are produced on the 1st of Jan, Apr, Jul & Oct. If a monthly file is over
 365 days old, the file will be deleted for us to save disk space however, the
-quarterly files are not delete currently so for snapshots older than 365 days
+quarterly files are not deleted currently so for snapshots older than 365 days
 please use the quarterly files.
 
 There are essentially two types of data file (excluding the file format type)
@@ -264,7 +264,7 @@ mane_select              = NCBI and Ensembl transcript IDs/acessions
 <pre class="center-block" style="background: rgba(238,238,238,0.92); color: #000;">
 HGNC_ID               = The HGNC ID of the withdrawn record.
 STATUS                = Can either be "Entry Withdrawn" or "Merged/Split"
-WITHDRAWN_SYMBOL      = The symbol of teh withdrawn record.
+WITHDRAWN_SYMBOL      = The symbol of the withdrawn record.
 MERGED_INTO_REPORT(S) = Shows what record(s) replaced the withdrawn record if the
                         status is "Merged/Split". Each replacement has the format
                         HGNC_ID|SYMBOL|STATUS. If the withdrawn record is split,
