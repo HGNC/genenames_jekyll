@@ -193,7 +193,7 @@ sub BUILD {
                           $self->dna_seq,
                           $self->prot_seq,
                           $self->comments;
-    my $subject = sprintf 'Gene symbol request: %s', $self->symbol;
+    my $subject = sprintf 'VGNC gene symbol request: %s', $self->symbol;
     HGNC::Mailer->new(
       to      => 'nome@ebi.ac.uk',
       #to      => 'kris@ebi.ac.uk',
