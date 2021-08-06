@@ -19,6 +19,12 @@ has newsletter => (
   default  => 'no'
 );
 
+has changes => (
+  isa => 'Maybe[Str]',
+  is => 'ro',
+  default  => 'no'
+);
+
 has consent => (
   isa => 'Maybe[Str]',
   is => 'ro',
@@ -66,9 +72,10 @@ sub _test_feedback {
 sub BUILD {
   my $self = shift;
   unless($self->errors || $self->is_test){
-    my $message = sprintf "Submitter: %s\nNewsletter: %s\nConsent: %s\n\nFeedback:\n%s",
+    my $message = sprintf "Submitter: %s\nNewsletter: %s\nSymbol changes notice: %s\nConsent: %s\n\nFeedback:\n%s",
                           $self->name,
                           $self->newsletter,
+                          $self->changes,
                           $self->consent,
                           $self->feedback;
     my $subject = sprintf 'HGNC feedback from %s', $self->email;
