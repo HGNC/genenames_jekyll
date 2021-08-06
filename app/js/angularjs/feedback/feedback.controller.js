@@ -11,6 +11,7 @@ export default  class FeedbackCtrl {
     this.message    = '';
     this.consent    = false;
     this.newsletter = false;
+    this.changes    = false;
     this.captchaError = false;
   }
 
@@ -23,6 +24,7 @@ export default  class FeedbackCtrl {
         email:              this.email,
         message:            this.message,
         newsletter:         this.newsletter,
+        changes:            this.changes,
         consent:            consent,
         gRecaptchaResponse: this._$scope.gRecaptchaResponse
       }).then((data) => {
@@ -56,6 +58,7 @@ export default  class FeedbackCtrl {
     this.message    = '';
     this.consent    = false;
     this.newsletter = false;
+    this.changes    = false;
     this.captchaError = false;
   }
 
