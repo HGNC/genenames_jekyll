@@ -72,7 +72,7 @@ published: true
     </div>
 </div>
 <div class="current-team row">
-    <div class="col-sm-4 team-member">
+    <div class="col-sm-3 team-member">
         <div>
             <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Tamsin Jones" src="/img/hgnc/team/jones_tamsin.jpg"
             />
@@ -84,7 +84,19 @@ published: true
             <strong class="orange">Tamsin Jones</strong>
         </div>
     </div>
-    <div class="col-sm-4 team-member">
+    <div class="col-sm-3 team-member">
+        <div>
+            <img style="display: block; margin-left: auto; margin-right: auto; width: 220px; height: 220px;" class="" alt="Liora Vilmovsky" src="/img/hgnc/team/shadow-woman.jpeg"
+            />
+        </div>
+        <div style="text-align: center;">
+            <strong class="blue">Gene Nomenclature Advisor</strong>
+        </div>
+        <div style="text-align: center;">
+            <strong class="orange">Liora Vilmovsky</strong>
+        </div>
+    </div>
+    <div class="col-sm-3 team-member">
         <div>
             <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Kristian Gray" src="/img/hgnc/team/gray_kristian.jpg"
             />
@@ -96,7 +108,7 @@ published: true
             <strong class="orange">Kristian Gray</strong>
         </div>
     </div>
-    <div class="col-sm-4 team-member">
+    <div class="col-sm-3 team-member">
         <div>
             <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Bethan Yates" src="/img/hgnc/team/yates_beth.jpg"
             />
