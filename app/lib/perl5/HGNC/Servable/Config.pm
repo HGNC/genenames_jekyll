@@ -53,6 +53,19 @@ $HGNC::Servable::Config = {
       'port'   => 4433
     }
   },
+  'wp-np2-7a.ebi.ac.uk' => {
+    'solr' => {
+      'host'      => 'http://wp-p2m-66.ebi.ac.uk',
+      'port'      => '8983',
+      'db_suffix' => ''
+    },
+    'db'   => {
+      'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
+      'user'   => 'admin',
+      'passwd' => 'grtUDX51',
+      'port'   => 4433
+    }
+  },
   'ves-hx-d5.ebi.ac.uk' => {
     'solr' => {
       'host'      => 'http://ves-hx-d6.ebi.ac.uk',
