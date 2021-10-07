@@ -244,10 +244,16 @@ sub _build_solr_result {
       $result = $json->decode( $solr );
     };
     if($@){
+      warn $@;
+      warn $response->status_line;
       die "Could not get " . $url;
     }
   }
-  $result ? return $result : die "Could not get " . $url;
+  if($result){
+    return $result;
+  }
+  warn $response->status_line;
+  die "Could not get " . $url;
 }
 
 sub roundup {
