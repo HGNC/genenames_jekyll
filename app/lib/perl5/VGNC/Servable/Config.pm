@@ -125,6 +125,20 @@ $VGNC::Servable::Config = {
       'port'   => 4433,
       'schema_type' => 'VGNC::DB::Schema'  
     }
+  },
+  'wp-np2-7a' => {
+    'solr' => {
+      'host' => 'http://ves-hx-d6.ebi.ac.uk',
+      'port' => 8986,
+      'db_prefix' => 'vgnc_'
+    },
+    'db'             => {
+      'host'   => 'mysql-hgnc-rel.ebi.ac.uk',
+      'user'   => 'admin',
+      'passwd' => 'grtUDX51',
+      'port'   => 4433,
+      'schema_type' => 'VGNC::DB::Schema'
+    }
   }
 };
 
