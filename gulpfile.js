@@ -24,7 +24,6 @@ var exec = require("gulp-exec");
 const imagemin = require("gulp-imagemin");
 const imageminOptiPng = require("imagemin-optipng");
 const imageminSvgo = require("imagemin-svgo");
-//const imageminMozjpeg = require("imagemin-mozjpeg");
 const imageminJpegtran = require("imagemin-jpegtran"); 
 
 const strip = require("gulp-strip-comments");
@@ -318,17 +317,6 @@ gulp.task("uglifyJS", function (cb) {
   );
 });
 
-// gulp.task("uglifyCSS", function (cb) {
-//   pump(
-//     [
-//       gulp.src(["dist/css/*.css"], { base: "dist" }),
-//       cssnano(),
-//       gulp.dest("dist"),
-//     ],
-//     cb
-//   );
-// });
-
 gulp.task("cacheBust", function (cb) {
   pump(
     [
@@ -444,21 +432,6 @@ gulp.task(
     "systemctlHttpdUp"
   )
 );
-
-// gulp.task(
-//   "build-dist-hx",
-//   gulp.series(
-//     "initHttpdDown",
-//     "cleanDev",
-//     "jekyllDev",
-//     gulp.parallel("copyAdmDev", gulp.series("views", "browserify")),
-//     "jsCopyDev",
-//     "cleanDist",
-//     "dev2dist",
-//     gulp.parallel("uglifyJS", "uglifyCSS", "cacheBust"),
-//     "initHttpdUp"
-//   )
-// );
 
 gulp.task(
   "build-dist-hx",
