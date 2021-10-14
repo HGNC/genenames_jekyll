@@ -126,7 +126,7 @@ $VGNC::Servable::Config = {
       'schema_type' => 'VGNC::DB::Schema'  
     }
   },
-  'wp-np2-7a' => {
+  'wp-np2-7a.ebi.ac.uk' => {
     'solr' => {
       'host' => 'http://ves-hx-d6.ebi.ac.uk',
       'port' => 8986,
