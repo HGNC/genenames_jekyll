@@ -436,12 +436,12 @@ gulp.task(
 gulp.task(
   "build-dev-hx",
   gulp.series(
-    "initHttpdDown",
+    "systemctlHttpdDown",
     "cleanDev",
     "jekyllDev",
     gulp.parallel("copyAdmDev", gulp.series("views", "browserify")),
     "jsCopyDev",
-    "initHttpdUp"
+    "systemctlHttpdUp"
   )
 );
 
@@ -463,7 +463,7 @@ gulp.task(
 gulp.task(
   "build-dist-hx",
   gulp.series(
-    "initHttpdDown",
+    "systemctlHttpdDown",
     "cleanDev",
     "jekyllDev",
     gulp.parallel(
@@ -477,6 +477,6 @@ gulp.task(
     "removeComments",
     "purgecss",
     gulp.parallel("cacheBust", "uglifyJS", "uglifyCSS"),
-    "initHttpdUp"
+    "systemctlHttpdUp"
   )
 );
