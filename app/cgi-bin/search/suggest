@@ -18,4 +18,9 @@ my $json = JSON->new;
 $json = $json->convert_blessed(1);
 my $json_text = $json->encode($search);
 $r->content_type('application/json; charset=UTF-8');
-$r->print($json_text);
+eval{
+  $r->print($json_text);
+};
+if($@){
+  return;
+}
