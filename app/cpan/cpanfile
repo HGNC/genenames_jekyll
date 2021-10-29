@@ -14,4 +14,3 @@ requires 'Time::HiRes', '== 1.9728';
 requires 'Furl';
 requires 'Number::Convert::Roman';
 requires 'Apache::DBI';
-requires 'DBI';
