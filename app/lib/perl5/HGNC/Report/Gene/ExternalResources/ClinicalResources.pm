@@ -99,6 +99,17 @@ sub BUILD {
 
   push @resources,
     [
+      HGNC::Report::Gene::ExternalResource->new(
+        id => $self->db_result->{gencc_hgnc_id},
+        url => sprintf( 'https://search.thegencc.org/genes/HGNC:%d', $self->db_result->{gencc_hgnc_id} ),
+        source => 'GenCC',
+        type   => 'GenCC'
+      )
+    ]
+    if $self->db_result->{gencc_hgnc_id};
+
+  push @resources,
+    [
     HGNC::Report::Gene::ExternalResource->new(
       id => sprintf( 'Search via %s', $self->db_result->{symbol} ),
       url => sprintf( 'https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%%3Aproject=medlineplus&query=%s',
