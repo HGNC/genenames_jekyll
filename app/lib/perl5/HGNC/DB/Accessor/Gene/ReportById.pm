@@ -67,7 +67,8 @@ sub _build_sql {
             curator_notes.comments,
             gd_stable_symbol as stable_symbol,
             mane_select.refseq_nuc_accs as mane_refseq,
-            mane_select.ensembl_nuc_accs as mane_ensembl
+            mane_select.ensembl_nuc_accs as mane_ensembl,
+            gc.hgnc_id as gencc_hgnc_id
     from pub_hgnc
     left outer join (
       select pub_hgnc.gd_hgnc_id as hgnc_id,
@@ -88,6 +89,12 @@ sub _build_sql {
       where pub_hgnc.gd_hgnc_id = ?
       GROUP BY pub_hgnc.gd_hgnc_id
     ) AS mane_select on pub_hgnc.gd_hgnc_id = mane_select.hgnc_id
+    left outer join (
+      select distinct pub_hgnc.hgnc_id as hgnc_id
+      from pub_hgnc
+      join gencc on pub_hgnc.gd_hgnc_id = gencc.hgnc_id
+      where pub_hgnc.gd_hgnc_id = ?
+    ) as gc on pub_hgnc.gd_hgnc_id = gc.hgnc_id
     left outer join (
       select pub_hgnc.gd_hgnc_id as hgnc_id,
       GROUP_CONCAT(comment.note SEPARATOR '|') as comments
