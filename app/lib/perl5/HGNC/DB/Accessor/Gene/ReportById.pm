@@ -113,7 +113,7 @@ sub _build_sql {
 sub _build_report {
   my $self = shift;
   my $sth  = $self->db_connection->dbh->prepare( $self->sql );
-  $sth->execute( $self->id, $self->id, $self->id, $self->id);
+  $sth->execute( $self->id, $self->id, $self->id, $self->id, $self->id);
   my @data = @{ $sth->fetchall_arrayref( {} ) };
   if ( scalar @data ) {
     return HGNC::Report::Gene->new( db_result => $data[0] );

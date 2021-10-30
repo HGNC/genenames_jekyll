@@ -75,12 +75,10 @@ sub _build_sql {
         gene_has_family inner join family_new on gene_has_family.family_id = family_new.id
       ) on gene_has_family.hgnc_id = pub_hgnc.gd_hgnc_id
       left outer join comment on comment.hgnc_id = pub_hgnc.gd_hgnc_id
-      left outer join gencc on gencc.hgnc_id = pub_hgnc.gd_hgnc_id
       left outer join (
         select distinct pub_hgnc.hgnc_id as hgnc_id
         from pub_hgnc
         join gencc on pub_hgnc.gd_hgnc_id = gencc.hgnc_id
-        where pub_hgnc.gd_hgnc_id = ?
       ) as gc on pub_hgnc.gd_hgnc_id = gc.hgnc_id
       left outer join (
         select pub_hgnc.gd_hgnc_id as hgnc_id,
