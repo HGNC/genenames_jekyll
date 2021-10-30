@@ -100,9 +100,9 @@ sub BUILD {
   push @resources,
     [
       HGNC::Report::Gene::ExternalResource->new(
-        id => $self->db_result->{gencc_hgnc_id},
+        id => sprintf('HGNC:%d', $self->db_result->{gencc_hgnc_id}),
         url => sprintf( 'https://search.thegencc.org/genes/HGNC:%d', $self->db_result->{gencc_hgnc_id} ),
-        source => 'GenCC',
+        source => 'Link only',
         type   => 'GenCC'
       )
     ]
