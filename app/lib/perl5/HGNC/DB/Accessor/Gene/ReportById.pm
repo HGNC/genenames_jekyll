@@ -90,7 +90,7 @@ sub _build_sql {
       GROUP BY pub_hgnc.gd_hgnc_id
     ) AS mane_select on pub_hgnc.gd_hgnc_id = mane_select.hgnc_id
     left outer join (
-      select distinct pub_hgnc.hgnc_id as hgnc_id
+      select distinct pub_hgnc.gd_hgnc_id as hgnc_id
       from pub_hgnc
       join gencc on pub_hgnc.gd_hgnc_id = gencc.hgnc_id
       where pub_hgnc.gd_hgnc_id = ?
