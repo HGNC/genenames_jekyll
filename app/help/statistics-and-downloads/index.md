@@ -183,9 +183,13 @@ published: true
   
   <dt>agr</dt>
   <dd>The HGNC ID that the <a href="https://www.alliancegenome.org/">Alliance of Genome Resources (AGR)</a> have linked to their record of the gene. Use the HGNC ID to link to a AGR gene report.</dd>
-  <dd><a href="https://www.alliancegenome.org/gene/HGNC:1097">http://www.interfil.org/details.php?id=&lt;ID&gt;</a></dd>
+  <dd><a href="https://www.alliancegenome.org/gene/HGNC:1097">http://www.interfil.org/details.php?id=&lt;HGNC ID&gt;</a></dd>
 
   <dt>mane_select</dt>
   <dd>NCBI and Ensembl transcript IDs/acessions including the version number for one high-quality representative transcript per protein-coding gene that is well-supported by experimental data and represents the biology of the gene. The IDs are delimited by |.</dd>
-  <dd><a href="https://www.ncbi.nlm.nih.gov/nuccore/NM_001374258.1">https://www.ncbi.nlm.nih.gov/nuccore/&lt;NCBI transcript ID&gt;</a> or <a href="https://www.ensembl.org/homo_sapiens/Transcript/Summary?db=core&t=ENST00000644969">https://www.ensembl.org/homo_sapiens/Transcript/Summary?db=core&t=&lt;Ensembl transcript ID&gt;></dd>
+  <dd><a href="https://www.ncbi.nlm.nih.gov/nuccore/NM_001374258.1">https://www.ncbi.nlm.nih.gov/nuccore/&lt;NCBI transcript ID&gt;</a> or <a href="https://www.ensembl.org/homo_sapiens/Transcript/Summary?db=core&t=ENST00000644969">https://www.ensembl.org/homo_sapiens/Transcript/Summary?db=core&t=&lt;Ensembl transcript ID&gt;</dd>
+
+  <dt>gencc</dt>
+  <dd>The HGNC ID used within the GenCC database as the unique identifier of their gene reports within the <a href="https://thegencc.org/">GenCC</a> database.</dd>
+  <dd><a href="https://search.thegencc.org/genes/HGNC:1097">https://search.thegencc.org/genes/&lt;HGNC ID&gt;</a></dd>
 </dl>
