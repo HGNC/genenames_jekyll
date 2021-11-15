@@ -185,6 +185,10 @@ published: true
   <dd>The HGNC ID that the <a href="https://www.alliancegenome.org/">Alliance of Genome Resources (AGR)</a> have linked to their record of the gene. Use the HGNC ID to link to a AGR gene report.</dd>
   <dd><a href="https://www.alliancegenome.org/gene/HGNC:1097">http://www.interfil.org/details.php?id=&lt;HGNC ID&gt;</a></dd>
 
+  <dt>lncipedia</dt>
+  <dd>The gene symbol used for a gene report within LNCipedia - A comprehensive compendium of human long non-coding RNAs.</dd>
+  <dd><a href="http://lncipedia.org/db/gene/HOTAIR">http://lncipedia.org/db/gene/&lt;Gene Symbol&gt;</a></dd>
+
   <dt>mane_select</dt>
   <dd>NCBI and Ensembl transcript IDs/acessions including the version number for one high-quality representative transcript per protein-coding gene that is well-supported by experimental data and represents the biology of the gene. The IDs are delimited by |.</dd>
   <dd>
