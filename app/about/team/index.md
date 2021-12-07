@@ -86,7 +86,7 @@ published: true
     </div>
     <div class="col-sm-3 team-member">
         <div>
-            <img style="display: block; margin-left: auto; margin-right: auto; width: 220px; height: 220px;" class="" alt="Liora Vilmovsky" src="/img/hgnc/team/shadow-woman.jpeg"
+            <img style="display: block; margin-left: auto; margin-right: auto; width: 220px; height: 220px;" class="" alt="Liora Vilmovsky" src="/img/hgnc/team/vilmovsky_liora.jpg"
             />
         </div>
         <div style="text-align: center;">
