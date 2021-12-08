@@ -20,7 +20,7 @@ All pre-publication information that is not already in the public domain is trea
 
 ## Proposed Gene Symbol
 
-1.  Search [HGNC][3],[NCBI Gene][5] and [Ensembl][6] to check whether the gene already has an approved symbol. Authors should note that the HGNC now aims for symbol stability; naming of novel genes and renaming of genes with placeholder symbols is encouraged, but the need for any other proposed symbol changes will be assessed on a case-by-case basis.
+1.  Search [HGNC][3], [NCBI Gene][5] and [Ensembl][6] to check whether the gene already has an approved symbol. Authors should note that the HGNC now aims for symbol stability; naming of novel genes and renaming of genes with placeholder symbols is encouraged, but the need for any other proposed symbol changes will be assessed on a case-by-case basis.
 2.  Formulate possible combinations of letters for the gene symbol. This should be an acronym or abbreviation of the gene name, and begin with the same letter as the gene name. It should be composed of Latin letters and Arabic numbers, with no punctuation. Consult [Guidelines for Human Gene Nomenclature][8].
 3.  Check that the proposed symbol is not in common use elsewhere for a gene in any species, or widely used in publications or any other contexts. Searches of [NCBI Gene][5] and [PubMed][14] should help to identify such problems.
 4.  Please supply us with background information to enable us to decide if the proposed symbol is appropriate.
