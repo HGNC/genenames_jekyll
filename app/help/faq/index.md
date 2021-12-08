@@ -25,7 +25,7 @@ published: true
 
 <h3>What is a root symbol?</h3>
 <p>
-    A root (or stem) symbol is used as the basis for a series of approved symbols which are defined as members of either a functional or structural gene group. Root symbols are sometimes devised in consultation with scientists in the relevant field, e.g. (# denotes number in series) <strong><em>CYP</em>#</strong>: cytochrome P450; <strong><em>HOX</em>#</strong>: homeo box; <strong><em>DUSP</em></strong>#: dual specificity phosphatase; and <strong><em>MS4</em>#</strong>: membrane spanning 4-domains.
+    A root (or stem) symbol is used as the basis for a series of approved symbols which are defined as members of either a functional or structural gene group. Root symbols are sometimes devised in consultation with scientists in the relevant field, e.g. (# denotes number in series) <strong>CYP#</strong>: cytochrome P450; <strong>HOX#</strong>: homeo box; <strong>DUSP</strong>#: dual specificity phosphatase; and <strong>MS4#</strong>: membrane spanning 4-domains.
 </p>
 
 <h3>Where can I find the Nomenclature Guidelines?</h3>
