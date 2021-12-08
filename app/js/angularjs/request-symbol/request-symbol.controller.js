@@ -15,7 +15,7 @@ class RequestSymbolCtrl {
     this.pubInfo = '';
     this.symbol = '';
     this.geneName = '';
-    this.species = 'Human';
+    this.locusType = '';
     this.chrm = '';
     this.alias = '';
     this.extGeneID = '';
@@ -40,7 +40,7 @@ class RequestSymbolCtrl {
         pubInfo:     this.pubInfo,
         symbol:      this.symbol,
         geneName:    this.geneName,
-        species:     this.species,
+        locusType:   this.locusType,
         chrm:        this.chrm,
         alias:       this.alias,
         extGeneID:   this.extGeneID,
@@ -83,7 +83,7 @@ class RequestSymbolCtrl {
     this.pubInfo = '';
     this.symbol = '';
     this.geneName = '';
-    this.species = 'Human';
+    this.locusType = '';
     this.chrm = '';
     this.alias = '';
     this.extGeneID = '';

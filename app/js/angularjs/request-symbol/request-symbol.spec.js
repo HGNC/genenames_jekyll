@@ -97,7 +97,7 @@ describe('RequestSymbol controller', () => {
     expect(Ctrl.pubInfo).toEqual('');
     expect(Ctrl.symbol).toEqual('');
     expect(Ctrl.geneName).toEqual('');
-    expect(Ctrl.species).toEqual('Human');
+    expect(Ctrl.locusType).toEqual('');
     expect(Ctrl.chrm).toEqual('');
     expect(Ctrl.alias).toEqual('');
     expect(Ctrl.extGeneID).toEqual('');
@@ -125,7 +125,7 @@ describe('RequestSymbol controller', () => {
       expect(Ctrl.pubInfo).toEqual('');
       expect(Ctrl.symbol).toEqual('');
       expect(Ctrl.geneName).toEqual('');
-      expect(Ctrl.species).toEqual('Human');
+      expect(Ctrl.locusType).toEqual('');
       expect(Ctrl.chrm).toEqual('');
       expect(Ctrl.alias).toEqual('');
       expect(Ctrl.extGeneID).toEqual('');
