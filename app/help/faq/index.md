@@ -16,16 +16,16 @@ published: true
 
 <h3>What is HGNC-approved nomenclature and why do we need it?</h3>
 <p>
-    The HGNC approves both a short-form abbreviation known as a gene symbol, and also a longer and more descriptive name. Each symbol is unique and the committee ensures that each gene is only given one approved gene symbol. This allows for clear and unambiguous reference to genes in scientific communications, and facilitates electronic data retrieval from databases and publications. In preference, symbols also maintain parallel construction for different members of a gene family (see "What is a stem symbol?") and can also be used for orthologous genes in other vertebrate species.</p>
+    The HGNC approves both a short-form abbreviation known as a gene symbol, and also a longer and more descriptive name. Each symbol is unique and the committee ensures that each gene is only given one approved gene symbol. This allows for clear and unambiguous reference to genes in scientific communications, and facilitates electronic data retrieval from databases and publications. In preference, symbols also maintain parallel construction for different members of a gene family (see "What is a root symbol?") and can also be used for orthologous genes in other vertebrate species.</p>
 
 <h3>Where can I find information about existing human gene symbols?</h3>
 <p>
     You can search all approved human gene symbols using the <a href="/tools/search">HGNC search</a> facility.
 </p>
 
-<h3>What is a stem symbol?</h3>
+<h3>What is a root symbol?</h3>
 <p>
-    A stem (or root) symbol is used as the basis for a series of approved symbols which are defined as members of either a functional or structural gene family. Stem symbols are usually devised in consultation with scientists in the relevant field, e.g. (# denotes number in series) <strong><em>CYP</em>#</strong>: cytochrome P450; <strong><em>HOX</em>#</strong>: homeo box; <strong><em>DUSP</em></strong>#: dual specificity phosphatase; and <strong><em>MS4</em>#</strong>: membrane spanning 4-domains.
+    A root (or stem) symbol is used as the basis for a series of approved symbols which are defined as members of either a functional or structural gene group. Root symbols are sometimes devised in consultation with scientists in the relevant field, e.g. (# denotes number in series) <strong><em>CYP</em>#</strong>: cytochrome P450; <strong><em>HOX</em>#</strong>: homeo box; <strong><em>DUSP</em></strong>#: dual specificity phosphatase; and <strong><em>MS4</em>#</strong>: membrane spanning 4-domains.
 </p>
 
 <h3>Where can I find the Nomenclature Guidelines?</h3>
@@ -57,33 +57,34 @@ published: true
 
 <h3>Are there nomenclature committees for other species?</h3>
 <p>
-    Yes, we interact with other nomenclature committees and databases on a regular basis, particularly the <a href="http://www.informatics.jax.org/">Mouse Gene Nomenclature Committee</a> (MGNC). Please see the following links:
+    Yes, we interact with other nomenclature committees and databases on a regular basis, particularly the <a href="http://www.informatics.jax.org/mgihome/nomen/index.shtml/">Mouse Gene Nomenclature Committee</a> (MGNC). Please see the following links:
 </p>
 <ul>
-    <li>Mouse: <a href="http://www.informatics.jax.org/mgihome/nomen/">http://www.informatics.jax.org/mgihome/nomen/</a></li>
+    <li>Mouse: <a href="http://www.informatics.jax.org/mgihome/nomen/index.shtml">http://www.informatics.jax.org/mgihome/nomen/index.shtml</a></li>
     <li>Rat: <a href="http://rgd.mcw.edu/nomen/nomen.shtml">http://rgd.mcw.edu/nomen/nomen.shtml</a></li>
-    <li>Chicken: <a href="http://www.agnc.msstate.edu/">http://www.agnc.msstate.edu/</a></li>
-    <li>Anolis lizard: <a href="http://lizardbase.org/pages/agnc.html">http://lizardbase.org/pages/agnc.html</a></li>
-    <li><em>Xenopus</em>: <a href="http://www.xenbase.org/gene/static/geneNomenclature.jsp">http://www.xenbase.org/gene/static/geneNomenclature.jsp</a></li>
+    <li>VGNC<sup>*</sup>:<a href="https://vertebrate.genenames.org/contact/request/">https://vertebrate.genenames.org/contact/request/</a>
+      <ul>
+      <li>Chimpanzee</li>
+      <li>Macaque</li>
+      <li>Dog</li>
+      <li>Cat</li>
+      <li>Horse</li>
+      <li>Cattle</li>
+      <li>Pig</li>  
+    </ul>
+    </li>
+    <li>Chicken: <a href="http://birdgenenames.org/cgnc/guidelines">http://birdgenenames.org/cgnc/guidelines</a></li>
+    <li><em>Xenopus</em>: <a href="https://www.xenbase.org/gene/static/geneNomenclature.jsp">https://www.xenbase.org/gene/static/geneNomenclature.jsp</a></li>
     <li>Zebrafish: <a href="https://wiki.zfin.org/display/general/ZFIN+Zebrafish+Nomenclature+Conventions">https://wiki.zfin.org/display/general/ZFIN+Zebrafish+Nomenclature+Conventions</a></li>
-    <li><em>Drosophila</em>: <a href="http://flybase.org/static_pages/docs/nomenclature/nomenclature3.html">http://flybase.org/static_pages/docs/nomenclature/nomenclature3.html</a></li>
-    <li><em>C. elegans</em>: <a href="http://wiki.wormbase.org/index.php/Nomenclature">http://wiki.wormbase.org/index.php/Nomenclature</a></li>
-    <li><em>Arabidopsis</em>: <a href="http://www.arabidopsis.org/portals/nomenclature/guidelines.jsp">http://www.arabidopsis.org/portals/nomenclature/guidelines.jsp</a></li>
+    <li><em>Drosophila</em>: <a href="https://wiki.flybase.org/wiki/FlyBase:Nomenclature">https://wiki.flybase.org/wiki/FlyBase:Nomenclature</a></li>
+    <li><em>C. elegans</em>: <a href="https://wiki.wormbase.org/index.php/Nomenclature">https://wiki.wormbase.org/index.php/Nomenclature</a></li>
+    <li><em>Arabidopsis</em>: <a href="https://www.arabidopsis.org/portals/nomenclature/guidelines.jsp">https://www.arabidopsis.org/portals/nomenclature/guidelines.jsp</a></li>
     <li><em>S. cerevisiae</em>: <a href="https://sites.google.com/view/yeastgenome-help/community-help/nomenclature-conventions">https://sites.google.com/view/yeastgenome-help/community-help/nomenclature-conventions</a></li>
-    <li><em>S. pombe</em>: <a href="http://www.pombase.org/submit-data/gene-naming-guidelines">http://www.pombase.org/submit-data/gene-naming-guidelines</a></li>
+    <li><em>S. pombe</em>: <a href="https://www.pombase.org/submit-data/gene-naming-guidelines">https://www.pombase.org/submit-data/gene-naming-guidelines</a></li>
 </ul>
 <p>
-    HGNC is also now funded to assign standardized gene names to genes in other vertebrate species that do not have an existing gene nomenclature authority. Please see the <a href="https://vertebrates.genenames.org">VGNC website</a> for further information.
+    <sup>*</sup>HGNC is also now funded to assign standardized gene names to genes in other vertebrate species that do not have an existing gene nomenclature authority. Please see the <a href="https://vertebrates.genenames.org">VGNC website</a> for further information.
 </p>
-<p>
-    To date VGNC have named genes in:
-</p>
-<ul>
-    <li><a href="https://vertebrate.genenames.org/tools/search/#!/vgncGenes?query=&filter=species:%22Chimpanzee%22&rows=10&start=0">chimp</a></li>
-    <li><a href="https://vertebrate.genenames.org/tools/search/#!/vgncGenes?query=&filter=species:%22Cow%22&rows=10&start=0">cow</a></li>
-    <li><a href="https://vertebrate.genenames.org/tools/search/#!/vgncGenes?query=&filter=species:%22Dog%22&rows=10&start=0">dog</a></li>
-    <li><a href="https://vertebrate.genenames.org/tools/search/#!/vgncGenes?query=&filter=species:%22Horse%22&rows=10&start=0">horse</a></li>
-</ul>
 
 <h3>Does the HGNC collaborate with specialist nomenclature commmittees and advisors?</h3>
 <p>
@@ -127,6 +128,7 @@ published: true
     <li><a href="https://www.ncbi.nlm.nih.gov/gene">NCBI Gene</a></li>
     <li><a href="https://www.genecards.org/">GeneCards</a></li>
     <li>Online Mendelian Inheritance in Man <a href="http://www.omim.org/">(OMIM)</a></li>
+    <li><a href="https://www.uniprot.org/">UniProt</a></li>
 </ul>
 
 <h3>What does the status "Withdrawn" mean?</h3>
@@ -148,7 +150,7 @@ published: true
 
 <h3>What is the difference between a gene symbol and a gene name?</h3>
 <p>
-    Ideally, the first letter of the symbol should be the same as that of the name in order to facilitate alphabetical listing and grouping e.g. the gene with the name "G protein-coupled receptor 1".
+   Ideally gene symbols are short, memorable and pronounceable, and most gene symbols are short form descriptions or acronyms of the gene name. Names should be brief, specific and convey something about the character or function of the gene product(s), but not attempt to describe everything known.
 </p>
 
 <h3>Will my gene symbol request remain confidential?</h3>
