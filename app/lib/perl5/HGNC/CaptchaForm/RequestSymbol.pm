@@ -71,7 +71,7 @@ has gene_name => (
   default  => ''
 );
 
-has species => (
+has locus_type => (
   isa => 'Maybe[Str]',
   is => 'rw',
   lazy => 1,
@@ -161,7 +161,7 @@ sub BUILD {
       q(Consent: %s),
       q(Email: %s),
       q(Affiliation: %s),
-      q(Species: %s),
+      q(Locus type: %s),
       q(Proposed gene symbol: %s),
       q(Proposed gene name/description: %s),
       q(Other names used (aliases/synonyms): %s),
@@ -180,7 +180,7 @@ sub BUILD {
                           $self->consent,
                           $self->email,
                           $self->affiliation,
-                          $self->species,
+                          $self->locus_type,
                           $self->symbol,
                           $self->gene_name,
                           $self->alias,
