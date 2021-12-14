@@ -145,6 +145,7 @@ around BUILDARGS => sub {
     9598   => 'Chimp',
     9606   => 'Human',
     9615   => 'Dog',
+    96151   => 'Dog',
     9685   => 'Cat',
     9796   => 'Horse',
     9823   => 'Pig',
