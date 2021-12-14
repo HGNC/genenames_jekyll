@@ -154,6 +154,7 @@ around BUILDARGS => sub {
     9544   => sub{ push @{$obj_values{macaque}},      shift; },
     9598   => sub{ push @{$obj_values{chimp}},        shift; },
     9606   => sub{ push @{$obj_values{human}},        shift; },
+    96151  => sub{ push @{$obj_values{dog}},          shift; },
     9615   => sub{ push @{$obj_values{dog}},          shift; },
     9685   => sub{ push @{$obj_values{cat}},          shift; },
     9796   => sub{ push @{$obj_values{horse}},        shift; },

@@ -34,6 +34,7 @@ class PredictionCtrl {
       9598: "/img/species/thumbnails/species-9598-thumbnail.png",
       9606: "/img/species/thumbnails/species-9606-thumbnail.png",
       9615: "/img/species/thumbnails/species-9615-thumbnail.png",
+      96151: "/img/species/thumbnails/species-96151-thumbnail.png",
       9796: "/img/species/thumbnails/species-9796-thumbnail.png",
       9823: "/img/species/thumbnails/species-9823-thumbnail.png",
       9913: "/img/species/thumbnails/species-9913-thumbnail.png",
@@ -56,7 +57,8 @@ class PredictionCtrl {
       9544: "Macaca mulatta",
       9598: "Pan troglodytes",
       9606: "Homo sapiens",
-      9615: "Canis lupus familiaris",
+      9615: "Canis lupus familiaris (Dog10K_Boxer_Tasha)",
+      96151: "Canis lupus familiaris (ROS_Cfam_1.0)",
       9796: "Equus caballus",
       9823: "Sus scrofa",
       9913: "Bos taurus",
@@ -137,7 +139,12 @@ class PredictionCtrl {
   }
 
   doReciprocalSearch() {
-    const species = this.speciesOrder[this.prediction.tax_id];
+    var species;
+    if (this.prediction.tax_id == 96151){
+      species = this.speciesOrder[9615];
+    } else {
+      species = this.speciesOrder[this.prediction.tax_id];
+    }
     if (this.prediction.ensembl_id) {
       this.reciprocalSearch({
         qtype: "ensembl",
