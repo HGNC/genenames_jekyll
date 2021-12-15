@@ -164,6 +164,7 @@ sub _set_display_species {
 	if ($display && $self->db_result->get_column('latin_spp') ) {
 		my $latin = $self->db_result->get_column('latin_spp');
 		$latin =~s/_/ /g;
+    $latin =~s/boxer/ - boxer/;
 		$display .= " (" . ucfirst($latin) .")";
 	}
 	return $display;
