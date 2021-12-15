@@ -58,7 +58,18 @@ sub _build_report {
 		],
 	})->first;
 		#$schema->storage->debug(0);	
-	if ($gene) { 
+	if ($gene) {
+    if ($gene->get_column('tax_id') == 9615){
+      my $ens_xref = $gene->xrefs->search({'external_db.db_name' => 'ensembl_gene'},{prefetch => { xref => 'external_db'}})->first;
+      if ($ens_xref){
+        my $ens_release = $schema->resultset('EnsemblGene')->search({stable_id => $ens_xref->xref->xref},{})->get_column('ens_release')->max;
+        if ($ens_release >= 105){
+          $gene->set_column('latin_spp' => 'Canis_lupus_familiaris'); 
+        } else {
+          $gene->set_column('latin_spp' => 'Canis_lupus_familiarisboxer'); 
+        }
+      }
+    } 
 		return VGNC::Report::Gene->new(
 			db_result => $gene
 		);
