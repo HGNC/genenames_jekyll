@@ -163,7 +163,7 @@ published: true
 - [BioGPS](http://biogps.org/) Gene Portal System
 - [COSMIC](http://www.sanger.ac.uk/genetics/CGP/cosmic/) Catalogue of Somatic Mutations in Cancer
 - [DDBJ](http://www.ddbj.nig.ac.jp/) DNA DataBank of Japan
-- [DECIPHER](http://decipher.sanger.ac.uk/)
+- [DECIPHER](https://www.deciphergenomics.org/)
 - [ENA](http://www.ebi.ac.uk/ena/) European Nucleotide Archive
 - [GENATLAS](http://genatlas.org/) database of human genes
 - [Gene Wiki](http://en.wikipedia.org/wiki/Portal:Gene_Wiki) dedicated to the goal of applying community intelligence to the annotation of gene and protein function

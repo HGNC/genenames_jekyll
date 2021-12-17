@@ -8,7 +8,11 @@ editor: Kristian Gray
 published: true
 ---
 
-The **HGNC Comparison of Orthology Predictions (HCOP)** search is a tool that integrates and displays the orthology assertions predicted for a specified human gene, or set of human genes, by [eggNOG][1], [Ensembl Compara][2], [HGNC][3], [HomoloGene][4], [Inparanoid][5], [NCBI Gene Orthology][31], [OMA][6], [OrthoDB][7], [OrthoMCL][8], [Panther][9], [PhylomeDB][10], [PomBase][32], [TreeFam][11] and [ZFIN][12]. An indication of the reliability of a prediction is provided by the number of databases which concur. HCOP was originally designed to show orthology predictions between human and mouse, but has been expanded to include data from chimp, macaque, rat, dog, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, _C. elegans_, _Drosophila_,  _S. cerevisiae,_ and _S. pombe_ meaning that there are currently 19 genomes available for comparison in HCOP.
+The **HGNC Comparison of Orthology Predictions (HCOP)** search is a tool that integrates and displays the orthology assertions predicted for a specified human gene, or set of human genes, by [eggNOG][1], [Ensembl Compara][2], [HGNC][3], [HomoloGene][4], [Inparanoid][5], [NCBI Gene Orthology][31], [OMA][6], [OrthoDB][7], [OrthoMCL][8], [Panther][9], [PhylomeDB][10], [PomBase][32], [TreeFam][11] and [ZFIN][12]. An indication of the reliability of a prediction is provided by the number of databases which concur. HCOP was originally designed to show orthology predictions between human and mouse, but has been expanded to include data from chimp, macaque, rat, dog<sup>*</sup>, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, _C. elegans_, _Drosophila_,  _S. cerevisiae,_ and _S. pombe_ meaning that there are currently 19 genomes available for comparison in HCOP.
+
+
+<sup>*</sup>In release 105 of Ensembl the default dog assembly was changed from CanFam3.1 (a boxer) to ROS_Cfam_1.0 (a labrador retriever). As HCOP aims to be as comprehensive as possible it will include orthology data predicted using sequences from both dog genome assemblies until all the orthology sources have updated to use the Ros_Cfam_1.0 assembly data, at which point orthology predictions from CanFam3.1 will be retired. HCOP results use two different dog icons to allow users to easily distinguish which assembly the orthology prediction comes from. 
+ 
 
 ## Using the search
 
@@ -94,7 +98,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>Ensembl</td>
-      <td>Release 104</td>
+      <td>Release 105</td>
       <td>All species</td>
     </tr>
     <tr>
@@ -124,7 +128,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>OrthoMCL</td>
-      <td>Version 6.2</td>
+      <td>Version 6.8</td>
       <td>Human, mouse, dog, chicken, xenopus, zebrafish, C. elegans, fruitfly, S. cerevisiae &amp; S. pombe</td>
     </tr>
     <tr>
@@ -302,6 +306,7 @@ The files containing all species ortholog data have an additional column at the 
 
 If you use this tool or the '[Bulk Downloads][14]' in published work please reference:
 
+- Yates B, Gray KA, Jones TEM, Bruford EA. Updates to HCOP: the HGNC comparison of orthology predictions tool. Brief Bioinform. 2021 May 6. PMID: [33959747][36] DOI: [10.1093/bib/bbab155][37]
 - Wright MW, Eyre TA, Lush MJ, Povey S and Bruford EA. **HCOP: The HGNC Comparison of Orthology Predictions Search Tool.** Mamm Genome. 2005 Nov; 16(11):827-828. PMID:[16284797][15] [**PDF**][16]
 - Eyre TA, Wright MW, Lush MJ and Bruford EA. **HCOP: a searchable database of human orthology predictions.** Brief Bioinform. 2007 Jan;8(1):2-5. PMID:[16951416][17]
 - Seal RL, Gordon SM, Lush MJ, Wright MW, Bruford EA. **genenames.org: the HGNC resources in 2011.** Nucleic Acids Res. 2011 Jan;39(Database issue):D519-9. PMID: [20929869][18] [**PDF**][19]
@@ -359,3 +364,5 @@ Images used in HCOP are either used with permission from the image owner, or are
 [33]: https://www.genenames.org/tools/hcop/#!/?q=BRCA2&qtype=symbol&qtax_id=9606&ttax_id=9598&ttax_id=9544&submit=true
 [34]: https://www.genenames.org/tools/hcop/#!/?q=ENSPTRG00000005766&qtype=ensembl&qtax_id=9598&ttax_id=9606&submit=true
 [35]: https://wormbase.org
+[36]: https://pubmed.ncbi.nlm.nih.gov/33959747/
+[37]: https://doi.org/10.1093/bib/bbab155
