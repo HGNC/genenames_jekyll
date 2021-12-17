@@ -37,7 +37,7 @@ has error => (
   isa => 'Maybe[HGNC::Report::Warning]'
 );
 
-with 'HGNC::DB::Accessor';
+with 'HGNC::DB::Accessor', 'VGNC::DB::Accessor';
 
 sub _build_report {
   my $self = shift;
@@ -45,6 +45,20 @@ sub _build_report {
   $sth->execute;
   my @data = @{$sth->fetchall_arrayref({})};
   if(scalar keys %{$data[0]}){
+    my $index = 0;
+    foreach my $row ( @data ){
+      if($row->{taxon_b} == 9615 && $row->{ensembl_b}){
+        my $vgnc_sth = $self->vgnc_db_connection->dbh->prepare($self->vgnc_sql);
+        $vgnc_sth->execute($row->{ensembl_b});
+        my $release = $vgnc_sth->fetchrow();
+        if ($release && $release <= 104 ){
+          $data[$index]->{taxon_b} = 9615;
+        } else {
+          $data[$index]->{taxon_b} = 96151;
+        }
+      }
+      $index++;
+    }
     my $report = HGNC::Report::HCOP->new(
       db_results => \@data,
       suffix => 'a'
@@ -96,6 +110,15 @@ sub _build_sql {
   $sql .= "WHERE " . $dbcol . "_a $compare $species_limit";
   $sql .= " ORDER BY symbol_a, sort_order ASC, symbol_b"; 
   return $sql;
+}
+
+sub _build_vgnc_sql {
+  my $self = shift;
+  return qq{
+    SELECT max(ens_release) 
+    FROM ensembl_gene 
+    WHERE stable_id = ?
+  };
 }
 
 __PACKAGE__->meta->make_immutable;

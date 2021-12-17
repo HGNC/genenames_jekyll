@@ -124,7 +124,7 @@ sub BUILD {
     [
     HGNC::Report::Gene::ExternalResource->new(
       id => sprintf( 'Search via %s', $self->db_result->{symbol} ),
-      url => sprintf( 'https://decipher.sanger.ac.uk/search?q=%s',
+      url => sprintf( 'https://www.deciphergenomics.org/search?q=%s',
         $self->db_result->{symbol} ),
       source => 'Link only',
       type   => 'DECIPHER'
