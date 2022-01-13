@@ -13,7 +13,8 @@ published: true
 <table class="table active">
 <tbody>
 <tr>
-<td style="text-align: center;"><strong><a data-ng-anchor="#recent">2021</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#recent">2022</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#2021">2021</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2020">2020</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2010-2019">2010-2019</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2000-2009">2000-2009</a></strong></td>
@@ -22,7 +23,9 @@ published: true
 </tr>
 </tbody>
 </table>
-<h2><a id="recent"></a>2021</h2>
+<h2><a id="recent"></a>2022</h2>
+<p>Braschi B, Omran H, Witman G.B, Pazour, G.J, Pfister, K.K, Bruford, E.A, King, S.M. <strong>Consensus nomenclature for dyneins and associated assembly factors.</strong> J Cell Biol. 22022 Feb 7;221(2):e202109014. Epub 2022 Jan 10. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/35006274/">35006274</a> PMCID: <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/pmc8754002/">PMC8754002</a> DOI: <a href="https://doi.org/0.1083/jcb.202109014">10.1083/jcb.202109014</a></p>
+<h2><a id="2021"></a>2021</h2>
 <p>Braschi B, Seal RL, Tweedie S, Jones TEM, Bruford EA. <strong>The risks of using unapproved gene symbols.</strong> Am J Hum Genet. 2021 Oct 7;108(10):1813-1816. DOI:<a href="https://doi.org/10.1016/j.ajhg.2021.09.004">10.1016/j.ajhg.2021.09.004</a> PMID:<a href="https://pubmed.ncbi.nlm.nih.gov/34626580/">34626580</a> <a href="/files/PMID34626580.pdf" target="_blank">PDF</a></p>
 <p>Bruford EA, Antonescu CR, Carroll AJ, Chinnaiyan A, Cree IA, Cross NPC, Dalgleish D, Gale RP, Harrison CJ, Hastings RJ, Huret JL, Johansson B, Le Beau M, Mecucci C, Mertens F, Verhaak R, Mitelman F. <strong>HUGO Gene Nomenclature Committee (HGNC) recommendations for the designation of gene fusions.</strong> Leukemia. 2021 DOI: <a href="https://doi.org/10.1038/s41375-021-01436-6">10.1038/s41375-021-01436-6</a></p>
 <p>Yates B, Gray KA, Jones TEM, Bruford EA. <strong>Updates to HCOP: the HGNC comparison of orthology predictions tool.</strong> Brief Bioinform. 2021 May 6. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/33959747/">33959747</a>  DOI: <a href="https://doi.org/10.1093/bib/bbab155">10.1093/bib/bbab155</a></p>
