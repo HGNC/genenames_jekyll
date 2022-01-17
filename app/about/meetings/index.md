@@ -12,15 +12,28 @@ published: true
 
 <h2>Future meetings</h2>
 <ul>
-    <li><a href="https://questfororthologs.org/meetings#quest_for_orthologs_6">Quest for Orthologs 6</a> (Okazaki, Japan) 31 July-2 August 2019</li>
+    TBA
 </ul>
 
 <h2>Members of the HGNC team have attended the following meetings:</h2>
-
+<h3>2021</h3>
+<ul>
+    <li><a href="https://www.embl.org/about/info/course-and-conference-office/events/ees21-11/">The non-coding genome</a> (virtual) 13 - 15 October 2021</li>
+    <li><a href="https://questfororthologs.org/">Quest for Orthologs 6.5</a> (virtual) 2-3 August 2021</li>
+</ul>
+<h3>2020</h3>
+<ul>
+    <li><a href="https://coursesandconferences.wellcomeconnectingscience.org/event/genome-informatics-virtual-conference-20200914/">Genome Informatics 2020</a> (virtual) 14–16 September 2020</li>
+    <li><a href="https://www.sanger.ac.uk/science/biodiversity-genomics-2020/">Biodiversity Genomics 2020</a> (virtual) 5-9 October 2020</li>
+    <li><a href="https://www.embo-embl-symposia.org/symposia/2020/EES20-10/">The Complex Life of RNA 2020</a> (virtual) 7-9 October 2020</li>
+</ul>
 <h3>2019</h3>
 <ul>
     <li><a href="http://www.intlpag.org/2019/">International Plant & Animal Genome (PAG) XXVII</a> (San Diego, USA) 12-16 January 2019</li>
     <li><a href="https://www.biocuration2019.org/">12th International Biocuration Conference</a> (Cambridge, UK) 7-10 April 2019</li>
+    <li><a href="https://questfororthologs.org/meetings#quest_for_orthologs_6">Quest for Orthologs 6</a> (Okazaki, Japan) 31 July-2 August 2019</li>
+    <li><a href="https://coursesandconferences.wellcomegenomecampus.org/register/conferences/form1.aspx?e=761">RNA Informatics 2019</a> (Hinxton, UK) 9-11 September 2019</li>
+    <li><a href="https://genetics.org.uk/events/a-century-of-genetics/">A Century of Genetics</a> (Edinburgh, UK) 13-15 November 2019</li>
 </ul>
 <h3>2018</h3>
 <ul>
