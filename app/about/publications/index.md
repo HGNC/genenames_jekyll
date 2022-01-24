@@ -24,10 +24,9 @@ published: true
 </tbody>
 </table>
 <h2><a id="recent"></a>2022</h2>
-
+<p>Braschi B, Omran H, Witman G.B, Pazour, G.J, Pfister, K.K, Bruford, E.A, King, S.M. <strong>Consensus nomenclature for dyneins and associated assembly factors.</strong> J Cell Biol. 2022 Feb 7;221(2):e202109014. Epub 2022 Jan 10. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/35006274/">35006274</a> PMCID: <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/pmc8754002/">PMC8754002</a> DOI: <a href="https://doi.org/10.1083/jcb.202109014">10.1083/jcb.202109014</a></p>
 <p>Ho M, Thompson B, Fisk JN, Nebert DW, Bruford EA, Vasiliou V, Bunick CG. <strong>Update of the keratin gene family: evolution, tissue-specific expression patterns, and relevance to clinical disorders.</strong> Hum Genomics. 2022 Jan 6;16(1):1. DOI: <a href="https://doi.org/10.1186/s40246-021-00374-9">10.1186/s40246-021-00374-9</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/34991727/">34991727</a>. PMCID: <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/pmc8733776/">PMC8733776</a></p>
 
-<p>Braschi B, Omran H, Witman G.B, Pazour, G.J, Pfister, K.K, Bruford, E.A, King, S.M. <strong>Consensus nomenclature for dyneins and associated assembly factors.</strong> J Cell Biol. 2022 Feb 7;221(2):e202109014. Epub 2022 Jan 10. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/35006274/">35006274</a> PMCID: <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/pmc8754002/">PMC8754002</a> DOI: <a href="https://doi.org/10.1083/jcb.202109014">10.1083/jcb.202109014</a></p>
 <h2><a id="2021"></a>2021</h2>
 <p>Braschi B, Seal RL, Tweedie S, Jones TEM, Bruford EA. <strong>The risks of using unapproved gene symbols.</strong> Am J Hum Genet. 2021 Oct 7;108(10):1813-1816. DOI:<a href="https://doi.org/10.1016/j.ajhg.2021.09.004">10.1016/j.ajhg.2021.09.004</a> PMID:<a href="https://pubmed.ncbi.nlm.nih.gov/34626580/">34626580</a> <a href="/files/PMID34626580.pdf" target="_blank">PDF</a></p>
 <p>Bruford EA, Antonescu CR, Carroll AJ, Chinnaiyan A, Cree IA, Cross NPC, Dalgleish D, Gale RP, Harrison CJ, Hastings RJ, Huret JL, Johansson B, Le Beau M, Mecucci C, Mertens F, Verhaak R, Mitelman F. <strong>HUGO Gene Nomenclature Committee (HGNC) recommendations for the designation of gene fusions.</strong> Leukemia. 2021 DOI: <a href="https://doi.org/10.1038/s41375-021-01436-6">10.1038/s41375-021-01436-6</a></p>
