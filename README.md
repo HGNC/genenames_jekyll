@@ -1,4 +1,4 @@
-# vertbrate.genenames_jekyll
+# vertebrate.genenames_jekyll
 
 This project contains all the code for vertebrate.genenames.org.
 
