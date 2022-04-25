@@ -110,14 +110,13 @@ published: true
     </div>
     <div class="col-sm-3 team-member">
         <div>
-            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Bethan Yates" src="/img/hgnc/team/yates_beth.jpg"
-            />
+            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Shradha Mukherjee" src="/img/hgnc/team/shadow-woman.jpeg"/>
         </div>
         <div style="text-align: center;">
             <strong class="blue">Programmer</strong>
         </div>
         <div style="text-align: center;">
-            <strong class="orange">Bethan Yates</strong>
+            <strong class="orange">Shradha Mukherjee</strong>
         </div>
     </div>
 </div>
@@ -134,7 +133,7 @@ published: true
                 <strong>Nomenclature Advisors:</strong> Paul Denny, Matt Wright, Susan Gordon, Tam Sneddon, Kate Sneddon, Ruth Lovering, Varsha
                 Khodiyar, Hester Wain, Audrey Duncanson, Joseph Nahmias, Julia White</p>
             <p>
-                <strong>Bioinformatics Support:</strong> Michael Lush, Fabrice Ducluzeau, Tina Eyre, John Bowker, John Attwood</p>
+                <strong>Bioinformatics Support:</strong>Bethan Yates, Michael Lush, Fabrice Ducluzeau, Tina Eyre, John Bowker, John Attwood</p>
             <p>
                 <strong>Curatorial Support:</strong> Louise Daugherty, Conover Talbot Jr, Priya Shetty</p>
         </div>
