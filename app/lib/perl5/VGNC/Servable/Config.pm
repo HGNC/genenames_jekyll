@@ -14,7 +14,7 @@ $VGNC::Servable::Config = {
       'port'   => 4433
     }
   },
-  'genenames-vgnc-dev' => {
+  'genenames-dev' => {
     'solr' => {
       'host' => 'http://ves-hx-d6.ebi.ac.uk',
       'port' =>  8986,
