@@ -602,9 +602,6 @@ div.page {
     text-align: center;
   }
 
-  .jumbotron .game-notice {
-    margin-top: 0;
-  }
 }
 
 @media (max-width: 570px){
@@ -622,10 +619,6 @@ div.page {
   .jumbotron .survey-container p {
     font-size: 10px;
     text-align: center;
-  }
-
-  .jumbotron .game-notice {
-    font-size: 1.0rem;
   }
 
   .jumbotron .survey-container {
