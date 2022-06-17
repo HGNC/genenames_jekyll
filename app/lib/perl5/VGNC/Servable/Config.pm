@@ -230,7 +230,22 @@ $VGNC::Servable::Config = {
       'port'   => 4433,
       'schema_type' => 'VGNC::DB::Schema'  
     }
-  }
+  },
+  'genenames-dev' => {
+    'solr' => {
+      'host' => 'http://wp-p1m2-66.ebi.ac.uk',
+      'port' =>  8983,
+      'db_prefix' => 'vgnc_'
+    },
+    'db'             => {
+      'host'   => 'pg-mysql-hgnc-rel.ebi.ac.uk',
+      'user'   => 'admin',
+      'passwd' => 'grtUDX51',
+      'port'   => 4433,
+      'schema_type' => 'VGNC::DB::Schema'  
+    }
+  },
+
 };
 
 1;
