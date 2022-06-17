@@ -304,6 +304,29 @@ div.page {
   left: 0;
 }
 
+.jumbotron .survey-container {
+  border-style: solid;
+  border-width: 5px;
+  border-radius: 5px;
+  border-color: #ffc21b;
+  background-color: #fff2d1;
+  margin: 0 auto 0 auto;
+  display: block;
+  width: 535px;
+  margin-bottom: 65px;
+}
+
+.jumbotron .survey-container p {
+  font-weight: 400;
+  color: #003366;
+  margin: 0;
+  text-align: center;
+}
+
+.jumbotron .survey-container p a {
+  font-weight: 800;
+}
+
 @media (min-width: 667px) {
   .jumbotron .tag-line {
     width: 100%;
@@ -521,6 +544,91 @@ div.page {
 /* START beta banner */
 @media (max-height: 428px) {
   .larger-screens {
-    top: 60%;
+    top: 70%;
+    transform: translate(-10px, -70%);
+  }
+}
+
+@media (max-height: 400px) {
+  .gc-death-shroud, .gc-window {
+    padding-top:initial;
+  }
+  
+  .jumbotron .hgnc-logo-block {
+    width: 200px;
+  }
+
+  .jumbotron .tag-line {
+    font-size: 18px;
+  }
+
+  .jumbotron .game-notice {
+    font-size: 1.5rem;
+  }
+
+  .input-group .form-control:first-child {
+    height: 30px;
+  }
+
+  .input-group-addon {
+    font-size: 8px;
+  }
+
+  .jumbotron .search-bar .search button.btn {
+    height:30px
+  }
+
+  .search .btn .glyphicon {
+    font-size: 1.6rem;
+  }
+
+  .jumbotron div.search-bar {
+    width: 75%;
+    margin: auto;
+    padding: 10px 0 10px 0;
+  }
+
+  .query-group {
+    height: 0;
+  }
+
+  .jumbotron .survey-container {
+    width: 345px;
+    margin-bottom: 14px;
+  }
+
+  .jumbotron .survey-container p {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .jumbotron .game-notice {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 570px){
+  .jumbotron .survey-container {
+    width: 320px;
+  }
+
+  .jumbotron .survey-container p {
+    font-size: 12px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 320px){
+  .jumbotron .survey-container p {
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .jumbotron .game-notice {
+    font-size: 1.0rem;
+  }
+
+  .jumbotron .survey-container {
+    width: 200px;
   }
 }
