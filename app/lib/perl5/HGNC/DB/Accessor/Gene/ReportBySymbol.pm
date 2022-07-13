@@ -69,7 +69,8 @@ sub _build_sql {
               gd_stable_symbol as stable_symbol,
               mane_select.refseq_nuc_accs as mane_refseq,
               mane_select.ensembl_nuc_accs as mane_ensembl,
-              gc.hgnc_id as gencc_hgnc_id
+              gc.hgnc_id as gencc_hgnc_id,
+              md_alphafold as derived_alphafold
       from pub_hgnc
       left outer join (
         gene_has_family inner join family_new on gene_has_family.family_id = family_new.id
