@@ -64,7 +64,7 @@ sub BUILD {
     my @arr;
     foreach my $value (@$values){
       my ($sp) = $value =~ m/^AF-(.+)-F\d+$/;
-      push @arr, HGNC::Report::Gene::ExternalResource->new(id => $value, url => "https://alphafold.ebi.ac.uk/entry/$sp", source => 'Alphafold', type => 'Alphafold', , links => []);
+      push @arr, HGNC::Report::Gene::ExternalResource->new(id => $value, url => "https://alphafold.ebi.ac.uk/entry/$sp", source => 'AlphaFold', type => 'AlphaFold', , links => []);
     }
     push @resources, \@arr;
   }
