@@ -221,7 +221,11 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
 <div id="protein">
   <h3><a name="protein"></a>Protein resources</h3>
   <p>
-    Information on proteins encoded by the gene in question. Links are made via UniProt protein accessions. There are four possible links per Symbol Report:
+    Information on proteins encoded by the gene in question.
+  </p>
+  <h4>UniProt/SwissProt</h4>
+  <p>
+    Links are made via UniProt protein accessions. There are four possible links that we have created via the SwissProt accession:
   </p>
   <ol>
     <li>The <a href="http://www.uniprot.org/">UniProt</a> page for the encoded gene protein product. The UniProt Protein Knowledgebase is a curated protein sequence database that provides a high level of annotation, a minimal level of redundancy and high level of integration with other databases. We do not map to TrEMBL entries within UniProt, only to Swiss-Prot entries as these are manually annotated and reviewed.</li>
@@ -229,6 +233,8 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <li>The <a href="https://www.ebi.ac.uk/pdbe/">PDBe</a> page mapped to the displayed UniProt accession. PDBe is a founding member of the Worldwide Protein Data Bank which collects, organises and disseminates data on biological macromolecular structures.</li>
     <li>The <a href="http://www.reactome.org/ReactomeGWT/entrypoint.html">Reactome</a> protein-level page mapped to the displayed UniProt protein accession. Reactome is an manually curated and peer-reviewed pathway database.</li>
   </ol>
+  <h4>AlphaFold</h4>
+  <p>AlphaFold DB provides open access to protein structure predictions. In this section we display the AlphaFold accession and link to the resource using the UniProt/SwissProt accession which we obtained from AlphaFold. We only link to the SwissProt/reviewed protein structure predictions.</p>
 </div>
 <div id="clinical">
   <h3><a name="clinical"></a>Clinical resources</h3>
