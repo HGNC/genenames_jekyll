@@ -36,7 +36,6 @@ sub TO_JSON {
 sub BUILD {
   my $self = shift;
   my @resources;
-
   if($self->db_result->{'derived_uniprot'}){
     my $values = _split_by_comma($self->db_result->{'derived_uniprot'});
     my @arr;
@@ -55,6 +54,17 @@ sub BUILD {
           url  => sprintf('http://www.reactome.org/content/query?q=%s', $value),
         }
       ]);
+    }
+    push @resources, \@arr;
+  }
+  use Data::Dumper;
+
+  if($self->db_result->{'derived_alphafold'}){
+    my $values = _split_by_comma($self->db_result->{'derived_alphafold'});
+    my @arr;
+    foreach my $value (@$values){
+      my ($sp) = $value =~ m/^AF-(.+)-F\d+$/;
+      push @arr, HGNC::Report::Gene::ExternalResource->new(id => $value, url => "https://alphafold.ebi.ac.uk/entry/$sp", source => 'Alphafold', type => 'Alphafold', , links => []);
     }
     push @resources, \@arr;
   }
