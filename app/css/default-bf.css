@@ -12,6 +12,11 @@ em.fa.fa-star {
   color: #fab700;
 }
 
+#main img {
+  width: 100%;
+}
+
+
 img.spring,
 img.autumn {
   margin-left: 10px;
