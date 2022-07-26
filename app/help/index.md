@@ -16,6 +16,10 @@ published:  true
 <p>Since there are many different browsers and versions of browser being used across the world, here are some helpful tips to which browsers to use and how to enable javascript on your browser to make sure your user experience of our site is a good one.</p>
 <h2><a href="/help/custom-downloads" target="_self">Custom downloads help</a></h2>
 <p>The <a href="/download/custom">HGNC Custom Database Download script</a> serves as a front end for a <a href="http://www.mysql.com/">MySQL</a> database and provides a web-based interface which allows users to select columns of data for output, execute limited SQL queries, and save searches for future reference.</p>
+
+<h2><a href="/help/globus" target="_self">Globus file transfer help</a></h2>
+<p>Help page specifically to aid a user to download our data download files using the Globus data manager tools.</p>
+
 <h2><a href="/help/genegroup" target="_self">Gene group help</a></h2>
 <p>Help and information related to the new gene group reports.</p>
 <h2><a href="/help/hcop" target="_self">HCOP help</a></h2>
