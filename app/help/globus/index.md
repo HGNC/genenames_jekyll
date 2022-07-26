@@ -2,7 +2,7 @@
 layout: default
 title: How To Log In and Transfer Files with Globus
 date: 2022-07-25
-mod_date: Monday, July 25, 2022
+mod_date: Tuesday, July 26, 2022
 author: Kristian Gray
 editor: Kristian Gray
 published: true
