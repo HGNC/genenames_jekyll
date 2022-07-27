@@ -25,6 +25,8 @@ published: true
 </table>
 <h2><a id="recent"></a>2022</h2>
 
+<p>Seal RL, Tweedie S, Bruford EA. <strong>A standardised nomenclature for long non-coding RNAs.</strong> IUBMB Life. 2022 Jul 26. DOI: <a href="https://doi.org/10.1002/iub.2663">10.1002/iub.2663</a>, PMID: <a href="http://pubmed.ncbi.nlm.nih.gov/35880706/">35880706</a></p>
+
 <p>Mudge JM, Ruiz-Orera J, Prensner JR, Brunet MA, Calvet F, Jungreis I, Gonzalez JM, Magrane M, Martinez TF, Schulz JF, Yang YT, Albà MM, Aspden JL, Baranov PV, Bazzini AA, Bruford E, Martin MJ, Calviello L, Carvunis AR, Chen J, Couso JP, Deutsch EW, Flicek P, Frankish A, Gerstein M, Hubner N, Ingolia NT, Kellis M, Menschaert G, Moritz RL, Ohler U, Roucou X, Saghatelian A, Weissman JS, van Heesch S. <strong>Standardized annotation of translated open reading frames.</strong> Nat Biotechnol. 2022 Jul 13. DOI: <a href="https://doi.org/10.1038/s41587-022-01369-0">10.1038/s41587-022-01369-0</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/35831657">35831657</a></p>
 
 <p>Bruford E, On Behalf Of The HUGO Gene Nomenclature Committee. <strong>Comment on Herring et al. <a href="https://www.mdpi.com/2073-4409/11/6/1044">The Use of "Retardation" in FRAXA, FMRP, FMR1 and Other Designations.</a></strong> Cells. 2022 Jun 16;11(12):1937. DOI: <a href="https://doi.org/10.3390/cells11121937">10.3390/cells11121937</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/35326495/">35741066</a> PMCID: <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/pmc9221639/">PMC9221639</a></p>
