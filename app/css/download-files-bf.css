@@ -21,3 +21,10 @@ a.img-link:focus {
 .no-img-link.top-padded {
   padding-top: 8px;
 }
+
+#globus-logo {
+  background-color: #304986;
+    padding: 4px;
+    width: 38px;
+    border-radius: 8px;
+}
