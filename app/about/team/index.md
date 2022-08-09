@@ -3,7 +3,7 @@ layout: default
 title: HGNC Team
 description: Current and past HUGO Gene Nomenclature Committee (HGNC) members.
 date: 2015-06-26
-mod_date: Tuesday, May 10, 2016
+mod_date: Tuesday, Aug 09, 2022
 author: Kristian Gray
 editor: Kristian Gray
 published: true
@@ -46,18 +46,6 @@ published: true
             <strong class="orange">Susan Tweedie</strong>
         </div>
     </div>
-    <!-- <div class="col-sm-3 team-member">
-        <div>
-            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Paul Denny" src="/img/hgnc/team/denny_paul.jpg"
-            />
-        </div>
-        <div style="text-align: center;">
-            <strong class="blue">Gene Nomenclature Advisor</strong>
-        </div>
-        <div style="text-align: center;">
-            <strong class="orange">Paul Denny</strong>
-        </div>
-    </div> -->
     <div class="col-sm-3 team-member">
         <div>
             <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Bryony Braschi" src="/img/hgnc/team/braschi_bryony.jpg"
@@ -86,7 +74,7 @@ published: true
     </div>
     <div class="col-sm-3 team-member">
         <div>
-            <img style="display: block; margin-left: auto; margin-right: auto; width: 220px; height: 220px;" class="" alt="Liora Vilmovsky" src="/img/hgnc/team/vilmovsky_liora.jpg"
+            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Liora Vilmovsky" src="/img/hgnc/team/vilmovsky_liora.jpg"
             />
         </div>
         <div style="text-align: center;">
@@ -110,7 +98,7 @@ published: true
     </div>
     <div class="col-sm-3 team-member">
         <div>
-            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Shradha Mukherjee" src="/img/hgnc/team/shadow-woman.jpeg"/>
+            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Shradha Mukherjee" src="/img/hgnc/team/mukherjee_shradha.jpg"/>
         </div>
         <div style="text-align: center;">
             <strong class="blue">Programmer</strong>
@@ -133,7 +121,7 @@ published: true
                 <strong>Nomenclature Advisors:</strong> Paul Denny, Matt Wright, Susan Gordon, Tam Sneddon, Kate Sneddon, Ruth Lovering, Varsha
                 Khodiyar, Hester Wain, Audrey Duncanson, Joseph Nahmias, Julia White</p>
             <p>
-                <strong>Bioinformatics Support:</strong>Bethan Yates, Michael Lush, Fabrice Ducluzeau, Tina Eyre, John Bowker, John Attwood</p>
+                <strong>Bioinformatics Support:</strong> Bethan Yates, Michael Lush, Fabrice Ducluzeau, Tina Eyre, John Bowker, John Attwood</p>
             <p>
                 <strong>Curatorial Support:</strong> Louise Daugherty, Conover Talbot Jr, Priya Shetty</p>
         </div>
