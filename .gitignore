@@ -19,6 +19,7 @@ node_modules
 dev
 dist
 .tmp
+*.rpm
 README.txt
 app/cpan/bin
 app/cpan/lib
