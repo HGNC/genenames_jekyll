@@ -90,7 +90,7 @@ published: true
             />
         </div>
         <div style="text-align: center;">
-            <strong class="blue">Programmer</strong>
+            <strong class="blue">Senior Programmer</strong>
         </div>
         <div style="text-align: center;">
             <strong class="orange">Kristian Gray</strong>
