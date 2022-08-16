@@ -1,5 +1,5 @@
 ---
-layout:     species-list-vgnc
+layout:     species-list
 title:      Species List
 date:       2019-10-10
 mod_date:   Thursday, October 10, 2019

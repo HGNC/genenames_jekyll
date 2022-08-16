@@ -1,5 +1,5 @@
 ---
-layout:     specialist-advisors-vgnc
+layout:     specialist-advisors
 title:      Specialist advisors
 description: A list of specialist advisors for the Vertebrate Gene Nomenclature Committee (VGNC)
 date:       2016-06-27

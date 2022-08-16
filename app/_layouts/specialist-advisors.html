@@ -2,12 +2,12 @@
 <html lang="en" class="no-js" ng-controller="SpecialistAdvisorsCtrl as vm">
   <head>
     {% include gtag-head-script.html %} {% include meta-tags.html %}
-    <title>HGNC Specialist Advisors | HUGO Gene Nomenclature Committee</title>
+    <title>VGNC Specialist Advisors | Vertebrate Gene Nomenclature Committee</title>
     <link
       type="text/css"
       rel="stylesheet"
       media="all"
-      href="/css/specialist-advisors-bf.css"
+      href="/css/vgnc-specialist-advisors-bf.css"
     />
 
     <script type="text/ng-template" id="/filters/group">
@@ -22,13 +22,13 @@
     <div class="symbol-checker">
       {% include bootstrap-masthead.html %}
       <div id="main" class="container page" ng-cloak>
-        <h1 class="title">HGNC specialist advisors</h1>
+        <h1 class="title">VGNC specialist advisors</h1>
         <p>
           We welcome advice from experts in particular areas of biology. The
           following list includes some of those who already advise the
           committee, and recommend appropriate new gene symbols. Please email
           any suggestions to
-          <a href="mailto:hgnc@genenames.org">hgnc@genenames.org</a>.
+          <a href="mailto:vgnc@genenames.org">vgnc@genenames.org</a>.
         </p>
 
         <div class="panel panel-primary" ng-cloak>
@@ -46,9 +46,7 @@
                   filter="{ groupName: '/filters/group' }"
                   rowspan="{[{ row.advisors.length }]}"
                 >
-                  <a ng-href="/data/genegroup/#!/group/{[{row.groupID}]}"
-                    >{[{ row.groupName }]}</a
-                  >
+                  <a ng-href="/data/genegroup/#!/group/{[{row.groupID}]}">{[{ row.groupName }]}</a>
                 </td>
                 <!-- filter="{ advisors: 'text'}" sortable="'advisors'" -->
                 <td
@@ -128,6 +126,6 @@
       </div>
       <hgnc-footer></hgnc-footer>
     </div>
-    <script type="text/javascript" src="/js/specialist-advisors-bf.js"></script>
+    <script type="text/javascript" src="/js/vgnc-specialist-advisors-bf.js"></script>
   </body>
 </html>
