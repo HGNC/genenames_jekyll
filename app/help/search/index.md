@@ -1,5 +1,5 @@
 ---
-layout:     default-vgnc
+layout:     default
 title:      Search help
 date:       2016-07-20
 mod_date:   Wednesday, July 20, 2016

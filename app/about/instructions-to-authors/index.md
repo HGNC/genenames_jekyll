@@ -1,5 +1,5 @@
 ---
-layout: default-vgnc
+layout: default
 title: Recommended Nomenclature Instructions to Authors
 description: Information the Vertebrate Gene Nomenclature Committee (VGNC) suggest journals and publishers include in the "Instructions to Authors" section of journal guidelines for paper submission.
 date: 2020-05-20

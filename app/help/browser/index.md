@@ -1,5 +1,5 @@
 ---
-layout:     default-vgnc
+layout:     default
 no_toc:     true
 title:      Browser help
 date:       2016-07-20

@@ -1,5 +1,5 @@
 ---
-layout:     default-vgnc
+layout:     default
 title:      Contact details
 description: Contact details for the Vertebrate Gene Nomenclature Committee (VGNC).
 date:       2016-05-12

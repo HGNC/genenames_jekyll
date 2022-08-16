@@ -1,5 +1,5 @@
 ---
-layout: default-vgnc
+layout: default
 title: Gene groups help
 date: 2016-07-21
 mod_date: Thurday, July 21, 2016

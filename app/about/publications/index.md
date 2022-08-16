@@ -1,5 +1,5 @@
 ---
-layout:     default-vgnc
+layout:     default
 no_toc:     true
 title:      VGNC publications
 date:       2016-05-11

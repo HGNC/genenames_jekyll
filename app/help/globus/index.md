@@ -1,5 +1,5 @@
 ---
-layout: default-vgnc
+layout: default
 title: How To Log In and Transfer Files with Globus
 date: 2022-08-02
 mod_date: Tuesday, July 26, 2022

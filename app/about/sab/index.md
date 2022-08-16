@@ -1,5 +1,5 @@
 ---
-layout: default-vgnc
+layout: default
 no_toc: true
 title: Scientific Advisory Board
 description: The Scientific Advisory Board (SAB) members for the HUGO Gene Nomenclature Committee (HGNC)

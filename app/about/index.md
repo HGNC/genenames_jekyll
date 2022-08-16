@@ -1,5 +1,5 @@
 ---
-layout: default-vgnc
+layout: default
 title: About the VGNC
 description: A page describing the role of the Vertebrate Gene Nomenclature Committee (VGNC).
 date: 2019-10-10
