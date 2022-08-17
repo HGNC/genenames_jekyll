@@ -3,14 +3,14 @@ import angular from "angular";
 import "ng-table";
 import "angular-spinner";
 
-let specAdModule = angular.module("hgnc.specialistAdvisors", [
+let specAdModule = angular.module("vgnc.specialistAdvisors", [
   "ngTable", "angularSpinner"
 ]);
 
 import SpecialistAdvisors from "./specialist-advisors.service";
-angular.module("hgnc.specialistAdvisors").service("SpecialistAdvisors", SpecialistAdvisors);
+angular.module("vgnc.specialistAdvisors").service("SpecialistAdvisors", SpecialistAdvisors);
 
-import SpecialistAdvisorsCtrl from "./../specialist-advisors/specialist-advisors.controller";
-angular.module("hgnc.specialistAdvisors").controller("SpecialistAdvisorsCtrl", SpecialistAdvisorsCtrl);
+import SpecialistAdvisorsCtrl from "./specialist-advisors.controller";
+angular.module("vgnc.specialistAdvisors").controller("SpecialistAdvisorsCtrl", SpecialistAdvisorsCtrl);
 
 export default specAdModule;

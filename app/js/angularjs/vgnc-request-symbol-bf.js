@@ -12,16 +12,16 @@ require('./../../css/vgnc-request-symbol-bf.css');
 
 const requires = [
   'templates',
-  'hgnc.components',
-  'hgnc.requestSymbol'
+  'vgnc.components',
+  'vgnc.requestSymbol'
 ];
 
-window.app = angular.module('hgnc', requires);
+window.app = angular.module('vgnc', requires);
 
-angular.module('hgnc').constant('AppConstants', constants);
+angular.module('vgnc').constant('AppConstants', constants);
 
-angular.module('hgnc').config(appConfig);
+angular.module('vgnc').config(appConfig);
 
-angular.bootstrap(document, ['hgnc'], {
+angular.bootstrap(document, ['vgnc'], {
   strictDi: true
 });

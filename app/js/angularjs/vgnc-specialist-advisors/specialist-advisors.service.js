@@ -1,11 +1,17 @@
-import SpecialistAdvisors from "./../specialist-advisors/specialist-advisors.service";
+export default class SpecialistAdvisors {
+  
+  constructor($q, $http){
+    'ngInject';
 
-SpecialistAdvisors.prototype.getAllAdvisors = function(param) {
-  const url = "/cgi-bin/advisor/index-vgnc";
+    this._$q = $q;
+    this._$http = $http;
+  }
 
-  return this._$http.get(url)
-    .then((res) => res)
-    .catch((err) => this._$q.reject(err));
+  getAllAdvisors(){
+    const url = '/cgi-bin/advisor/index-vgnc';
+
+    return this._$http.get(url)
+      .then((res) => res)
+      .catch((err) => this._$q.reject(err));
+  }
 }
-
-export default SpecialistAdvisors;

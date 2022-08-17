@@ -1,7 +1,7 @@
 import SReportCtrl from './symbol-report.controller';
 
 let SymbolReport = {
-  templateUrl: 'vgnc-symbol-report/symbol-report/vgnc-symbol-report.html',
+  templateUrl: 'vgnc-symbol-report/symbol-report/symbol-report.html',
   controller: SReportCtrl,
   controllerAs: 'vm',
   bindings: {

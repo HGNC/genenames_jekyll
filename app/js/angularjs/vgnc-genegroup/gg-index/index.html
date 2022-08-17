@@ -16,11 +16,11 @@ i<div id="main" class="container" ng-cloak>
       <table ng-table="vm.tableParams" class="table" show-filter="true">
         <tr ng-repeat="row in $data | orderBy : groupName" vstore="outerOdd=$odd" ng-class="{stripe: $odd}">
           
-          <td title="'Group'" data-th="Group" filter="{ groupName: 'genegroup/filters/group.html' }">
+          <td title="'Group'" data-th="Group" filter="{ groupName: 'vgnc-genegroup/filters/group.html' }">
             <a ng-href="/data/genegroup/#!/group/{[{row.groupID}]}">{[{ row.groupName }]}</a>
           </td>
           <!-- filter="{ advisors: 'text'}" sortable="'advisors'" -->
-          <td title="'Root symbol'" data-th="Root symbol" filter="{ rootSymbol: 'genegroup/filters/root-symbol.html'}" ng-bind="row.rootSymbol"></td>
+          <td title="'Root symbol'" data-th="Root symbol" filter="{ rootSymbol: 'vgnc-genegroup/filters/root-symbol.html'}" ng-bind="row.rootSymbol"></td>
         </tr>
         
       </table>

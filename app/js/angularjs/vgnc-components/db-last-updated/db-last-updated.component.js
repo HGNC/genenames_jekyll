@@ -23,7 +23,7 @@ class DBLastUpdatedCtrl {
 }
 
 let DBLastUpdated = {
-  templateUrl: 'components/db-last-updated/db-last-updated.html',
+  templateUrl: 'vgnc-components/db-last-updated/db-last-updated.html',
   controllerAs: 'vm',
   controller: DBLastUpdatedCtrl
 };

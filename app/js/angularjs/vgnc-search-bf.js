@@ -12,15 +12,15 @@ require('./../../css/vgnc-search-bf.css');
 
 const requires = [
   'templates',
-  'hgnc.components',
-  'hgnc.services',
-  'hgnc.search'
+  'vgnc.components',
+  'vgnc.services',
+  'vgnc.search'
 ];
 
-window.app = angular.module('hgnc', requires);
+window.app = angular.module('vgnc', requires);
 
-angular.module('hgnc').config(appConfig);
+angular.module('vgnc').config(appConfig);
 
-angular.bootstrap(document, ['hgnc'], {
+angular.bootstrap(document, ['vgnc'], {
   strictDi: true
 });

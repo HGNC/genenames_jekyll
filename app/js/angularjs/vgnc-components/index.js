@@ -3,7 +3,7 @@ import 'angular-ui-bootstrap';
 
 
 const requires = ['ui.bootstrap'];
-let compMod = angular.module('hgnc.components', requires);
+let compMod = angular.module('vgnc.components', requires);
 
 import SearchBar from './search-bar/search-bar.component';
 compMod.component('searchBar', SearchBar);
@@ -11,28 +11,28 @@ compMod.component('searchBar', SearchBar);
 import Footer from './footer/footer.component';
 compMod.component('hgncFooter', Footer);
 
-import ARecogSelf from './../components/anchors/a-recog-self.component';
+import ARecogSelf from './anchors/a-recog-self.component';
 compMod.component('aRecogSelf', ARecogSelf);
 
-import ExternalToTab from './../components/anchors/a-external-to-tab.directive';
+import ExternalToTab from './anchors/a-external-to-tab.directive';
 compMod.directive('externalToTab', ExternalToTab);
 
-import NgAnchor from './../components/anchors/ng-anchor-link.directive';
+import NgAnchor from './anchors/ng-anchor-link.directive';
 compMod.directive('ngAnchor', NgAnchor);
 
-import VStore from './../components/variable-store.directive';
+import VStore from './variable-store.directive';
 compMod.directive('vstore', VStore);
 
-import ModalCtrl from './../components/modal/modal.controller';
+import ModalCtrl from './modal/modal.controller';
 compMod.controller('ModalCtrl', ModalCtrl);
 
-import Modal from './../components/modal/modal.service';
+import Modal from './modal/modal.service';
 compMod.service('Modal', Modal);
 
-import HelpModalCtrl from './../components/help-modal/help-modal.controller';
+import HelpModalCtrl from './help-modal/help-modal.controller';
 compMod.controller('HelpModalCtrl', HelpModalCtrl);
 
-import HelpModal from './../components/help-modal/help-modal.service';
+import HelpModal from './help-modal/help-modal.service';
 compMod.service('HelpModal', HelpModal);
 
 import GetDBLastUpdated from './db-last-updated/db-last-updated.service';

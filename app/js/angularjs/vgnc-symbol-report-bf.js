@@ -11,14 +11,14 @@ require('./../../css/vgnc-symbol-report-bf.css');
 
 const requires = [
   'templates',
-  'hgnc.components',
-  'hgnc.symbolReport'
+  'vgnc.components',
+  'vgnc.symbolReport'
 ];
 
-window.app = angular.module('hgnc', requires);
+window.app = angular.module('vgnc', requires);
 
-angular.module('hgnc').config(appConfig);
+angular.module('vgnc').config(appConfig);
 
-angular.bootstrap(document, ['hgnc'], {
+angular.bootstrap(document, ['vgnc'], {
   strictDi: true
 });

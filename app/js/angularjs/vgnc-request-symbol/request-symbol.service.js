@@ -1,28 +1,35 @@
-import RequestSymbol from './../request-symbol/request-symbol.service';
-
-RequestSymbol.prototype.submit = function(params) {
-  const url = '/cgi-bin/contact/vgnc-request-symbol';
+export default class RequestSymbol {
   
-  return this._$http({
-    url: url,
-    method: 'POST',
-    data: this._$httpParamSerializerJQLike(params),
-    headers : {
-     'Content-Type': 'application/x-www-form-urlencoded'
-    },
-  }).then((res) => res.data).catch((err) => this._$q.reject(err));
-}
+  constructor($q, $httpParamSerializerJQLike, $http){
+    'ngInject';
 
-RequestSymbol.prototype.species = function(params) {
-  const url = '/cgi-bin/species-list';
-  return this._$http({
-    url: url,
-    method: 'POST',
-    data: this._$httpParamSerializerJQLike(params),
-    headers : {
-     'Content-Type': 'application/x-www-form-urlencoded'
-    },
-  }).then((res) => res).catch((err) => this._$q.reject(err)); 
-}
+    this._$q = $q;
+    this._$httpParamSerializerJQLike = $httpParamSerializerJQLike
+    this._$http = $http;
+  }
 
-export default RequestSymbol;
+  submit(params){
+    const url = '/cgi-bin/contact/vgnc-request-symbol';
+    
+    return this._$http({
+      url: url,
+      method: 'POST',
+      data: this._$httpParamSerializerJQLike(params),
+      headers : {
+       'Content-Type': 'application/x-www-form-urlencoded'
+      },
+    }).then((res) => res.data).catch((err) => this._$q.reject(err));
+  }
+
+  species(params) {
+    const url = '/cgi-bin/species-list';
+    return this._$http({
+      url: url,
+      method: 'POST',
+      data: this._$httpParamSerializerJQLike(params),
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+    }).then((res) => res).catch((err) => this._$q.reject(err));
+  }
+}

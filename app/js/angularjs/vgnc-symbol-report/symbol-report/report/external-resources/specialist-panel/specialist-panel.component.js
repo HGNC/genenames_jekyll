@@ -1,4 +1,4 @@
-import ExtResCtrl from './../../../../../symbol-report/symbol-report/report/external-resources/external-resources.controller';
+import ExtResCtrl from './../external-resources.controller';
 
 const SpecialistPanel = {
   templateUrl: 

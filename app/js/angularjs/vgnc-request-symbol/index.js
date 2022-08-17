@@ -4,17 +4,17 @@ import 'angular-no-captcha';
 import 'angular-bootstrap-show-errors';
 
 // Mount on window for testing
-let requestModule = angular.module('hgnc.requestSymbol', [
+let requestModule = angular.module('vgnc.requestSymbol', [
   'noCAPTCHA', 'ui.bootstrap.showErrors'
 ]);
 
-import requestSymbolConfig from './../request-symbol/request-symbol.config';
-angular.module('hgnc.requestSymbol').config(requestSymbolConfig);
+import requestSymbolConfig from './request-symbol.config';
+angular.module('vgnc.requestSymbol').config(requestSymbolConfig);
 
 import RequestSymbol from './request-symbol.service';
-angular.module('hgnc.requestSymbol').service('RequestSymbol', RequestSymbol);
+angular.module('vgnc.requestSymbol').service('RequestSymbol', RequestSymbol);
 
 import vgncRequestSymbolCtrl from './request-symbol.controller';
-angular.module('hgnc.requestSymbol').controller('vgncRequestSymbolCtrl', vgncRequestSymbolCtrl);
+angular.module('vgnc.requestSymbol').controller('vgncRequestSymbolCtrl', vgncRequestSymbolCtrl);
 
 export default requestModule;
