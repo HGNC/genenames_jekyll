@@ -9,7 +9,7 @@ export default class RequestSymbol {
   }
 
   submit(params){
-    const url = '/cgi-bin/contact/vgnc-request-symbol';
+    const url = '/cgi-bin/contact/request-symbol';
     
     return this._$http({
       url: url,

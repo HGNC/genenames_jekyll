@@ -8,10 +8,10 @@ use open qw(:std :utf8);
 use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
 use JSON qw( decode_json encode_json );
 use bytes;
-use HGNC::DB::Accessor::GeneGroup::Advisors::Index;
+use VGNC::DB::Accessor::GeneGroup::Advisors::Index;
 
 my $r = Apache2::RequestUtil->request;
-my $index = HGNC::DB::Accessor::GeneGroup::Advisors::Index->new;
+my $index = VGNC::DB::Accessor::GeneGroup::Advisors::Index->new;
 
   
 if($index->all_genegroup_advisors){

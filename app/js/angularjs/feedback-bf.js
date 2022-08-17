@@ -9,7 +9,7 @@ import './components';
 import './feedback';
 
 
-require('./../../css/vgnc-feedback-bf.css');
+require('./../../css/feedback-bf.css');
 
 const requires = [
   'templates',

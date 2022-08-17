@@ -14,7 +14,7 @@ export default class SymbolReport {
     } else {
       param = `symbol=${param}`;
     }
-    const url = `/cgi-bin/gene/vgnc-symbol-report?${param}`;
+    const url = `/cgi-bin/gene/symbol-report?${param}`;
     return this._$http.get(url)
     .then((response) => response)
     .catch((error) => this._$q.reject(error));

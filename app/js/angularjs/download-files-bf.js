@@ -7,7 +7,7 @@ import './components';
 import './download-files';
 import './../main';
 
-require('./../../css/vgnc-download-files-bf.css');
+require('./../../css/download-files-bf.css');
 
 const requires = [
   'templates',

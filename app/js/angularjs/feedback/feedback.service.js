@@ -10,7 +10,7 @@ export default class Feedback {
   }
 
   submit(params){
-    const url = '/cgi-bin/contact/vgnc-feedback';
+    const url = '/cgi-bin/contact/feedback';
     
     return this._$http({
       url: url,

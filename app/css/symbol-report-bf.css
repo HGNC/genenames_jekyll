@@ -3,7 +3,6 @@
 @import "/css/jquery.cookiebar.css";
 @import "/css/genenames.css";
 @import "/css/firefox.css";
-@import "/css/hcop-bf.css";
 
 .nav,
 .pagination,
@@ -462,3 +461,26 @@ div.app-name p {
 }
 
 /* reduce space - STOP */
+
+@import "/css/vgnc.css";
+
+.page-title .gene-symbol {
+  color: #41924b;
+}
+
+.title-bar {
+  color: #41924b;
+}
+
+img.symbol-species {
+	float: right;
+}
+
+.hgnc-table {
+	float: left;
+  width: 100%;
+}
+
+.sp-table {
+  width: 90%;
+}

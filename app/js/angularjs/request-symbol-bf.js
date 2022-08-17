@@ -8,7 +8,7 @@ import './config/app.templates';
 import './components';
 import './request-symbol';
 
-require('./../../css/vgnc-request-symbol-bf.css');
+require('./../../css/request-symbol-bf.css');
 
 const requires = [
   'templates',

@@ -7,7 +7,7 @@ export default class DBLastUpdated {
   }
 
   getDate(){
-    const url = '/cgi-bin/statistics/vgnc-db-last-updated';
+    const url = '/cgi-bin/statistics/db-last-updated';
     return this._$http.get(url)
       .then((response) => {
         return new Date(response.data.date);

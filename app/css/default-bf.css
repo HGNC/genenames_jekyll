@@ -8,25 +8,12 @@
 @import "/css/toc.css";
 @import "/css/responsive-media.css";
 
-em.fa.fa-star {
-  color: #fab700;
-}
-
-img.spring,
-img.autumn {
-  margin-left: 10px;
-}
-
-table.table-post th,
-table.table-post td {
-  padding: 1rem;
-  border: 1px solid;
-}
-
-img.announcement {
-  width: 100%;
-}
-
 #main dd {
   margin-left: 20px;
+}
+
+@import "/css/vgnc.css";
+
+#main img {
+  width: 100%;
 }

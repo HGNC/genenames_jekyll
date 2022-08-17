@@ -8,7 +8,7 @@ import './components';
 import './species-list';
 
 
-require('./../../css/vgnc-species-list-bf.css');
+require('./../../css/species-list-bf.css');
 
 const requires = [
   'templates',

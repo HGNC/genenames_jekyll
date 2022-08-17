@@ -7,7 +7,7 @@ export default class Genegroup {
   }
 
   getGroup(id){
-    const baseurl = '/cgi-bin/genegroup/vgnc-group';
+    const baseurl = '/cgi-bin/genegroup/group';
     const url = baseurl + '?id=' + id;
     return this._$http.get(url)
       .then((response) => response)
@@ -15,7 +15,7 @@ export default class Genegroup {
   }
 
   getConnections(id){
-    const baseurl = '/cgi-bin/genegroup/vgnc-connections';
+    const baseurl = '/cgi-bin/genegroup/connections';
     const url = baseurl + '?id=' + id;
     return this._$http.get(url)
       .then((response) => response)
@@ -23,12 +23,12 @@ export default class Genegroup {
   }
 
   getGroupIndex(){
-    const url = '/cgi-bin/genegroup/vgnc-index';
+    const url = '/cgi-bin/genegroup/index';
 	  return this._$http.get(url);
   }
 
   getLocusTypeStats(id){
-    const baseurl = '/cgi-bin/genegroup/vgnc-locus-type-stats';
+    const baseurl = '/cgi-bin/genegroup/locus-type-stats';
     const url = baseurl + '?id=' + id;
     return this._$http.get(url)
       .then((response) => response)
@@ -36,7 +36,7 @@ export default class Genegroup {
   }
   
   getRecursiveLocusTypeStats(id){
-    const baseurl = '/cgi-bin/genegroup/vgnc-locus-type-stats';
+    const baseurl = '/cgi-bin/genegroup/locus-type-stats';
     const url = baseurl + '?id=' + id + '&recursive=true';
     return this._$http.get(url)
       .then((response) => response)
@@ -44,7 +44,7 @@ export default class Genegroup {
   }
   
   getGenesRecursively(id){
-    const baseurl = '/cgi-bin/genegroup/vgnc-all-genes-under-hierarchy';
+    const baseurl = '/cgi-bin/genegroup/all-genes-under-hierarchy';
     const url = baseurl + '?id=' + id;
     return this._$http.get(url)
              .then((response) => response)

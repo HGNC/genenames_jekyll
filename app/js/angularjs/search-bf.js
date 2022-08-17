@@ -8,7 +8,7 @@ import './services';
 import './search';
 import './../main';
 
-require('./../../css/vgnc-search-bf.css');
+require('./../../css/search-bf.css');
 
 const requires = [
   'templates',

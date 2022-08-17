@@ -7,13 +7,13 @@ use utf8;
 use open qw(:std :utf8);
 use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE HTTP_BAD_REQUEST HTTP_INTERNAL_SERVER_ERROR);
 use JSON qw( decode_json encode_json );
-use HGNC::DB::Accessor::GeneGroup::Genes::GenesInSubgroups;
+use VGNC::DB::Accessor::GeneGroup::Genes::GenesInSubgroups;
 
 my $r = Apache2::RequestUtil->request;
 my $req = Apache2::Request->new($r);
 my $id = $req->param('id');
 eval {
-  my $accessor = HGNC::DB::Accessor::GeneGroup::Genes::GenesInSubgroups->new(id => $id);
+  my $accessor = VGNC::DB::Accessor::GeneGroup::Genes::GenesInSubgroups->new(id => $id);
   if($accessor->genes){
     my $json = JSON->new;
     my $json_text = $json->encode($accessor->genes);

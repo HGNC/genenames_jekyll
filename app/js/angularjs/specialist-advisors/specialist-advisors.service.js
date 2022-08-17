@@ -8,7 +8,7 @@ export default class SpecialistAdvisors {
   }
 
   getAllAdvisors(){
-    const url = '/cgi-bin/advisor/index-vgnc';
+    const url = '/cgi-bin/advisor/index';
 
     return this._$http.get(url)
       .then((res) => res)

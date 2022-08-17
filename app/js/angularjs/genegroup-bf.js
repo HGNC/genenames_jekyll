@@ -7,7 +7,7 @@ import './components';
 import './genegroup';
 import './../main';
 
-require('./../../css/vgnc-genegroup-bf.css');
+require('./../../css/genegroup-bf.css');
 
 const requires = [
   'templates',

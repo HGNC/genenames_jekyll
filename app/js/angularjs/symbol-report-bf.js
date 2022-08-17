@@ -7,7 +7,7 @@ import './components';
 import './symbol-report';
 import './../main';
 
-require('./../../css/vgnc-symbol-report-bf.css');
+require('./../../css/symbol-report-bf.css');
 
 const requires = [
   'templates',

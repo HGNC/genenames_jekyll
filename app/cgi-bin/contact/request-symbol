@@ -4,7 +4,7 @@ use Modern::Perl '2010';
 use Apache2::RequestUtil;
 use Apache2::Request;
 use Apache2::Const -compile => qw(HTTP_BAD_REQUEST OK DONE);
-use HGNC::CaptchaForm::RequestSymbol;
+use VGNC::CaptchaForm::RequestSymbol;
 
 my $r = Apache2::RequestUtil->request;
 my $req = Apache2::Request->new($r);
@@ -27,7 +27,7 @@ my $prot_seq    = $req->param('protSeq') || '';
 my $comments    = $req->param('comments') || '';
 my $consent     = $req->param('consent') || 'None';
 my $is_test     = $req->param('test') || 0;
-my $form = HGNC::CaptchaForm::RequestSymbol->new(
+my $form = VGNC::CaptchaForm::RequestSymbol->new(
   recaptcha   => $recaptcha,
   group_name => $group_name,
   first_name  => $first_name,

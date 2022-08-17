@@ -8,7 +8,7 @@ import './components';
 import './specialist-advisors';
 
 
-require('./../../css/vgnc-specialist-advisors-bf.css');
+require('./../../css/specialist-advisors-bf.css');
 
 const requires = [
   'templates',

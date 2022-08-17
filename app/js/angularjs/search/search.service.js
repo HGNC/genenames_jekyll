@@ -10,10 +10,10 @@ export default class Search {
 
   createURL(){
     const ajaxURL = {
-		  '/all': '/cgi-bin/search/vgnc-all',
-		  '/genes': '/cgi-bin/search/vgnc-gene',
-      '/vgncGenes': '/cgi-bin/search/vgnc-gene',
-		  '/groups': '/cgi-bin/search/vgnc-group',
+		  '/all': '/cgi-bin/search/all',
+		  '/genes': '/cgi-bin/search/gene',
+      '/vgncGenes': '/cgi-bin/search/gene',
+		  '/groups': '/cgi-bin/search/group',
     };
 
     let searchURL = ajaxURL[this._Location.path()] || ajaxURL['/all'];

@@ -22,7 +22,7 @@ export default class DownloadFiles{
   }
   
   getReferenceStats(species, chr){
-    var url = `/cgi-bin/statistics/vgnc-symbol-reports-by-chromosome?species=${species}&chr=${chr}`;
+    var url = `/cgi-bin/statistics/symbol-reports-by-chromosome?species=${species}&chr=${chr}`;
     return this._$http.get(url)
       .then((response) => response.data)
       .catch((error) => this._$q.reject(error));

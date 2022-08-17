@@ -6,7 +6,7 @@ import './config/app.templates';
 import './components';
 import './../main';
 
-require('./../../css/vgnc-home-bf.css');
+require('./../../css/home-bf.css');
 
 const requires = [
   'templates',
