@@ -3,7 +3,7 @@ package HGNC::Servable::Config;
 $HGNC::Servable::Config = {
   'localhost.localdomain' => {
     'solr' => {
-      'host'      => 'http://ves-hx-d6.ebi.ac.uk',
+      'host'      => 'http://wp-np2-66.ebi.ac.uk',
       'port'      => 8986,
       'db_suffix' => ''
     },
@@ -43,7 +43,7 @@ $HGNC::Servable::Config = {
   # This server replaces ves-hx-bd
   'wp-np2-7a.ebi.ac.uk' => {
     'solr' => {
-      'host'      => 'http://ves-hx-d6.ebi.ac.uk',
+      'host'      => 'http://wp-np2-66.ebi.ac.uk',
       'port'      => 8986,
       'db_suffix' => ''
     },
@@ -57,7 +57,7 @@ $HGNC::Servable::Config = {
   # This server replaces ves-hx-d5
   'wp-np2-6f.ebi.ac.uk' => {
     'solr' => {
-      'host'      => 'http://ves-hx-d6.ebi.ac.uk',
+      'host'      => 'http://wp-np2-66.ebi.ac.uk',
       'port'      => 8986,
       'db_suffix' => ''
     },
@@ -71,7 +71,7 @@ $HGNC::Servable::Config = {
   # This server replaces ves-hx-d4
   'wp-np2-6b.ebi.ac.uk' => {
     'solr' => {
-      'host'      => 'http://ves-hx-d6.ebi.ac.uk',
+      'host'      => 'http://wp-np2-66.ebi.ac.uk',
       'port'      => 8986,
       'db_suffix' => ''
     },
