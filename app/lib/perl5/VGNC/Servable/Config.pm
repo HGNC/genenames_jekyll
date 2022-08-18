@@ -3,7 +3,7 @@ package VGNC::Servable::Config;
 $VGNC::Servable::Config = {
   'localhost.localdomain' => {
     'solr' => {
-      'host' => 'http://ves-hx-d6.ebi.ac.uk',
+      'host' => 'http://wp-np2-66.ebi.ac.uk',
       'port' =>  8986,
       'db_prefix' => 'vgnc_'
     },
@@ -17,7 +17,7 @@ $VGNC::Servable::Config = {
   # ves-hx-bd
   'wp-np2-7a.ebi.ac.uk' => {
     'solr' => {
-      'host' => 'http://ves-hx-d6.ebi.ac.uk',
+      'host' => 'http://wp-np2-66.ebi.ac.uk',
       'port' => 8986,
       'db_prefix' => 'vgnc_'
     },
@@ -32,7 +32,7 @@ $VGNC::Servable::Config = {
   # ves-hx-d4
   'wp-np2-6b.ebi.ac.uk' => {
     'solr' => {
-      'host' => 'http://ves-hx-d6.ebi.ac.uk',
+      'host' => 'http://wp-np2-66.ebi.ac.uk',
       'port' =>  8986,
       'db_prefix' => 'vgnc_'
     },
