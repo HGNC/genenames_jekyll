@@ -101,9 +101,9 @@ published: true
     The HGNC will not usually assign gene symbols to alternative transcripts or splice variants.
 </p>
 
-<h3>Q: When should I use italics?</h3>
+<h3>When should I use italics?</h3>
 <p>
-A: The HGNC endorses the use of italicised gene symbols when referring to genes, alleles and RNAs. This distinguishes them from proteins which can be referred to using the non-italicised gene symbol, e.g. the <i>BRAF(italic - remove this bracketed tag)</i> mRNA encodes the BRAF protein.
+The HGNC endorses the use of italicised gene symbols when referring to genes, alleles and RNAs. This distinguishes them from proteins which can be referred to using the non-italicised gene symbol, e.g. the <i>BRAF(italic - remove this bracketed tag)</i> mRNA encodes the BRAF protein.
 </p>
 
 <h3>How should I refer to the protein encoded by a gene?</h3>
