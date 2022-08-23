@@ -4,9 +4,9 @@ no_toc: true
 title: HGNC publications
 description: HUGO Gene Nomenclature Committee (HGNC) publication list from 1978 to the present day.
 date: 2016-05-11
-mod_date: Tuesday, May 24, 2016
+mod_date: Monday, August 22, 2022
 author: Kristian Gray
-editor: Kristian Gray
+editor: Shradha Mukherjee
 published: true
 ---
 
