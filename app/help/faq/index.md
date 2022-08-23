@@ -2,9 +2,9 @@
 layout: default
 title: Frequently asked questions
 date: 2016-06-14
-mod_date: Tuesday, June 14, 2016
+mod_date: Monday, August 22, 2022
 author: Kristian Gray
-editor: Kristian Gray
+editor: Shradha Mukherjee
 published: true
 ---
 
@@ -103,7 +103,7 @@ published: true
 
 <h3>When should I use italics?</h3>
 <p>
-The HGNC endorses the use of italicised gene symbols when referring to genes, alleles and RNAs. This distinguishes them from proteins which can be referred to using the non-italicised gene symbol, e.g. the <i>BRAF(italic - remove this bracketed tag)</i> mRNA encodes the BRAF protein.
+The HGNC endorses the use of italicised gene symbols when referring to genes, alleles and RNAs. This distinguishes them from proteins which can be referred to using the non-italicised gene symbol, e.g. the <i>BRAF</i> mRNA encodes the BRAF protein.
 </p>
 
 <h3>How should I refer to the protein encoded by a gene?</h3>
