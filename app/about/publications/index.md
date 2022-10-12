@@ -4,9 +4,9 @@ no_toc: true
 title: HGNC publications
 description: HUGO Gene Nomenclature Committee (HGNC) publication list from 1978 to the present day.
 date: 2016-05-11
-mod_date: Monday, August 22, 2022
+mod_date: Wednesday, October 12, 2022
 author: Kristian Gray
-editor: Shradha Mukherjee
+editor: Kristian Gray
 published: true
 ---
 
@@ -24,6 +24,8 @@ published: true
 </tbody>
 </table>
 <h2><a id="recent"></a>2022</h2>
+
+<p>Seal RL, Denny P, Bruford EA, Gribkova AK, Landsman D, Marzluff WF, McAndrews M, Panchenko AR, Shaytan AK, Talbert PB. <strong>A standardized nomenclature for mammalian histone genes.</strong> Epigenetics Chromatin. 2022 Oct 1;15(1):34. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/36180920">36180920</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9526256/">PMC9526256</a></p>
 
 <p>Seal RL, Tweedie S, Bruford EA. <strong>A standardised nomenclature for long non-coding RNAs.</strong> IUBMB Life. 2022 Jul 26. DOI: <a href="https://doi.org/10.1002/iub.2663">10.1002/iub.2663</a>, PMID: <a href="http://pubmed.ncbi.nlm.nih.gov/35880706/">35880706</a></p>
 
