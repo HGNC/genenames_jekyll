@@ -131,6 +131,9 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <li><strong>unplaced</strong> - named gene is annotated on an unplaced/unlocalized scaffold of the human reference assembly</li>
     <li><strong>reserved</strong> - named gene has never been annotated on any human assembly</li>
   </ul>
+  <p>
+    We do not include "start and stop" genomic coordinates in our data because these often differ between annotations; instead we provide links out to annotation resources in the gene resources section of the symbol report."
+  </p>
 </div>
 <div id="gene_group">
   <h3><a name="gene_group"></a>Gene groups</h3>
