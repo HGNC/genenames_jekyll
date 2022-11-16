@@ -1,7 +1,8 @@
 import angular from "angular";
 import "angular-ui-bootstrap";
+import 'angular-spinner';
 
-const requires = ["ui.bootstrap"];
+const requires = ["ui.bootstrap", "angularSpinner"];
 let compMod = angular.module("hgnc.components", requires);
 
 import SearchBar from "./search-bar/search-bar.component";
@@ -42,5 +43,14 @@ compMod.service("GetDBLastUpdated", GetDBLastUpdated);
 
 import DBLastUpdated from "./db-last-updated/db-last-updated.component";
 compMod.component("dbLastUpdated", DBLastUpdated);
+
+import HTTPMethods from "../services/http-method.service";
+compMod.service("HTTPMethods", HTTPMethods);
+
+import DisplayXMLCode from "./display-xml-code/display-xml-code.component";
+compMod.component("displayXmlCode", DisplayXMLCode);
+
+import DisplayJSON from "./display-json/display-json.component";
+compMod.component("displayJson", DisplayJSON);
 
 export default compMod;
