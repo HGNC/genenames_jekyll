@@ -30,8 +30,8 @@
     "superfish": "1.7.9"
   },
   "devDependencies": {
-    "@babel/core": "^7.3.4",
-    "@babel/preset-env": "^7.3.4",
+    "@babel/core": "^7.20.2",
+    "@babel/preset-env": "^7.20.2",
     "angular-bootstrap-show-errors": "2.3.0",
     "angular-mocks": "1.6.1",
     "angular-stub-changes": "1.0.2",

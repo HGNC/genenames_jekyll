@@ -19,196 +19,14 @@ published: true
 <h3>Types of request</h3>
 <h4>info</h4>
 <p>The info request (<a href="http://rest.genenames.org/info">http://rest.genenames.org/info</a>) is used to request information about the service rather than fetching any data from the server. The response from info will contain information such as when the data within the server was last updated (lastModified), the number of documents (numDoc), which fields can be queried using <strong>search</strong> and <strong>fetch</strong> (searchableFields) and which fields may be returned by fetch (storedFields). Below is an example of a JSON response and an XML response.</p>
-<pre style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">JSON output</span>
 
-{
-<span style="color: #093;">"lastModified"</span>: <span style="color: #093;">"2013-12-05T10:09:20.58Z"</span>,
-<span style="color: #093;">"numDoc"</span>: <span style="color: #06f;">38760</span>,
-<span style="color: #093;">"responseHeader"</span>: {
-<span style="color: #093;">"QTime"</span>: <span style="color: #06f;">5</span>,
-<span style="color: #093;">"status"</span>: <span style="color: #06f;">0</span>
-},
-<span style="color: #093;">"searchableFields"</span>: [
-<span style="color: #093;">"symbol_report_tag"</span>,
-<span style="color: #093;">"vega_id"</span>,
-<span style="color: #093;">"locus_group"</span>,
-<span style="color: #093;">"alias_symbol"</span>,
-<span style="color: #093;">"prev_name"</span>,
-<span style="color: #093;">"refseq_accession"</span>,
-<span style="color: #093;">"hgnc_id"</span>,
-<span style="color: #093;">"entrez_id"</span>,
-<span style="color: #093;">"symbol"</span>,
-<span style="color: #093;">"name"</span>,
-<span style="color: #093;">"mgd_id"</span>,
-<span style="color: #093;">"prev_symbol"</span>,
-<span style="color: #093;">"alias_name"</span>,
-<span style="color: #093;">"status"</span>,
-<span style="color: #093;">"locus_type"</span>,
-<span style="color: #093;">"rgd_id"</span>,
-<span style="color: #093;">"ensembl_gene_id"</span>,
-<span style="color: #093;">"mane_select"</span>,
-<span style="color: #093;">"ucsc_id"</span>,
-<span style="color: #093;">"uniprot_ids"</span>,
-<span style="color: #093;">"ena"</span>,
-<span style="color: #093;">"ccds_id"</span>
-<span style="color: #093;">"curator_notes"</span>
-],
-<span style="color: #093;">"storedFields"</span>: [
-<span style="color: #093;">"symbol_report_tag"</span>,
-<span style="color: #093;">"gene_family"</span>,
-<span style="color: #093;">"vega_id"</span>,
-<span style="color: #093;">"locus_group"</span>,
-<span style="color: #093;">"alias_symbol"</span>,
-<span style="color: #093;">"_version_"</span>,
-<span style="color: #093;">"uuid"</span>,
-<span style="color: #093;">"prev_name"</span>,
-<span style="color: #093;">"refseq_accession"</span>,
-<span style="color: #093;">"mirbase"</span>,
-<span style="color: #093;">"lsdb"</span>,
-<span style="color: #093;">"gene_family_id"</span>,
-<span style="color: #093;">"homeodb"</span>,
-<span style="color: #093;">"hgnc_id"</span>,
-<span style="color: #093;">"cosmic"</span>,
-<span style="color: #093;">"entrez_id"</span>,
-<span style="color: #093;">"symbol"</span>,
-<span style="color: #093;">"location"</span>,
-<span style="color: #093;">"name"</span>,
-<span style="color: #093;">"mgd_id"</span>,
-<span style="color: #093;">"snornabase"</span>,
-<span style="color: #093;">"prev_symbol"</span>,
-<span style="color: #093;">"bioparadigms_slc"</span>,
-<span style="color: #093;">"orphanet"</span>,
-<span style="color: #093;">"alias_name"</span>,
-<span style="color: #093;">"date_approved_reserved"</span>,
-<span style="color: #093;">"status"</span>,
-<span style="color: #093;">"pseudogene.org"</span>,
-<span style="color: #093;">"horde_id"</span>,
-<span style="color: #093;">"merops"</span>,
-<span style="color: #093;">"locus_type"</span>,
-<span style="color: #093;">"imgt"</span>,
-<span style="color: #093;">"iuphar"</span>,
-<span style="color: #093;">"rgd_id"</span>,
-<span style="color: #093;">"ensembl_gene_id"</span>,
-<span style="color: #093;">"mane_select"</span>,
-<span style="color: #093;">"gtrnadb"</span>,
-<span style="color: #093;">"agr"</span>,
-<span style="color: #093;">"mamit-trnadb"</span>,
-<span style="color: #093;">"omim_id"</span>,
-<span style="color: #093;">"date_name_changed"</span>,
-<span style="color: #093;">"cd"</span>,
-<span style="color: #093;">"date_modified"</span>,
-<span style="color: #093;">"lncipedia"</span>,
-<span style="color: #093;">"ucsc_id"</span>,
-<span style="color: #093;">"lncrnadb"</span>,
-<span style="color: #093;">"enzyme_id"</span>,
-<span style="color: #093;">"uniprot_ids"</span>,
-<span style="color: #093;">"intermediate_filament_db"</span>,
-<span style="color: #093;">"ena"</span>,
-<span style="color: #093;">"ccds_id"</span>,
-<span style="color: #093;">"pubmed_id"</span>,
-<span style="color: #093;">"date_symbol_changed"</span>
-<span style="color: #093;">"curator_notes"</span>
-]
-}
+<div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">JSON output</span>
+  <display-json data-json-src="'https://rest.genenames.org/info'"></display-json>
+</div>
 
-</pre>
-
-<pre style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">XML output</span>
-
-<span style="color: #333;">&lt;?<span style="font-weight: bold;">xml</span><span style="color: #36c; font-style: italic;"> version</span>=<span style="color: #093;">"1.0"</span><span style="color: #36c; font-style: italic;"> encoding</span>=<span style="color: #093;">"UTF-8"</span>?&gt;</span>
-<span style="color: #03c;">&lt;<span style="font-weight: bold;">response</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">lst</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"responseHeader"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">int</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"status"</span>&gt;</span>0<span style="color: #03c;">&lt;/<span style="font-weight: bold;">int</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">int</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"QTime"</span>&gt;</span>6<span style="color: #03c;">&lt;/<span style="font-weight: bold;">int</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">lst</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">result</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"response"</span> <span style="color: #36c; font-style: italic;">numFound</span>=<span style="color: #093;">"1"</span> <span style="color: #36c; font-style: italic;">start</span>=<span style="color: #093;">"0"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">doc</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"lastModified"</span>&gt;</span>2013-12-05T10:09:20.58Z<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">int</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"numDoc"</span>&gt;</span>38760<span style="color: #03c;">&lt;/<span style="font-weight: bold;">int</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"searchableFields"</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>symbol_report_tag<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>vega_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>locus_group<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>alias_symbol<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>prev_name<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>refseq_accession<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>hgnc_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>entrez_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>symbol<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>name<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>mgd_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>prev_symbol<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>alias_name<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>status<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>locus_type<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>rgd_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ensembl_gene_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>mane_select<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ucsc_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>uniprot_ids<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ena<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span> 
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ccds_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>curator_notes<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"storedFields"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>gene_family<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>vega_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>locus_group<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>alias_symbol<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>_version_<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>uuid<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>prev_name<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>refseq_accession<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>mirbase<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>lsdb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>gene_family_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>homeodb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>hgnc_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>cosmic<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>entrez_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>symbol<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>location<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>name<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>mgd_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>snornabase<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>prev_symbol<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>bioparadigms_slc<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>orphanet<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>alias_name<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>date_approved_reserved<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>status<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>pseudogene.org<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>horde_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>merops<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>locus_type<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>imgt<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>iuphar<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>rgd_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ensembl_gene_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>mane_select<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>gtrnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>agr<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>mamit-trnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>omim_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>date_name_changed<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>cd<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>date_modified<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>lncipedia<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ucsc_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>lncrnadb<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>enzyme_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>uniprot_ids<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>intermediate_filament_db<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ena<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ccds_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>pubmed_id<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>date_symbol_changed<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>curator_notes<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">doc</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">result</span>&gt;</span>
-<span style="color: #03c;">&lt;/<span style="font-weight: bold;">response</span>&gt;</span>
-</pre>
+<div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">XML output</span>
+  <display-xml-code data-xml-src="'https://rest.genenames.org/info'"></display-xml-code>
+</div>
 
 <h4>fetch</h4>
 <p>The <strong>fetch</strong> request is the main request to retrieve particular records for the server that will return back all the fields as seen in the "storedFields" section of the <strong>info</strong> response. The <strong>fetch</strong> method requires the user to add the queriable field (as seen in the "searchableFields" section of the <strong>info</strong>) and the query term to the url. As seen below:</p>
@@ -216,148 +34,13 @@ published: true
 <p><strong>Fetch</strong> will not accept wildcards or multiple queries and will only accept a <code>field/term</code>. This does not mean that only one record will be returned however as it is allowed to ask for all records with an approved symbol (ie <a href="http://rest.genenames.org/fetch/status/Approved" title="http://rest.genenames.org/fetch/status/Approved">http://rest.genenames.org/fetch/status/Approved</a>). Please note that this query will take a longer time to respond and will return a large amount of data (ie 38000 records). If the term contains spaces then the term will have to be quoted with double quotes like "A-kinase anchor protein, 350kDa". The quotes and spaces must be URL encoded so the " needs to be %22 and spaces need to be replaced to %20 which would create a URL like the following:</p>
 <p><a href="http://rest.genenames.org/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22">http://rest.genenames.org/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22</a></p>
 <p>Below are examples of a JSON and an XML response:</p>
-<pre style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">JSON output</span>
+<div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">JSON output</span>
+  <display-json data-json-src="'http://rest.genenames.org/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22'"></display-json>
+</div>
 
-{
-<span style="color: #093;">"responseHeader"</span>:{
-<span style="color: #093;">"status"</span>:<span style="color: #06f;">0</span>,
-<span style="color: #093;">"QTime"</span>:<span style="color: #06f;">0</span>
-},
-<span style="color: #093;">"response"</span>:{
-<span style="color: #093;">"numFound"</span>:<span style="color: #06f;">1</span>,
-<span style="color: #093;">"start"</span>:<span style="color: #06f;">0</span>,
-<span style="color: #093;">"docs"</span>:[
-{
-<span style="color: #093;">"hgnc*id"</span>:<span style="color: #093;">"HGNC:13089"</span>,
-<span style="color: #093;">"symbol"</span>:<span style="color: #093;">"ZNF3"</span>,
-<span style="color: #093;">"name"</span>:<span style="color: #093;">"zinc finger protein 3"</span>,
-<span style="color: #093;">"status"</span>:<span style="color: #093;">"Approved"</span>,
-<span style="color: #093;">"locus_type"</span>:<span style="color: #093;">"gene with protein product"</span>,
-<span style="color: #093;">"prev_name"</span>:[
-<span style="color: #093;">"zinc finger protein 3 (A8-51)"</span>
-],
-<span style="color: #093;">"alias_symbol"</span>:[
-<span style="color: #093;">"A8-51"</span>,
-<span style="color: #093;">"KOX25"</span>,
-<span style="color: #093;">"PP838"</span>,
-<span style="color: #093;">"FLJ20216"</span>,
-<span style="color: #093;">"HF.12"</span>,
-<span style="color: #093;">"Zfp113"</span>
-],
-<span style="color: #093;">"location"</span>:<span style="color: #093;">"7q22.1"</span>,
-<span style="color: #093;">"date_approved_reserved"</span>:<span style="color: #093;">"1989-05-31T00:00:00Z"</span>,
-<span style="color: #093;">"date_modified"</span>:<span style="color: #093;">"2013-01-08T00:00:00Z"</span>,
-<span style="color: #093;">"date_name_changed"</span>:<span style="color: #093;">"2006-05-05T00:00:00Z"</span>,
-<span style="color: #093;">"ena"</span>:[
-<span style="color: #093;">"AF027136"</span>
-],
-<span style="color: #093;">"entrez_id"</span>:<span style="color: #093;">"7551"</span>,
-<span style="color: #093;">"mgd_id"</span>:[
-<span style="color: #093;">"MGI:1929116"</span>
-],
-<span style="color: #093;">"cosmic"</span>:<span style="color: #093;">"ZNF3"</span>,
-<span style="color: #093;">"refseq_accession"</span>:[
-<span style="color: #093;">"NM_017715"</span>
-],
-<span style="color: #093;">"gene_family"</span>:[
-<span style="color: #093;">"Zinc fingers, C2H2-type"</span>
-],
-<span style="color: #093;">"ensembl_gene_id"</span>:<span style="color: #093;">"ENSG00000166526"</span>,
-
-<span style="color: #093;">"ccds_id"</span>:[
-<span style="color: #093;">"CCDS43618"</span>,
-<span style="color: #093;">"CCDS43619"</span>
-],
-
-<span style="color: #093;">"mane_select"</span>:[
-<span style="color: #093;">"NM_001374258.1"</span>,
-<span style="color: #093;">"ENST00000644969.2"</span>
-],
-
-<span style="color: #093;">"locus_group"</span>:<span style="color: #093;">"protein-coding gene"</span>,
-<span style="color: #093;">"omim_id"</span>:<span style="color: #06f;">194510</span>,
-<span style="color: #093;">"uniprot_ids"</span>:[
-<span style="color: #093;">"P17036"</span>
-],
-<span style="color: #093;">"ucsc_id"</span>:<span style="color: #093;">"uc003usr"</span>,
-<span style="color: #093;">"rgd_id"</span>:[
-<span style="color: #093;">"RGD:6489147"</span>
-],
-<span style="color: #093;">"uuid"</span>:<span style="color: #093;">"9b6b4a19-a70f-4950-9a98-2431423a2a79"</span>,
-<span style="color: #093;">"\_version*"</span>:<span style="color: #06f;">1453576064268763138</span>
-}
-]
-}
-}
-
-</pre>
-
-<pre style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">XML output</span>
-
-<span style="color: #333;">&lt;?<span style="font-weight: bold;">xml</span><span style="color: #36c; font-style: italic;"> version</span>=<span style="color: #093;">"1.0"</span>?&gt;</span>
-<span style="color: #03c;">&lt;<span style="font-weight: bold;">response</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">lst</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"responseHeader"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">int</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"status"</span>&gt;</span>0<span style="color: #03c;">&lt;/<span style="font-weight: bold;">int</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">int</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"QTime"</span>&gt;</span>0<span style="color: #03c;">&lt;/<span style="font-weight: bold;">int</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">lst</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">result</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"response"</span> <span style="color: #36c; font-style: italic;">numFound</span>=<span style="color: #093;">"1"</span> <span style="color: #36c; font-style: italic;">start</span>=<span style="color: #093;">"0"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">doc</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"hgnc_id"</span>&gt;</span>HGNC:13089<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"symbol"</span>&gt;</span>ZNF3<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"name"</span>&gt;</span>zinc finger protein 3<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"status"</span>&gt;</span>Approved<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"locus_type"</span>&gt;</span>gene with protein product<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"prev_name"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>zinc finger protein 3 (A8-51)<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"alias_symbol"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>A8-51<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>KOX25<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>PP838<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>FLJ20216<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>HF.12<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>Zfp113<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"location"</span>&gt;</span>7q22.1<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">date</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"date_approved_reserved"</span>&gt;</span>1989-05-31T00:00:00Z<span style="color: #03c;">&lt;/<span style="font-weight: bold;">date</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">date</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"date_modified"</span>&gt;</span>2013-01-08T00:00:00Z<span style="color: #03c;">&lt;/<span style="font-weight: bold;">date</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">date</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"date_name_changed"</span>&gt;</span>2006-05-05T00:00:00Z<span style="color: #03c;">&lt;/<span style="font-weight: bold;">date</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"ena"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>AF027136<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"entrez_id"</span>&gt;</span>7551<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"mgd_id"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>MGI:1929116<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"cosmic"</span>&gt;</span>ZNF3<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"refseq_accession"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>NM_017715<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"gene_family"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>Zinc fingers, C2H2-type<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"ensembl_gene_id"</span>&gt;</span>ENSG00000166526<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"ccds_id"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>CCDS43618<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>CCDS43619<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
-<span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"mane_select"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>NM_001374258.1<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>ENST00000644969.2<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"locus_group"</span>&gt;</span>protein-coding gene<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">int</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"omim_id"</span>&gt;</span>194510<span style="color: #03c;">&lt;/<span style="font-weight: bold;">int</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"uniprot_ids"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>P17036<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"ucsc_id"</span>&gt;</span>uc003usr<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">arr</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"rgd_id"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span>&gt;</span>RGD:6489147<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">arr</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"uuid"</span>&gt;</span>e14b1f27-688c-48a3-ad48-bcb8b046ca27<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">long</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"_version_"</span>&gt;</span>1453576069925830657<span style="color: #03c;">&lt;/<span style="font-weight: bold;">long</span>&gt;</span><span style="color: #03c;">&lt;/<span style="font-weight: bold;">doc</span>&gt;</span>
- <span style="color: #03c;">&lt;/<span style="font-weight: bold;">result</span>&gt;</span>
-<span style="color: #03c;">&lt;/<span style="font-weight: bold;">response</span>&gt;</span>
-</pre>
+<div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">XML output</span>
+  <display-xml-code data-xml-src="'http://rest.genenames.org/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22'"></display-xml-code>
+</div>
 
 <h4>search</h4>
 <p>The <strong>search</strong>&nbsp;request is more powerful than <strong>fetch</strong> for querying the database, but <strong>search</strong> will only returns the fields hgnc_id, symbol and score. This is because this tool is mainly intended to query the server to find possible entries of interest or to check data (such as your own symbols) rather than to fetch information about the genes. If you want to retrieve all the data for a set of genes from the search result, the user could use the hgnc_id returned by&nbsp;<strong>search</strong>&nbsp;to then fire off a <strong>fetch</strong> request by hgnc_id.&nbsp;<strong>Search</strong>request URLs can be very similar to the <strong>fetch</strong> request URL by substituting /fetch/ with /search/ like so:</p>
@@ -400,59 +83,17 @@ published: true
    <td>Return all records that have symbols that start with ZNF which are not approved (ie entry withdrawn)</td>
   </tr>
   </tbody>
- </table>
- <p>If a phrase (ie multiple words) is used as within a search term, the term will have to be double quoted and URL encoded. For example the term "Entry withdrawn" would become %22Entry%20withdrawn%22 and so an alternative to the last example within the table above would be <a href="http://rest.genenames.org/search/symbol:ZNF*+AND+status:%22Entry%20withdrawn%22">http://rest.genenames.org/search/symbol:ZNF*+AND+status:%22Entry%20withdrawn%22</a></p>
- <p>See the <a href="/help/search#Advanced_search">Advanced search</a> topic in the search help page for more information about searching.</p>
- <p>Below are examples of a JSON and an XML response for the query&nbsp;<a href="http://rest.genenames.org/search/name:%22MAP%20kinase%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22">http://rest.genenames.org/search/name:%22MAP%20kinase%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22</a>:</p>
- <pre style="background: rgba(238,238,238,0.92); color: #000;"><strong>JSON output</strong>
+</table>
+<p>If a phrase (ie multiple words) is used as within a search term, the term will have to be double quoted and URL encoded. For example the term "Entry withdrawn" would become %22Entry%20withdrawn%22 and so an alternative to the last example within the table above would be <a href="http://rest.genenames.org/search/symbol:ZNF*+AND+status:%22Entry%20withdrawn%22">http://rest.genenames.org/search/symbol:ZNF*+AND+status:%22Entry%20withdrawn%22</a></p>
+<p>See the <a href="/help/search#Advanced_search">Advanced search</a> topic in the search help page for more information about searching.</p>
+<p>Below are examples of a JSON and an XML response for the query&nbsp;<a href="http://rest.genenames.org/search/name:%22MAPK%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22">http://rest.genenames.org/search/name:%22MAPK%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22</a>:</p>
+<div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><strong>JSON output</strong>
+  <display-json data-json-src="'https://rest.genenames.org/search/name:%22MAPK%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22'"></display-json>
+</div>
 
-{
-<span style="color: #093;">"responseHeader"</span>:{
-<span style="color: #093;">"status"</span>:<span style="color: #06f;">0</span>,
-<span style="color: #093;">"QTime"</span>:<span style="color: #06f;">1</span>
-},
-<span style="color: #093;">"response"</span>:{
-<span style="color: #093;">"numFound"</span>:<span style="color: #06f;">2</span>,
-<span style="color: #093;">"start"</span>:<span style="color: #06f;">0</span>,
-<span style="color: #093;">"maxScore"</span>:<span style="color: #06f;">5.930616</span>,
-<span style="color: #093;">"docs"</span>:[
-{
-<span style="color: #093;">"hgnc_id"</span>:<span style="color: #093;">"HGNC:7110</span>",
-<span style="color: #093;">"symbol"</span>:<span style="color: #093;">"MKNK1"</span>,
-<span style="color: #093;">"score"</span>:<span style="color: #06f;">5.930616</span>
-},
-{
-<span style="color: #093;">"hgnc_id"</span>:<span style="color: #093;">"HGNC:7111"</span>,
-<span style="color: #093;">"symbol"</span>:<span style="color: #093;">"MKNK2"</span>,
-<span style="color: #093;">"score"</span>:<span style="color: #06f;">5.930616</span>
-}
-]
-}
-}
-
-</pre>
-
-<pre style="background: rgba(238,238,238,0.92); color: #000;"><strong>XML output</strong>
-
-<span style="color: #333;">&lt;?<span style="font-weight: bold;">xml</span><span style="color: #36c; font-style: italic;"> version</span>=<span style="color: #093;">"1.0"</span>?&gt;</span>
-<span style="color: #03c;">&lt;<span style="font-weight: bold;">response</span>&gt;</span>
-<span style="color: #03c;">&lt;<span style="font-weight: bold;">lst</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"responseHeader"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">int</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"status"</span>&gt;</span>0<span style="color: #03c;">&lt;/<span style="font-weight: bold;">int</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">int</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"QTime"</span>&gt;</span>1<span style="color: #03c;">&lt;/<span style="font-weight: bold;">int</span>&gt;</span>
-<span style="color: #03c;">&lt;/<span style="font-weight: bold;">lst</span>&gt;</span>
-<span style="color: #03c;">&lt;<span style="font-weight: bold;">result</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"response"</span> <span style="color: #36c; font-style: italic;">numFound</span>=<span style="color: #093;">"2"</span> <span style="color: #36c; font-style: italic;">start</span>=<span style="color: #093;">"0"</span> <span style="color: #36c; font-style: italic;">maxScore</span>=<span style="color: #093;">"5.930616"</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">doc</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"hgnc_id"</span>&gt;</span>HGNC:7110<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"symbol"</span>&gt;</span>MKNK1<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">float</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"score"</span>&gt;</span>5.930616<span style="color: #03c;">&lt;/<span style="font-weight: bold;">float</span>&gt;</span><span style="color: #03c;">&lt;/<span style="font-weight: bold;">doc</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">doc</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"hgnc_id"</span>&gt;</span>HGNC:7111<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">str</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"symbol"</span>&gt;</span>MKNK2<span style="color: #03c;">&lt;/<span style="font-weight: bold;">str</span>&gt;</span>
- <span style="color: #03c;">&lt;<span style="font-weight: bold;">float</span> <span style="color: #36c; font-style: italic;">name</span>=<span style="color: #093;">"score"</span>&gt;</span>5.930616<span style="color: #03c;">&lt;/<span style="font-weight: bold;">float</span>&gt;</span><span style="color: #03c;">&lt;/<span style="font-weight: bold;">doc</span>&gt;</span>
-<span style="color: #03c;">&lt;/<span style="font-weight: bold;">result</span>&gt;</span>
-<span style="color: #03c;">&lt;/<span style="font-weight: bold;">response</span>&gt;</span>
-
-</pre>
+<div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><strong>XML output</strong>
+  <display-xml-code data-xml-src="'https://rest.genenames.org/search/name:%22MAPK%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22'"></display-xml-code>
+</div>
 
 <h3>Content type</h3>
 <p>As you may have worked out from the earlier sections there are two result formats you can request from the server (more may follow in future) which are JSON and XML. As with most REST APIs you select your result format by sending a header containing an <strong>Accept</strong>&nbsp;within your request. If you are using a web browser such as safari or firefox the browser will send an Accept:text/xml within the header (the REST servers default type) so browsers will always return XML. Using a command line tool or your own program/script you can select the output format by setting the Accept as part of your request header. Below is an example of setting the <strong>Accept</strong> <code>content-type</code> and requesting info using <code>curl</code>:</p>
