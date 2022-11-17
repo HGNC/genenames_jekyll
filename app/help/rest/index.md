@@ -164,6 +164,11 @@ published: true
  <dd><a href="https://rest.genenames.org/search/hgnc_id/1097">https://rest.genenames.org/search/hgnc_id/1097</a></dd>
  <dd></dd>
  <dd></dd>
+ <dt id="location"><strong>location</strong></dt>
+ <dd><p>The chromosomal location. For numbered chromosomes, please use two digits (e.g. <code>01</code> for chromosome 1, but <code>10</code> for chromosome 10). The X and Y chromosomes will not need to be prefixed with a 0. To search for genes on the mitochodria use the word <code>mitochondria</code>. Many records have the chromosome arm and the band within the chromosomal location field and so to get all records on a particular chromosome please use the wildcard <code>*</code> after the chromosome. Alternatively you could search all records on a particular arm of a chromosome and even the band (e.g. <code>01q*</code> or <code>07q21.2</code>). Please be aware that not all records have the arm and the chromosomal band as many only state the chromosome.</p></dd>
+ <dd><a href="https://rest.genenames.org/search/location/01*">https://rest.genenames.org/search/location/01*</a></dd>
+ <dd></dd>
+ <dd></dd>
  <dt id="locus_group"><strong>locus_group</strong></dt>
  <dd><span>A group name for a set of related locus types as defined by the HGNC (e.g. non-coding RNA)</span>.</dd>
  <dd><a href="http://rest.genenames.org/search/locus_group/%22non-coding%20RNA%22">http://rest.genenames.org/search/locus_group/\%22non-coding%20RNA%22</a></dd>
@@ -189,6 +194,11 @@ published: true
  <dd><a href="http://rest.genenames.org/search/name/%22zinc%20finger%20protein%20536%22">http://rest.genenames.org/search/name/%22zinc%20finger%20protein%20536%22</a></dd>
  <dd></dd>
  <dd></dd>
+ <dt id="omim_id"><strong>omim_id</strong></dt>
+ <dd>An <a href="http://www.omim.org/">Online Mendelian Inheritance in Man (OMIM)</a> ID</dd>
+ <dd><a href="https://rest.genenames.org/search/omim_id/194510">https://rest.genenames.org/search/omim_id/194510</a></dd>
+ <dd></dd>
+ <dd></dd>
  <dt id="prev_name"><strong>prev_name</strong></dt>
  <dd><span>Gene names previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report#prev_names" target="_blank">Previous names</a>" field within the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/prev_name/%22solute%20carrier%20family%205%20(choline%20transporter),%20member%207%22">http://rest.genenames.org/search/prev_name/%22solute%20carrier%20family%205%20(choline%20transporter),%20member%207%22</a></dd>
@@ -207,6 +217,11 @@ published: true
  <dt id="rgd_id"><strong>rgd_id</strong></dt>
  <dd><a href="http://rgd.mcw.edu/">Rat genome database</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report#homologs" target="_blank">Homologs</a>" section of the gene symbol report.</dd>
  <dd><a href="http://rest.genenames.org/search/rgd_id/%22RGD:2981%22">http://rest.genenames.org/search/rgd_id/%22RGD:2981%22</a></dd>
+ <dd></dd>
+ <dd></dd>
+ <dt id="rna_central_id"><strong>rna_central_id</strong></dt>
+ <dd>An <a href="https://rnacentral.org/">RNAcentral</a> ID. Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
+ <dd><a href="http://rest.genenames.org/search/rna_central_id/URS000075AC83">http://rest.genenames.org/search/rna_central_id/URS000075AC83</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="status"><strong>status</strong></dt>
@@ -318,12 +333,17 @@ published: true
  <dd>http://enzyme.expasy.org/EC/&lt;EC ACCESSION NUMBER&gt;</dd>
  <dd></dd>
  <dd></dd>
- <dt><strong>gene_family (string array)</strong></dt>
+ <dt><strong>gencc (string array)</strong></dt>
+ <dd>HGNC ID associated to a <a href="https://thegencc.org/">Gene Curation Coalition (GenCC)</a> record.</dd>
+ <dd>https://search.thegencc.org/genes/&lt;HGNC ID&gt;</dd>
+ <dd></dd>
+ <dd></dd>
+ <dt><strong>gene_group (string)</strong></dt>
  <dd><a href="/data/genegroup/">HGNC gene group</a> names to which the gene belongs.</dd>
  <dd></dd>
  <dd></dd>
  <dd></dd>
- <dt><strong>gene_family_id (int array)</strong></dt>
+ <dt><strong>gene_group_id (int array)</strong></dt>
  <dd><a href="/data/genegroup/">HGNC gene group</a> ID to which the gene belongs.</dd>
  <dd>/data/genegroup/#!/group/&lt;ID&gt;</dd>
  <dd></dd>
@@ -455,6 +475,11 @@ published: true
  <dt><strong>rgd_id (string array)</strong></dt>
  <dd>See <a href="#rgd_id">rgd_id</a> within the searchable fields for the definition. To use the ID to link to RGD remove "RGD:" from the ID</dd>
  <dd>http://rgd.mcw.edu/rgdweb/report/gene/main.html?id=&lt;RGD ID&gt;</dd>
+ <dd></dd>
+ <dd></dd>
+ <dt><strong>rna_central_id (string array)</strong></dt>
+ <dd>See <a href="#rna_central_id">rna_central_id</a> within the searchable fields for the definition.</dd>
+ <dd>https://rnacentral.org/rna/&lt;RNACentral ID&gt;/9606</dd>
  <dd></dd>
  <dd></dd>
  <dt><strong>snornabase (string)</strong></dt>
