@@ -11,13 +11,12 @@ published: true
 
 <p>The genenames.org REST web-service is a convenient and quick way of searching and fetching data from our database within a script/program. Users may request results as either XML or JSON making our data easier to parse.</p>
 
-<h2>Making a request</h2>
+<h2>HGNC REST API</h2>
 <p>There are three requests that can be made using the genenames.org REST web-service, but all use the same root URL of <a href="http://rest.genenames.org/">http://rest.genenames.org/</a>. The types of request you may use are explained below.</p>
 
 <p><strong>Please only send REST requests at a rate of 10 requests per second</strong> otherwise you may swamp the server and reduce the speed and user experience for all. If we are experiencing higher rates, causing an adverse affect on the service we may IP block the machine and send a 403 error from our servers. If you experience 403 errors please contact us via our <a href="/contact/feedback/">feedback form</a>.</p>
 
-<h3>Types of request</h3>
-<h4>info</h4>
+<h3>"<code>info</code>" request</h3>
 <p>The info request (<a href="http://rest.genenames.org/info">http://rest.genenames.org/info</a>) is used to request information about the service rather than fetching any data from the server. The response from info will contain information such as when the data within the server was last updated (lastModified), the number of documents (numDoc), which fields can be queried using <strong>search</strong> and <strong>fetch</strong> (searchableFields) and which fields may be returned by fetch (storedFields). Below is an example of a JSON response and an XML response.</p>
 
 <div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">JSON output</span>
@@ -28,7 +27,7 @@ published: true
   <display-xml-code data-xml-src="'https://rest.genenames.org/info'"></display-xml-code>
 </div>
 
-<h4>fetch</h4>
+<h3>"<code>fetch</code>" request</h3>
 <p>The <strong>fetch</strong> request is the main request to retrieve particular records for the server that will return back all the fields as seen in the "storedFields" section of the <strong>info</strong> response. The <strong>fetch</strong> method requires the user to add the queriable field (as seen in the "searchableFields" section of the <strong>info</strong>) and the query term to the url. As seen below:</p>
 <p><a href="http://rest.genenames.org/fetch/symbol/ZNF3">http://rest.genenames.org/fetch/symbol/ZNF3</a></p>
 <p><strong>Fetch</strong> will not accept wildcards or multiple queries and will only accept a <code>field/term</code>. This does not mean that only one record will be returned however as it is allowed to ask for all records with an approved symbol (ie <a href="http://rest.genenames.org/fetch/status/Approved" title="http://rest.genenames.org/fetch/status/Approved">http://rest.genenames.org/fetch/status/Approved</a>). Please note that this query will take a longer time to respond and will return a large amount of data (ie 38000 records). If the term contains spaces then the term will have to be quoted with double quotes like "A-kinase anchor protein, 350kDa". The quotes and spaces must be URL encoded so the " needs to be %22 and spaces need to be replaced to %20 which would create a URL like the following:</p>
@@ -42,7 +41,7 @@ published: true
   <display-xml-code data-xml-src="'http://rest.genenames.org/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22'"></display-xml-code>
 </div>
 
-<h4>search</h4>
+<h3>"<code>search</code>" request</h3>
 <p>The <strong>search</strong>&nbsp;request is more powerful than <strong>fetch</strong> for querying the database, but <strong>search</strong> will only returns the fields hgnc_id, symbol and score. This is because this tool is mainly intended to query the server to find possible entries of interest or to check data (such as your own symbols) rather than to fetch information about the genes. If you want to retrieve all the data for a set of genes from the search result, the user could use the hgnc_id returned by&nbsp;<strong>search</strong>&nbsp;to then fire off a <strong>fetch</strong> request by hgnc_id.&nbsp;<strong>Search</strong>request URLs can be very similar to the <strong>fetch</strong> request URL by substituting /fetch/ with /search/ like so:</p>
 <p><a href="http://rest.genenames.org/search/symbol/ZNF3">http://rest.genenames.org/search/symbol/ZNF3</a></p>
 <p>The above is a simple query to search the server for records that have a symbol named ZNF3. Search can do more powerful request then just a simple look up on a field as seen in the examples below:</p>
@@ -95,34 +94,8 @@ published: true
   <display-xml-code data-xml-src="'https://rest.genenames.org/search/name:%22MAPK%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22'"></display-xml-code>
 </div>
 
-<h3>Content type</h3>
-<p>As you may have worked out from the earlier sections there are two result formats you can request from the server (more may follow in future) which are JSON and XML. As with most REST APIs you select your result format by sending a header containing an <strong>Accept</strong>&nbsp;within your request. If you are using a web browser such as safari or firefox the browser will send an Accept:text/xml within the header (the REST servers default type) so browsers will always return XML. Using a command line tool or your own program/script you can select the output format by setting the Accept as part of your request header. Below is an example of setting the <strong>Accept</strong> <code>content-type</code> and requesting info using <code>curl</code>:</p>
-<pre style="background: rgba(238,238,238,0.92); color: #000;">curl -H<span style="color: #093;">"Accept:application/json"</span> <a href="http://rest.genenames.org/info" title="http://rest.genenames.org/info">http://rest.genenames.org/info</a>
-</pre>
-<p>Below is a table of content types that the server can return:</p>
-<table class="table">
- <thead>
-  <tr>
-   <th >Format</th>
-   <th >Content-type</th>
-   <th >Note</th>
-  </tr>
- </thead>
- <tbody>
- <tr>
-  <td>XML</td>
-  <td>text/xml</td>
-  <td>The XML returned using this content-type is indented and on multiple lines so that the XML can be read by users easily. XML can be easily parsed by many programming lanuages using pre-existing modules/packages. If your client sends an Accept:*/* with a request header then it will be this content-type that will be used.</td>
- </tr>
- <tr>
-  <td>JSON</td>
-  <td>application/json</td>
-  <td><span>JavaScript compatible generic text based serialisation format. Supported by many programming languages. This type will not be easy to read by users as the text is condensed to one line with unnecessary spaces removed, but is our recommended type for parsing within a program/script.</span></td>
- </tr>
- </tbody>
-</table>
-<h3>Searchable fields</h3>
-<p>Below is a definition list containing the fields that can be used to <strong>fetch</strong> and <strong>search</strong> records found on our server with example URLs for each field.</p>
+<h3>Searchable field definition</h3>
+<p>Below is a definition list containing the fields that can be used to <strong>fetch</strong> and <strong>search</strong> records found within the HGNC recorda with example URLs for each field.</p>
 <dl class="group-spaced">
  <dt id="alias_name"><strong>alias_name</strong></dt>
  <dd><span>Other names used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report#alias_names" target="_blank">Alias names</a>" field in the gene symbol report.</dd>
@@ -256,7 +229,7 @@ published: true
  <dd></dd>
 </dl>
 
-<h3>Stored fields</h3>
+<h3>Stored field definitions</h3>
 <p>The definition list below shows all the fields that could possibly be returned within a <strong>fetch</strong> request and an example of a linking URL that would use the data within the field. Results of a <strong>search</strong> request will only contain hgnc_id, symbol and score fields per document.</p>
 
 <dl class="group-spaced">
@@ -517,6 +490,374 @@ published: true
  <dd>http://vega.sanger.ac.uk/Homo_sapiens/Gene/Sequence?db=core;g=&lt;VEGA GENE ID&gt;</dd>
 </dl>
 
+<h2>VGNC API extention to the REST API</h2>
+<p>It is now possible to <code>search</code> &amp; <code>fetch</code>
+<a href="https://vertebrate.genenames.org">VGNC (vertebrate.genenames.org)</a>
+data with the REST API using the same request types mentioned above in the
+<a href="/help/rest/#!/#tocAnchor-1-1-1">info request</a>,
+<a href="/help/rest/#!/#tocAnchor-1-1-2">fetch request</a> %amp;
+<a href="/help/rest/#!/#tocAnchor-1-1-3">search request</a> sections. Just
+prefix the request type with <code>vgnc/</code> and you will be
+searching and retrieving records within the VGNC sister site</p>
+
+<p>The <a href="https://vertebrate.genenames.org">Vertebrate Gene Nomenclature
+Committee (VGNC)</a> is an extension of the established HGNC (HUGO Gene
+Nomenclature Committee) project and is responsible for assigning standardized
+names to genes in vertebrate species that currently lack a nomenclature
+committee. For more information about the VGNC see our
+<a href="https://vertebrate.genenames.org/about/">About the VGNC page</a> on
+our sister site.</p>
+
+<h3>"<code>info</code>" request</h3>
+
+<p>Just like the info request for the HGNC data, the request is used to retrieve
+information about the service rather than fetching any data from the server. The
+response from info will contain information such as when the data within the server
+was last updated (lastModified), the number of documents (numDoc), which fields can
+be queried using search and fetch (searchableFields) and which fields may be
+returned by fetch (storedFields). Below is an example of a JSON response and an XML
+response for this type of request (i.e.
+<a href="https://rest.genenames.org/info">https://rest.genenames.org/vgnc/info</a>)</p>
+
+<div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;">
+  <span style="color: #000; font-weight: bold;">JSON output</span>
+  <display-json data-json-src="'https://rest.genenames.org/vgnc/info'"></display-json>
+</div>
+
+<div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;">
+  <span style="color: #000; font-weight: bold;">XML output</span>
+  <display-xml-code data-xml-src="'https://rest.genenames.org/vgnc/info'"></display-xml-code>
+</div>
+
+<h3>"<code>fetch</code>" request</h3>
+
+<p>The <strong>fetch</strong> request is to retrieve particular records that
+contain all the fields as seen in the "storedFields" section of the
+<strong>info</strong> response. The <strong>fetch</strong> method requires the
+user to add the queriable field (as seen in the "searchableFields" section of
+the <strong>info</strong>) and the query term to the url. For more information 
+about fetch please see the HGNC <a href="/help/rest/#!/#tocAnchor-1-1-2">fetch
+request</a> section above.</p>
+
+<p>Below are examples of fetch results for
+<a href="https://rest.genenames.org/fetch/symbol/ZNF3">https://rest.genenames.org/fetch/symbol/ZNF3</a>
+when using the Accept header for XML and JSON (see <a href="/help/rest/#!/#tocAnchor-1-11">
+Content type</a>).</p>
+
+<div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;">
+  <span style="color: #000; font-weight: bold;">JSON output</span>
+  <display-json data-json-src="'https://rest.genenames.org/vgnc/fetch/symbol/ZNF3'"></display-json>
+</div>
+
+<div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;">
+  <span style="color: #000; font-weight: bold;">XML output</span>
+  <display-xml-code data-xml-src="'https://rest.genenames.org/vgnc/fetch/symbol/ZNF3'"></display-xml-code>
+</div>
+
+<h3>"<code>search</code>" request</h3>
+
+<p>The search request is more powerful than fetch for querying the database,
+but search will only return the fields vgnc_id, symbol and score. For more
+information about <strong>search</strong> see the HGNC
+<a href="/help/rest/#!/#tocAnchor-1-1-3">search request</a> section above.</p>
+
+<p>Below are examples of a JSON and an XML response for the query
+<a href="http://rest.genenames.org/search/symbol:RASA*+AND+status:Approved+AND+taxonomy_id:9685">
+http://rest.genenames.org/search/symbol:RASA*+AND+status:Approved+AND+taxonomy_id:9685</a></p>
+
+<div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;">
+  <span style="color: #000; font-weight: bold;">JSON output</span>
+  <display-json data-json-src="'https://rest.genenames.org/vgnc/search/symbol:RASA*+AND+status:Approved+AND+taxonomy_id:9685'"></display-json>
+</div>
+
+<div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;">
+  <span style="color: #000; font-weight: bold;">XML output</span>
+  <display-xml-code data-xml-src="'https://rest.genenames.org/vgnc/search/symbol:RASA*+AND+status:Approved+AND+taxonomy_id:9685'"></display-xml-code>
+</div>
+
+<h3>Searchable field definitions</h3>
+
+<p>Below is a definition list containing the fields that can be used to <strong>fetch</strong>
+and <strong>search</strong> data found within the VGNC symbol report record, a with example URLs for each
+field.</p>
+<dl class="group-spaced">
+  <dt id="alias_name"><strong>alias_name</strong></dt>
+  <dd>Other names used to refer to this gene as seen in the
+  "<a href="https://vertebrate.genenames.org/help/symbol-report/#alias_names">Alias names</a>"
+  field in the gene symbol report.</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/alias_name/%22cytochrome%20P450%20family%208%20subfamily%20A%20member%201%22">https://rest.genenames.org/vgnc/search/alias_name/%22cytochrome%20P450%20family%208%20subfamily%20A%20member%201%22</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-alias_symbol"><strong>alias_symbol</strong></dt>
+  <dd>Other symbols used to refer to this gene as seen in the "<a href="http://vertebrate.genenames.org/help/symbol-report#alias_syms">Alias symbols</a>" field in the gene symbol report.</dd>
+  <dd><a href="http://rest.genenames.org/vgnc/search/alias_symbol/cOR10A3">http://rest.genenames.org/vgnc/search/alias_symbol/cOR10A3</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-ensembl_gene_id"><strong>ensembl_gene_id</strong></dt>
+  <dd><a href="https://www.ensembl.org/">Ensembl</a> gene ID. Found within the "<a href="http://vertebrate.genenames.org/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/ensembl_gene_id/ENSBTAG00000009735">https://rest.genenames.org/vgnc/search/ensembl_gene_id/ENSBTAG00000009735</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-latin_species"><strong>latin_species</strong></dt>
+  <dd>The latin/scientific genus and species name for an organism.</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/latin_species/%22bos%20taurus%22">https://rest.genenames.org/vgnc/search/latin_species/%22bos%20taurus%22</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-locus_group"><strong>locus_group</strong></dt>
+  <dd>A group name for a set of related locus types as defined by the HGNC (e.g. protein-coding gene).</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/locus_group/%22protein-coding%20gene%22">https://rest.genenames.org/vgnc/search/locus_group/%22protein-coding%20gene%22</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-locus_type"><strong>locus_type</strong></dt>
+  <dd>The <a href="http://vertebrate.genenames.org/help/symbol-report#locus_type">locus type</a> as defined by the VGNC (e.g. gene with protein product).</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/locus_type/%22gene%20with%20protein%20product%22">https://rest.genenames.org/vgnc/search/locus_type/%22gene%20with%20protein%20product%22</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-name"><strong>name</strong></dt>
+  <dd>VGNC approved name for the gene. Equates to the "<a href="http://vertebrate.genenames.org/help/symbol-report#app_name" target="_blank">Approved name</a>" field within the gene symbol report.</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/name/%22alpha-1-B%20glycoprotein%22">https://rest.genenames.org/vgnc/search/name/%22alpha-1-B%20glycoprotein%22</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-ncbi_gene_id"><strong>ncbi_gene_id</strong></dt>
+  <dd><a href="https://www.ncbi.nlm.nih.gov/gene">NCBI Gene</a> ID. Found within the "<a href="http://vertebrate.genenames.org/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/ncbi_gene_id/518955">https://rest.genenames.org/vgnc/search/ncbi_gene_id/518955</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-orthologous_hgnc_id"><strong>orthologous_hgnc_id</strong></dt>
+  <dd>A human ortholog's HGNC ID that may be associated to a vertebrate ortholog.</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/orthologous_hgnc_id/HGNC:5">https://rest.genenames.org/vgnc/search/orthologous_hgnc_id/HGNC:5</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-prev_symbol"><strong>prev_symbol</strong></dt>
+  <dd>Symbols previously approved by the VGNC for this gene. Equates to the "<a href="http://vertebrate.genenames.org/help/symbol-report#prev_syms">Previous symbols</a>" field within the gene symbol report.</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/prev_symbol/AARS">https://rest.genenames.org/vgnc/search/prev_symbol/AARS</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-species"><strong>species</strong></dt>
+  <dd>The common english name for a species e.g. Cat</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/species/cat">https://rest.genenames.org/vgnc/search/species/cat</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-status"><strong>status</strong></dt>
+  <dd>Status of the symbol report, which can be either "Approved" or "Entry Withdrawn".</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/status/%22Entry%20Withdrawn%22">https://rest.genenames.org/vgnc/search/status/%22Entry%20Withdrawn%22</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-symbol"><strong>symbol</strong></dt>
+  <dd>The VGNC approved gene symbol. Equates to the "<a href="https://vertebrate.genenames.org/help/symbol-report#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report.</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/symbol/BRAF">https://rest.genenames.org/vgnc/search/symbol/BRAF</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-uniprot_id"><strong>uniprot_id</strong></dt>
+  <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="https://vertebrate.genenames.org/help/symbol-report#protein" target="_blank">Protein resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/uniprot_id/H2QVI0">https://rest.genenames.org/vgnc/search/uniprot_id/H2QVI0</a></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt id="v-vgnc_id"><strong>vgnc_id</strong></dt>
+  <dd><a href="https://vertebrate.genenames.org/help/symbol-report" target="_blank">VGNC ID</a>. A unique ID created by the VGNC for every gene symbol report.</dd>
+  <dd><a href="https://rest.genenames.org/vgnc/search/vgnc_id/VGNC:14003">https://rest.genenames.org/vgnc/search/vgnc_id/VGNC:14003</a></dd>
+  <dd></dd>
+  <dd></dd>
+</dl>
+  
+
+<h3>Stored field definitions</h3>
+
+<p>The definition list below shows all the fields that could possibly be returned within a <strong>fetch</strong> request and an example of a linking URL that would use the data within the field. Results of a </strong>search</strong> request will only contain vgnc_id, symbol and score fields per document.</p>
+<dl class="group-spaced">
+  <dt><strong>alias_name (string array)</strong></dt>
+  <dd>See <a href="v-alias_name">alias_name</a> within the searchable fields for the definition</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>alias_symbol (string array)</strong></dt>
+  <dd>See <a href="v-alias_symbol">alias_symbol</a> within the searchable fields for the definition</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>date_approved_reserved (string)</strong></dt>
+  <dd>The date the entry was first approved.</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>date_modified (string)</strong></dt>
+  <dd>Date the entry was last modified.</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>date_name_changed (string)</strong></dt>
+  <dd>The date the gene <a href="v-name">name</a> was last changed.</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>date_symbol_changed (string)</strong></dt>
+  <dd>The date the gene <a href="v-symbol">symbol</a> was last changed.</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>date_withdrawn (string)</strong></dt>
+  <dd>The date that the entry was withdrawn</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>ensembl_gene_id (string)</strong></dt>
+  <dd>See <a href="v-ensembl_gene_id">ensembl_gene_id</a> within the searchable fields for the definition</dd>
+  <dd>https://www.ensembl.org/&lt;GENUS_SPECIES&gt;/Gene/Summary?g=&lt;ENSEMBL GENE ID&gt;></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>group_id (int array)</strong></dt>
+  <dd><a href="https://vertebrate.genenames.org/data/genegroup/">VGNC gene group</a> ID to which the gene belongs.</dd>
+  <dd>https://vertebrate.genenames.org/data/genegroup/#!/group/&lt;ID&gt;</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>group_name (string array)</strong></dt>
+  <dd><a href="https://vertebrate.genenames.org/data/genegroup/">VGNC gene group</a> names to which the gene belongs.</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>latin_species (string)</strong></dt>
+  <dd>See <a href="v-latin_species">latin_species</a> within the searchable fields for the definition</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>location (string)</strong></dt>
+  <dd>Chromosomal location</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>locus_group (string)</strong></dt>
+  <dd>See <a href="v-locus_group">locus_group</a> within the searchable fields for the definition</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>locus_type (string)</strong></dt>
+  <dd>See <a href="v-locus_type">locus_type</a> within the searchable fields for the definition</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>name (string)</strong></dt>
+  <dd>See <a href="v-name">name</a> within the searchable fields for the definition</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>ncbi_gene_id (string)</strong></dt>
+  <dd>See <a href="v-ncbi_gene_id">ncbi_gene_id</a> within the searchable fields for the definition</dd>
+  <dd>https://www.ncbi.nlm.nih.gov/gene/&lt;ID&gt;></dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>orthologous_gene (object array)</strong></dt>
+  <dd>A list of objects which contain the following fields:</dd>
+  <dd>
+    <ul>
+      <li><a href="v-vgnc_id">vgnc_id</a></li>
+      <li><a href="v-symbol">symbol</a></li>
+      <li><a href="v-species">species</a></li>
+      <li><a href="v-latin_species">latin_species</a></li>
+    </ul>
+  </dd>
+  <dd>https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/&lt;VGNC ID&gt;</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>orthologous_hgnc_id (int array)</strong></dt>
+  <dd>List of HGNC IDs for the human orthologous genes</dd>
+  <dd>https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/&lt;HGNC ID&gt;</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>prev_name (string array)</strong></dt>
+  <dd>See <a href="v-prev_name">prev_name</a> within the searchable fields for the definition</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>prev_symbol (string arrray)</strong></dt>
+  <dd>See <a href="v-prev_symbol">prev_symbol</a> within the searchable fields for the definition</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>species (string)</strong></dt>
+  <dd>See <a href="v-species">species</a> within the searchable fields for the definition</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>status (string)</strong></dt>
+  <dd>See <a href="v-status">status</a> within the searchable fields for the definition</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>symbol (string)</strong></dt>
+  <dd>See <a href="v-symbol">symbol</a> within the searchable fields for the definition</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>taxonomy_id (int)</strong></dt>
+  <dd>The <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI taxonomy</a> ID.</dd>
+  <dd>https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=&lt;TAXONOMY ID&gt;</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>uniprot_id (string array)</strong></dt>
+  <dd>See <a href="v-uniprot_id">uniprot_id</a> within the searchable fields for the definition</dd>
+  <dd>http://www.uniprot.org/uniprot/&lt;UNIPROT ID&gt;</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>uuid (string)</strong></dt>
+  <dd>Unique ID held within the search server</dd>
+  <dd></dd>
+  <dd></dd>
+
+  <dt><strong>vgnc_id (string)</strong></dt>
+  <dd>See <a href="v-vgnc_id">vgnc_id</a> within the searchable fields for the definition</dd>
+  <dd>https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/&lt;VGNC ID&gt;</dd>
+  <dd></dd>
+  <dd></dd>
+</dl>
+
+<h2>Content type</h2>
+<p>As you may have worked out from the earlier sections there are two result formats you can request from the server (more may follow in future) which are JSON and XML. As with most REST APIs you select your result format by sending a header containing an <strong>Accept</strong>&nbsp;within your request. If you are using a web browser such as safari or firefox the browser will send an Accept:text/xml within the header (the REST servers default type) so browsers will always return XML. Using a command line tool or your own program/script you can select the output format by setting the Accept as part of your request header. Below is an example of setting the <strong>Accept</strong> <code>content-type</code> and requesting info using <code>curl</code>:</p>
+<pre style="background: rgba(238,238,238,0.92); color: #000;">curl -H<span style="color: #093;">"Accept:application/json"</span> <a href="http://rest.genenames.org/info" title="http://rest.genenames.org/info">http://rest.genenames.org/info</a>
+</pre>
+<p>Below is a table of content types that the server can return:</p>
+<table class="table">
+ <thead>
+  <tr>
+   <th >Format</th>
+   <th >Content-type</th>
+   <th >Note</th>
+  </tr>
+ </thead>
+ <tbody>
+ <tr>
+  <td>XML</td>
+  <td>text/xml</td>
+  <td>The XML returned using this content-type is indented and on multiple lines so that the XML can be read by users easily. XML can be easily parsed by many programming lanuages using pre-existing modules/packages. If your client sends an Accept:*/* with a request header then it will be this content-type that will be used.</td>
+ </tr>
+ <tr>
+  <td>JSON</td>
+  <td>application/json</td>
+  <td><span>JavaScript compatible generic text based serialisation format. Supported by many programming languages. This type will not be easy to read by users as the text is condensed to one line with unnecessary spaces removed, but is our recommended type for parsing within a program/script.</span></td>
+ </tr>
+ </tbody>
+</table>
+
 <h2>Response codes</h2>
 <p><span>Our REST service responds to requests using standard&nbsp;</span><a href="http://en.wikipedia.org/wiki/List_of_HTTP_status_codes">HTTP status codes</a><span>&nbsp;which should be used to programatically detect when a request has succeeded or failed. Look for a response code of 200&nbsp;</span><span>as the mark of a successful request. Below are all the possible response code the REST service may return.</span></p>
 <table class="table">
@@ -587,15 +928,17 @@ wget -qO- --header=<span style="color: #093;">'Accept:text/xml'</span> <a href="
 </pre>
 <h3>Perl requests</h3>
 <p>Using perl to ask how many genes contain the phrase "MAP kinase interacting" within the approved name and also have a locus type of "gene with protein product". The Perl code below utilises the modules JSON and HTTP::Tiny which you may need to download and install from CPAN.</p>
+
+
 <pre style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #06f; font-style: italic;">#!/usr/local/bin/perl</span>
 <span style="color: #00f;">use</span> strict;
 <span style="color: #00f;">use</span> warnings;
 
 <span style="color: #00f;">use</span> HTTP::Tiny;
-<span style="color: #00f;">use</span> JSON;<br>use Encode;
+<span style="color: #00f;">use</span> JSON;<br><span style="color: #00f">use</span> Encode;
 <span style="color: #00f;">use</span> Data::Dumper;
 
-<span style="font-weight: bold;">my</span> \$http = HTTP::Tiny<span style="color: #00f;">-&gt;</span>new();
+<span style="font-weight: bold;">my</span> $http = HTTP::Tiny<span style="color: #00f;">-&gt;</span>new();
 
 <span style="font-weight: bold;">my</span> $server = <span style="color: #093;">'http://rest.genenames.org'</span>;
 <span style="font-weight: bold;">my</span> $request_type= <span style="color: #093;">'/search'</span>;
@@ -603,7 +946,7 @@ wget -qO- --header=<span style="color: #093;">'Accept:text/xml'</span> <a href="
  <span style="color: #093;">'+AND+'</span> .
  <span style="color: #093;">'locus_type:%22gene%20with%20protein%20product%22'</span>;
 <span style="font-weight: bold;">my</span> $response = $http<span style="color: #00f;">-&gt;</span>get($server.$request_type.$query, {
-<span style="color: #6782d3;">headers </span>=&gt; { <span style="color: #093;">'Accept'</span><span style="color: #00f;"> =&gt;</span> <span style="color: #093;">'application/json'</span> }
+&nbsp;&nbsp;<span style="color: #6782d3;">headers </span>=&gt; { <span style="color: #093;">'Accept'</span><span style="color: #00f;"> =&gt;</span> <span style="color: #093;">'application/json'</span> }
 });
 
 <span style="color: #00f;">die</span> <span style="color: #093;">"Failed!<span style="color: #6782d3;">\n</span>"</span> <span style="color: #00f;">if</span> $response<span style="color: #00f;">-&gt;</span>{<span style="color: #6782d3;">status</span>} <span style="color: #33f; font-weight: bold;">ne</span> <span style="color: #093;">'200'</span>;
@@ -626,12 +969,12 @@ wget -qO- --header=<span style="color: #093;">'Accept:text/xml'</span> <a href="
 <span style="color: #00f;">import</span> json
 
 <span style="color: #00f;">try</span>:
-<span style="color: #00f;">from</span> urlparse <span style="color: #00f;">import</span> urlparse
+&nbsp;&nbsp;<span style="color: #00f;">from</span> urlparse <span style="color: #00f;">import</span> urlparse
 <span style="color: #00f;">except</span> <span style="color: #33f; font-weight: bold;">ImportError</span>:
-<span style="color: #00f;">from</span> urllib.parse <span style="color: #00f;">import</span> urlparse
+&nbsp;&nbsp;<span style="color: #00f;">from</span> urllib.parse <span style="color: #00f;">import</span> urlparse
 
 headers <span style="color: #00f;">=</span> {
-<span style="color: #093;">'Accept'</span>: <span style="color: #093;">'application/json'</span>,
+&nbsp;&nbsp;<span style="color: #093;">'Accept'</span>: <span style="color: #093;">'application/json'</span>,
 }
 
 uri <span style="color: #00f;">=</span> <span style="color: #093;">'http://rest.genenames.org'</span>
@@ -644,19 +987,16 @@ body <span style="color: #00f;">=</span> <span style="color: #093;">''</span>
 h <span style="color: #00f;">=</span> http.Http()
 
 response, content <span style="color: #00f;">=</span> h.request(
-target.geturl(),
-method,
-body,
-headers)
+&nbsp;&nbsp;target.geturl(),
+&nbsp;&nbsp;method,
+&nbsp;&nbsp;body,
+&nbsp;&nbsp;headers)
 
-<span style="color: #00f;">if</span> response[<span style="color: #093;">'status'</span>] <span style="color: #00f;">==</span> <span style="color: #093;">'200'</span>:
-<span style="color: #06f; font-style: italic;"># assume that content is a json reply</span>
-<span style="color: #06f; font-style: italic;"># parse content with the json module </span>
-data <span style="color: #00f;">=</span> json.loads(content)
-<span style="color: #00f;">print</span> <span style="color: #093;">'Symbol:'</span> <span style="color: #00f;">+</span> data[<span style="color: #093;">'response'</span>][<span style="color: #093;">'docs'</span>][<span style="color: #06f;">0</span>][<span style="color: #093;">'symbol'</span>]
-
+<span style="color: #00f;">if</span> response[<span style="color: #093;">'status'</span>] <span style="color: #00f;">==</span> <span style="color: #093;">'200'</span><br>&nbsp;&nbsp;<span style="color: #06f; font-style: italic;"># assume that content is a json reply</span>
+&nbsp;&nbsp;<span style="color: #06f; font-style: italic;"># parse content with the json module </span><br>&nbsp;&nbsp;data <span style="color: #00f;">=</span> json.loads(content)
+&nbsp;&nbsp;<span style="color: #00f;">print</span>( <span style="color: #093;">'Symbol:'</span> <span style="color: #00f;">+</span> data[<span style="color: #093;">'response'</span>][<span style="color: #093;">'docs'</span>][<span style="color: #06f;">0</span>][<span style="color: #093;">'symbol'</span>])
 <span style="color: #00f;">else</span>:
-<span style="color: #00f;">print</span> <span style="color: #093;">'Error detected: '</span> <span style="color: #00f;">+</span> response[<span style="color: #093;">'status'</span>]
+&nbsp;&nbsp;<span style="color: #00f;">print</span>( <span style="color: #093;">'Error detected: '</span> <span style="color: #00f;">+</span> response[<span style="color: #093;">'status'</span>])
 
 </pre>
 
@@ -680,9 +1020,9 @@ request <span style="color: #00f;">=</span> <span style="color: #33f; font-weigh
 response <span style="color: #00f;">=</span> http.request(request)
 
 <span style="color: #00f;">if</span> response.code <span style="color: #00f;">!=</span> <span style="color: #093;">"200"</span>
-puts <span style="color: #093;">"Invalid response: #{response.code}"</span>
-puts response.body
-exit
+&nbsp;&nbsp;puts <span style="color: #093;">"Invalid response: #{response.code}"</span>
+&nbsp;&nbsp;puts response.body
+&nbsp;&nbsp;exit
 <span style="color: #00f;">end</span>
 
 result <span style="color: #00f;">=</span> <span style="color: #33f; font-weight: bold;">JSON</span>.parse(response.body)
