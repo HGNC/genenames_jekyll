@@ -43,7 +43,7 @@ published: true
     Authors are requested to cite:
 </p>
 <p>
-    Tweedie S, Braschi B, Gray KA, Jones TEM, Seal RL, Yates B, Bruford EA. <strong>Genenames.org: the HGNC and VGNC resources in 2021.</strong> Nucleic Acids Res. PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/33152070">33152070</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7779007/">PMC7779007</a> DOI: <a href="https://dx.doi.org/10.1093%2Fnar%2Fgkaa980">10.1093/nar/gkaa980</a>
+    Seal RL, Braschi B, Gray K, Jones TEM, Tweedie S, Haim-Vilmovsky L, Bruford EA. <strong>Genenames.org: the HGNC resources in 2023.</strong> Nucleic Acids Res. PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/36243972">36243972</a> DOI: <a href="https://doi.org/10.1093/nar/gkac888">10.1093/nar/gkac888</a>
 </p>
 <p>
     To cite data within the database use the following format:
