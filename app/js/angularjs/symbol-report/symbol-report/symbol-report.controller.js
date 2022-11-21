@@ -46,8 +46,6 @@ export default class SReportCtrl {
           updateDropdownMenu($prev, "left");
           updateDropdownMenu($current, "center");
           updateDropdownMenu($next, "right");
-
-          console.log('Hi');
         }
       );
     })(jQuery);

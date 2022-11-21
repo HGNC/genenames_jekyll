@@ -6,7 +6,6 @@ class PrettyJSON {
 
   _prettify() {
     let thisRawJSON = this.json;
-    console.log(thisRawJSON);
     thisRawJSON = thisRawJSON.replace(/(\r\n|\n|\r)/gm, '<br>');
     thisRawJSON = thisRawJSON.replace(/\s/g, '&nbsp;');
     
@@ -47,7 +46,6 @@ class DisplayJSONCtrl {
       .then(d => {
         let prettyJSON = new PrettyJSON(d.data);
         this.json = this._$sce.trustAsHtml(prettyJSON.html);
-        console.log('JSON', this.json);
       })
       .catch(error => {
         console.error(error);
