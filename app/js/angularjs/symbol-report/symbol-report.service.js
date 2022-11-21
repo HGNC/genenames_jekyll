@@ -28,7 +28,6 @@ export default class SymbolReport {
     } else if (params[1] === 'symbol') {
       // ajaxParam = `symbol=${params[2]}`;
       ajaxParam = params[2];
-      console.log("PARAM",ajaxParam);
     } else {
       throw new Error('No HGNC ID or symbol was provided in the URL!');
     }
