@@ -20,7 +20,7 @@ docker-compose up --build
 Then in a new terminal
 ```bash
 cd docker-genenames-dev;
-docker exec -it genenames_web_dev bash;
+docker exec -it vgnc_web_dev bash;
 cd genenames_jekyll
 npm install;
 cd app/cpan;
