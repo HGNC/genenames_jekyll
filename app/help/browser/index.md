@@ -18,15 +18,16 @@ published:  true
   <li><a href="https://support.google.com/chrome/bin/answer.py?hl=en&amp;answer=114662&amp;topic=14666">Chrome</a></li>
   <li><a href="http://www.apple.com/support/mac-apps/safari/">Safari</a></li>
   <li><a href="http://www.opera.com/docs/browserjs/">Opera</a></li>
-  <li><a href="http://support.microsoft.com/gp/howtoscript">Internet Explorer</a></li>
+  <li><a href="https://www.whatismybrowser.com/guides/how-to-enable-javascript/edge">Edge</a></li>
+
 </ul>
 <h2>Supported Browsers</h2>
 <p>The following browsers are supported, i.e. all site features including JavaScript and CSS styles should work properly:</p>
 <ul>
-  <li>Firefox 3.6+</li>
-  <li>Internet Explorer 10+</li>
-  <li>Safari</li>
-  <li>Chrome</li>
+  <li>Firefox 78+</li>
+  <li>Safari 12+</li>
+  <li>Chrome 49+</li>
+  <li>Edge 79+</li>
 </ul>
 <p>We recommend <a href="https://www.google.com/chrome/" title="Get chrome">Chrome</a> for browsing www.genenames.org.</p>
-<p>If you are using IE 9 or less you will need to update your browser. Visit <a href="http://browsehappy.com/" target="_self">Browse happy</a> for an independent run through of modern browsers.</p>
+<p>IE is no longer supported and the site may not work correctly using any version. Visit <a href="http://browsehappy.com/" target="_self">Browse happy</a> for an independent run through of modern browsers.</p>

@@ -27,7 +27,7 @@ class PrettyXML {
     if (!this.colorize) {
       sm = se = sd = sa = sz = '';
     }
-    this.xml.match(/(?<=<).*(?=>)|$/s)[0].split(/>\s*</).forEach((nd) => {
+    this.xml.match(/(?:<)(.*)(?:>)|$/s)[1].split(/>\s*</).forEach((nd) => {
       ob = ('<' + nd + '>').match(/^(<[!?\/]?)(.*?)([?\/]?>)$/s); // Split outer brackets
       ib = ob[2].match(/^(.*?)>(.*)<\/(.*)$/s) || ['', ob[2], '']; // Split inner brackets 
       at = ib[1].match(/^--.*--$|=|('|").*?\1|[^\t\n\f \/>"'=]+/g) || ['']; // Split attributes
@@ -54,8 +54,10 @@ class DisplayXMLCodeCtrl {
   }
 
   init() {
+    let ran = Math.random();
+    let src = `${this.xmlSrc}?bitemesafari=${ran}`
     this._HTTPMethods
-      .get(this.xmlSrc, 'text/xml')
+      .get(src, 'text/xml')
       .then(d => {
         let prettyXML = new PrettyXML(d.data, true);
         this.xmlText = this._$sce.trustAsHtml(prettyXML.formatXML());
