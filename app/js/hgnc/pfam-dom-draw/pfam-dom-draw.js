@@ -59,7 +59,7 @@ export default class PfamDomDraw {
     return ((255 - bgDelta) < nThreshold) ? "#000000" : "#ffffff";
   }
 
-  _create_dom(paper, region, id, scale){
+  _create_dom(paper, region, id, scale, metadata, domColor){
     const start  = parseInt((parseInt(region.start)/parseInt(scale)) + 9);
     const end    = parseInt((parseInt(region.end)/parseInt(scale)) + 9);
     const length = end - start;
@@ -70,22 +70,22 @@ export default class PfamDomDraw {
       20,     //width constant
       10      //radius of curve constant
     ).attr({
-      fill:   `90-#ffffff-${region.colour}:50-#ffffff`,
-      stroke: region.colour,//'none',
+      fill:   `90-#ffffff-${domColor}:50-#ffffff`,
+      stroke: domColor,//'none',
       cursor: 'pointer'
     });
-    const text_len = region.text.length * 9;
+    const text_len = metadata.name.length * 9;
     if(length > text_len + 2){
       const textstart = parseInt((length/2) + start);
-      const textcol = this._idealTextColor(region.colour);
-      const text = paper.text(textstart, 20, region.text).attr({
+      const textcol = this._idealTextColor(domColor);
+      const text = paper.text(textstart, 20, metadata.name).attr({
         'fill': textcol,
         'font-size': 10,
         'cursor': 'pointer'
       });
       text.node.id = `${id}text`;
       jQuery(`#${id}text`).qtip({
-        content: `<strong>${region.text}</strong>: ${region.metadata.description} [Pfam:${region.metadata.accession}]`,
+        content: `<strong>${metadata.name}</strong>: [Pfam:${metadata.accession}]`,
         style: {
           width: 200,
           padding: 5,
@@ -107,12 +107,12 @@ export default class PfamDomDraw {
         }
       });
       jQuery(`#${id}text`).click(() => {
-        this._document.location.href=`http://pfam.xfam.org${region.href}`;
+        document.location.href=`https://www.ebi.ac.uk/interpro/entry/pfam/${metadata.accession}/`;
       });
     }
     dom.node.setAttribute('id', id);
     jQuery(`#${id}`).qtip({
-      content: `<strong>${region.text}</strong>: ${region.metadata.description} [Pfam:${region.metadata.accession}]`,
+      content: `<strong>${metadata.name}</strong>: [Pfam:${metadata.accession}]`,
       style: {
         width: 200,
         padding: 5,
@@ -134,7 +134,7 @@ export default class PfamDomDraw {
       }
     });
     jQuery(`#${id}`).click(function(){
-      this._document.location.href=`http://pfam.xfam.org${region.href}`;
+      document.location.href=`https://www.ebi.ac.uk/interpro/entry/pfam/${metadata.accession}/`;
     });
     return dom;
   }
@@ -201,28 +201,54 @@ export default class PfamDomDraw {
     jQuery('<div>').attr({id: drawID}).css({overflow: 'auto', 'max-width': '1108px'}).appendTo(jQuery(container));
     jQuery('<div>').attr({id: `spinner${index}`}).css({margin: '0 auto', width: '10%'}).appendTo(jQuery(`#${drawID}`));
     jQuery(`#spinner${index}`).spinner({dashes: 120, innerRadius: 10, outerRadius: 15, color: this.settings.spinnerColor});
-    // 'http://pfam.xfam.org/protein/' + this.uniprot + '/graphic'
     const jqxhr = jQuery.getJSON(`/cgi-bin/protein/pfam-domains?up=${this.uniprot}`, (data) => {
       let tot_len;
-      jQuery.each(data, (index, prot) => {
-        let length = parseInt(prot.length);
-        let scale = 1;
-        if(length > 896){
-          if(length/896 >= 1.5) scale = 2;
-        }
-
-        const paper = this._create_paper(drawID, length, scale);
-        const regions = prot.regions;
-        for (let domI in regions) {
-          this._create_dom(paper, regions[domI], `dom${index}-${domI}`, scale);
-        }
-        length = parseInt(length/scale);
-        tot_len = length+20;
-        jQuery(`div#${drawID} svg`).attr('width', tot_len);
-        jQuery(`div#${drawID} svg`).attr('height', 48);
-        const marg = (tot_len /2) * -1;
-        jQuery(`div#${drawID} svg`).css({left: '50%', 'margin-left': marg});
-        jQuery(`#spinner${index}`).remove();
+      let paper;
+      const color = [
+        '#C0392B',
+        '#9B59B6',
+        '#2980B9',
+        '#1ABC9C',
+        '#27AE60',
+        '#F1C40F',
+        '#E67E22',
+        '#95A5A6',
+        '#34495E',
+        '#E74C3C',
+        '#8E44AD',
+        '#3498DB',
+        '#16A085',
+        '#2ECC71',
+        '#F39C12',
+        '#D35400',
+        '#BDC3C7',
+        '#7F8C8D',
+        '#707B7C',
+        '#273746'
+      ];
+      jQuery.each(data.results, (index, result) => {
+        jQuery.each(result.proteins, (i, prot) => {
+          let length = parseInt(prot.protein_length);
+          let scale = 1;
+          if(length > 896){
+            if(length/896 >= 1.5) scale = 2;
+          }
+          if(index === 0) {
+            paper = this._create_paper(drawID, length, scale);
+          }
+          jQuery.each(prot.entry_protein_locations, (j, dom_loc) => {
+            jQuery.each(dom_loc.fragments, (k, frag) => {
+              this._create_dom(paper, frag, `dom${index}-${j}`, scale, result.metadata, color[index]);
+            });
+          });
+          length = parseInt(length/scale);
+          tot_len = length+20;
+          jQuery(`div#${drawID} svg`).attr('width', tot_len);
+          jQuery(`div#${drawID} svg`).attr('height', 48);
+          const marg = (tot_len /2) * -1;
+          jQuery(`div#${drawID} svg`).css({left: '50%', 'margin-left': marg});
+          jQuery(`#spinner${index}`).remove();
+        });
       });
 
       jQuery(`#${drawID}`).mCustomScrollbar({
