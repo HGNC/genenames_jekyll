@@ -179,9 +179,10 @@ sub BUILD {
 
   if ( $self->db_result->{symbol} ) {
     $self->{symbol} = $self->db_result->{symbol};
-    if ( $self->{symbol} =~ m/^KIAA\d+/
+    if ( ($self->{symbol} =~ m/^KIAA\d+/
       || $self->{symbol} =~ m/^C[0-9XY]{1,2}orf/
-      || $self->{symbol} =~ m/^FAM/ )
+      || $self->{symbol} =~ m/^FAM/) )
+      && $self->{locus_group} eq 'protein-coding gene'
     {
       $self->{placeholder} = 1;
     }
