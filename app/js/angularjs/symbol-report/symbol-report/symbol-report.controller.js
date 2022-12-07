@@ -67,7 +67,7 @@ export default class SReportCtrl {
         " (" +
         this.data.name +
         ")";
-
+      this._$window.dataLayer.push(this.data);
       if (this.data.alias_symbols) {
         const aliasSymbols = [
           this.data.alias_symbols.slice(0, -1).join(", "),
