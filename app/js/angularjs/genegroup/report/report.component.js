@@ -48,7 +48,7 @@ class ReportCtrl {
               genesInFamily +
               " genes within the group."
           );
-          this._$window.dataLayer.push(this.group);
+        this._$window.dataLayer.push(this.group);
         // console.log(this.group);
       }
     } else {
