@@ -4,7 +4,7 @@ no_toc: true
 title: HGNC publications
 description: HUGO Gene Nomenclature Committee (HGNC) publication list from 1978 to the present day.
 date: 2016-05-11
-mod_date: Wednesday, October 12, 2022
+mod_date: Friday, December 09, 2022
 author: Kristian Gray
 editor: Kristian Gray
 published: true
@@ -24,6 +24,8 @@ published: true
 </tbody>
 </table>
 <h2><a id="recent"></a>2022</h2>
+
+<p>Bruford EA, Braschi B, Haim-Vilmovsky L, Jones TEM, Seal RL, Tweedie S. <strong>The importance of being the HGNC.</strong> Hum Genomics. 2022 Nov 15;16(1):58. DOI: <a href="https://doi.org/10.1186/s40246-022-00432-w">10.1186/s40246-022-00432-w</a> PMID:<a href="https://pubmed.ncbi.nlm.nih.gov/36380364/">36380364</a></p>
 
 <p>Seal RL, Braschi B, Gray K, Jones TEM, Tweedie S, Haim-Vilmovsky L, Bruford EA. <strong>Genenames.org: the HGNC resources in 2023.</strong> Nucleic Acids Res. PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/36243972">36243972</a> DOI: <a href="https://doi.org/10.1093/nar/gkac888">10.1093/nar/gkac888</a></p>
 
