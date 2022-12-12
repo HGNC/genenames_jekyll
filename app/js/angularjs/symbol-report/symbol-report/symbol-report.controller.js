@@ -57,7 +57,6 @@ export default class SReportCtrl {
       if (!this.data) {
         throw "No results found!";
       }
-      this._$window.dataLayer.push(this.data);
       this.headTitle =
         this.data.symbol +
         " gene symbol report | Vertebrate Gene Nomenclature Committee";
@@ -68,7 +67,7 @@ export default class SReportCtrl {
         " (" +
         this.data.name +
         ")";
-
+      this._$window.dataLayer.push(this.data);
       if (this.data.alias_symbols) {
         const aliasSymbols = [
           this.data.alias_symbols.slice(0, -1).join(", "),
