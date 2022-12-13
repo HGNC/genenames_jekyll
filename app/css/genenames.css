@@ -572,7 +572,7 @@ a.footerlogoshref:hover {
 }
 
 .copyright-block {
-  width: 330px;
+  width: 300px;
   padding-top: 10px;
 }
 
@@ -979,13 +979,8 @@ span.copyright {
 
 @media (max-width: 450px) {
   .copyright-block {
-    width: 236px;
+    width: 300px;
     padding-top: 10px;
-  }
-  span.copyright {
-    display: block;
-    margin: auto;
-    width: 182px;
   }
   .middle-logo-group {
     display: block;
@@ -995,7 +990,7 @@ span.copyright {
   .last-logo-group {
     display: block;
     margin: auto;
-    width: 182px;
+    width: 236px;
   }
 }
 
@@ -1020,13 +1015,13 @@ span.copyright {
 
 @media (min-width: 360px) {
   .footer-logo-block {
-    width: 385px;
+    width: 388px;
   }
 }
 
 @media (min-width: 451px) {
   .copyright-block {
-    width: 390px;
+    width: 300px;
   }
   .ebi-cambs-group {
     display: block;
@@ -1047,7 +1042,7 @@ span.copyright {
 
 @media (min-width: 590px) {
   .footer-logo-block {
-    width: 385px;
+    width: 390px;
   }
 
   .footerlogoshref.nhgri img {
@@ -1112,7 +1107,7 @@ span.copyright {
   }
 
   .footer-logo-block {
-    width: 652px;
+    width: 394px;
   }
 }
 
