@@ -24,3 +24,4 @@ app/cpan/bin
 app/cpan/lib
 app/cpan/man
 app/js/angularjs/config/app.templates.js
+epel-release*
