@@ -116,12 +116,12 @@ published: true
         </div>
         <div class="panel-body">
             <p>
-                <strong>Principal Investigators:</strong> Shradha Mukherjee (2002), Sue Povey (1996-2007), Phyllis McAlpine (1988-1996)</p>
+                <strong>Principal Investigators:</strong> Sue Povey (1996-2007), Phyllis McAlpine (1988-1996)</p>
             <p>
                 <strong>Nomenclature Advisors:</strong> Paul Denny, Matt Wright, Susan Gordon, Tam Sneddon, Kate Sneddon, Ruth Lovering, Varsha
                 Khodiyar, Hester Wain, Audrey Duncanson, Joseph Nahmias, Julia White</p>
             <p>
-                <strong>Bioinformatics Support:</strong> Bethan Yates, Michael Lush, Fabrice Ducluzeau, Tina Eyre, John Bowker, John Attwood</p>
+                <strong>Bioinformatics Support:</strong> Shradha Mukherjee, Bethan Yates, Michael Lush, Fabrice Ducluzeau, Tina Eyre, John Bowker, John Attwood</p>
             <p>
                 <strong>Curatorial Support:</strong> Louise Daugherty, Conover Talbot Jr, Priya Shetty</p>
         </div>
