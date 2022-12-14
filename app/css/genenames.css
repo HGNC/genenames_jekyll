@@ -985,7 +985,12 @@ span.copyright {
   span.copyright {
     display: block;
     margin: auto;
-    width: 182px;
+    width: 160px;
+  }
+  span.social-media-block {
+    display: block;
+    margin: auto;
+    width: 134px;
   }
   .middle-logo-group {
     display: block;
@@ -1026,7 +1031,7 @@ span.copyright {
 
 @media (min-width: 451px) {
   .copyright-block {
-    width: 390px;
+    width: 302px;
   }
   .ebi-cambs-group {
     display: block;
