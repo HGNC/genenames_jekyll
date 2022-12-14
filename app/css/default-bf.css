@@ -61,3 +61,25 @@ h4, .h4 {
   font-family: "Font Awesome 5 Free";
   padding-left: 4px;
 }
+
+@media (min-width: 768px) {
+  #main .current-team.row.second {
+    width: 564px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #main .current-team.row.second img {
+    width: 157.5px;
+  }
+}
+
+@media (min-width: 992px){
+  #main .current-team.row.second {
+    width: 720px
+  }
+
+  #main .current-team.row.second img {
+    width: 212.5px;
+  }
+}
