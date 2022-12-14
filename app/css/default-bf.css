@@ -41,3 +41,23 @@ img.announcement {
 h4, .h4 {
   font-size: 14px;
 }
+
+#main .paper-link {
+  font-size: 14px;
+}
+
+#main a[href^="https://"]:after,
+#main a[href^="mailto:"]:after {
+  content: "\f35d";
+  font-style: normal;
+  font-variant-caps: normal;
+  font-variant-ligatures: normal;
+  font-variant-numeric: normal;
+  font-variant-east-asian: normal;
+  font-weight: 900;
+  font-stretch: normal;
+  font-size: 10px;
+  line-height: 1;
+  font-family: "Font Awesome 5 Free";
+  padding-left: 4px;
+}
