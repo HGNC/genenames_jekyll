@@ -59,8 +59,8 @@ published: true
         </div>
     </div>
 </div>
-<div class="current-team row">
-    <div class="col-sm-3 team-member">
+<div class="current-team row second">
+    <div class="col-sm-4 team-member">
         <div>
             <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Tamsin Jones" src="/img/hgnc/team/jones_tamsin.jpg"
             />
@@ -72,7 +72,7 @@ published: true
             <strong class="orange">Tamsin Jones</strong>
         </div>
     </div>
-    <div class="col-sm-3 team-member">
+    <div class="col-sm-4 team-member">
         <div>
             <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Liora Vilmovsky" src="/img/hgnc/team/vilmovsky_liora.jpg"
             />
@@ -84,7 +84,7 @@ published: true
             <strong class="orange">Liora Vilmovsky</strong>
         </div>
     </div>
-    <div class="col-sm-3 team-member">
+    <div class="col-sm-4 team-member">
         <div>
             <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Kristian Gray" src="/img/hgnc/team/gray_kristian.jpg"
             />
@@ -96,7 +96,7 @@ published: true
             <strong class="orange">Kristian Gray</strong>
         </div>
     </div>
-    <div class="col-sm-3 team-member">
+    <!-- <div class="col-sm-3 team-member">
         <div>
             <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Shradha Mukherjee" src="/img/hgnc/team/mukherjee_shradha.jpg"/>
         </div>
@@ -106,7 +106,7 @@ published: true
         <div style="text-align: center;">
             <strong class="orange">Shradha Mukherjee</strong>
         </div>
-    </div>
+    </div> -->
 </div>
 <div>&nbsp;</div>
 <div>
@@ -116,7 +116,7 @@ published: true
         </div>
         <div class="panel-body">
             <p>
-                <strong>Principal Investigators:</strong> Sue Povey (1996-2007), Phyllis McAlpine (1988-1996)</p>
+                <strong>Principal Investigators:</strong> Shradha Mukherjee (2002), Sue Povey (1996-2007), Phyllis McAlpine (1988-1996)</p>
             <p>
                 <strong>Nomenclature Advisors:</strong> Paul Denny, Matt Wright, Susan Gordon, Tam Sneddon, Kate Sneddon, Ruth Lovering, Varsha
                 Khodiyar, Hester Wain, Audrey Duncanson, Joseph Nahmias, Julia White</p>
