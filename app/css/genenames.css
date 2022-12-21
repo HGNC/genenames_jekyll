@@ -494,113 +494,6 @@ header > .navbar {
   display: none;
 }
 
-/* FOOTER */
-footer .footer-top {
-  border-top: 6px solid #c0c3c6;
-  background-color: #dee0e2;
-  color: #454a4c;
-}
-
-footer .footer-middle {
-  background-color: #dee0e2;
-  color: #454a4c;
-}
-
-footer .footer-bottom {
-  background-color: #d0d3d6;
-  border-top: 1px solid #ebedee;
-}
-
-.grantinfo p {
-  text-align: center;
-}
-
-footer .link-container {
-  display: block;
-  width: 300px;
-  margin: auto;
-}
-
-.footer-links {
-  padding: 10px;
-  border-left: 1px solid #f9fafa;
-  border-right: 1px solid #c3c7ca;
-  float: left;
-}
-
-.footer-links.first {
-  border-left: none;
-}
-
-.footer-links.last {
-  border-right: none;
-}
-
-.social-media {
-  font-size: 20px;
-  margin-right: 5px;
-  vertical-align: middle;
-}
-
-.social-media.last {
-  margin-right: 0;
-}
-
-.terms {
-  margin-right: 5px;
-}
-
-a.footerlogoshref:hover {
-  text-decoration: none;
-}
-
-.footerlogoshref img {
-  height: 45px;
-  margin-left: 10px;
-  margin-bottom: 10px;
-  margin-top: 10px;
-}
-
-.footerlogoshref.hugo img {
-  height: 75px;
-}
-
-.copyright-block,
-.footer-logo-block {
-  display: block;
-  margin: 0 auto 0 auto;
-}
-
-.copyright-block {
-  width: 330px;
-  padding-top: 10px;
-}
-
-.footer-logo-block {
-  width: 290px;
-  margin-bottom: 10px;
-}
-
-.footerlogoshref.cambs img {
-  height: 35px;
-}
-
-.footer-social-media-block {
-  display: block;
-  padding: 0;
-  width: 94px;
-  margin: auto;
-}
-.footer-links-block {
-  float: none;
-  display: block;
-  margin: auto;
-  margin-top: 4px;
-  width: 298px;
-  margin-bottom: 60px;
-}
->>>>>>> HGNCDEV-934
-
 .tw-header {
   color: #333;
   text-decoration: none;
@@ -778,6 +671,116 @@ figure {
 }
 
 /* FOOTER */
+
+
+/* paste */
+
+/* FOOTER */
+footer .footer-top {
+  border-top: 6px solid #c0c3c6;
+  background-color: #dee0e2;
+  color: #454a4c;
+}
+
+footer .footer-middle {
+  background-color: #dee0e2;
+  color: #454a4c;
+}
+
+footer .footer-bottom {
+  background-color: #d0d3d6;
+  border-top: 1px solid #ebedee;
+}
+
+.grantinfo p {
+  text-align: center;
+}
+
+footer .link-container {
+  display: block;
+  width: 300px;
+  margin: auto;
+}
+
+.footer-links {
+  padding: 10px;
+  border-left: 1px solid #f9fafa;
+  border-right: 1px solid #c3c7ca;
+  float: left;
+}
+
+.footer-links.first {
+  border-left: none;
+}
+
+.footer-links.last {
+  border-right: none;
+}
+
+.social-media {
+  font-size: 20px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.social-media.last {
+  margin-right: 0;
+}
+
+a.footerlogoshref:hover {
+  text-decoration: none;
+}
+
+.footerlogoshref img {
+  height: 45px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  margin-top: 10px;
+}
+
+.copyright-block,
+.footer-logo-block {
+  display: block;
+  margin: 0 auto 0 auto;
+}
+
+.copyright-block {
+  width: 330px;
+  padding-top: 10px;
+}
+
+.footer-logo-block {
+  width: 290px;
+  margin-bottom: 10px;
+}
+
+.footerlogoshref.cambs img {
+  height: 35px;
+}
+
+.footer-social-media-block {
+  display: block;
+  padding: 0;
+  width: 94px;
+  margin: auto;
+}
+.footer-links-block {
+  float: none;
+  display: block;
+  margin: auto;
+  margin-top: 4px;
+  width: 298px;
+  margin-bottom: 60px;
+}
+
+/* end */
+
+
+
+
+
+
+
 footer .footer-brand {
   width: 82px;
   margin-bottom: 10px;
@@ -805,202 +808,135 @@ span.copyright {
   margin-right: 5px;
 }
 
-/* START beta banner */
-/* .page #main {
-  margin-top: 65px;
-}
-
-.beta-home-banner,
-.beta-banner {
-  background-color: #FAB800;
-  top: 50px;
-  position: absolute;
-  right: 0;
-  left: 0;
-  z-index: 999;
-}
-
-.beta-home-banner .banner-container .message-container .title,
-.beta-home-banner .banner-container .message-container .message,
-.beta-banner .banner-container .message-container .title,
-.beta-banner .banner-container .message-container .message {
-  margin: 0;
-  text-align: center;
+.gcbr-logo,
+.cambs-logo,
+.ebi-logo,
+.hugo-logo {
   display: block;
+  margin: auto;
 }
 
-.beta-home-banner .banner-container .message-container .title,
-.beta-banner .banner-container .message-container .title {
-  font-size: 15px;
+.gcbr-logo {
+  width: 106px;
 }
 
-.beta-home-banner .banner-container .message-container .message,
-.beta-banner .banner-container .message-container .message {
-  font-size: 14px;
+.ebi-logo {
+  width: 165px;
 }
 
-.beta-home-banner .banner-container .button-container,
-.beta-banner .banner-container .button-container {
-  margin-left: auto; margin-right: auto; width: 280px;
+.cambs-logo {
+  width: 190px;
 }
 
-.beta-home-banner .banner-container .button-container .btn,
-.beta-banner .banner-container .button-container .btn {
-  font-size: 10px; border: 1px solid; margin-bottom: 4px;
+.hugo-logo {
+  width: 135px;
 }
 
-@media (min-width: 562px) {
-  .page #main {
-    margin-top: 20px;
-  }
+.copyright-block {
+  width: 236px;
+  padding-top: 10px;
+}
+span.copyright {
+  display: block;
+  margin: auto;
+  width: 160px;
+}
+span.social-media-block {
+  display: block;
+  margin: auto;
+  width: 134px;
+}
+.middle-logo-group {
+  display: block;
+  margin: auto;
+  width: 175px;
+}
+.last-logo-group {
+  display: block;
+  margin: auto;
+  width: 182px;
+}
 
-  .beta-home-banner .banner-container .message-container,
-  .beta-home-banner .banner-container .button-container,
-  .beta-banner .banner-container .message-container,
-  .beta-banner .banner-container .button-container {
-    display: inline-block;
-    margin-left: 10px;
+@media (min-width: 425px){
+  .footer-logo-block {
+    width: 310px;
   }
+  .first-group {
+    display: block;
+    width: 310px;
+  }
+  .gcbr-logo, .cambs-logo, .ebi-logo, .hugo-logo {
+    display: inline;
+    margin: auto;
+  }
+}
 
-  .beta-home-banner .banner-container .message-container .title,
-  .beta-home-banner .banner-container .message-container .message,
-  .beta-banner .banner-container .message-container .title,
-  .beta-banner .banner-container .message-container .message {
-    text-align: left;
+@media (min-width: 451px) {
+  .copyright-block {
+    width: 302px;
   }
+}
 
-  .beta-home-banner .banner-container .button-container,
-  .beta-banner .banner-container .button-container {
-    top: 4px;
-    position: absolute;
+@media (min-width: 610px) {
+  .footer-logo-block {
+    width: 610px;
   }
-
-  .beta-home-banner .banner-container,
-  .beta-banner .banner-container {
-    width: 562px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .beta-banner .banner-container .message-container .title {
-    font-size: 14px;
-  }
-  .beta-banner .banner-container .message-container .message {
-    font-size: 13px;
+  .first-group {
+    display: inline;
   }
 }
 
 @media (min-width: 768px) {
-  .page #main {
-    margin-top: 35px;
+  .footer-logo-block {
+    width: 768px;
   }
-  
-  .beta-banner {
-    top: 87px;
-  }
-
-  .beta-home-banner {
-    top: 38px;
-  }
-
-  .beta-home-banner .banner-container .message-container .title,
-  .beta-banner .banner-container .message-container .title {
-    font-size: 18px;
-  }
-
-  .beta-home-banner .banner-container .message-container .message,
-  .beta-banner .banner-container .message-container .message {
-    font-size: 16px;
-  }
-
-  .beta-home-banner .banner-container,
-  .beta-banner .banner-container {
-    width: 650px;
-  }
-
-  .beta-home-banner .banner-container .button-container,
-  .beta-banner .banner-container .button-container {
-    top: 6px;
-    width: 324px;
-  }
-
-  .beta-home-banner .banner-container .button-container .btn,
-  .beta-banner .banner-container .button-container .btn {
-    font-size: 12px;
-  }
-}
-
-
-@media (min-width: 992px) {
-  .beta-home-banner .banner-container,
-  .beta-banner .banner-container {
-    position: relative;
-    width: 970px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  
-  .beta-home-banner .banner-container .message-container,
-  .beta-banner .banner-container .message-container {
-    margin-left: 16px;
-  }
-
-  .beta-home-banner .banner-container .button-container,
-  .beta-banner .banner-container .button-container {
-    top: 4px;
-    right: 18px;
-    width: 368px;
-  }
-
-  .beta-home-banner .banner-container .button-container .btn,
-  .beta-banner .banner-container .button-container .btn {
-    font-size: 14px;
-  }
-} */
-
-/* END beta banner */
-@media (max-width: 450px) {
-  .footerlogoshref.nhgri img {
-    margin-left: 10px;
-  }
-
-  .ebi-logo {
-    display: block;
-    margin: auto;
-    width: 165px;
-  }
-
-  .cambs-logo {
-    display: block;
-    margin: auto;
-    width: 190px;
-  }
-}
-
-@media (max-width: 450px) {
-  .copyright-block {
-    width: 236px;
-    padding-top: 10px;
-  }
-  span.copyright {
-    display: block;
-    margin: auto;
-    width: 160px;
-  }
-  span.social-media-block {
-    display: block;
-    margin: auto;
-    width: 134px;
-  }
-  .middle-logo-group {
-    display: block;
-    margin: auto;
-    width: 175px;
+  .footerlogoshref img {
+    margin-left: 38px;
   }
   .last-logo-group {
-    display: block;
-    margin: auto;
-    width: 182px;
+    width: 300px;
+  }
+}
+
+@media (min-width: 992px) {
+  .footer-logo-block {
+    width: 970px;
+  }
+  .first-group,
+  .second-group,
+  .last-logo-group {
+    display: inline;
+  }
+  .footerlogoshref img {
+    margin-left: 34px;
+  }
+}
+
+
+
+
+
+@media (min-width: 667px) {
+  .search-bar .query-group {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+}
+
+@media (min-width: 768px) {
+  footer .ng-hide:not(.ng-hide-animate) {
+    display: block !important;
+  }
+
+  .input-group .form-control:first-child {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  .search-bar .query-group {
+    border: 1px solid #ccc;
+    border-left: none;
+    border-radius: 4px 4px 4px 4px;
   }
 }
 
@@ -1020,122 +956,6 @@ span.copyright {
 
   .embed-pdf {
     display: none;
-  }
-}
-
-@media (min-width: 360px) {
-  .footer-logo-block {
-    width: 385px;
-  }
-}
-
-@media (min-width: 451px) {
-  .copyright-block {
-    width: 302px;
-  }
-  .ebi-cambs-group {
-    display: block;
-    margin: auto;
-    width: 348px;
-  }
-
-  .md-second-logo-group {
-    display: block;
-    margin: auto;
-    width: 370px;
-  }
-
-  .footerlogoshref.hugo img {
-    height: 70px;
-  }
-}
-
-@media (min-width: 590px) {
-  .footer-logo-block {
-    width: 385px;
-  }
-
-  .footerlogoshref.nhgri img {
-    margin-left: 10px;
-  }
-
-  .footerlogoshref img {
-    margin-bottom: 0;
-  }
-
-  .footerlogoshref.hugo img {
-    height: 58px;
-  }
-
-  .md-second-logo-group {
-    width: 340px;
-  }
-}
-
-@media (min-width: 667px) {
-  .search-bar .query-group {
-    border: 1px solid #ccc;
-    border-radius: 4px;
-  }
-
-  .md-second-logo-group {
-    width: 380px;
-  }
-
-  .footerlogoshref.hugo img {
-    height: 75px;
-  }
-}
-
-@media (min-width: 768px) {
-  footer .ng-hide:not(.ng-hide-animate) {
-    display: block !important;
-  }
-
-  .input-group .form-control:first-child {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-  }
-
-  .search-bar .query-group {
-    border: 1px solid #ccc;
-    border-left: none;
-    border-radius: 4px 4px 4px 4px;
-  }
-
-  .ebi-cambs-group {
-    display: inline;
-  }
-
-  .md-second-logo-group {
-    display: inline;
-  }
-
-  .footerlogoshref.hugo img {
-    margin-left: 8px;
-    height: 58px;
-  }
-
-  .footer-logo-block {
-    width: 652px;
-  }
-}
-
-@media (min-width: 992px) {
-  .footer-logo-block {
-    width: 100%;
-  }
-  .footerlogoshref img {
-    margin-right: 52px;
-  }
-
-  .footerlogoshref.hugo img {
-    margin-left: 8px;
-    height: 80px;
-  }
-
-  .footerlogoshref.wt img {
-    margin-right: 10px;
   }
 }
 
