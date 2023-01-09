@@ -861,11 +861,13 @@ span.social-media-block {
   .footer-logo-block {
     width: 310px;
   }
-  .first-group {
+  .footer-logo-block .first-group {
     display: block;
     width: 310px;
   }
-  .gcbr-logo, .cambs-logo, .ebi-logo, .hugo-logo {
+  .footer-logo-block .gcbr-logo,
+  .footer-logo-block .cambs-logo,
+  .footer-logo-block .ebi-logo, .hugo-logo {
     display: inline;
     margin: auto;
   }
@@ -881,7 +883,7 @@ span.social-media-block {
   .footer-logo-block {
     width: 610px;
   }
-  .first-group {
+  .footer-logo-block  .first-group {
     display: inline;
   }
 }
@@ -902,9 +904,9 @@ span.social-media-block {
   .footer-logo-block {
     width: 970px;
   }
-  .first-group,
-  .second-group,
-  .last-logo-group {
+  .footer-logo-block .first-group,
+  .footer-logo-block .second-group,
+  .footer-logo-block .last-logo-group {
     display: inline;
   }
   .footerlogoshref img {
