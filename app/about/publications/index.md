@@ -13,7 +13,8 @@ published: true
 <table class="table active">
 <tbody>
 <tr>
-<td style="text-align: center;"><strong><a data-ng-anchor="#recent">2022</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#recent">2023</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#2022">2022</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2021">2021</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2020">2020</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2010-2019">2010-2019</a></strong></td>
@@ -23,11 +24,16 @@ published: true
 </tr>
 </tbody>
 </table>
-<h2><a id="recent"></a>2022</h2>
 
-<p>Bruford EA, Braschi B, Haim-Vilmovsky L, Jones TEM, Seal RL, Tweedie S. <strong>The importance of being the HGNC.</strong> Hum Genomics. 2022 Nov 15;16(1):58. DOI: <a href="https://doi.org/10.1186/s40246-022-00432-w">10.1186/s40246-022-00432-w</a> PMID:<a href="https://pubmed.ncbi.nlm.nih.gov/36380364/">36380364</a></p>
+<h2><a id="recent"></a>2023</h2>
 
-<p>Seal RL, Braschi B, Gray K, Jones TEM, Tweedie S, Haim-Vilmovsky L, Bruford EA. <strong>Genenames.org: the HGNC resources in 2023.</strong> Nucleic Acids Res. PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/36243972">36243972</a> DOI: <a href="https://doi.org/10.1093/nar/gkac888">10.1093/nar/gkac888</a></p>
+<p>Seal RL, Braschi B, Gray K, Jones TEM, Tweedie S, Haim-Vilmovsky L, Bruford EA. <strong>Genenames.org: the HGNC resources in 2023.</strong> Nucleic Acids Res. DOI: <a href="https://doi.org/10.1093/nar/gkac888">10.1093/nar/gkac888</a> PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/36243972">36243972</a> PMCID: <a href="http://pubmed.ncbi.nlm.nih.gov/pmc/articles/PMC9825485">PMC9825485</a></p>
+
+<h2><a id="2022"></a>2022</h2>
+
+<p>Braschi B, Bruford EA, Cavanagh AT, Neuman SD, Bashirullah A. <strong>The bridge-like lipid transfer protein (BLTP) gene group: introducing new nomenclature based on structural homology indicating shared function.</strong> Hum Genomics. 2022 Dec 2;16(1):66. DOI: <a href="https://doi.org/10.1186/s40246-022-00439-3">10.1186/s40246-022-00439-3</a> PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/36461115">36461115</a> PMCID: <a href="http://pubmed.ncbi.nlm.nih.gov/pmc/articles/PMC9719229">PMC9719229</a>.</p>
+
+<p>Bruford EA, Braschi B, Haim-Vilmovsky L, Jones TEM, Seal RL, Tweedie S. <strong>The importance of being the HGNC.</strong> Hum Genomics. 2022 Nov 15;16(1):58. DOI: <a href="https://doi.org/10.1186/s40246-022-00432-w">10.1186/s40246-022-00432-w</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/36380364/">36380364</a> PMCID: <a href="http://pubmed.ncbi.nlm.nih.gov/pmc/articles/PMC9664783">PMC9664783</a></p>
 
 <p>Dornburg A, Mallik R, Wang Z, Bernal MA, Thompson B, Bruford EA, Nebert DW, Vasiliou V, Yohe LR, Yoder JA, Townsend JP. <strong>Placing human gene families into their evolutionary context.</strong> Hum Genomics. 2022 Nov 11;16(1):56. PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/36369063">36369063</a>, PMCID: <a href="http://pubmed.ncbi.nlm.nih.gov/pmc/articles/PMC9652883/">PMC9652883</a>, DOI: <a href="https://doi.org/10.1186/s40246-022-00429-5">10.1186/s40246-022-00429-5</a></p>
 
@@ -35,7 +41,7 @@ published: true
 
 <p>Seal RL, Tweedie S, Bruford EA. <strong>A standardised nomenclature for long non-coding RNAs.</strong> IUBMB Life. 2022 Jul 26. DOI: <a href="https://doi.org/10.1002/iub.2663">10.1002/iub.2663</a>, PMID: <a href="http://pubmed.ncbi.nlm.nih.gov/35880706/">35880706</a></p>
 
-<p>Mudge JM, Ruiz-Orera J, Prensner JR, Brunet MA, Calvet F, Jungreis I, Gonzalez JM, Magrane M, Martinez TF, Schulz JF, Yang YT, Albà MM, Aspden JL, Baranov PV, Bazzini AA, Bruford E, Martin MJ, Calviello L, Carvunis AR, Chen J, Couso JP, Deutsch EW, Flicek P, Frankish A, Gerstein M, Hubner N, Ingolia NT, Kellis M, Menschaert G, Moritz RL, Ohler U, Roucou X, Saghatelian A, Weissman JS, van Heesch S. <strong>Standardized annotation of translated open reading frames.</strong> Nat Biotechnol. 2022 Jul 13. DOI: <a href="https://doi.org/10.1038/s41587-022-01369-0">10.1038/s41587-022-01369-0</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/35831657">35831657</a></p>
+<p>Mudge JM, Ruiz-Orera J, Prensner JR, Brunet MA, Calvet F, Jungreis I, Gonzalez JM, Magrane M, Martinez TF, Schulz JF, Yang YT, Albà MM, Aspden JL, Baranov PV, Bazzini AA, Bruford E, Martin MJ, Calviello L, Carvunis AR, Chen J, Couso JP, Deutsch EW, Flicek P, Frankish A, Gerstein M, Hubner N, Ingolia NT, Kellis M, Menschaert G, Moritz RL, Ohler U, Roucou X, Saghatelian A, Weissman JS, van Heesch S. <strong>Standardized annotation of translated open reading frames.</strong> Nat Biotechnol. 2022 Jul 13. DOI: <a href="https://doi.org/10.1038/s41587-022-01369-0">10.1038/s41587-022-01369-0</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/35831657">35831657</a> PMCID: <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC9757701/">PMC9757701</a></p>
 
 <p>Bruford E, On Behalf Of The HUGO Gene Nomenclature Committee. <strong>Comment on Herring et al. <a href="https://www.mdpi.com/2073-4409/11/6/1044">The Use of "Retardation" in FRAXA, FMRP, FMR1 and Other Designations.</a></strong> Cells. 2022 Jun 16;11(12):1937. DOI: <a href="https://doi.org/10.3390/cells11121937">10.3390/cells11121937</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/35741066/">35741066</a> PMCID: <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/pmc9221639/">PMC9221639</a></p>
 
@@ -59,7 +65,7 @@ published: true
 <p>The RNAcentral Consortium (inc. Bruford, E and Seal, R). <strong>RNAcentral 2021: secondary structure integration, improved sequence search and new member databases.</strong> Nucleic Acids Res. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/33106848/">33106848</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7779037/">PMC7779037</a> DOI:<a href="https://doi.org/10.1093/nar/gkaa921">10.1093/nar/gkaa921</a></p>
 <p>Tweedie S, Braschi B, Gray KA, Jones TEM, Seal RL, Yates B, Bruford EA. <strong>Genenames.org: the HGNC and VGNC resources in 2021.</strong> Nucleic Acids Res. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/33152070/">33152070</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7779007/">PMC7779007</a> DOI:<a href="https://doi.org/10.1093/nar/gkaa980">10.1093/nar/gkaa980</a></p>
 <p>Bruford EA, Braschi B, Denny P, Jones TEM, Seal RL, Tweedie S. <strong>Guidelines for human gene nomenclature.</strong> Nat Genet. 2020 Aug;52(8):754-758 PMID:<a href="https://pubmed.ncbi.nlm.nih.gov/32747822/">32747822</a> PMCID: <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/pmc7494048/">PMC7494048</a> DOI:<a href="https://doi.org/10.1038/s41588-020-0669-3">10.1038/s41588-020-0669-3</a></p>
-<p>Thompson B, Davidson EA, Liu W, Nebert DW, Bruford EA, Zhao H, Dermitzakis ET, Thompson DC, Vasiliou V. <strong>Overview of PAX gene family: analysis of human tissue-specific variant expression and involvement in human disease.</strong> Hum Genet. 2020 Jul 29. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/32728807">32728807</a> DOI:<a href="https://doi.org/10.1007/s00439-020-02212-9">10.1007/s00439-020-02212-9</a></p>
+<p>Thompson B, Davidson EA, Liu W, Nebert DW, Bruford EA, Zhao H, Dermitzakis ET, Thompson DC, Vasiliou V. <strong>Overview of PAX gene family: analysis of human tissue-specific variant expression and involvement in human disease.</strong> Hum Genet. 2020 Jul 29. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/32728807">32728807</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7939107/">PMC7939107</a> DOI:<a href="https://doi.org/10.1007/s00439-020-02212-9">10.1007/s00439-020-02212-9</a></p>
 <p>Olender T, Jones TEM, Bruford E, Lancet D. <strong>A unified nomenclature for vertebrate olfactory receptors.</strong> BMC Evol Biol. 2020 Apr 15;20(1):42. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/32295537">32295537</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7160942/">PMC7160942</a> DOI:<a href="https://doi.org/10.1186/s12862-020-01607-6">10.1186/s12862-020-01607-6</a></p>
 <p>Seal RL, Chen LL, Griffiths-Jones S, Lowe TM, Mathews MB, O'Reilly D, Pierce AJ, Stadler PF, Ulitsky I, Wolin SL, Bruford EA. <strong>A guide to naming human non-coding RNA genes.</strong> EMBO J. 2020 Mar 16;39(6):e103777. PMID:<a href="https://www.ncbi.nlm.nih.gov/pubmed/32090359">32090359</a> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7073466">PMC7073466</a> DOI:<a href="https://doi.org/10.15252/embj.2019103777">10.15252/embj.2019103777</a></p>
 
