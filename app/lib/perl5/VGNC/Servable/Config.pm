@@ -125,13 +125,20 @@ $VGNC::Servable::Config = {
       'port' =>  8983,
       'db_prefix' => 'vgnc_'
     },
-    'db'             => {
-      'host'   => 'pg-mysql-hgnc-rel.ebi.ac.uk',
-      'user'   => 'admin',
-      'passwd' => 'grtUDX51',
-      'port'   => 4433,
-      'schema_type' => 'VGNC::DB::Schema'  
+    'db' => {
+      'host'   => 'hgncdb',
+      'user'   => 'root',
+      'passwd' => 'root',
+      'port'   => 3306,
+      'schema_type' => 'VGNC::DB::Schema'
     }
+    # 'db'             => {
+    #   'host'   => 'pg-mysql-hgnc-rel.ebi.ac.uk',
+    #   'user'   => 'admin',
+    #   'passwd' => 'grtUDX51',
+    #   'port'   => 4433,
+    #   'schema_type' => 'VGNC::DB::Schema'  
+    # }
   },
   'vgnc-dev' => {
     'solr' => {

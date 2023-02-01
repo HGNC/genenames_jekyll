@@ -80,7 +80,7 @@ published: true
 </p>
 <ul>
     <li><a href="https://vertebrate.genenames.org/tools/search/#!/vgncGenes?query=&filter=species:%22Chimpanzee%22&rows=10&start=0">chimp</a></li>
-    <li><a href="https://vertebrate.genenames.org/tools/search/#!/vgncGenes?query=&filter=species:%22Cow%22&rows=10&start=0">cow</a></li>
+    <li><a href="https://vertebrate.genenames.org/tools/search/#!/vgncGenes?query=&filter=species:%22Cow%22&rows=10&start=0">cattle</a></li>
     <li><a href="https://vertebrate.genenames.org/tools/search/#!/vgncGenes?query=&filter=species:%22Dog%22&rows=10&start=0">dog</a></li>
     <li><a href="https://vertebrate.genenames.org/tools/search/#!/vgncGenes?query=&filter=species:%22Horse%22&rows=10&start=0">horse</a></li>
 </ul>
