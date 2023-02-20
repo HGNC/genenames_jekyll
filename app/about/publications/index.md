@@ -3,7 +3,7 @@ layout:     default
 no_toc:     true
 title:      VGNC publications
 date:       2016-05-11
-mod_date:   Tuesday, May 24, 2016
+mod_date:   Monday, Feb 20,2023
 author:     Kristian Gray
 editor:     Kristian Gray
 published:  true
@@ -12,7 +12,8 @@ published:  true
 <table class="table active">
 <tbody>
 <tr>
-<td style="text-align: center;"><strong><a data-ng-anchor="#2020">2021</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#2023">2023</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#2021">2021</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2020">2020</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2018">2018</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2017">2017</a></strong></td>
@@ -20,7 +21,10 @@ published:  true
 </tbody>
 </table>
 
-<h2><a id="recent"></a>2021</h2>
+<h2><a id="2023"></a>2023</h2>
+<p>McCarthy FM, Jones TEM, Kwitek AE, Smith CL, Vize PD, Westerfield M & Bruford EA. <strong>The case for standardizing gene nomenclature in vertebrates.</strong> Nature 614, E31–E32 (2023). DOI: <a href="https://doi.org/10.1038/s41586-022-05633-w">10.1038/s41586-022-05633-w</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9931569/">PMC9931569</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/36792746/">36792746</a></p>
+
+<h2><a id="2021"></a>2021</h2>
 
 <p>Yates B, Gray KA, Jones TEM, Bruford EA. <strong>Updates to HCOP: the HGNC comparison of orthology predictions tool.</strong> Brief Bioinform. 2021 May 6. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/33959747/">33959747</a>  DOI: <a href="https://doi.org/10.1093/bib/bbab155">10.1093/bib/bbab155</a></p>
 
@@ -43,4 +47,5 @@ published:  true
 <h2><a id="2017"></a>2017</h2>
 
 <p>Yates B, Braschi B, Gray K, Seal R, Tweedie S, Bruford E. <strong>Genenames.org: the HGNC and VGNC resources in 2017.</strong> Nucleic Acids Res. 2017 Jan 4; 45(D1):D619-625. PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/27799471">27799471</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5210531/">PMC5210531</a></p>
+
 
