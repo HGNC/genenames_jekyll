@@ -27,6 +27,8 @@ published: true
 
 <h2><a id="recent"></a>2023</h2>
 
+<p>McCarthy FM, Jones TEM, Kwitek AE, Smith CL, Vize PD, Westerfield M & Bruford EA. <strong>The case for standardizing gene nomenclature in vertebrates.</strong> Nature 614, E31–E32 (2023). DOI: <a href="https://doi.org/10.1038/s41586-022-05633-w">10.1038/s41586-022-05633-w</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9931569/">PMC9931569</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/36792746/">36792746</a></p>
+
 <p>Seal RL, Braschi B, Gray K, Jones TEM, Tweedie S, Haim-Vilmovsky L, Bruford EA. <strong>Genenames.org: the HGNC resources in 2023.</strong> Nucleic Acids Res. DOI: <a href="https://doi.org/10.1093/nar/gkac888">10.1093/nar/gkac888</a> PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/36243972">36243972</a> PMCID: <a href="http://pubmed.ncbi.nlm.nih.gov/pmc/articles/PMC9825485">PMC9825485</a></p>
 
 <h2><a id="2022"></a>2022</h2>
