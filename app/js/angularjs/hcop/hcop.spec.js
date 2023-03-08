@@ -591,7 +591,7 @@ describe('HCOP', () => {
               disabled: false
             },
             {
-              name:  'Cow',
+              name:  'Cattle',
               value: 9913,
               filter: true,
               disabled: false
@@ -742,7 +742,7 @@ describe('HCOP', () => {
               disabled: false
             },
             {
-              name:  'Cow',
+              name:  'Cattle',
               value: 9913,
               filter: true,
               disabled: false

@@ -15,7 +15,7 @@ class ResultCtrl {
       { name: "dog", taxId: 9615 },
       { name: "cat", taxId: 9685 },
       { name: "horse", taxId: 9796 },
-      { name: "cow", taxId: 9913 },
+      { name: "cattle", taxId: 9913 },
       { name: "pig", taxId: 9823 },
       { name: "opossum", taxId: 13616 },
       { name: "platypus", taxId: 9258 },

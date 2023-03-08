@@ -644,9 +644,9 @@ sub _build_expected_results {
             ncbi_gene_id       => "557109"
           }
         ],
-        cow => [
+        cattle => [
           {
-            species_name     => "Cow",
+            species_name     => "Cattle",
             reciprocal       => "/tools/hcop/#!/?qtax_id=9913&ttax_id=9606&qtype=ensembl&q=ENSBTAG00000021761&submit=submit",
             gene_symbol_link => "https://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=gene&cmd=retrieve&dopt=default&list_uids=536051",
             locus_type       => "protein_coding",
