@@ -79,7 +79,7 @@ class HCOPFormCtrl {
         disabled: false
       },
       {
-        name: "Cow",
+        name: "Cattle",
         value: 9913,
         filter: true,
         disabled: false
@@ -331,7 +331,7 @@ class HCOPFormCtrl {
         { value: "egene", name: "NCBI Gene ID(s)" },
         { value: "bgd", name: "BGD ID(s)" },
         { value: "vgnc", name: "VGNC ID(s)" }
-      ], //Cow
+      ], //Cattle
       9823: [
         { value: "symbol", name: "Approved symbol(s)" },
         { value: "name", name: "Approved name contains" },
@@ -407,7 +407,7 @@ class HCOPFormCtrl {
       9615: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Dog
       9685: [0, 1, 4, 5, 6, 8, 9], //Cat
       9796: [1, 4, 5, 6, 8, 9, 12], //Horse
-      9913: [0, 1, 3, 4, 5, 6, 8, 9, 11, 12], //Cow
+      9913: [0, 1, 3, 4, 5, 6, 8, 9, 11, 12], //Cattle
       9823: [0, 1, 4, 5, 6, 8, 9, 12], //Pig
       13616: [0, 1, 4, 5, 6, 8, 9, 11, 12], //Opossum
       9258: [0, 1, 4, 5, 6, 8, 9, 11, 12], //Platypus

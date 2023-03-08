@@ -8,7 +8,7 @@ editor: Kristian Gray
 published: true
 ---
 
-The **HGNC Comparison of Orthology Predictions (HCOP)** search is a tool that integrates and displays the orthology assertions predicted for a specified human gene, or set of human genes, by [eggNOG][1], [Ensembl Compara][2], [HGNC][3], [HomoloGene][4], [Inparanoid][5], [NCBI Gene Orthology][31], [OMA][6], [OrthoDB][7], [OrthoMCL][8], [Panther][9], [PhylomeDB][10], [PomBase][32], [TreeFam][11] and [ZFIN][12]. An indication of the reliability of a prediction is provided by the number of databases which concur. HCOP was originally designed to show orthology predictions between human and mouse, but has been expanded to include data from chimp, macaque, rat, dog<sup>*</sup>, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, _C. elegans_, _Drosophila_,  _S. cerevisiae,_ and _S. pombe_ meaning that there are currently 19 genomes available for comparison in HCOP.
+The **HGNC Comparison of Orthology Predictions (HCOP)** search is a tool that integrates and displays the orthology assertions predicted for a specified human gene, or set of human genes, by [eggNOG][1], [Ensembl Compara][2], [HGNC][3], [HomoloGene][4], [Inparanoid][5], [NCBI Gene Orthology][31], [OMA][6], [OrthoDB][7], [OrthoMCL][8], [Panther][9], [PhylomeDB][10], [PomBase][32], [TreeFam][11] and [ZFIN][12]. An indication of the reliability of a prediction is provided by the number of databases which concur. HCOP was originally designed to show orthology predictions between human and mouse, but has been expanded to include data from chimp, macaque, rat, dog<sup>*</sup>, horse, cattle, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, _C. elegans_, _Drosophila_,  _S. cerevisiae,_ and _S. pombe_ meaning that there are currently 19 genomes available for comparison in HCOP.
 
 
 <sup>*</sup>In release 105 of Ensembl the default dog assembly was changed from CanFam3.1 (a boxer) to ROS_Cfam_1.0 (a labrador retriever). As HCOP aims to be as comprehensive as possible it will include orthology data predicted using sequences from both dog genome assemblies until all the orthology sources have updated to use the Ros_Cfam_1.0 assembly data, at which point orthology predictions from CanFam3.1 will be retired. HCOP results use two different dog icons to allow users to easily distinguish which assembly the orthology prediction comes from. 
@@ -78,7 +78,7 @@ The data behind HCOP is stored in a MySQL database to allow for rapid querying. 
 - Xenbase &amp;
 - ZFIN
 
-These data are used to ensure that we have the current approved gene symbols, names, locus types and location information from the appropriate nomenclature or model organism database. For those species without a nomenclature committee (currently this applies to chimp, macaque, dog, horse, cow, pig, opossum and platypus) or where a nomenclature resource exists but gene data are not available (anole lizard) in a form we can use in our pipeline we take this information from the NCBI Gene database or from Ensembl if the gene in question can not be mapped to an NCBI Gene identifier.
+These data are used to ensure that we have the current approved gene symbols, names, locus types and location information from the appropriate nomenclature or model organism database. For those species without a nomenclature committee (currently this applies to chimp, macaque, dog, horse, cattle, pig, opossum and platypus) or where a nomenclature resource exists but gene data are not available (anole lizard) in a form we can use in our pipeline we take this information from the NCBI Gene database or from Ensembl if the gene in question can not be mapped to an NCBI Gene identifier.
 
 **Orthology data** are imported from various sources, the table below details the sources we use, the current version of the data and the species this applies to:
 
@@ -109,7 +109,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     <tr>
       <td>HomoloGene</td>
       <td>Release 68</td>
-      <td>Human, chimp, macaque, mouse, rat, dog, cow, chicken, xenopus, zebrafish, C. elegans, fruitfly, S. cerevisiae &amp; S. pombe</td>
+      <td>Human, chimp, macaque, mouse, rat, dog, cattle, chicken, xenopus, zebrafish, C. elegans, fruitfly, S. cerevisiae &amp; S. pombe</td>
     </tr>
     <tr>
       <td>Inparanoid</td>
@@ -124,7 +124,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     <tr>
       <td>OrthoDB</td>
       <td>Version 10,1</td>
-      <td>Human, chimp, macaque, mouse, rat, dog, cat, horse, cow, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, C. elegans &amp; fruitfly</td>
+      <td>Human, chimp, macaque, mouse, rat, dog, cat, horse, cattle, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, C. elegans &amp; fruitfly</td>
     </tr>
     <tr>
       <td>OrthoMCL</td>
@@ -144,7 +144,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     <tr>
       <td>PhylomeDB</td>
       <td>Version 4, data are taken from phylome 514</td>
-      <td>Human, chimp, macaque, mouse, rat, dog, cow, opossum, platypus, chicken, xenopus, zebrafish, C. elegans, fruitfly, S. cerevisiae &amp; S. pombe</td>
+      <td>Human, chimp, macaque, mouse, rat, dog, cattle, opossum, platypus, chicken, xenopus, zebrafish, C. elegans, fruitfly, S. cerevisiae &amp; S. pombe</td>
     </tr>
     <tr>
       <td>PomBase</td>
@@ -234,7 +234,7 @@ Below is a table that will help you to fill in the ‘query type’ and taxon ID
       <td>symbol, name, ensembl, egene, vgnc (i.e VGNC ID)</td>
     </tr>
     <tr>
-      <td>Cow</td>
+      <td>Cattle</td>
       <td>9913</td>
       <td>symbol, name, ensembl, egene, vgnc (i.e VGNC ID)</td>
     </tr>

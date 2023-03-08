@@ -28,7 +28,7 @@ sub test_constructor {
   can_ok $test->class_name, qw(
     new           dog         TO_JSON   s_cerevisiae  c_elegans  drosophila
     zebrafish     chicken     platypus  macaque       chimp      human
-    horse         pig         cow       mouse         rat        opossum
+    horse         pig         cattle       mouse         rat        opossum
     anole_lizard  xenopus
   );
   ok my $mock = $test->mock_class, 'We should have a mocked class';
@@ -110,10 +110,10 @@ sub test_pig {
   is $test->mock_class->pig, undef, 'returns the expected pig value';
 }
 
-sub test_cow {
+sub test_cattle {
   my $test = shift;
-  throws_ok {$test->mock_class->cow([])} qr/read-only\saccessor/, 'should not act as a setter';
-  is $test->mock_class->cow, undef, 'returns the expected cow value';
+  throws_ok {$test->mock_class->cattle([])} qr/read-only\saccessor/, 'should not act as a setter';
+  is $test->mock_class->cattle, undef, 'returns the expected cattle value';
 }
 
 sub test_mouse {

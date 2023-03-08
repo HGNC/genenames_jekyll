@@ -76,7 +76,7 @@ has pig => (
   isa => 'Maybe[ArrayRef]'
 );
 
-has cow => (
+has cattle => (
   is  => 'ro',
   isa => 'Maybe[ArrayRef]'
 );
@@ -135,7 +135,7 @@ around BUILDARGS => sub {
     cat          => [],
     horse        => [],
     pig          => [],
-    cow          => [],
+    cattle       => [],
     mouse        => [],
     rat          => [],
     opossum      => [],
@@ -159,7 +159,7 @@ around BUILDARGS => sub {
     9685   => sub{ push @{$obj_values{cat}},          shift; },
     9796   => sub{ push @{$obj_values{horse}},        shift; },
     9823   => sub{ push @{$obj_values{pig}},          shift; },
-    9913   => sub{ push @{$obj_values{cow}},          shift; },
+    9913   => sub{ push @{$obj_values{cattle}},       shift; },
     10090  => sub{ push @{$obj_values{mouse}},        shift; },
     10116  => sub{ push @{$obj_values{rat}},          shift; },
     13616  => sub{ push @{$obj_values{opossum}},      shift; },

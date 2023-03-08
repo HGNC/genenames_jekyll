@@ -34,7 +34,7 @@ published: true
 
 - [AgBase](http://agbase.msstate.edu/) a curated, open-source resource for functional analysis of agricultural plant and animal gene products
 - [AnolisGenome](http://anolisgenome.org/) a community resource site for Anolis genomics and genetic studies
-- [ARKdb](http://www.thearkdb.org/) species databases includes: Cat, Chicken, Cow, Deer, Horse, Pig, Salmon, Sheep, Tilapia, Turkey
+- [ARKdb](http://www.thearkdb.org/) species databases includes: Cat, Chicken, Cattle, Deer, Horse, Pig, Salmon, Sheep, Tilapia, Turkey
 - [Avianbase](http://avianbase.narf.ac.uk) a community resource for bird genomics
 - [BirdBase](http://birdbase.arizona.edu/birdbase/) A Database of Avian Genes and Genomes
 - [BouillaBase.org](http://cichlid.umd.edu/cichlidlabs/kocherlab/bouillabase.html) comparative genomics of cichlid fishes
