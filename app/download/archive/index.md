@@ -284,12 +284,12 @@ MERGED_INTO_REPORT(S) = Shows what record(s) replaced the withdrawn record if th
 * [Quarterly tab separated archived files][8]
 * [Quarterly JSON format archived files][9]
 
-[1]: http://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/
-[2]: http://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/hgnc_complete_set.txt
-[3]: http://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/hgnc_complete_set.json
-[4]: http://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/withdrawn.txt
-[5]: http://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/withdrawn.json
-[6]: http://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/tsv/
-[7]: http://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/json/
-[8]: http://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/quarterly/tsv/
-[9]: http://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/quarterly/json/
+[1]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/
+[2]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/hgnc_complete_set.txt
+[3]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/hgnc_complete_set.json
+[4]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/withdrawn.txt
+[5]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/withdrawn.json
+[6]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/tsv/
+[7]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/json/
+[8]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/quarterly/tsv/
+[9]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/quarterly/json/
