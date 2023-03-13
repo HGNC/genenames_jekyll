@@ -278,7 +278,7 @@ sub _create_evidence {
 'http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=%s&idtype=proteinid&all_or_selection=selection&specieslist=%s&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection',
     treefam => 'http://www.treefam.org/family/%s#tabview=tab1',
     hgnc    => '/data/gene-symbol-report/#!/hgnc_id/%s',
-    orthomcl => 'https://orthomcl.org/orthomcl/showRecord.do?name=GroupRecordClasses.GroupRecordClass&group_name=%s',
+    orthomcl => 'https://orthomcl.org/orthomcl/app/record/group/%s',
     phylomedb => 'http://phylomedb.org/?q=search_tree&seqid=%s',
     eggnog    => 'http://eggnog5.embl.de/#/app/results?target_nogs=%s',
     pombase   => 'https://www.pombase.org/gene/%s',
