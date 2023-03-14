@@ -232,7 +232,7 @@ sub test_TO_JSON {
       {
         source => 'Inparanoid',
         url =>
-'http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=1&idtype=proteinid&all_or_selection=selection&specieslist=262&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection'
+'http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=1&idtype=proteinid&all_or_selection=selection&specieslist=262&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection'
       },
       {
         source => 'Treefam',
@@ -241,12 +241,11 @@ sub test_TO_JSON {
       { source => 'HGNC', url => '/data/gene-symbol-report/#!/hgnc_id/1' },
       {
         source => 'OrthoMCL',
-        url =>
-'http://orthomcl.org/orthomcl/showRecord.do?name=SequenceRecordClasses.SequenceRecordClass&full_id=hsap|1'
+        url => 'https://orthomcl.org/orthomcl/app/record/group/hsap|1'
       },
       {
         source => 'PhylomeDB',
-        url    => 'http://phylomedb.org/?q=search_tree&seqid=1'
+        url    => 'http://phylomedb.org/phylome_514?id=3&seqid=1&phyid=514'
       },
       {
         source => 'EggNOG',
@@ -438,7 +437,7 @@ sub test__create_evidence {
     },
     {
       source => 'PhylomeDB',
-      url    => 'http://phylomedb.org/?q=search_tree&seqid=1'
+      url    => 'http://phylomedb.org/phylome_514?id=3&seqid=1&phyid=514'
     },
     {
       source => 'EggNOG',

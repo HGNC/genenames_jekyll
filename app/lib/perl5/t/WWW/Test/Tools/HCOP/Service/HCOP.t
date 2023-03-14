@@ -125,7 +125,7 @@ sub _build_expected_results {
               },
               {
                 source => "PhylomeDB",
-                url    => "http://phylomedb.org/?q=search_tree&seqid=Phy00095X3_MONDO"
+                url    => "http://phylomedb.org/phylome_514?id=3&seqid=Phy00095X3_MONDO&phyid=514"
               },
               {
                 source => "OMA",
@@ -1068,7 +1068,7 @@ sub _build_expected_results {
               },
               {
                 source => "PhylomeDB",
-                url    => "http://phylomedb.org/?q=search_tree&seqid=Phy0003773_CAEEL"
+                url    => "http://phylomedb.org/phylome_514?id=3&seqid=Phy0003773_CAEEL&phyid=514"
               },
               {
                 source => "Panther",
@@ -1202,7 +1202,7 @@ sub _build_expected_results {
             evidence         => [
               {
                 source => "PhylomeDB",
-                url    => "http://phylomedb.org/?q=search_tree&seqid=Phy0005VVS_DROME"
+                url    => "http://phylomedb.org/phylome_514?&id=3&seqid=Phy0005VVS_DROME&phyid=514"
               }
             ],
             gene_symbol        => "LIMK1",
