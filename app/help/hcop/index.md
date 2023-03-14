@@ -98,7 +98,7 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>Ensembl</td>
-      <td>Release 105</td>
+      <td>Release 109</td>
       <td>All species</td>
     </tr>
     <tr>
@@ -118,17 +118,17 @@ These data are used to ensure that we have the current approved gene symbols, na
     </tr>
     <tr>
       <td>OMA</td>
-      <td>Release April 2021</td>
+      <td>Release November 2022</td>
       <td>All species</td>
     </tr>
     <tr>
       <td>OrthoDB</td>
-      <td>Version 10,1</td>
+      <td>Version 11</td>
       <td>Human, chimp, macaque, mouse, rat, dog, cat, horse, cattle, pig, opossum, platypus, chicken, anole lizard, xenopus, zebrafish, C. elegans &amp; fruitfly</td>
     </tr>
     <tr>
       <td>OrthoMCL</td>
-      <td>Version 6.8</td>
+      <td>Version 6.15</td>
       <td>Human, mouse, dog, chicken, xenopus, zebrafish, C. elegans, fruitfly, S. cerevisiae &amp; S. pombe</td>
     </tr>
     <tr>
@@ -336,7 +336,7 @@ Images used in HCOP are either used with permission from the image owner, or are
 [5]: http://inparanoid.sbc.su.se/cgi-bin/index.cgi
 [6]: https://omabrowser.org/
 [7]: https://orthodb.org
-[8]: https://orthomcl.org/orthomcl/
+[8]: https://orthomcl.org
 [9]: http://www.pantherdb.org/
 [10]: http://phylomedb.org/
 [11]: http://www.treefam.org

@@ -279,7 +279,7 @@ sub _create_evidence {
     treefam => 'http://www.treefam.org/family/%s#tabview=tab1',
     hgnc    => '/data/gene-symbol-report/#!/hgnc_id/%s',
     orthomcl => 'https://orthomcl.org/orthomcl/app/record/group/%s',
-    phylomedb => 'http://phylomedb.org/?q=search_tree&seqid=%s',
+    phylomedb => 'http://phylomedb.org/phylome_514?id=3&seqid=%s&phyid=514',
     eggnog    => 'http://eggnog5.embl.de/#/app/results?target_nogs=%s',
     pombase   => 'https://www.pombase.org/gene/%s',
     ncbi      => 'https://www.ncbi.nlm.nih.gov/kis/ortholog/%s'
