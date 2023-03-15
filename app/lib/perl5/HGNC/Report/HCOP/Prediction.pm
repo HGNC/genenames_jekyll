@@ -275,7 +275,7 @@ sub _create_evidence {
     panther => 'http://www.pantherdb.org/genes/gene.do?acc=%s',
     zfin => 'http://zfin.org/%s',
     inparanoid =>
-'http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=%s&idtype=proteinid&all_or_selection=selection&specieslist=%s&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection',
+'http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=%s&idtype=proteinid&all_or_selection=selection&specieslist=%s&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection',
     treefam => 'http://www.treefam.org/family/%s#tabview=tab1',
     hgnc    => '/data/gene-symbol-report/#!/hgnc_id/%s',
     orthomcl => 'https://orthomcl.org/orthomcl/app/record/group/%s',

@@ -37,7 +37,7 @@ sub _build_expected_results {
             evidence         => [
               {
                 source => "Inparanoid",
-                url    => "http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=Q04982&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
+                url    => "http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=Q04982&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
               },
               {
                 source => "Treefam",
@@ -121,7 +121,7 @@ sub _build_expected_results {
             evidence           => [
               {
                 source => "Inparanoid",
-                url    => "http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=F7FV05&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
+                url    => "http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=F7FV05&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
               },
               {
                 source => "PhylomeDB",
@@ -189,7 +189,7 @@ sub _build_expected_results {
             evidence         => [
               {
                 source => "Inparanoid",
-                url    => "http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=F1M9C3&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
+                url    => "http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=F1M9C3&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
               },
               {
                 source => "HomoloGene",
@@ -302,7 +302,7 @@ sub _build_expected_results {
               },
               {
                 source => "Inparanoid",
-                url    => "http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=G1KL20&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
+                url    => "http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=G1KL20&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
               },
               {
                 source => "OrthoDB",
@@ -363,7 +363,7 @@ sub _build_expected_results {
             evidence           => [
               {
                 source => "Inparanoid",
-                url    => "http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=F6RRT4&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
+                url    => "http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=F6RRT4&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
               },
               {
                 source => "Treefam",
@@ -523,7 +523,7 @@ sub _build_expected_results {
             evidence         => [
               {
                 source => "Inparanoid",
-                url    => "http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=Q1LYG2&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
+                url    => "http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=Q1LYG2&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
               },
               {
                 source => "HomoloGene",
@@ -709,7 +709,7 @@ sub _build_expected_results {
             evidence           => [
               {
                 source => "Inparanoid",
-                url    => "http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=F7DEX8&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
+                url    => "http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=F7DEX8&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
               },
               {
                 source => "Treefam",
@@ -757,7 +757,7 @@ sub _build_expected_results {
             evidence           => [
               {
                 source => "Inparanoid",
-                url    => "http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=F1P874&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
+                url    => "http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=F1P874&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
               },
               {
                 source => "HomoloGene",
@@ -851,7 +851,7 @@ sub _build_expected_results {
             evidence         => [
               {
                 source => "Inparanoid",
-                url    => "http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=F6V946&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
+                url    => "http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=F6V946&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
               },
               {
                 source => "HomoloGene",
@@ -939,7 +939,7 @@ sub _build_expected_results {
             evidence         => [
               {
                 source => "Inparanoid",
-                url    => "http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=P28028&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
+                url    => "http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=P28028&idtype=proteinid&all_or_selection=selection&specieslist=264&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
               },
               {
                 source => "HomoloGene",
@@ -1340,7 +1340,7 @@ sub _build_expected_results {
             evidence         => [
               {
                 source => "Inparanoid",
-                url    => "http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=P15056&idtype=proteinid&all_or_selection=selection&specieslist=128&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
+                url    => "http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=P15056&idtype=proteinid&all_or_selection=selection&specieslist=128&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection"
               },
               {
                 source => "HomoloGene",

@@ -423,7 +423,7 @@ sub test__create_evidence {
     {
       source => 'Inparanoid',
       url =>
-'http://inparanoid.sbc.su.se/cgi-bin/gene_search.cgi?id=1&idtype=proteinid&all_or_selection=selection&specieslist=262&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection'
+'http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=1&idtype=proteinid&all_or_selection=selection&specieslist=262&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection'
     },
     {
       source => 'Treefam',
