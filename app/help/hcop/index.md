@@ -333,7 +333,7 @@ Images used in HCOP are either used with permission from the image owner, or are
 [2]: https://www.ensembl.org/info/genome/compara/index.html
 [3]: /
 [4]: https://www.ncbi.nlm.nih.gov/homologene
-[5]: http://inparanoid.sbc.su.se/cgi-bin/index.cgi
+[5]: http://inparanoid8.sbc.su.se/cgi-bin/index.cgi
 [6]: https://omabrowser.org/
 [7]: https://orthodb.org
 [8]: https://orthomcl.org
@@ -354,7 +354,7 @@ Images used in HCOP are either used with permission from the image owner, or are
 [23]: https://zfin.org/
 [24]: https://www.ensembl.org/index.html
 [25]: https://www.ncbi.nlm.nih.gov/
-[26]: http://inparanoid.sbc.su.se/cgi-bin/index.cgi
+[26]: http://inparanoid8.sbc.su.se/cgi-bin/index.cgi
 [27]: https://orthodb.org
 [28]: http://www.pantherdb.org/
 [29]: http://www.treefam.org/

@@ -136,7 +136,7 @@ published: true
 - [HCOP](/cgi-bin/hcop) HGNC Comparison of Orthology Predictions
 - [HieranoiDB](http://hieranoidb.sbc.su.se/)
 - [HomoloGene](http://www.ncbi.nlm.nih.gov/homologene)
-- [InParanoid](http://inparanoid.sbc.su.se/) eukaryotic ortholog groups
+- [InParanoid](http://inparanoid8.sbc.su.se/) eukaryotic ortholog groups
 - [IsoBase](http://groups.csail.mit.edu/cb/mna/isobase/) A Database of Functionally Related Orthologs
 - [KO](http://www.genome.jp/kegg/ko.html) KEGG Orthology Database
 - [metaPhOrs](http://betaorthology.phylomedb.org/)
