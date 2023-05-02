@@ -102,7 +102,6 @@ published: true
 - [SGN](https://solgenomics.net/) sol genomics network
 - [SilkDB](https://silkdb.bioinfotoolkits.net/) Silkworm Genome Database
 - [SoyBase](https://soybase.org/) and the Soybean Breeder's toolbox
-- [SpBase](https://spbase.org/) _Strongylocentrotus purpuratus_ Sea Urchin Genome Database
 - [TAIR](https://www.arabidopsis.org/index.jsp) The _Arabidopsis_ Information Resource
 - [TGD](https://tet.ciliate.org/) Tetrahymena Genome Database Wiki
 - [TreeGenes](https://treegenesdb.org/)
