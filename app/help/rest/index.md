@@ -992,7 +992,7 @@ response, content <span style="color: #00f;">=</span> h.request(
 &nbsp;&nbsp;body,
 &nbsp;&nbsp;headers)
 
-<span style="color: #00f;">if</span> response[<span style="color: #093;">'status'</span>] <span style="color: #00f;">==</span> <span style="color: #093;">'200'</span><br>&nbsp;&nbsp;<span style="color: #06f; font-style: italic;"># assume that content is a json reply</span>
+<span style="color: #00f;">if</span> response[<span style="color: #093;">'status'</span>] <span style="color: #00f;">==</span> <span style="color: #093;">'200'</span>:<br>&nbsp;&nbsp;<span style="color: #06f; font-style: italic;"># assume that content is a json reply</span>
 &nbsp;&nbsp;<span style="color: #06f; font-style: italic;"># parse content with the json module </span><br>&nbsp;&nbsp;data <span style="color: #00f;">=</span> json.loads(content)
 &nbsp;&nbsp;<span style="color: #00f;">print</span>( <span style="color: #093;">'Symbol:'</span> <span style="color: #00f;">+</span> data[<span style="color: #093;">'response'</span>][<span style="color: #093;">'docs'</span>][<span style="color: #06f;">0</span>][<span style="color: #093;">'symbol'</span>])
 <span style="color: #00f;">else</span>:
