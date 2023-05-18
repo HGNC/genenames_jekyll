@@ -184,10 +184,6 @@ sub _facet_set {
           count => 0
         },
         {
-          name  => 'Protocadherin',
-          count => 0
-        },
-        {
           name => 'Readthrough',
           count => 0
         },

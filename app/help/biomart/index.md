@@ -125,7 +125,6 @@ published: true
      <li>endogenous retrovirus</li>
      <li>fragile site</li>
      <li>immunoglobulin gene</li>
-     <li>protocadherin</li>
      <li>readthrough</li>
      <li>region</li>
      <li>T cell receptor gene</li>
@@ -151,7 +150,6 @@ published: true
     <li><em>immunoglobulin gene</em>&nbsp;- gene segments that undergo somatic recombination to form heavy or light chain immunoglobulin genes (<a href="http://www.sequenceontology.org/miso/current_cvs/term/SO:0000460">SO:0000460</a>)</li>
     <li><em>immunoglobulin pseudogene</em>&nbsp;- immunoglobulin gene segments that are inactivated due to frameshift mutations and/or stop codons in the open reading frame</li>
     <li><em>phenotype only</em>&nbsp;- mapped phenotypes (<a href="http://www.sequenceontology.org/miso/current_cvs/term/SO:0001500">SO:0001500</a>)</li>
-    <li><em>protocadherin</em>&nbsp;- gene segments that constitute the three clustered protocadherins (alpha, beta and gamma)</li>
     <li><em>pseudogene</em>&nbsp;- genomic DNA sequences that are similar to protein-coding genes but do not encode a functional protein (<a href="http://www.sequenceontology.org/miso/current_cvs/term/SO:0000336">SO:0000336</a>)</li>
     <li><em>readthrough</em>&nbsp;- a naturally occurring transcript containing coding sequence from two or more genes that can also be transcribed individually</li>
     <li><em>region</em>&nbsp;- extents of genomic sequence that contain one or more genes, also applied to non-gene areas that do not fall into other types</li>
@@ -346,7 +344,6 @@ published: true
      <li>endogenous retrovirus</li>
      <li>fragile site</li>
      <li>immunoglobulin gene</li>
-     <li>protocadherin</li>
      <li>readthrough</li>
      <li>region</li>
      <li>T cell receptor gene</li>
@@ -372,7 +369,6 @@ published: true
     <li><em>immunoglobulin gene</em>&nbsp;- gene segments that undergo somatic recombination to form heavy or light chain immunoglobulin genes (<a href="http://www.sequenceontology.org/miso/current_cvs/term/SO:0000460">SO:0000460</a>)</li>
     <li><em>immunoglobulin pseudogene</em>&nbsp;- immunoglobulin gene segments that are inactivated due to frameshift mutations and/or stop codons in the open reading frame</li>
     <li><em>phenotype only</em>&nbsp;- mapped phenotypes (<a href="http://www.sequenceontology.org/miso/current_cvs/term/SO:0001500">SO:0001500</a>)</li>
-    <li><em>protocadherin</em>&nbsp;- gene segments that constitute the three clustered protocadherins (alpha, beta and gamma)</li>
     <li><em>pseudogene</em>&nbsp;- genomic DNA sequences that are similar to protein-coding genes but do not encode a functional protein (<a href="http://www.sequenceontology.org/miso/current_cvs/term/SO:0000336">SO:0000336</a>)</li>
     <li><em>readthrough</em>&nbsp;- a naturally occurring transcript containing coding sequence from two or more genes that can also be transcribed individually</li>
     <li><em>region</em>&nbsp;- extents of genomic sequence that contain one or more genes, also applied to non-gene areas that do not fall into other types</li>
@@ -772,7 +768,6 @@ published: true
      <li>endogenous retrovirus</li>
      <li>fragile site</li>
      <li>immunoglobulin gene</li>
-     <li>protocadherin</li>
      <li>readthrough</li>
      <li>region</li>
      <li>T cell receptor gene</li>
@@ -798,7 +793,6 @@ published: true
     <li><em>immunoglobulin gene</em>&nbsp;- gene segments that undergo somatic recombination to form heavy or light chain immunoglobulin genes (<a href="http://www.sequenceontology.org/miso/current_cvs/term/SO:0000460">SO:0000460</a>)</li>
     <li><em>immunoglobulin pseudogene</em>&nbsp;- immunoglobulin gene segments that are inactivated due to frameshift mutations and/or stop codons in the open reading frame</li>
     <li><em>phenotype only</em>&nbsp;- mapped phenotypes (<a href="http://www.sequenceontology.org/miso/current_cvs/term/SO:0001500">SO:0001500</a>)</li>
-    <li><em>protocadherin</em>&nbsp;- gene segments that constitute the three clustered protocadherins (alpha, beta and gamma)</li>
     <li><em>pseudogene</em>&nbsp;- genomic DNA sequences that are similar to protein-coding genes but do not encode a functional protein (<a href="http://www.sequenceontology.org/miso/current_cvs/term/SO:0000336">SO:0000336</a>)</li>
     <li><em>readthrough</em>&nbsp;- a naturally occurring transcript containing coding sequence from two or more genes that can also be transcribed individually</li>
     <li><em>region</em>&nbsp;- extents of genomic sequence that contain one or more genes, also applied to non-gene areas that do not fall into other types</li>

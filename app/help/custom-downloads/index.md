@@ -98,7 +98,6 @@ published: true
       <li><em>immunoglobulin gene</em> - gene segments that undergo somatic recombination to form heavy or light chain immunoglobulin genes</li>
       <li><em>immunoglobulin pseudogene</em> - immunoglobulin gene segments that are inactivated due to frameshift mutations and/or stop codons in the open reading frame</li>
       <li><em>phenotype only</em> - mapped phenotypes</li>
-      <li><em>protocadherin</em> - gene segments that constitute the three clustered protocadherins (alpha, beta and gamma)</li>
       <li><em>pseudogene</em> - genomic DNA sequences that are similar to protein-coding genes but do not encode a functional protein</li>
       <li><em>readthrough</em> - a naturally occurring transcript containing coding sequence from two or more genes that can also be transcribed individually</li>
       <li><em>region</em> - extents of genomic sequence that contain one or more genes, also applied to non-gene areas that do not fall into other types</li>
@@ -159,7 +158,6 @@ published: true
           <li>endogenous retrovirus</li>
           <li>fragile site</li>
           <li>immunoglobulin gene</li>
-          <li>protocadherin</li>
           <li>readthrough</li>
           <li>region</li>
           <li>T cell receptor gene</li>

@@ -135,10 +135,6 @@ describe('Download files', () => {
                   type: "immunoglobulin gene"
                 },
                 {
-                  count: 39,
-                  type: "protocadherin"
-                },
-                {
                   count: 114,
                   type: "readthrough"
                 },
