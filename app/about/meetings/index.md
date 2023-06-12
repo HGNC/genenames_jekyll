@@ -4,7 +4,7 @@ no_toc: true
 title: Meetings attended by the HGNC team
 description: Meetings attended by members of the HUGO Gene Nomenclature Committee (HGNC)
 date: 2016-05-12
-mod_date: Monday, Jan 17, 2022
+mod_date: Monday, Jun 12, 2023
 author: Kristian Gray
 editor: Kristian Gray
 published: true
@@ -16,6 +16,16 @@ published: true
 </ul>
 
 <h2>Members of the HGNC team have attended the following meetings:</h2>
+<h3>2023</h3>
+<ul>
+    <li><a href="https://biocuration2023.github.io/">16th Annual International Biocuration Conference</a> (Padua, Italy) 24-26 April 2023</li>
+        <li><a href="https://www.intlpag.org/30/">30th Plant & Animal Genome Conference</a> (San Diego, USA) 3-18 January 2023</li>
+</ul>
+<h3>2022</h3>
+<ul>
+    <li><a href="https://coursesandconferences.wellcomeconnectingscience.org/event/genome-informatics-20220921/">Genome Informatics 2022</a> (Cambridge, UK) 21–23 September 2022</li>
+    <li><a href="https://www.hugo-hgm2022.org/">25th Human Genome Meeting</a>  (Tel Aviv, Israel) 23-25 May 2022</li></li>
+</ul>
 <h3>2021</h3>
 <ul>
     <li><a href="https://www.embl.org/about/info/course-and-conference-office/events/ees21-11/">The non-coding genome</a> (virtual) 13 - 15 October 2021</li>
