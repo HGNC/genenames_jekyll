@@ -10,7 +10,7 @@
       <!--span class="name" ng-bind="vm.data.name"></span-->
       <tag label="'Placeholder symbol'"
         tooltip-text="'If you have functional data about this gene or its product(s) please contact us.'"
-        ng-if="vm.data.placeholder === 1" class="placeholder"></tag>
+        ng-if="vm.data.placeholder === 1 && vm.data.stable_symbol !== 1" class="placeholder"></tag>
       <tag label="'Ambiguous'" tooltip-text="'The locus type of this gene is ambiguous.'"
         ng-if="vm.data.ambiguous === 1" class="ambiguous"></tag>
       <tag label="'Stable symbol'"
