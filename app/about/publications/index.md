@@ -31,6 +31,8 @@ published: true
 
 <p>Seal RL, Braschi B, Gray K, Jones TEM, Tweedie S, Haim-Vilmovsky L, Bruford EA. <strong>Genenames.org: the HGNC resources in 2023.</strong> Nucleic Acids Res. DOI: <a href="https://doi.org/10.1093/nar/gkac888">10.1093/nar/gkac888</a> PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/36243972">36243972</a> PMCID: <a href="http://pubmed.ncbi.nlm.nih.gov/pmc/articles/PMC9825485">PMC9825485</a></p>
 
+<p>Jones TEM, Yates B, Braschi B, Gray K, Tweedie S, Seal RL, Bruford EA. <strong>The VGNC: expanding standardized vertebrate gene nomenclature.</strong> Genome Biol. 2023 May 12;24(1):115. DOI: <a href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-023-02957-2">10.1186/s13059-023-02957-2</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10176861/">PMC10176861</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/37173739/">37173739</a></p>
+
 <h2><a id="2022"></a>2022</h2>
 
 <p>Braschi B, Bruford EA, Cavanagh AT, Neuman SD, Bashirullah A. <strong>The bridge-like lipid transfer protein (BLTP) gene group: introducing new nomenclature based on structural homology indicating shared function.</strong> Hum Genomics. 2022 Dec 2;16(1):66. DOI: <a href="https://doi.org/10.1186/s40246-022-00439-3">10.1186/s40246-022-00439-3</a> PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/36461115">36461115</a> PMCID: <a href="http://pubmed.ncbi.nlm.nih.gov/pmc/articles/PMC9719229">PMC9719229</a>.</p>
