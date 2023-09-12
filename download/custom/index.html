@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" ng-controller="CustomDownloadsCtrl as vm">
+  <head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5XFN8N2');</script>
+ <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link
+  rel="shortcut icon"
+  href="/img/hgnc/favicon/favicon.ico"
+  type="image/x-icon"
+/>
+
+    <meta
+      name="Description"
+      content="The HUGO Gene Nomenclature Committee (HGNC) Custom Downloads application serves as a front end for a MySQL database and provides a web-based interface which allows users to select columns of data for output, execute limited SQL queries, and save searches for future reference."
+    />
+    <title>Custom downloads | HUGO Gene Nomenclature Committee</title>
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/custom-downloads-bf.css?t=1694526775036"
+    />
+  </head>
+  <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5XFN8N2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <div class="page">
+      <header>
+  <nav class="navbar navbar-genenames">
+    <div class="container">
+      <div class="navbar-header">
+        <button
+          type="button"
+          class="navbar-toggle collapsed"
+          data-toggle="collapse"
+          data-target=".navbar-collapse"
+          aria-expanded="false"
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <i class="fa fa-bars"></i>
+          <span>Menu</span>
+          <i class="fa fa-search"></i>
+        </button>
+        <a class="navbar-brand" href="/">
+          <img
+            alt="HGNC"
+            src="/img/hgnc/logo/hgnc-logo-dark-bckgrnd-small.svg"
+          /> 
+        </a>
+      </div>
+
+      <div class="collapse navbar-collapse">
+        <div class="navbar-form navbar-right search-bar" role="search">
+          <search-bar></search-bar>
+        </div>
+      </div>
+      <div class="collapse navbar-collapse">
+        <ul class="nav navbar-nav">
+  <li class="dropdown">
+    <a href="/" target="_self"><i class="fa fa-home"></i></a>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >Gene data<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li>
+        <a
+          href="/tools/search/#!/?query=&rows=20&start=0&filter=document_type:gene"
+          target="_self"
+          >Gene symbol reports</a
+        >
+      </li>
+      <li><a href="/data/genegroup" target="_self">Gene group reports</a></li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >Tools<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="https://biomart.genenames.org/" target="_self">BioMart</a>
+      </li>
+      <li><a href="/tools/hcop" target="_self">HCOP</a></li>
+      <li>
+        <a href="/tools/multi-symbol-checker/" target="_self"
+          >Multi-symbol checker</a
+        >
+      </li>
+      <li><a href="/tools/search" target="_self">Search</a></li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >Downloads<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="https://biomart.genenames.org/" target="_self">BioMart</a>
+      </li>
+      <li><a href="/download/archive" target="_self">Complete set archive</a></li>
+      <li><a href="/download/custom" target="_self">Custom downloads</a></li>
+      <li><a href="/help/rest" target="_self">REST service</a></li>
+      <li>
+        <a href="/download/statistics-and-files" target="_self"
+          >Statistics and download files</a
+        >
+      </li>
+      <li role="separator" class="divider"></li>
+      <li>
+        <a href="https://github.com/HGNC" target="_self">GitHub (code)</a>
+      </li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >VGNC<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="https://vertebrate.genenames.org/" target="_self"
+          >VGNC homepage</a
+        >
+      </li>
+      <li>
+        <a href="https://vertebrate.genenames.org/about" target="_self"
+          >About the VGNC</a
+        >
+      </li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >Contact us<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li><a href="/contact" target="_self">Contact details</a></li>
+      <li><a href="/contact/feedback" target="_self">Feedback form</a></li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >More<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li class="dropdown-submenu">
+        <a class="menu-label" href="#">About<span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="/about" target="_self">About the HGNC</a></li>
+          <li><a href="/about/guidelines" target="_self">Guidelines</a></li>
+          <li>
+            <a href="/useful/instructions-to-authors/" target="_self"
+              >Instructions to Authors</a
+            >
+          </li>
+          <li><a href="/about/license" target="_self">License</a></li>
+          <li><a href="/about/team" target="_self">HGNC team</a></li>
+          <li>
+            <a href="/about/meetings" target="_self">Meeting attendance</a>
+          </li>
+          <li>
+            <a href="/about/naming-flowcharts" target="_self">Naming flowcharts</a>
+          </li>
+          <li>
+            <a
+              href="https://www.ebi.ac.uk/data-protection/privacy-notice/hgnc"
+              target="_self"
+              >Privacy notice</a
+            >
+          </li>
+          <li><a href="/about/publications" target="_self">Publications</a></li>
+          <li>
+            <a href="/about/sab" target="_self">Scientific Advisory Board</a>
+          </li>
+          <li>
+            <a href="/about/specialist-advisors" target="_self"
+              >Specialist advisors</a
+            >
+          </li>
+          <li><a href="/about/workshops" target="_self">Workshops</a></li>
+        </ul>
+      </li>
+      <li class="dropdown-submenu">
+        <a class="menu-label" href="#">Help<span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="/help/faq" target="_self">FAQs</a></li>
+          <li><a href="/help/biomart" target="_self">BioMart help</a></li>
+          <li><a href="/help/browser" target="_self">Browser help</a></li>
+          <li>
+            <a href="/help/custom-downloads" target="_self"
+              >Custom downloads help</a
+            >
+          </li>
+          <li><a href="/help/genegroup" target="_self">Gene group help</a></li>
+          <li><a href="/help/globus" target="_self">Globus file transfer help</a></li>
+          <li><a href="/help/hcop" target="_self">HCOP help</a></li>
+          <li>
+            <a href="/help/multi-symbol-checker" target="_self"
+              >Multi-symbol checker help</a
+            >
+          </li>
+          <li>
+            <a href="/help/request-symbol/" target="_self"
+              >Request symbol help</a
+            >
+          </li>
+          <li><a href="/help/rest" target="_self">REST web-service help</a></li>
+          <li><a href="/help/search" target="_self">Search help</a></li>
+          <li>
+            <a href="/help/statistics-and-downloads" target="_self"
+              >Statistics &amp; downloads help</a
+            >
+          </li>
+          <li>
+            <a href="/help/symbol-report" target="_self">Symbol report help</a>
+          </li>
+          <li><a href="/useful/links/" target="_self">Useful links</a></li>
+        </ul>
+      </li>
+      <li class="dropdown-submenu">
+        <a class="menu-label" href="#">News<span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li>
+            <a href="/news/announcements" target="_self">HGNC announcements</a>
+          </li>
+          <li>
+            <a href="https://blog.genenames.org" target="_self"
+              >Genenames blog</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://blog.genenames.org/categories/#newsletters"
+              target="_self"
+              >Current newsletter</a
+            >
+          </li>
+          <li>
+            <a href="/news/newsletters" target="_self">Newsletter archive</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+
+  <li class="request">
+    <a href="/contact/request" target="_self"
+      >Request symbol <i class="fa fa-envelope"></i
+    ></a>
+  </li>
+</ul>
+
+      </div>
+    </div>
+  </nav>
+</header>
+
+      <div id="main" class="container">
+        <h1 class="title">
+          Custom downloads
+          <a class="clickable help" title="Help" href="/help/custom-downloads/">
+            <i class="fa fa-question-circle"></i>
+          </a>
+        </h1>
+        <form id="cdform" novalidate>
+          <h2>Select column data</h2>
+          <h3>Curated by the HGNC</h3>
+          <div class="row">
+            <div
+              class="col-lg-3 col-md-3 col-sm-4"
+              ng-repeat="attr in vm.hgncAttributes"
+            >
+              <div class="checkbox">
+                <label>
+                  <input
+                    type="checkbox"
+                    ng-model="vm.query.attrs[attr.value]"
+                    ng-true-value="'1'"
+                    ng-false-value="'0'"
+                    name="{[{ attr.value }]}"
+                    id="{[{ attr.value }]}"
+                    auto-fill-sync
+                  />
+                  {[{ attr.name }]}
+                  <a
+                    href="/help/custom-downloads/#{[{ attr.value }]}"
+                    class="clickable"
+                    ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Custom downloads help'})"
+                    ><i class="fa fa-question-circle"></i
+                  ></a>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12">
+              <button
+                class="btn btn-default pull-right"
+                ng-bind="vm.hgncAttrsToggleText"
+                ng-click="vm.toggleHGNCAttrs()"
+              ></button>
+            </div>
+          </div>
+
+          <h3>
+            Downloaded from external sources
+            <small
+              >(These IDs have not been manually curated by the HGNC)</small
+            >
+          </h3>
+          <div class="row">
+            <div
+              class="col-lg-3 col-md-3 col-sm-4"
+              ng-repeat="attr in vm.externalAttributes"
+            >
+              <div class="checkbox">
+                <label>
+                  <input
+                    type="checkbox"
+                    name="{[{ attr.value }]}"
+                    ng-model="vm.query.attrs[attr.value]"
+                    ng-true-value="'1'"
+                    ng-false-value="'0'"
+                    auto-fill-sync
+                  />
+                  <span>
+                    {[{ attr.name }]}
+                    <a
+                      href="/help/custom-downloads/#{[{ attr.value }]}"
+                      class="clickable"
+                      ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Custom downloads help'})"
+                      ><i class="fa fa-question-circle"></i
+                    ></a>
+                    <div><small>(supplied by {[{ attr.source }]})</small></div>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12">
+              <button
+                class="btn btn-default pull-right"
+                ng-bind="vm.extAttrsToggleText"
+                ng-click="vm.toggleExtAttrs()"
+              ></button>
+            </div>
+          </div>
+          <hr />
+          <h2>Select status</h2>
+          <div class="row">
+            <div class="col-xs-12">
+              <label class="checkbox-inline" ng-repeat="stat in vm.statuses">
+                <input
+                  type="checkbox"
+                  name="{[{stat.value}]}"
+                  ng-model="vm.query.status[stat.value]"
+                  ng-true-value="'1'"
+                  ng-false-value="'0'"
+                  auto-fill-sync
+                />
+                {[{ stat.name }]}
+              </label>
+            </div>
+          </div>
+          <hr />
+
+          <h2>Select chromosomes</h2>
+          <div class="row">
+            <p class="help-block col-xs-12">
+              Use the checkboxes to filter the results by chromosome. (Default =
+              all chromosomes).
+            </p>
+            <div class="col-sm-2 col-xs-6" ng-repeat="chrom in vm.chromosomes">
+              <div class="checkbox">
+                <label>
+                  <input
+                    type="checkbox"
+                    name="{[{chrom.value}]}"
+                    ng-model="vm.query.chrs[chrom.value]"
+                    ng-true-value="'1'"
+                    ng-false-value="'0'"
+                    auto-fill-sync
+                  />
+                  {[{ chrom.name }]}
+                </label>
+              </div>
+            </div>
+          </div>
+          <hr />
+          <h2>Advanced filtering</h2>
+          <div class="row">
+            <p class="help-block col-xs-12">
+              Please read the
+              <a href="/help/custom-downloads/#patternmatching"
+                >Pattern matching</a
+              >
+              information and the "Column reference" section below before using
+              the advanced filter.
+            </p>
+            <div class="col-xs-12">
+              <textarea
+                name="advanced-filter"
+                class="form-control"
+                rows="5"
+                ng-model="vm.query.where"
+                auto-fill-sync
+              ></textarea>
+            </div>
+          </div>
+          <hr />
+          <h2>Output settings</h2>
+          <div class="row">
+            <div class="form-group col-sm-4">
+              <label for="order-by" class="control-label">Order by</label>
+              <select
+                id="order-by"
+                name="order-by"
+                class="form-control"
+                ng-options="order.name for order in vm.order_by"
+                ng-model="vm.query.order_by"
+                auto-fill-sync
+              ></select>
+            </div>
+            <div class="form-group col-sm-4">
+              <label for="output" class="control-label">Output format</label>
+              <select
+                id="output"
+                name="output-type"
+                class="form-control"
+                ng-options="output for output in vm.output"
+                ng-model="vm.query.output"
+                auto-fill-sync
+              ></select>
+            </div>
+            <div class="form-group col-sm-4">
+              <label for="limit" class="control-label">Limit</label>
+              <input
+                type="number"
+                name="query-limit"
+                name="limit"
+                class="form-control"
+                ng-model="vm.query.limit"
+                auto-fill-sync
+              />
+            </div>
+
+            <div class="col-sm-6">
+              <div class="checkbox">
+                <label>
+                  <input
+                    type="checkbox"
+                    name="prefix"
+                    id="prefix"
+                    class="pull-right"
+                    ng-true-value="'1'"
+                    ng-false-value="'0'"
+                    ng-model="vm.query.prefix"
+                    auto-fill-sync
+                  />
+                  Use HGNC Database Identifier
+                </label>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group pull-right">
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  ng-click="vm.submit()"
+                >
+                  Submit
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-default"
+                  ng-click="vm.reset()"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+            <p class="col-xs-12">
+              If you have any problems using this application please feel free
+              to contact us using our
+              <a href="/contact/feedback">feedback</a> form.
+            </p>
+          </div>
+        </form>
+        <hr class="divide" />
+
+        <h2>Column reference</h2>
+        <p>
+          If limiting results using the '<strong>Advanced filtering</strong>'
+          field, use the 'Database name' rather than the 'External Name'. See
+          the <a href="/help/custom-downloads">Custom downloads help</a> for
+          more information.
+        </p>
+        <ul>
+          <li>
+            The gd_ prefix signifies data that has been curated by the HGNC
+          </li>
+          <li>
+            md_ prefix signifies
+            <a href="/help/custom-downloads#mapped_data">Mapped Data</a>
+          </li>
+          <li>
+            The _id suffix indicates the field contains a single ID number
+          </li>
+          <li>_ids indicates a comma delimited list of IDs</li>
+          <li>
+            Following the retirement of the NCBI's LocusLink database in 2005
+            and its replacement with
+            <a href="https://www.ncbi.nlm.nih.gov/gene">NCBI Gene</a>. LocusLink
+            IDs have moved into the fields gd_eg_id and md_eg_id.
+          </li>
+        </ul>
+        <div class="row">
+          <div class="col-xs-12">
+            <table ng-table="vm.tableParams" class="table" show-filter="true">
+              <tr
+                ng-repeat="row in $data | orderBy : groupName"
+                vstore="outerOdd=$odd"
+                ng-class="{stripe: $odd}"
+              >
+                <td
+                  title="'External name'"
+                  data-th="External name"
+                  filter="{ name: 'custom-downloads/filters/external-name.html' }"
+                >
+                  <span ng-bind="row.name"></span>
+                </td>
+                <td
+                  title="'Database name'"
+                  data-th="Database name"
+                  filter="{ value: 'custom-downloads/filters/database-name.html'}"
+                >
+                  <span ng-bind="row.value"></span>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <script type="text/javascript" src="/js/custom-downloads-bf.js?t=1694526775036"></script>
+  </body>
+</html>
