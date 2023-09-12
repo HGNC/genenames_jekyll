@@ -17,7 +17,6 @@ build_dist
 _site
 node_modules
 dev
-dist
 .tmp
 *.rpm
 README.txt
