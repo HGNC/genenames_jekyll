@@ -9,7 +9,7 @@ $HGNC::Servable::Config = {
   'db' => {
     'host'   => $ENV{DB_HOST},
     'user'   => $ENV{DB_USER},
-    'passwd' => $ENV{DB_PSSWRD},
+    'passwd' => $ENV{DB_PASS},
     'port'   => $ENV{DB_PORT}
   }
 };
