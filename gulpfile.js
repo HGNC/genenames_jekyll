@@ -97,9 +97,9 @@ gulp.task("imgCompress", function () {
     .pipe(gulp.dest(paths.images.dev));
 });
 
-gulp.task("initApacheDown", shell.task('/etc/init.d/apache2 stop'));
+gulp.task("apacheDown", shell.task('apache2ctl stop'));
 
-gulp.task("initApacheUp", shell.task('/etc/init.d/apache2 start'));
+gulp.task("apacheUp", shell.task('apache2ctl start'));
 
 gulp.task("cleanBuildDev", function () {
   return gulp.src("build_dev/*", { read: false }).pipe(clean());
@@ -283,17 +283,6 @@ gulp.task("uglifyJS", function (cb) {
   );
 });
 
-// gulp.task("uglifyCSS", function (cb) {
-//   pump(
-//     [
-//       gulp.src(["dist/css/*.css"], { base: "dist" }),
-//       cssnano(),
-//       gulp.dest("dist"),
-//     ],
-//     cb
-//   );
-// });
-
 gulp.task("cacheBust", function (cb) {
   pump(
     [
@@ -366,21 +355,21 @@ gulp.task("purgecss", () => {
 });
 
 gulp.task(
-  "build-dev-docker",
+  "build-dev",
   gulp.series(
-    "initApacheDown",
+    "apacheDown",
     "cleanDev",
     "jekyllDev",
     gulp.parallel("copyAdmDev", gulp.series("views", "browserify")),
     "jsCopyDev",
-    "initApacheUp"
+    "apacheUp"
   )
 );
 
 gulp.task(
-  "build-dist-docker",
+  "build-dist",
   gulp.series(
-    "initApacheDown",
+    "apacheDown",
     "cleanDev",
     "jekyllDev",
     gulp.parallel(
@@ -394,54 +383,6 @@ gulp.task(
     "removeComments",
     "purgecss",
     gulp.parallel("cacheBust", "uglifyJS", "uglifyCSS"),
-    "initApacheUp"
-  )
-);
-
-gulp.task(
-  "build-dev-hx",
-  gulp.series(
-    "initApacheDown",
-    "cleanDev",
-    "jekyllDev",
-    gulp.parallel("copyAdmDev", gulp.series("views", "browserify")),
-    "jsCopyDev",
-    "initApacheUp"
-  )
-);
-
-// gulp.task(
-//   "build-dist-hx",
-//   gulp.series(
-//     "initHttpdDown",
-//     "cleanDev",
-//     "jekyllDev",
-//     gulp.parallel("copyAdmDev", gulp.series("views", "browserify")),
-//     "jsCopyDev",
-//     "cleanDist",
-//     "dev2dist",
-//     gulp.parallel("uglifyJS", "uglifyCSS", "cacheBust"),
-//     "initHttpdUp"
-//   )
-// );
-
-gulp.task(
-  "build-dist-hx",
-  gulp.series(
-    "initApacheDown",
-    "cleanDev",
-    "jekyllDev",
-    gulp.parallel(
-      "copyAdmDist",
-      "imgCompress",
-      gulp.series("views", "browserify")
-    ),
-    "jsCopyDev",
-    "cleanDist",
-    "dev2dist",
-    "removeComments",
-    "purgecss",
-    gulp.parallel("cacheBust", "uglifyJS", "uglifyCSS"),
-    "initApacheUp"
+    "apacheUp"
   )
 );
