@@ -19,12 +19,13 @@ var path = require("path");
 var fs = require("fs-extra");
 const cleanCSS = require("gulp-clean-css");
 var cachebust = require("gulp-cache-bust");
-var exec = require("gulp-exec");
+// var exec = require("gulp-exec");
+var shell = require("gulp-shell");
 
 const imagemin = require("gulp-imagemin");
-const imageminOptiPng = require("imagemin-optipng");
-const imageminSvgo = require("imagemin-svgo");
-const imageminJpegtran = require("imagemin-jpegtran"); 
+// const imageminOptiPng = require("imagemin-optipng");
+// const imageminSvgo = require("imagemin-svgo");
+// const imageminJpegtran = require("imagemin-jpegtran"); 
 
 const strip = require("gulp-strip-comments");
 
@@ -95,45 +96,9 @@ gulp.task("imgCompress", function () {
     .pipe(gulp.dest(paths.images.dev));
 });
 
-gulp.task("systemctlHttpdDown", function (cb) {
-  child.exec("sudo systemctl stop httpd.service", function (
-    err,
-    stdout,
-    stderr
-  ) {
-    if (stdout) console.log(stdout);
-    if (err) return cb(err);
-    cb();
-  });
-});
+gulp.task("apacheDown", shell.task('apache2ctl stop'));
 
-gulp.task("systemctlHttpdUp", function (cb) {
-  child.exec("sudo systemctl start httpd.service", function (
-    err,
-    stdout,
-    stderr
-  ) {
-    if (stdout) console.log(stdout);
-    if (err) return cb(err);
-    cb();
-  });
-});
-
-gulp.task("initHttpdDown", function (cb) {
-  child.exec("sudo /etc/init.d/httpd stop", function (err, stdout, stderr) {
-    if (stdout) console.log(stdout);
-    if (err) return cb(err);
-    cb();
-  });
-});
-
-gulp.task("initHttpdUp", function (cb) {
-  child.exec("sudo /etc/init.d/httpd start", function (err, stdout, stderr) {
-    if (stdout) console.log(stdout);
-    if (err) return cb(err);
-    cb();
-  });
-});
+gulp.task("apacheUp", shell.task('apache2ctl start'));
 
 gulp.task("cleanBuildDev", function () {
   return gulp.src("build_dev/*", { read: false }).pipe(clean());
@@ -389,21 +354,21 @@ gulp.task("purgecss", () => {
 });
 
 gulp.task(
-  "build-dev-docker",
+  "build-dev",
   gulp.series(
-    "systemctlHttpdDown",
+    "apacheDown",
     "cleanDev",
     "jekyllDev",
     gulp.parallel("copyAdmDev", gulp.series("views", "browserify")),
     "jsCopyDev",
-    "systemctlHttpdUp"
+    "apacheUp"
   )
 );
 
 gulp.task(
-  "build-dist-docker",
+  "build-dist",
   gulp.series(
-    "systemctlHttpdDown",
+    "apacheDown",
     "cleanDev",
     "jekyllDev",
     gulp.parallel(
@@ -417,39 +382,6 @@ gulp.task(
     "removeComments",
     "purgecss",
     gulp.parallel("cacheBust", "uglifyJS", "uglifyCSS"),
-    "systemctlHttpdUp"
-  )
-);
-
-gulp.task(
-  "build-dev-hx",
-  gulp.series(
-    "systemctlHttpdDown",
-    "cleanDev",
-    "jekyllDev",
-    gulp.parallel("copyAdmDev", gulp.series("views", "browserify")),
-    "jsCopyDev",
-    "systemctlHttpdUp"
-  )
-);
-
-gulp.task(
-  "build-dist-hx",
-  gulp.series(
-    "systemctlHttpdDown",
-    "cleanDev",
-    "jekyllDev",
-    gulp.parallel(
-      "copyAdmDist",
-      "imgCompress",
-      gulp.series("views", "browserify")
-    ),
-    "jsCopyDev",
-    "cleanDist",
-    "dev2dist",
-    "removeComments",
-    "purgecss",
-    gulp.parallel("cacheBust", "uglifyJS", "uglifyCSS"),
-    "systemctlHttpdUp"
+    "apacheUp"
   )
 );

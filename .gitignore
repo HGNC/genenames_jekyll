@@ -17,7 +17,7 @@ build_dist
 _site
 node_modules
 dev
-dist
+dist/*
 .tmp
 README.txt
 app/cpan/bin
