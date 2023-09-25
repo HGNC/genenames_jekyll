@@ -11,7 +11,7 @@ has server_config => (
   lazy => 1,
   default => sub{
     my ($os, $host, $kernel, $date, $arch) = uname();
-    my $config = $VGNC::Servable::Config->{$host};
+    my $config = $VGNC::Servable::Config;
     return $config; 
   }
 );
