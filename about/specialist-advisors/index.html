@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" ng-controller="SpecialistAdvisorsCtrl as vm">
+  <head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TXRWGFB');</script>
+ <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link 
+  rel="shortcut icon" 
+  href="/img/hgnc/favicon/vgnc-favicon.ico" 
+  type="image/x-icon"
+/>
+
+    <title>VGNC Specialist Advisors | Vertebrate Gene Nomenclature Committee</title>
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/specialist-advisors-bf.css?t=1695653866577"
+    />
+
+    <script type="text/ng-template" id="/filters/group">
+      <input type="text" name="{[{groupName}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by group" />
+    </script>
+    <script type="text/ng-template" id="/filters/advisor">
+      <input type="text" name="{[{advisorText}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by advisor" />
+    </script>
+  </head>
+  <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TXRWGFB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <div class="symbol-checker">
+      <header>
+  <nav class="navbar navbar-genenames">
+    <div class="container">
+      <div class="navbar-header">
+        <button
+          type="button"
+          class="navbar-toggle collapsed"
+          data-toggle="collapse"
+          data-target=".navbar-collapse"
+          aria-expanded="false"
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <i class="fa fa-bars"></i>
+          <span>Menu</span>
+          <i class="fa fa-search"></i>
+        </button>
+        <a class="navbar-brand" href="/">
+          <img 
+            alt="VGNC" 
+            src="/img/hgnc/logo/vgnc-logo-dark-bckgrnd-small.svg" 
+          /> 
+        </a>
+      </div>
+
+      <div class="collapse navbar-collapse">
+        <div class="navbar-form navbar-right search-bar" role="search">
+          <search-bar></search-bar>
+        </div>
+      </div>
+      <div class="collapse navbar-collapse">
+        <ul class="nav navbar-nav">
+  <li class="dropdown">
+    <a href="/" target="_self"><i class="fa fa-home"></i></a>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >Gene data<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="/tools/search/#!/genes" target="_self">Gene symbol reports</a>
+      </li>
+      <li><a href="/data/genegroup" target="_self">Gene group reports</a></li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >Tools<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li><a href="/tools/search" target="_self">Search</a></li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >Downloads<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li><a href="https://www.genenames.org/help/rest/" target="_self">REST web-service help</a></li>
+      <li>
+        <a href="/download/statistics-and-files" target="_self"
+          >Statistics and download files</a
+        >
+      </li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >HGNC<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="https://www.genenames.org/" target="_self"
+          >HGNC homepage</a
+        >
+      </li>
+      <li>
+        <a href="https://www.genenames.org/about" target="_self"
+          >About the HGNC</a
+        >
+      </li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >Contact us<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li><a href="/contact" target="_self">Contact details</a></li>
+      <li><a href="/contact/feedback" target="_self">Feedback form</a></li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >More<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li class="dropdown-submenu">
+        <a class="menu-label" href="#">About<span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="/about" target="_self">About the VGNC</a></li>
+          <li><a href="/about/instructions-to-authors" target="_self">Instructions to authors</a></li>
+          <li><a href="/about/license" target="_self">License</a></li>  
+          <li><a href="/about/species-list" target="_self">Species List</a></li>
+          <li>
+            <a
+              href="https://www.ebi.ac.uk/data-protection/privacy-notice/hgnc"
+              target="_self"
+              >Privacy notice</a
+            >
+          </li>
+          <li><a href="/about/publications" target="_self">Publications</a></li>
+          <li>
+            <a href="/about/sab" target="_self">Scientific Advisory Board</a>
+          </li>
+          <li>
+            <a href="/about/specialist-advisors" target="_self"
+              >Specialist advisors</a
+            >
+          </li>
+        </ul>
+      </li>
+      <li class="dropdown-submenu">
+        <a class="menu-label" href="#">Help<span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="/help/browser" target="_self">Browser help</a></li>
+          <li><a href="/help/genegroup" target="_self">Gene group help</a></li>
+          <li><a href="/help/globus" target="_self">Globus file transfer help</a></li>
+          <li><a href="https://www.genenames.org/help/rest/" target="_self">REST web-service help</a></li>
+          <li>
+            <a href="/help/request-symbol/" target="_self"
+              >Request symbol help</a
+            >
+          </li>
+          <li><a href="/help/search" target="_self">Search help</a></li>
+          <li>
+            <a href="/help/statistics-and-downloads" target="_self"
+              >Statistics &amp; downloads help</a
+            >
+          </li>
+          <li>
+            <a href="/help/symbol-report" target="_self">Symbol report help</a>
+          </li>
+        </ul>
+      </li>
+      <li class="dropdown-submenu">
+        <a class="menu-label" href="#">News<span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li>
+            <a href="https://blog.genenames.org" target="_self">Genenames blog</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+
+  <li class="request">
+    <a href="/contact/request" target="_self"
+      >Request symbol <i class="fa fa-envelope"></i
+    ></a>
+  </li>
+</ul>
+
+      </div>
+    </div>
+  </nav>
+</header>
+      <div id="main" class="container page" ng-cloak>
+        <h1 class="title">VGNC specialist advisors</h1>
+        <p>
+          We welcome advice from experts in particular areas of biology. The
+          following list includes some of those who already advise the
+          committee, and recommend appropriate new gene symbols. Please email
+          any suggestions to
+          <a href="mailto:vgnc@genenames.org">vgnc@genenames.org</a>.
+        </p>
+
+        <div class="panel panel-primary" ng-cloak>
+          <div class="panel-heading">Gene group specialist advisors</div>
+          <div class="panel-body">
+            <table ng-table="vm.tableParams" class="table" show-filter="true">
+              <tr
+                ng-repeat-start="row in $data | orderBy : groupName"
+                vstore="outerOdd=$odd"
+                ng-class="{stripe: $odd}"
+              >
+                <td
+                  title="'Group'"
+                  data-th="Group"
+                  filter="{ groupName: '/filters/group' }"
+                  rowspan="{[{ row.advisors.length }]}"
+                >
+                  <a ng-href="/data/genegroup/#!/group/{[{row.groupID}]}">{[{ row.groupName }]}</a>
+                </td>
+                <td
+                  title="'Advisors'"
+                  data-th="Advisors"
+                  rowspan="1"
+                  filter="{ advisorText: '/filters/advisor'}"
+                >
+                  <div>
+                    <a
+                      ng-href="{[{ row.advisors[0].url }]}"
+                      ng-bind="row.advisors[0].name"
+                    ></a>
+                  </div>
+                  <div>
+                    <span ng-bind="row.advisors[0].address"></span>
+                  </div>
+                </td>
+              </tr>
+              <tr
+                ng-repeat-end
+                ng-repeat="advisor in row.advisors.slice(1)"
+                ng-class="{stripe: outerOdd}"
+              >
+                <td rowspan="1" data-th="">
+                  <div>
+                    <a
+                      ng-href="{[{ advisors.url }]}"
+                      ng-bind="advisor.name"
+                    ></a>
+                  </div>
+                  <div>
+                    <span ng-bind="advisor.address"></span>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="panel panel-primary">
+          <div class="panel-heading">Other specialist advisors</div>
+          <div class="panel-body">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Advisor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td title="'Field'">
+                    Genome assembly
+                  </td>
+                  <td>
+                    <div>
+                      <a
+                        href="https://www.sanger.ac.uk/people/directory/howe-kerstin"
+                        >Dr Kerstin Howe</a
+                      >
+                    </div>
+                    <div>
+                      Wellcome Trust Sanger Institute, Hinxton, Cambridge, UK
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="spinner-container" ng-show="vm.spin">
+          <span
+            us-spinner="{radius:30, width:8, length: 16, color:'#FFF'}"
+          ></span>
+        </div>
+      </div>
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <script type="text/javascript" src="/js/specialist-advisors-bf.js?t=1695653866577"></script>
+  </body>
+</html>

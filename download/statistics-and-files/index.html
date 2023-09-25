@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" ng-controller="DownloadFilesCtrl as vm">
+  <head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TXRWGFB');</script>
+ <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link 
+  rel="shortcut icon" 
+  href="/img/hgnc/favicon/vgnc-favicon.ico" 
+  type="image/x-icon"
+/>
+
+    <title>
+      Statistics &amp; download files | Vertebrate Gene Nomenclature Committee
+    </title>
+    <meta
+      name="Description"
+      content="The Vertebrate Gene Nomenclature Committee (VGNC) Statistics & downloads page contains tables with breakdown statistics by species, chromosome, locus group and locus type of the number of approved symbol reports within the database. The tables also enables the users to download the data in text (tsv) or JSON format."
+    />
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/download-files-bf.css?t=1695653883069"
+    />
+  </head>
+  <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TXRWGFB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <div class="page">
+      <header>
+  <nav class="navbar navbar-genenames">
+    <div class="container">
+      <div class="navbar-header">
+        <button
+          type="button"
+          class="navbar-toggle collapsed"
+          data-toggle="collapse"
+          data-target=".navbar-collapse"
+          aria-expanded="false"
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <i class="fa fa-bars"></i>
+          <span>Menu</span>
+          <i class="fa fa-search"></i>
+        </button>
+        <a class="navbar-brand" href="/">
+          <img 
+            alt="VGNC" 
+            src="/img/hgnc/logo/vgnc-logo-dark-bckgrnd-small.svg" 
+          /> 
+        </a>
+      </div>
+
+      <div class="collapse navbar-collapse">
+        <div class="navbar-form navbar-right search-bar" role="search">
+          <search-bar></search-bar>
+        </div>
+      </div>
+      <div class="collapse navbar-collapse">
+        <ul class="nav navbar-nav">
+  <li class="dropdown">
+    <a href="/" target="_self"><i class="fa fa-home"></i></a>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >Gene data<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="/tools/search/#!/genes" target="_self">Gene symbol reports</a>
+      </li>
+      <li><a href="/data/genegroup" target="_self">Gene group reports</a></li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >Tools<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li><a href="/tools/search" target="_self">Search</a></li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >Downloads<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li><a href="https://www.genenames.org/help/rest/" target="_self">REST web-service help</a></li>
+      <li>
+        <a href="/download/statistics-and-files" target="_self"
+          >Statistics and download files</a
+        >
+      </li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >HGNC<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="https://www.genenames.org/" target="_self"
+          >HGNC homepage</a
+        >
+      </li>
+      <li>
+        <a href="https://www.genenames.org/about" target="_self"
+          >About the HGNC</a
+        >
+      </li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >Contact us<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li><a href="/contact" target="_self">Contact details</a></li>
+      <li><a href="/contact/feedback" target="_self">Feedback form</a></li>
+    </ul>
+  </li>
+
+  <li class="dropdown">
+    <a
+      class="dropdown-toggle"
+      data-toggle="dropdown"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      >More<span class="caret"></span
+    ></a>
+    <ul class="dropdown-menu">
+      <li class="dropdown-submenu">
+        <a class="menu-label" href="#">About<span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="/about" target="_self">About the VGNC</a></li>
+          <li><a href="/about/instructions-to-authors" target="_self">Instructions to authors</a></li>
+          <li><a href="/about/license" target="_self">License</a></li>  
+          <li><a href="/about/species-list" target="_self">Species List</a></li>
+          <li>
+            <a
+              href="https://www.ebi.ac.uk/data-protection/privacy-notice/hgnc"
+              target="_self"
+              >Privacy notice</a
+            >
+          </li>
+          <li><a href="/about/publications" target="_self">Publications</a></li>
+          <li>
+            <a href="/about/sab" target="_self">Scientific Advisory Board</a>
+          </li>
+          <li>
+            <a href="/about/specialist-advisors" target="_self"
+              >Specialist advisors</a
+            >
+          </li>
+        </ul>
+      </li>
+      <li class="dropdown-submenu">
+        <a class="menu-label" href="#">Help<span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="/help/browser" target="_self">Browser help</a></li>
+          <li><a href="/help/genegroup" target="_self">Gene group help</a></li>
+          <li><a href="/help/globus" target="_self">Globus file transfer help</a></li>
+          <li><a href="https://www.genenames.org/help/rest/" target="_self">REST web-service help</a></li>
+          <li>
+            <a href="/help/request-symbol/" target="_self"
+              >Request symbol help</a
+            >
+          </li>
+          <li><a href="/help/search" target="_self">Search help</a></li>
+          <li>
+            <a href="/help/statistics-and-downloads" target="_self"
+              >Statistics &amp; downloads help</a
+            >
+          </li>
+          <li>
+            <a href="/help/symbol-report" target="_self">Symbol report help</a>
+          </li>
+        </ul>
+      </li>
+      <li class="dropdown-submenu">
+        <a class="menu-label" href="#">News<span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li>
+            <a href="https://blog.genenames.org" target="_self">Genenames blog</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+
+  <li class="request">
+    <a href="/contact/request" target="_self"
+      >Request symbol <i class="fa fa-envelope"></i
+    ></a>
+  </li>
+</ul>
+
+      </div>
+    </div>
+  </nav>
+</header>
+
+      <div id="main" class="container">
+        <h1 class="title">
+          Statistics &amp; download files
+          <a
+            class="clickable help"
+            title="Help"
+            href="/help/statistics-and-downloads/"
+          >
+            <i class="fa fa-question-circle"></i>
+          </a>
+        </h1>
+        <form name="choose-chr" novalidate>
+          <div class="form-group">
+            <label for="spp-field" class="control-label"
+            >Filter statistics and download files by species</label
+            >
+            <select
+              name="species"
+              type="text"
+              class="form-control"
+              id="spp-field"
+              ng-model="vm.species"
+              ng-change="vm.setSpeciesChrs()"
+            	ng-options="sp.displayName as sp.displayName for sp in vm.speciesList" 
+            >
+            </select>
+          </div>
+          <div class="form-group" ng-if=" vm.species != 'All'">
+            <label for="chr-field" class="control-label"
+              >Filter statistics and download files by chromosome</label
+            >
+            <select
+              id="chr-field"
+              class="form-control"
+              ng-model="vm.chr"
+              ng-change="vm.updateStats()"
+            	ng-options="c.displayName as c.displayName for c in vm.speciesChrs" 
+            >
+            </select>
+          </div>
+        </form>
+
+        <div
+          class="panel panel-primary"
+          ng-if="vm.referenceStats.groups.length"
+          ng-cloak
+        >
+          <div class="panel-heading">
+            Statistics <span ng-bind="vm.statTitle"></span>
+          </div>
+          <div class="table-responsive panel-body">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Locus Group</th>
+                  <th colspan="2">Total by Locus Group</th>
+                  <th>Locus Type</th>
+                  <th colspan="2">Total by Locus Type</th>
+                </tr>
+              </thead>
+              <tbody
+                ng-repeat="g in vm.referenceStats.groups"
+                ng-if="g.count"
+                ng-class="{'stripe': $odd}"
+              >
+                <tr>
+                  <th rowspan="{[{ g.types.length }]}" ng-bind="g.group"></th>
+                  <td rowspan="{[{ g.types.length }]}" ng-bind="g.count"></td>
+                  <td rowspan="{[{ g.types.length }]}">
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/{[{vm.speciesUrlName}]}/locus_groups/{[{ g.file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/icon/file/txt-file.svg"
+                        alt="text file"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/{[{vm.speciesUrlName}]}/locus_groups/{[{ g.file }]}.json"
+                      title="JSON file"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/icon/file/json-file.svg"
+                        alt="json"
+                        class="file-icon"
+                      />
+                    </a>
+                  </td>
+                  <td rowspan="1" ng-bind="g.types[0].type"></td>
+                  <td rowspan="1" ng-bind="g.types[0].count"></td>
+                  <td rowspan="1">
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/{[{vm.speciesUrlName}]}/locus_types/{[{ g.types[0].file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/icon/file/txt-file.svg"
+                        alt="text file"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/{[{vm.speciesUrlName}]}/locus_types/{[{ g.types[0].file }]}.json"
+                      title="JSON file"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/icon/file/json-file.svg"
+                        alt="json"
+                        class="file-icon"
+                      />
+                    </a>
+                  </td>
+                </tr>
+                <tr ng-repeat="t in g.types" ng-hide="$first">
+                  <td rowspan="1" ng-bind="t.type"></td>
+                  <td rowspan="1" ng-bind="t.count"></td>
+                  <td rowspan="1">
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/{[{vm.speciesUrlName}]}/locus_types/{[{ t.file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/icon/file/txt-file.svg"
+                        alt="text file"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/{[{vm.speciesUrlName}]}/locus_types/{[{ t.file }]}.json"
+                      title="JSON file"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/icon/file/json-file.svg"
+                        alt="json"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="{[{ t.custD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/icon/file/edit-file.svg"
+                        alt="custom"
+                        class="file-icon"
+                      />
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th colspan="4">Total Approved Symbols</th>
+                  <td rowspan="1">{[{vm.referenceStats.total}]}</td>
+                  <td rowspan="1">
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/{[{vm.speciesUrlName}]}/{[{ vm.allFile }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/icon/file/txt-file.svg"
+                        alt="text file"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/{[{vm.speciesUrlName}]}/{[{ vm.allFile }]}.json"
+                      title="JSON file"
+                      class="img-link"
+                    >
+                      <img
+                        src="/img/icon/file/json-file.svg"
+                        alt="json"
+                        class="file-icon"
+                      />
+                    </a>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+        <p ng-if="vm.species != 'All' && vm.referenceStats.withdrawn != 0"> <span ng-bind="vm.species"></span> withdrawn genes: 
+          <a
+            href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/{[{vm.speciesUrlName}]}/{[{vm.speciesUrlName}]}_vgnc_withdrawn.txt"
+            ><img 
+              src="/img/icon/file/txt-file.svg" 
+              alt="text"
+              class="file-icon"
+            /></a>
+            <a
+            href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/{[{vm.speciesUrlName}]}/{[{vm.speciesUrlName}]}_vgnc_withdrawn.json"
+            ><img 
+              src="/img/icon/file/json-file.svg" 
+              alt="json"
+              class="file-icon"
+            /></a>
+        </p>
+        <p>
+          <strong>Last updated:</strong>
+          <span ng-bind="vm.referenceStats.date"></span>
+        </p>
+
+        <h2>Globus file transfer <img id="globus-logo" src="/img/external-resource/logo/globus.svg" alt="Globus.org Logo"></h2>
+        <p>
+          Globus is a non-profit service for secure, reliable research data management and transfer.
+          Transferring files via Globus is quick and is not affected by network glitches that may corrupt the transferred file.
+          All of our files on this page can be downloaded from Globus and this is the preferred method for file transfer if you
+          want to download more than one file, as it is far quicker for the user.
+          Help on using Globus and how to retrieve our files via the resource can be found in our <a href="/help/globus/">Globus help page</a>.
+        </p>
+        <p>If you know about Globus and you have used this resource before, a link to our collection to use with the File Manager can be found below:</p>
+        <ul>
+          <li><a href="https://app.globus.org/file-manager?origin_id=6f70c1b4-b824-11e9-98d7-0a63aa6b37da&origin_path=%2Fgridftp%2Fpub%2Fdatabases%2Fgenenames%2Fhgnc%2F">EMBL-EBI Public Endport - HGNC</a></li>
+        </ul>
+        <p>For more information about Globus and to watch a video about the data management tool, please visit the <a href="https://www.globus.org/what-we-do">What We Do</a> page at Globus.org</p>
+
+
+                <h2>Complete dataset download links</h2>
+        <ul class="dataset-list">
+          <li>
+            Complete VGNC dataset
+            <a
+              href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/vgnc_gene_set_All.txt.gz"
+              ><img 
+                src="/img/icon/file/txt-file.svg" 
+                alt="text"
+                class="file-icon"
+            /></a>
+            <a
+              href="
+              //ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/vgnc_gene_set_All.json.gz"
+              ><img 
+                src="/img/icon/file/json-file.svg" 
+                alt="json"
+                class="file-icon"
+            /></a>
+          </li>
+          <li>
+            VGNC genes within groups dataset
+            <a href="/cgi-bin/genegroup/download-all"
+              ><img 
+                src="/img/icon/file/txt-file.svg" 
+                alt="text"
+                class="file-icon"
+            /></a>
+            <a href="/cgi-bin/genegroup/download-all?format=json"
+              ><img 
+                src="/img/icon/file/json-file.svg" 
+                alt="json"
+                class="file-icon"
+            /></a>
+          </li>
+          <li>
+            Withdrawn symbol reports
+            <a
+              href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/all/all_vgnc_withdrawn.txt"
+              ><img 
+                src="/img/icon/file/txt-file.svg" 
+                alt="text"
+                class="file-icon"
+            /></a>
+            <a
+              href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/all/all_vgnc_withdrawn.json"
+              ><img 
+                src="/img/icon/file/json-file.svg" 
+                alt="json"
+                class="file-icon"
+            /></a>
+          </li>
+        </ul>
+        <h2>Help &amp; information</h2>
+        <p>
+          A comprehensive list of all the columns contained within the download
+          files, can be found in the
+          <a href="/help/statistics-and-downloads/"
+            >Statistics &amp; downloads help</a
+          >
+          page.
+        </p>
+        <ul>
+          <li>
+            Click on the
+            <img 
+              src="/img/icon/file/txt-file.svg" 
+              alt="text"
+              class="file-icon"
+            />
+            icon to download the fields as a tab delimited text file. Columns
+            the contain multiple values will be double quoted and the values
+            within delimited by a pipe (i.e |).
+          </li>
+          <li>
+            Click on the
+            <img 
+              src="/img/icon/file/json-file.svg" 
+              alt="json"
+              class="file-icon"
+            />
+            icon to download as a json file.
+          </li>
+          <li>
+            Fields found within the
+            <a class="button_text"
+              ><img 
+                src="/img/icon/file/txt-file.svg" 
+                alt="text"
+                class="file-icon"
+            /></a>
+            and
+            <a class="button_json"
+              ><img 
+                src="/img/icon/file/json-file.svg" 
+                alt="json"
+                class="file-icon"
+            /></a>
+            files can be found within the
+            <a href="/help/statistics-and-downloads/"
+              >Statistics &amp; downloads help</a
+            >
+            page.
+          </li>
+        </ul>
+        <h2>Data release policy</h2>
+        <p>
+          No restrictions are imposed on access to, or use of, the data provided by the HGNC/VGNC,
+          which are provided to enhance knowledge and encourage progress in the scientific community.
+          The HGNC/VGNC provides these data in good faith, but make no warranty, express or implied, nor
+          assume any legal liability or responsibility for any purpose for which they are used.
+        </p>
+        <div id="spinner-container" ng-show="vm.spin">
+          <span
+            us-spinner="{radius:30, width:8, length: 16, color:'#FFF'}"
+          ></span>
+        </div>
+      </div>
+
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <script type="text/javascript" src="/js/download-files-bf.js?t=1695653883069"></script>
+  </body>
+</html>
