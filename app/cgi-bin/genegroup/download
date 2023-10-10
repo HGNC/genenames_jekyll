@@ -145,7 +145,6 @@ if ($format eq 'json'){
   }
   my $ga = Google::Analytics::EventTracking->new({
     tid => 'UA-33040314-5',
-    proxy => 'http://www-proxy.ebi.ac.uk:3128',
     page_name => 'Download Group',
     page_url => '/cgi-bin/genegroup/download',
     event_category => 'Download',
@@ -192,7 +191,6 @@ else{
   }
   my $ga = Google::Analytics::EventTracking->new({
     tid => 'UA-33040314-5',
-    proxy => 'http://www-proxy.ebi.ac.uk:3128',
     page_name => 'Download Group',
     page_url => '/cgi-bin/genegroup/download',
     event_category => 'Download',
