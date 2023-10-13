@@ -30,7 +30,6 @@ has _user_agent => (
   lazy => 1,
   default  => sub{
     my $ua = LWP::UserAgent->new;
-    $ua->proxy(['http', 'https'], 'http://www-proxy.ebi.ac.uk:3128/');
     return $ua;
   },
 );
@@ -38,7 +37,7 @@ has _user_agent => (
 sub _build_domains {
   my $self = shift;
   my $ua = $self->_user_agent;
-  my $response = $ua->get('http://pfam.xfam.org/protein/'.$self->up_acc.'/graphic');
+  my $response = $ua->get('https://www.ebi.ac.uk/interpro/api/entry/all/pfam/protein/UniProt/'.$self->up_acc.'/?format=json');
   if ($response->is_success) {
     if($response->header( 'Content-Type' ) ne 'application/json'){
       $self->_error('No JSON found');
