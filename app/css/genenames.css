@@ -738,6 +738,10 @@ a.footerlogoshref:hover {
   margin-top: 10px;
 }
 
+.footerlogoshref.elixir-core img {
+  height: 55px;
+}
+
 .copyright-block,
 .footer-logo-block {
   display: block;
