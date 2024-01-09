@@ -697,7 +697,7 @@ a.footerlogoshref:hover {
 
 .footerlogoshref img {
   height: 45px;
-  margin-left: 10px;
+  margin-left: 20px;
   margin-bottom: 10px;
   margin-top: 10px;
 }
@@ -707,7 +707,7 @@ a.footerlogoshref:hover {
   margin: 0 auto 0 auto;
 }
 .footer-logo-block {
-  width: 290px;
+  width: 295px;
   margin-bottom: 10px;
 }
 
@@ -778,7 +778,7 @@ span.copyright {
 .last-logo-group {
   display: block;
   margin: auto;
-  width: 236px;
+  width: 180px;
 }
 
 @media (min-width: 324px){
@@ -813,7 +813,7 @@ span.copyright {
 
   .footerlogoshref img,
   .footerlogoshref.nhgri img {
-    margin-left: 44px;
+    margin-left: 62px;
   }
 
 }
