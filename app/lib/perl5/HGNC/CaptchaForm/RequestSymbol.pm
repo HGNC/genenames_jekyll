@@ -194,7 +194,7 @@ sub BUILD {
                           $self->comments;
     my $subject = sprintf 'HGNC gene symbol request: %s', $self->symbol;
     HGNC::Mailer->new(
-      to      => 'nome@ebi.ac.uk',
+      to      => 'hgnc@genenames.org',
       #to      => 'kris@ebi.ac.uk',
       from    => $self->email,
       subject => $subject,
