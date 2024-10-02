@@ -14,13 +14,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   type="image/x-icon"
 />
 
-    <title>HGNC complete set archive | HUGO Gene Nomenclature Committee</title>
+    <title>HGNC data archive help | HUGO Gene Nomenclature Committee</title>
     <meta name="Description" content="" />
     <link
       type="text/css"
       rel="stylesheet"
       media="all"
-      href="/css/default-bf.css?t=1726677820072"
+      href="/css/default-bf.css?t=1727900413751"
     />
   </head>
   <body>
@@ -68,7 +68,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </header>
 
       <div id="main" class="container">
-        <h1 class="title">HGNC complete set archive</h1>
+        <h1 class="title">HGNC data archive help</h1>
         <noscript>
           <p class="warning grid_24">
             <strong>Warning:</strong>
@@ -91,97 +91,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
    <div class="panel-body toctoggle">
       <ol>
          <li class="toc_level-1 toc_section-1">
-            <a data-ng-anchor="#tocAnchor-1-1"><span class="tocnumber"></span> <span class="toctext">Archive directory structure</span></a>
+            <a data-ng-anchor="#tocAnchor-1-1"><span class="tocnumber"></span> <span class="toctext">File fields/columns information</span></a>
          </li>
          <li class="toc_level-1 toc_section-2">
-            <a data-ng-anchor="#tocAnchor-1-2"><span class="tocnumber"></span> <span class="toctext">Archive files</span></a>
+            <a data-ng-anchor="#tocAnchor-1-2"><span class="tocnumber"></span> <span class="toctext">Archive files location</span></a>
          </li>
          <li class="toc_level-1 toc_section-3">
-            <a data-ng-anchor="#tocAnchor-1-3"><span class="tocnumber"></span> <span class="toctext">Quick links to HGNC full set files.</span></a>
+            <a data-ng-anchor="#tocAnchor-1-3"><span class="tocnumber"></span> <span class="toctext">Quick links to current HGNC current release files.</span></a>
          </li>
       </ol>
    </div>
-</div><h2 id="tocAnchor-1-1">Archive directory structure</h2>
-<p>The HGNC now archive the complete HGNC dataset file (both tab separated and
-JSON formats) each month and each quarter. You may find these files in the
-<a href="//ftp.ebi.ac.uk%/pub/databases/genenames/hgnc/archive/">archive</a> section of our FTP site. Within this area of the FTP site we
-provide an archive of past complete HGNC datasets and withdrawn files.</p>
+</div><p>The HGNC now archive the complete HGNC dataset file (both tab separated and
+JSON formats) for each month and each quarter and store them in our Google Cloud Storage Bucket.</p>
 
-<figure>
-  <pre class="center-block" style="background: rgba(238,238,238,0.92); color: #000;">
-archive/
-├── monthly/
-│   ├── json/
-│   │   ├── hgnc_complete_set_2020-07-01.json
-│   │   ├── hgnc_complete_set_2020-08-01.json
-│   │   ├── hgnc_complete_set_2020-09-01.json
-│   │   ├── hgnc_complete_set_2020-10-01.json
-│   │   ├── hgnc_complete_set_2020-11-01.json
-│   │   ├── hgnc_complete_set_2021-01-01.json
-│   │   ├── hgnc_complete_set_2021-02-01.json
-│   │   ├── hgnc_complete_set_2021-03-01.json
-│   │   ├── hgnc_complete_set_2021-04-01.json
-│   │   ├── hgnc_complete_set_2021-05-01.json
-│   │   ├── hgnc_complete_set_2021-06-01.json
-│   │   ├── withdrawn_2020-09-01.json
-│   │   ├── withdrawn_2020-10-01.json
-│   │   ├── withdrawn_2020-11-01.json
-│   │   ├── withdrawn_2021-01-01.json
-│   │   ├── withdrawn_2021-02-01.json
-│   │   ├── withdrawn_2021-03-01.json
-│   │   ├── withdrawn_2021-04-01.json
-│   │   ├── withdrawn_2021-05-01.json
-│   │   └── withdrawn_2021-06-01.json
-│   └── tsv/
-│       ├── hgnc_complete_set_2020-07-01.txt
-│       ├── hgnc_complete_set_2020-08-01.txt
-│       ├── hgnc_complete_set_2020-09-01.txt
-│       ├── hgnc_complete_set_2020-10-01.txt
-│       ├── hgnc_complete_set_2020-11-01.txt
-│       ├── hgnc_complete_set_2021-01-01.txt
-│       ├── hgnc_complete_set_2021-02-01.txt
-│       ├── hgnc_complete_set_2021-03-01.txt
-│       ├── hgnc_complete_set_2021-04-01.txt
-│       ├── hgnc_complete_set_2021-05-01.txt
-│       ├── hgnc_complete_set_2021-06-01.txt
-│       ├── withdrawn_2020-09-01.txt
-│       ├── withdrawn_2020-10-01.txt
-│       ├── withdrawn_2020-11-01.txt
-│       ├── withdrawn_2021-01-01.txt
-│       ├── withdrawn_2021-02-01.txt
-│       ├── withdrawn_2021-03-01.txt
-│       ├── withdrawn_2021-04-01.txt
-│       ├── withdrawn_2021-05-01.txt
-│       └── withdrawn_2021-06-01.txt
-└── quarterly/
-    ├── json/
-    │   ├── hgnc_complete_set_2020-07-01.json
-    │   ├── hgnc_complete_set_2020-10-01.json
-    │   ├── hgnc_complete_set_2021-01-01.json
-    │   ├── hgnc_complete_set_2021-04-01.json
-    │   ├── withdrawn_2020-10-01.json
-    │   ├── withdrawn_2021-01-01.json
-    │   └── withdrawn_2021-04-01.json
-    └── tsv/
-        ├── hgnc_complete_set_2020-07-01.txt
-        ├── hgnc_complete_set_2020-10-01.txt
-        ├── hgnc_complete_set_2021-01-01.txt
-        ├── hgnc_complete_set_2021-04-01.txt
-        ├── withdrawn_2020-10-01.txt
-        ├── withdrawn_2021-01-01.txt
-        └── withdrawn_2021-04-01.txt
-  </pre>
-  <figcaption class="text-center">Figure 1: A snapshot of the directory structure from 2021-06-07.</figcaption>
-</figure>
-
-<p>The root directory for the archive contains two directories, <a href="//g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/tsv/hgnc_complete_set.txt">monthly</a> and
-<a href="//g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/json/hgnc_complete_set.json">quarterly</a> and both contain two more directories for the file format of
-json and tsv where json refers to the JavaScript Object Notation format and tsv
-refers to text files that are separated using a tab (Tab Separated Variables).
-Under the file format named directories, you will then find the archived files
-in the file format you have chosen (see fig. 1).</p>
-
-<h2 id="tocAnchor-1-2">Archive files</h2>
+<h2 id="tocAnchor-1-1">File fields/columns information</h2>
 
 <p>The monthly files are produced on the 1st of every month while the quarterly
 files are produced on the 1st of Jan, Apr, Jul &amp; Oct. If a monthly file is over
@@ -192,10 +115,7 @@ please use the quarterly files.</p>
 <p>There are essentially two types of data file (excluding the file format type)
 of hgnc_complete_set and withdraw. The hgnc_complete_set is a set of all
 approved gene symbol reports found on the GRCh38 reference and the alternative
-reference loci (see fig. 2 for a list of columns/headings). The withdrawn file
-contains all gene symbol reports that are no longer approved. Either the
-symbol has been withdrawn or merged/split into another report (see fig. 3 for
-a list of columns/headings).</p>
+reference loci (see fig. 1 for a list of columns/headings).</p>
 
 <figure>
 <pre class="center-block" style="background: rgba(238,238,238,0.92); color: #000;">
@@ -348,8 +268,12 @@ mane_select              = NCBI and Ensembl transcript IDs/acessions
                            represents the biology of the gene. The IDs are
                            delimited by |.
 </pre>
-<figcaption class="text-center">Figure 2: Columns/headings within the hgnc_complete_set files.</figcaption>
+<figcaption class="text-center">Figure 1: Columns/headings within the hgnc_complete_set files.</figcaption>
 </figure>
+
+<p>The withdrawn file contains all gene symbol reports that are no longer approved. Either the
+symbol has been withdrawn or merged/split into another report (see fig. 2 for
+a list of columns/headings).</p>
 
 <figure>
 <pre class="center-block" style="background: rgba(238,238,238,0.92); color: #000;">
@@ -362,19 +286,31 @@ MERGED_INTO_REPORT(S) = Shows what record(s) replaced the withdrawn record if th
                         their will be more than one replacement and they will be
                         comma separated.
 </pre>
-<figcaption class="text-center">Figure 3: Columns/headings within the withdrawn files.</figcaption>
+<figcaption class="text-center">Figure 2: Columns/headings within the withdrawn files.</figcaption>
 </figure>
 
-<h2 id="tocAnchor-1-3">Quick links to HGNC full set files.</h2>
+<h2 id="tocAnchor-1-2">Archive files location</h2>
 <ul>
-  <li><a href="//g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/tsv/hgnc_complete_set.txt">Current tab separated hgnc_complete_set file</a></li>
-  <li><a href="//g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/json/hgnc_complete_set.json">Current JSON format hgnc_complete_set file</a></li>
-  <li><a href="//g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/tsv/withdrawn.txt">Current tab separated withdrawn file</a></li>
-  <li><a href="//g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/json/withdrawn.json">Current JSON format withdrawn file</a></li>
-  <li><a href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/tsv/">Monthly tab separated archived files</a></li>
-  <li><a href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/json/">Monthly JSON format archived files</a></li>
-  <li><a href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/quarterly/tsv/">Quarterly tab separated archived files</a></li>
-  <li><a href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/quarterly/json/">Quarterly JSON format archived files</a></li>
+  <li>Monthly files:
+    <ul>
+      <li><a href="/download/archive/monthly/tsv/">Tab separated files</a></li>
+      <li><a href="/download/archive/monthly/json/">JSON files</a></li>
+    </ul>
+  </li>
+  <li>Quarterly files:
+    <ul>
+      <li><a href="/download/archive/quarterly/tsv/">Tab separated files</a></li>
+      <li><a href="/download/archive/quarterly/json/">JSON files</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="tocAnchor-1-3">Quick links to current HGNC current release files.</h2>
+<ul>
+  <li><a href="//storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt">Current tab separated hgnc_complete_set file</a></li>
+  <li><a href="//storage.googleapis.com/public-download-files/hgnc/json/json/hgnc_complete_set.json">Current JSON format hgnc_complete_set file</a></li>
+  <li><a href="//storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt">Current tab separated withdrawn file</a></li>
+  <li><a href="//storage.googleapis.com/public-download-files/hgnc/json/json/withdrawn.json">Current JSON format withdrawn file</a></li>
 </ul>
 
 
@@ -382,6 +318,6 @@ MERGED_INTO_REPORT(S) = Shows what record(s) replaced the withdrawn record if th
 
       <hgnc-footer></hgnc-footer>
     </div>
-    <script type="text/javascript" src="/js/default-bf.js?t=1726677820072"></script>
+    <script type="text/javascript" src="/js/default-bf.js?t=1727900413751"></script>
   </body>
 </html>
