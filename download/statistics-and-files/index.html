@@ -25,7 +25,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       type="text/css"
       rel="stylesheet"
       media="all"
-      href="/css/download-files-bf.css?t=1767700967449"
+      href="/css/download-files-bf.css?t=1769514001064"
     />
   </head>
   <body>
@@ -140,7 +140,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   <td rowspan="{[{ g.types.length }]}" ng-bind="g.count"></td>
                   <td rowspan="{[{ g.types.length }]}">
                     <a
-                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/{[{vm.speciesUrlName}]}/locus_groups/{[{ g.file }]}.txt"
+                      href="//storage.googleapis.com/public-download-files/vgnc/tsv/{[{vm.speciesUrlName}]}/locus_groups/{[{ g.file }]}.txt"
                       title="Text file in tsv format"
                       class="img-link"
                     >
@@ -151,7 +151,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                       />
                     </a>
                     <a
-                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/{[{vm.speciesUrlName}]}/locus_groups/{[{ g.file }]}.json"
+                      href="//storage.googleapis.com/public-download-files/vgnc/json/{[{vm.speciesUrlName}]}/locus_groups/{[{ g.file }]}.json"
                       title="JSON file"
                       class="img-link"
                     >
@@ -166,7 +166,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   <td rowspan="1" ng-bind="g.types[0].count"></td>
                   <td rowspan="1">
                     <a
-                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/{[{vm.speciesUrlName}]}/locus_types/{[{ g.types[0].file }]}.txt"
+                      href="//storage.googleapis.com/public-download-files/vgnc/tsv/{[{vm.speciesUrlName}]}/locus_types/{[{ g.types[0].file }]}.txt"
                       title="Text file in tsv format"
                       class="img-link"
                     >
@@ -177,7 +177,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                       />
                     </a>
                     <a
-                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/{[{vm.speciesUrlName}]}/locus_types/{[{ g.types[0].file }]}.json"
+                      href="//storage.googleapis.com/public-download-files/vgnc/json/{[{vm.speciesUrlName}]}/locus_types/{[{ g.types[0].file }]}.json"
                       title="JSON file"
                       class="img-link"
                     >
@@ -194,7 +194,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   <td rowspan="1" ng-bind="t.count"></td>
                   <td rowspan="1">
                     <a
-                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/{[{vm.speciesUrlName}]}/locus_types/{[{ t.file }]}.txt"
+                      href="//storage.googleapis.com/public-download-files/vgnc/tsv/{[{vm.speciesUrlName}]}/locus_types/{[{ t.file }]}.txt"
                       title="Text file in tsv format"
                       class="img-link"
                     >
@@ -205,7 +205,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                       />
                     </a>
                     <a
-                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/{[{vm.speciesUrlName}]}/locus_types/{[{ t.file }]}.json"
+                      href="//storage.googleapis.com/public-download-files/vgnc/json/{[{vm.speciesUrlName}]}/locus_types/{[{ t.file }]}.json"
                       title="JSON file"
                       class="img-link"
                     >
@@ -235,7 +235,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   <td rowspan="1">{[{vm.referenceStats.total}]}</td>
                   <td rowspan="1">
                     <a
-                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/{[{vm.speciesUrlName}]}/{[{ vm.allFile }]}.txt"
+                      href="//storage.googleapis.com/public-download-files/vgnc/tsv/{[{vm.speciesUrlName}]}/{[{ vm.allFile }]}.txt"
                       title="Text file in tsv format"
                       class="img-link"
                     >
@@ -246,7 +246,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                       />
                     </a>
                     <a
-                      href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/{[{vm.speciesUrlName}]}/{[{ vm.allFile }]}.json"
+                      href="//storage.googleapis.com/public-download-files/vgnc/json/{[{vm.speciesUrlName}]}/{[{ vm.allFile }]}.json"
                       title="JSON file"
                       class="img-link"
                     >
@@ -264,14 +264,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
         <p ng-if="vm.species != 'All' && vm.referenceStats.withdrawn != 0"> <span ng-bind="vm.species"></span> withdrawn genes: 
           <a
-            href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/{[{vm.speciesUrlName}]}/{[{vm.speciesUrlName}]}_vgnc_withdrawn.txt"
+            href="//storage.googleapis.com/public-download-files/vgnc/tsv/{[{vm.speciesUrlName}]}/{[{vm.speciesUrlName}]}_vgnc_withdrawn.txt"
             ><img 
               src="/img/icon/file/txt-file.svg" 
               alt="text"
               class="file-icon"
             /></a>
             <a
-            href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/{[{vm.speciesUrlName}]}/{[{vm.speciesUrlName}]}_vgnc_withdrawn.json"
+            href="//storage.googleapis.com/public-download-files/vgnc/json/{[{vm.speciesUrlName}]}/{[{vm.speciesUrlName}]}_vgnc_withdrawn.json"
             ><img 
               src="/img/icon/file/json-file.svg" 
               alt="json"
@@ -303,7 +303,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li>
             Complete VGNC dataset
             <a
-              href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/vgnc_gene_set_All.txt.gz"
+              href="//storage.googleapis.com/public-download-files/vgnc/tsv/vgnc_gene_set_All.txt.gz"
               ><img 
                 src="/img/icon/file/txt-file.svg" 
                 alt="text"
@@ -311,7 +311,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             /></a>
             <a
               href="
-              //ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/vgnc_gene_set_All.json.gz"
+              //storage.googleapis.com/public-download-files/vgnc/json/vgnc_gene_set_All.json.gz"
               ><img 
                 src="/img/icon/file/json-file.svg" 
                 alt="json"
@@ -336,14 +336,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li>
             Withdrawn symbol reports
             <a
-              href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/tsv/all/all_vgnc_withdrawn.txt"
+              href="//storage.googleapis.com/public-download-files/vgnc/tsv/all/all_vgnc_withdrawn.txt"
               ><img 
                 src="/img/icon/file/txt-file.svg" 
                 alt="text"
                 class="file-icon"
             /></a>
             <a
-              href="//ftp.ebi.ac.uk/pub/databases/genenames/vgnc/json/all/all_vgnc_withdrawn.json"
+              href="//storage.googleapis.com/public-download-files/vgnc/json/all/all_vgnc_withdrawn.json"
               ><img 
                 src="/img/icon/file/json-file.svg" 
                 alt="json"
@@ -419,6 +419,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
       <hgnc-footer></hgnc-footer>
     </div>
-    <script type="text/javascript" src="/js/download-files-bf.js?t=1767700967449"></script>
+    <script type="text/javascript" src="/js/download-files-bf.js?t=1769514001064"></script>
   </body>
 </html>
