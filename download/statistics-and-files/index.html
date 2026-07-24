@@ -25,7 +25,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       type="text/css"
       rel="stylesheet"
       media="all"
-      href="/css/download-files-bf.css?t=1784188703698"
+      href="/css/download-files-bf.css?t=1784887392111"
     />
   </head>
   <body>
@@ -90,20 +90,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               id="spp-field"
               ng-model="vm.species"
               ng-change="vm.setSpeciesChrs()"
-            	ng-options="sp.displayName as sp.displayName for sp in vm.speciesList" 
-            >
-            </select>
-          </div>
-          <div class="form-group" ng-if=" vm.species != 'All'">
-            <label for="chr-field" class="control-label"
-              >Filter statistics and download files by chromosome</label
-            >
-            <select
-              id="chr-field"
-              class="form-control"
-              ng-model="vm.chr"
-              ng-change="vm.updateStats()"
-            	ng-options="c.displayName as c.displayName for c in vm.speciesChrs" 
+            	ng-options="sp.displayName as sp.displayName for sp in vm.speciesList"
             >
             </select>
           </div>
@@ -259,18 +246,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </table>
           </div>
         </div>
-        <p ng-if="vm.species != 'All' && vm.referenceStats.withdrawn != 0"> <span ng-bind="vm.species"></span> withdrawn genes: 
+        <p ng-if="vm.species != 'All' && vm.referenceStats.withdrawn != 0"> <span ng-bind="vm.species"></span> withdrawn genes:
           <a
             href="//storage.googleapis.com/public-download-files/vgnc/tsv/{[{vm.speciesUrlName}]}/{[{vm.speciesUrlName}]}_vgnc_withdrawn.tsv"
-            ><img 
-              src="/img/icon/file/txt-file.svg" 
+            ><img
+              src="/img/icon/file/txt-file.svg"
               alt="text"
               class="file-icon"
             /></a>
             <a
             href="//storage.googleapis.com/public-download-files/vgnc/json/{[{vm.speciesUrlName}]}/{[{vm.speciesUrlName}]}_vgnc_withdrawn.json"
-            ><img 
-              src="/img/icon/file/json-file.svg" 
+            ><img
+              src="/img/icon/file/json-file.svg"
               alt="json"
               class="file-icon"
             /></a>
@@ -286,15 +273,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             Complete VGNC dataset
             <a
               href="//storage.googleapis.com/public-download-files/vgnc/tsv/all/all_vgnc_gene_set_All.tsv"
-              ><img 
-                src="/img/icon/file/txt-file.svg" 
+              ><img
+                src="/img/icon/file/txt-file.svg"
                 alt="text"
                 class="file-icon"
             /></a>
             <a
               href="//storage.googleapis.com/public-download-files/vgnc/json/all/all_vgnc_gene_set_All.json"
-              ><img 
-                src="/img/icon/file/json-file.svg" 
+              ><img
+                src="/img/icon/file/json-file.svg"
                 alt="json"
                 class="file-icon"
             /></a>
@@ -302,14 +289,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li>
             VGNC genes within groups dataset
             <a href="/cgi-bin/genegroup/download-all"
-              ><img 
-                src="/img/icon/file/txt-file.svg" 
+              ><img
+                src="/img/icon/file/txt-file.svg"
                 alt="text"
                 class="file-icon"
             /></a>
             <a href="/cgi-bin/genegroup/download-all?format=json"
-              ><img 
-                src="/img/icon/file/json-file.svg" 
+              ><img
+                src="/img/icon/file/json-file.svg"
                 alt="json"
                 class="file-icon"
             /></a>
@@ -318,15 +305,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             Withdrawn symbol reports
             <a
               href="//storage.googleapis.com/public-download-files/vgnc/tsv/all/all_vgnc_withdrawn.tsv"
-              ><img 
-                src="/img/icon/file/txt-file.svg" 
+              ><img
+                src="/img/icon/file/txt-file.svg"
                 alt="text"
                 class="file-icon"
             /></a>
             <a
               href="//storage.googleapis.com/public-download-files/vgnc/json/all/all_vgnc_withdrawn.json"
-              ><img 
-                src="/img/icon/file/json-file.svg" 
+              ><img
+                src="/img/icon/file/json-file.svg"
                 alt="json"
                 class="file-icon"
             /></a>
@@ -344,8 +331,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <ul>
           <li>
             Click on the
-            <img 
-              src="/img/icon/file/txt-file.svg" 
+            <img
+              src="/img/icon/file/txt-file.svg"
               alt="text"
               class="file-icon"
             />
@@ -355,8 +342,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </li>
           <li>
             Click on the
-            <img 
-              src="/img/icon/file/json-file.svg" 
+            <img
+              src="/img/icon/file/json-file.svg"
               alt="json"
               class="file-icon"
             />
@@ -365,15 +352,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li>
             Fields found within the
             <a class="button_text"
-              ><img 
-                src="/img/icon/file/txt-file.svg" 
+              ><img
+                src="/img/icon/file/txt-file.svg"
                 alt="text"
                 class="file-icon"
             /></a>
             and
             <a class="button_json"
-              ><img 
-                src="/img/icon/file/json-file.svg" 
+              ><img
+                src="/img/icon/file/json-file.svg"
                 alt="json"
                 class="file-icon"
             /></a>
@@ -400,6 +387,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
       <hgnc-footer></hgnc-footer>
     </div>
-    <script type="text/javascript" src="/js/download-files-bf.js?t=1784188703698"></script>
+    <script type="text/javascript" src="/js/download-files-bf.js?t=1784887392111"></script>
   </body>
 </html>
