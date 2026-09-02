@@ -47,7 +47,8 @@ sub _add_error {
 sub _test_recaptcha {
   my ($self, $recap_response) = @_;
   if($recap_response){
-    my $secret_key = '***REMOVED_SECRET***';
+    my $secret_key = $ENV{HGNC_RECAPTCHA_SECRET};
+    croak 'HGNC_RECAPTCHA_SECRET environment variable is not set' unless $secret_key;
     my $url = 'https://www.google.com/recaptcha/api/siteverify';
     my $ua = $self->_user_agent;
     my $response = $ua->post($url, [ secret => $secret_key, response => $recap_response ]);
