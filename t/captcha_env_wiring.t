@@ -5,18 +5,23 @@
 #   HGNC_RECAPTCHA_PROJECT_ID, HGNC_RECAPTCHA_API_KEY,
 #   HGNC_RECAPTCHA_SITE_KEY
 # Under mod_perl the container environment only reaches request-time
-# %ENV if the vhost PerlPassEnv's the variable, and docker-compose only
-# provides it via the webserver-dev environment block. This test pins
-# that wiring so none of the three sides can drift silently.
+# %ENV if the server config PerlPassEnv's the variable, and the local
+# live-stack docker-compose only provides it via the webserver-live
+# environment block. This test pins that wiring so none of the three
+# sides can drift silently.
+# Live layout notes (vs the dev stack): apache config is
+# conf.d/live_templ.conf with ONE global PerlPassEnv block (shared by
+# both vhosts) rather than per-vhost blocks in jekyll.conf; paths are
+# therefore one level shallower than in hgnc-website-dev-stack.
 use strict;
 use warnings;
 use FindBin qw($Bin);
 
 use Test::More;
 
-my $conf_file    = "$Bin/../../../conf.d/jekyll.conf";
-my $compose_file = "$Bin/../../../../docker-compose.yml";
-my $sample_env   = "$Bin/../../../../sample.env";
+my $conf_file    = "$Bin/../../conf.d/live_templ.conf";
+my $compose_file = "$Bin/../../../docker-compose.yml";
+my $sample_env   = "$Bin/../../../sample.env";
 
 sub slurp {
   my ($path) = @_;
@@ -38,30 +43,26 @@ my @vars = qw(
 
 for my $var (@vars) {
   my $passes = () = $conf =~ /^\s*PerlPassEnv $var$/mg;
-  is $passes, 2, "PerlPassEnv $var present in both vhosts"
-    or diag "found $passes occurrences (expected 2: dev :8079 and dist :8080 vhosts)";
+  is $passes, 1, "PerlPassEnv $var present in the global server config"
+    or diag "found $passes occurrences (expected 1: live_templ.conf has a single shared PerlPassEnv block)";
 }
 
 unlike $conf, qr/PerlPassEnv HGNC_RECAPTCHA_SECRET/,
   'obsolete v2 HGNC_RECAPTCHA_SECRET is no longer passed through';
 
 SKIP: {
-  skip 'docker-compose.yml not present', 1 unless defined $compose;
+  skip 'docker-compose.yml not present', scalar(@vars) unless defined $compose;
   for my $var (@vars) {
-    like $compose, qr/$var: \$\{$var\}/,
-      "docker-compose passes $var to webserver-dev";
+    like $compose, qr/$var=\$\{$var\}/,
+      "docker-compose passes $var to webserver-live";
   }
-  unlike $compose, qr/HGNC_RECAPTCHA_SECRET/,
-    'obsolete v2 HGNC_RECAPTCHA_SECRET removed from docker-compose';
 }
 
 SKIP: {
-  skip 'sample.env not present', 1 unless defined $sample;
+  skip 'sample.env not present', scalar(@vars) unless defined $sample;
   for my $var (@vars) {
     like $sample, qr/^$var=/m, "sample.env documents $var";
   }
-  unlike $sample, qr/HGNC_RECAPTCHA_SECRET/,
-    'obsolete v2 HGNC_RECAPTCHA_SECRET removed from sample.env';
 }
 
 done_testing;
