@@ -2,7 +2,6 @@ package HGNC::DB::Accessor::Gene::ReportBySymbol;
 
 use Modern::Perl '2010';
 use Moose;
-use Encoding::FixLatin qw(fix_latin);
 use HGNC::Report::Gene;
 use namespace::autoclean;
 
@@ -22,6 +21,7 @@ has report => (
 with 'HGNC::DB::Accessor';
 
 sub _build_sql {
+  # ONLY_FULL_GROUP_BY compliance (mysql:8.0 server default since the F4 mask removal): every non-aggregated select column is named; rationale pinned by t/symbol_report_group_by.t
   return q{
     select  gd_hgnc_id as hgnc_id,
               gd_app_sym as symbol,
